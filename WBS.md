@@ -45,7 +45,7 @@
 
 ### 0.2 Folder & File Conventions
 - [x] Define and document naming conventions (snake_case for files, PascalCase for nodes)
-- [ ] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
+- [x] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
 - [ ] Create `/data/` folder for all JSON config files
 - [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`
 
