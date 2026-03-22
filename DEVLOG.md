@@ -7,6 +7,25 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — DataManager: load all JSON files on startup
+**WBS ref:** Phase 1 · Task 1.2 — Load all JSON files on startup into typed dictionaries
+**What was built:** Implemented _load_json(), _index_array(), and _load_all_data() in
+DataManager.gd. All 9 JSON files loaded at startup into typed Dictionary variables:
+_countries, _sectors, _sector_chains, _upgrades, _events, _countermeasures, _endings,
+_narrative_events, _tutorial_tips. Arrays indexed by id (or country_type for sector_chains).
+upgrades and narrative_events assigned directly (already Dictionary). endings stored raw
+(non-standard top-level shape). events array _section header rows skipped via .has("id")
+guard in _index_array.
+**Test result:** Project launched, Godot Output panel clean — no push_error output.
+All 9 files confirmed loading without errors.
+**Notes:** upgrades.json "upgrades" block is a Dictionary keyed by upgrade id — assigned
+directly. narrative_events.json "events" block is also a Dictionary — assigned directly.
+endings.json stored as raw Dictionary (8 top-level keys, non-uniform shape).
+events.json contains _section header rows mixed into the array — these are silently skipped
+by the .has("id") guard in _index_array, which is the correct long-term behaviour.
+**Next:** Phase 1 · Task 1.2 — Provide accessor functions: get_country(id), get_sector(id),
+get_upgrade(id), etc.
+---
 ### 2026-03-23 — tutorial_tips.json authored
 **WBS ref:** Phase 1 · Task 1.1 (`tutorial_tips.json`)
 **What was built:** Created /data/tutorial_tips.json sourced from GDD §12.4. Contains all 12 tutorial tooltip entries — each with id, order, trigger, trigger_condition, verbatim tooltip text, anchor_target, auto_dismiss_seconds (8), and dismiss_button_label ("Got it"). Visual spec recorded in _meta. WBS discrepancy flagged: WBS §11.8 trigger list items 2, 3, and 4 do not match GDD §12.4 — GDD is source of truth, WBS must be corrected before implementing TutorialTooltipManager.gd.

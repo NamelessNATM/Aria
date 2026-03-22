@@ -72,8 +72,8 @@
 ---
 
 ### 1.2 DataManager Autoload (`DataManager.gd`) [~]
-- [ ] Load all JSON files on startup into typed dictionaries
-- [ ] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
+- [x] Load all JSON files on startup into typed dictionaries
+- [~] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
 - [ ] Validate data integrity on load (assert required fields exist)
 - [ ] Unit test: verify all 14 countries load correctly
 - [ ] Unit test: verify all 18 upgrades load with correct prerequisites
