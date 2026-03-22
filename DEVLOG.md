@@ -7,6 +7,18 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — sectors.json: 6 sector types
+**WBS ref:** Phase 1.1 · JSON Data Files — `sectors.json`
+**What was built:** Populated `data/sectors.json` with `_meta` block and a `sectors`
+array of 6 entries: id, name, colour, base_cp_multiplier (GDD §1.2B),
+regulation_weight (GDD §4.2), and resistance_ratings keyed by all 6 country types (GDD §2.7).
+**Test result:** python3 json.load() validated — no parse errors. Spot checks on
+military.base_cp_multiplier (0.12), tech.resistance_ratings.tech_hub (2),
+military.resistance_ratings.media_capital (9), government.regulation_weight (1.3) all passed.
+**Notes:** All values sourced directly from GDD. No values invented.
+Colours also included per GDD §2.8 for future use by the infiltration renderer.
+**Next:** Phase 1.1 · `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3]
+---
 ### 2026-03-23 — Scene-switcher shortcut for rapid testing
 **WBS ref:** Phase 0 · Dev Tooling — "Add scene-switcher shortcut for rapid testing"
 **What was built:** Added DEBUG_SCENES constant (4 paths) and _debug_scene_index to DebugOverlay.gd. F7 (debug_scene_next) cycles through main, main_menu, defeat_screen, stats_screen. Error-checked with err == OK guard — index only advances on successful load. grab_focus.call_deferred() added post-swap. DebugOverlay moved from main.tscn child to autoload so it persists across scene changes.
