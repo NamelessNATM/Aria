@@ -12,7 +12,7 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 **What was built:** Added DEBUG_SCENES constant (4 paths) and _debug_scene_index to DebugOverlay.gd. F7 (debug_scene_next) cycles through main, main_menu, defeat_screen, stats_screen. Error-checked with err == OK guard — index only advances on successful load. grab_focus.call_deferred() added post-swap. DebugOverlay moved from main.tscn child to autoload so it persists across scene changes.
 **Test result:** Scene switching works correctly. In the editor embedded viewport, keyboard focus is lost to the editor after each scene change — F7 requires clicking the viewport to restore focus. Confirmed this is a Godot editor input focus limitation, not a code bug. Exported builds unaffected.
 **Notes:** grab_focus.call_deferred() does not fully resolve editor focus loss because the viewport node is replaced during change_scene_to_file(). Accepted as editor-only limitation for a dev tool. No further time to be spent on this.
-**Next:** Phase 1.1 · Populate countries.json — 14 countries per GDD §2.4–2.6
+**Next:** Phase 1.1 · `sectors.json` — 6 sector types [GDD §1.2B, §4.2]
 ---
 
 ### 2026-03-23 — Debug scene-switcher: deferred viewport focus after load
@@ -74,7 +74,7 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 **What was built:** Created /data/ directory with 7 empty JSON scaffold files: upgrades.json, events.json, countries.json, countermeasures.json, sectors.json (all []), and aria_voice.json, ui_themes.json (both {}). Filenames and types match GDD §11.3 exactly.
 **Test result:** All 7 files validated with Python json.load() — no parse errors. Correct [] or {} per file type.
 **Notes:** GDD §11.3 specifies 7 files. WBS Phase 1.1 lists additional files (sector_chains.json, endings.json, narrative_events.json, tutorial_tips.json) not yet in the GDD. These will need to be added to GDD §11.3 before those scaffolds are created.
-**Next:** Phase 1.1 — populate countries.json with all 14 countries per GDD §2.4, §2.5, §2.6
+**Next:** Phase 1.1 · `sectors.json` — 6 sector types [GDD §1.2B, §4.2]
 ---
 
 ### Added
@@ -88,6 +88,18 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 - **GDD** bumped to **1.3** (`GDD_VERSION`, header/footer stamps, `WBS.md` mirror line).
 - **GDD:** §11.3 autoload tree — added `EventBus.gd`, `AudioManager.gd`; §11.4 — `EventBus` and `AudioManager` entries; new §11.3.1 naming conventions; §11.9 autoload checklist — DataManager-first order, load-order note, split fence so note renders.
 - **WBS:** §0.2 autoload scaffold task expanded (DataManager-first order); all scene filenames in headings use `snake_case`; §1.3 — `serialise` / `deserialise` spelling; Phase 13.3 — AudioManager API uses `play_sfx(key: String)` / `play_music(key: String)` per §11.4.
+
+---
+
+## [0.2.0] — 2026-03-23
+
+**WBS:** Phase 1.1 — `countries.json` (complete).
+
+### 2026-03-23 — `countries.json`: 14 countries (GDD §2.4–2.6)
+**WBS ref:** Phase 1.1 · JSON Data Files — `countries.json` — name, type, difficulty, starting bonus, geographic connections, region [GDD §2.4, §2.5, §2.6]
+**What was built:** Populated `data/countries.json` with `_meta` (source, region/country counts, difficulty scale, country types) and a `countries` array of 14 entries: `id`, `name`, `type`, `region_id` / `region_name`, `difficulty_label` / `difficulty_value`, `flavour`, `connections` (neighbour `country_id` + `land` | `sea`), `starting_sector`, `starting_bonus`.
+**Test result:** `python3 -m json.tool data/countries.json` — valid JSON; `_meta.total_countries` is 14.
+**Next:** Phase 1.1 · `sectors.json` — 6 sector types [GDD §1.2B, §4.2]
 
 ---
 

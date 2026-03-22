@@ -59,7 +59,7 @@
 ## PHASE 1 — CORE DATA & ARCHITECTURE
 
 ### 1.1 JSON Data Files
-- [~] `countries.json` — 14 countries: name, type, difficulty, starting bonus, geographic connections, region [GDD §2.4, §2.5, §2.6]
+- [x] `countries.json` — 14 countries: name, type, difficulty, starting bonus, geographic connections, region [GDD §2.4, §2.5, §2.6]
 - [ ] `sectors.json` — 6 sector types: name, base CP multiplier, resistance rating defaults, regulation weight [GDD §1.2B, §4.2]
 - [ ] `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3]
 - [ ] `upgrades.json` — All 18 upgrades (A1–A6, C1–C6, D1–D6): cost, effect, prerequisites, ARIA descriptions × 5 stages [GDD §3]
