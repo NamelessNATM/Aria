@@ -28,6 +28,29 @@ func _process(delta: float) -> void:
     if Input.is_action_just_pressed("debug_toggle"):
         visible = not visible
 
+    if Input.is_action_just_pressed("debug_cheat_cp"):
+        GameState.cp += 500.0
+        print("[CHEAT] +500 CP")
+
+    if Input.is_action_just_pressed("debug_cheat_endgame"):
+        GameState.cp = 500.0
+        GameState.global_influence = 80.0
+        GameState.regulation = 60.0
+        GameState.tone_stage = 4
+        GameState.c6_purchased = false
+        print("[CHEAT] Endgame state applied")
+
+    if Input.is_action_just_pressed("debug_cheat_event"):
+        if EventManager.has_method("fire_event"):
+            EventManager.fire_event("EVT-01")
+            print("[CHEAT] Fired event EVT-01")
+        else:
+            print("[CHEAT] fire_event not yet implemented — EVT-01 skipped")
+
+    if Input.is_action_just_pressed("debug_cheat_regulation"):
+        GameState.regulation = 90.0
+        print("[CHEAT] Regulation set to 90")
+
     if not visible:
         return
 

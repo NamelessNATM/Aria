@@ -7,6 +7,14 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — Cheat keys for playtesting
+**WBS ref:** Phase 0 · Dev Tooling — "Add cheat keys for playtesting (instant CP, skip to endgame state, force events)"
+**What was built:** Extended DebugOverlay.gd _process() with four cheat key handlers: F2 (+500 CP), F3 (endgame state: cp=500, GI=80, Regulation=60, tone_stage=4), F4 (fire_event EVT-01 via has_method() guard), F5 (Regulation=90). Registered four new input actions in project.godot (debug_cheat_cp, debug_cheat_endgame, debug_cheat_event, debug_cheat_regulation bound to F2–F5).
+**Test result:** All four cheat keys confirmed in Godot Output. F2: +500 CP per press (accumulates correctly). F3: endgame state applied, GI/Regulation visible in overlay. F4: fire_event found via has_method() — prints "[CHEAT] Fired event EVT-01", no crash (body is pass until Phase 7). F5: Regulation=90 confirmed in overlay. No errors or stack traces. CP/sec showing 0 is expected — CPEngine not yet built (Phase 3).
+**Notes:** F4 will work automatically when EventManager.fire_event() is implemented in Phase 7 — no changes to DebugOverlay.gd needed at that point. Cheat handlers sit above the `if not visible: return` guard by design.
+**Next:** Phase 0.3 · "Add scene-switcher shortcut for rapid testing"
+---
+
 ### 2026-03-22 — Debug overlay and `game_speed` state
 **WBS ref:** N/A (dev tooling / state)
 **What was built:** Added `game_speed` (default `1.0`) to `GameState.gd` with `serialise` / `deserialise` / `reset_state`; created `scripts/ui/DebugOverlay.gd` and `scenes/ui/DebugOverlay.tscn` (F1 `debug_toggle`); instanced overlay as last child of `scenes/main.tscn`; registered F1 in `project.godot` `[input]`; `_refresh()` in `_ready()` for immediate stats.

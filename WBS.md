@@ -51,7 +51,7 @@
 
 ### 0.3 Dev Tooling
 - [x] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
-- [ ] Add cheat keys for playtesting (instant CP, skip to endgame state, force events)
+- [x] Add cheat keys for playtesting (instant CP, skip to endgame state, force events)
 - [ ] Add scene-switcher shortcut for rapid testing
 
 ---
