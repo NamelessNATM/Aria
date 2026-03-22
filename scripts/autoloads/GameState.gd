@@ -50,7 +50,7 @@ var active_synergies: Array[String] = []
 
 func reset_state() -> void:
 	cp = 0.0
-	cp_per_sec = 0.0
+	cp_per_sec = 2.0 # GDD §1.2 — base passive income rate
 	regulation = 0.0
 	global_influence = 0.0
 	game_speed = 1.0

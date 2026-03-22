@@ -80,8 +80,8 @@
 
 ### 1.3 GameState Autoload (`GameState.gd`) [~]
 - [x] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
-- [ ] `reset_state()` — clean new game
-- [ ] `serialise()` / `deserialise()` — for save/load integration
+- [x] `reset_state()` — clean new game
+- [~] `serialise()` / `deserialise()` — for save/load integration
 - [~] Emit signals on every state change (for UI binding)
 
 ### 1.4 EventBus Autoload (`EventBus.gd`)

@@ -7,6 +7,19 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — reset_state() cp_per_sec starting value
+**WBS ref:** Phase 1 · Task 1.3 — GameState Autoload (`GameState.gd`): `reset_state()` — clean new game
+**What was built:** Fixed reset_state() in GameState.gd — cp_per_sec now resets to 2.0 per GDD §1.2 instead of 0.0.
+**Test result:** Ran project, printed cp_per_sec immediately after reset_state(). Output: 2.0. Pass.
+**Notes:** Starting country bonuses and cp_per_sec upgrades are applied later — not in reset_state().
+**Next:** WBS 1.3 — `serialise()` / `deserialise()` — for save/load integration
+---
+### 2026-03-23 — GameState: remove temporary _ready debug
+**What changed:** Removed `_ready()` debug `reset_state()` call and `print` from `GameState.gd`.
+---
+### 2026-03-23 — GameState: reset_state cp_per_sec matches GDD §1.2
+**What changed:** `reset_state()` sets `cp_per_sec` to `2.0` (was `0.0`) with comment referencing GDD §1.2 base passive income rate.
+---
 ### 2026-03-23 — GameState: master infiltration map struct
 **WBS ref:** Phase 1 · Task 1.3 — Define master game state struct
 **What was built:** Added `CountryState` inner class to `GameState.gd`
