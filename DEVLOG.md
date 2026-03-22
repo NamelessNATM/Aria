@@ -7,6 +7,22 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — sector_chains.json: 6 country types × sector unlock order
+**WBS ref:** Phase 1.1 · JSON Data Files — `sector_chains.json`
+**What was built:** Populated `data/sector_chains.json` with a `_meta` block and a
+`sector_chains` array of 6 entries — one per country type. Each entry contains an ordered
+6-sector chain array with `sector_id`, `order`, `unlocked_by` (null for entry sector,
+preceding sector_id for all others), and an `unlock_note`. All chains sourced directly
+from GDD §2.3. Unlock threshold (25%) recorded in `_meta` per GDD §2.3.
+**Test result:** `python3 -m json.tool data/sector_chains.json` — valid JSON. Programmatic
+validation confirmed: all 6 chains present, each contains exactly the 6 valid sector IDs,
+entry sector `unlocked_by` is null, every subsequent `unlocked_by` matches the preceding
+sector_id. No errors.
+**Notes:** All values sourced from GDD §2.3. No values invented. `sector_id` values match
+`sectors.json` identifiers exactly, ready for `DataManager` and `InfiltrationEngine` to
+consume without transformation.
+**Next:** Phase 1.1 · `upgrades.json` — 18 upgrades (A1–A6, C1–C6, D1–D6) [GDD §3]
+---
 ### 2026-03-23 — sectors.json: 6 sector types
 **WBS ref:** Phase 1.1 · JSON Data Files — `sectors.json`
 **What was built:** Populated `data/sectors.json` with `_meta` block and a `sectors`
