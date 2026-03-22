@@ -3077,6 +3077,8 @@ Autoloads (in order):
   5. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
   6. SaveManager   → res://scripts/autoloads/SaveManager.gd
   7. AudioManager  → res://scripts/autoloads/AudioManager.gd
+  8. DebugOverlay → res://scenes/ui/DebugOverlay.tscn
+  Scene-based overlay; no other autoload depends on it. Must remain last.
 ```
 
 > **Load order is load order.** Godot initialises autoloads top-to-bottom. DataManager must be first because every other autoload may call it during _ready(). Do not reorder without checking dependencies.

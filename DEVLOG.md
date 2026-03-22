@@ -1,12 +1,36 @@
 # Devlog — ARIA changelog
 
+---
+### 2026-03-23 — EventBus autoload order verified
+**WBS ref:** Phase 1 · Task 1.4
+**What was built:** No changes made. Verified that project.godot autoload order
+matches GDD §11.9 exactly (DataManager → GameState → EventManager → EventBus →
+UIThemeManager → SaveManager → AudioManager). DebugOverlay present in project.godot
+as entry 8 but missing from GDD §11.9 — added to GDD to keep it as source of truth.
+**Test result:** Order confirmed correct. No reordering needed.
+**Notes:** DebugOverlay is a .tscn, not a .gd autoload script. It sits last and has
+no dependents — no risk to load order.
+**Next:** Phase 1 · Task 1.5 — next task in WBS after section 1.4 closes.
+---
+### 2026-03-23 — EventBus signal declarations and payload documentation
+**WBS ref:** Phase 1 · Task 1.4
+**What was built:** All 11 global signals declared in EventBus.gd. Each signal has a
+documentation comment block above it specifying: who emits it, who listens to it,
+when it fires, and the meaning of every payload parameter. No logic added — file
+remains declarations only, per GDD §11.3 and §11.4.
+**Test result:** File reviewed in full. All signatures unchanged. No logic present.
+Comment format consistent across all 11 signals.
+**Notes:** tone_changed retains new_stage: int as the parameter name (matches repo).
+burst_collected and stage_advanced are present in the file and in GDD §11.4 but were
+missing from the WBS task bullet — corrected in step 2 below.
+**Next:** Phase 1 · Task 1.4 — wire EventBus into Godot Project Settings autoload
+order (if not already registered), then move to next 1.4 subtask.
+---
+
 All notable changes to this project are recorded here using **[Semantic Versioning](https://semver.org/)** (SemVer: `MAJOR.MINOR.PATCH`). Pre-1.0 releases denote incremental development milestones; bump **MINOR** when a WBS phase slice ships meaningful scope, **PATCH** for fixes and small adjustments.
 
 ---
 
-## [Unreleased]
-
----
 ### 2026-03-23 — GameState: signals on every state change
 **WBS ref:** Phase 1 · Task 1.3
 **What was built:** 19 signals declared on GameState. All 13 scalar vars converted

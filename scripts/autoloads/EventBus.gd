@@ -1,12 +1,83 @@
 extends Node
 
+## cp_changed
+## Emitted by: GameState
+## Listened to by: HUD, any system that reacts to CP thresholds
+## When: CP value changes for any reason (spend, gain, tick)
+## Payload:
+##   new_value: float — the updated CP total after the change
 signal cp_changed(new_value: float)
+
+## regulation_changed
+## Emitted by: GameState
+## Listened to by: HUD, EventSystem, any system gated on regulation level
+## When: Global regulation value changes
+## Payload:
+##   new_value: float — the updated regulation value after the change
 signal regulation_changed(new_value: float)
+
+## infiltration_changed
+## Emitted by: InfiltrationManager
+## Listened to by: MapView, any system tracking per-sector infiltration
+## When: Infiltration level changes for a specific sector within a country
+## Payload:
+##   country_id: String — the ID of the affected country
+##   sector_id: String — the ID of the affected sector within that country
+##   new_value: float — the updated infiltration value for that sector
 signal infiltration_changed(country_id: String, sector_id: String, new_value: float)
+
+## upgrade_purchased
+## Emitted by: UpgradeManager
+## Listened to by: GameState, any system that unlocks behaviour on upgrade
+## When: The player successfully purchases an upgrade
+## Payload:
+##   upgrade_id: String — the ID key matching the upgrades JSON data file
 signal upgrade_purchased(upgrade_id: String)
+
+## burst_collected
+## Emitted by: BurstSystem
+## Listened to by: GameState, HUD
+## When: The player collects a CP burst
+## Payload:
+##   amount: float — the CP value of the collected burst
 signal burst_collected(amount: float)
+
+## event_fired
+## Emitted by: EventSystem
+## Listened to by: DialogueManager, GameState, any system that reacts to events
+## When: A scripted or dynamic event is triggered
+## Payload:
+##   event_id: String — the ID key matching the events JSON data file
 signal event_fired(event_id: String)
+
+## tone_changed
+## Emitted by: GameState
+## Listened to by: DialogueManager, HUD, any system with tone-dependent behaviour
+## When: ARIA's tone/personality axis changes
+## Payload:
+##   new_stage: int — the updated tone index (0 = neutral, ascending = more extreme)
 signal tone_changed(new_stage: int)
+
+## stage_advanced
+## Emitted by: GameState
+## Listened to by: EventSystem, HUD, any system gated on game stage
+## When: The game advances to a new narrative/progression stage
+## Payload:
+##   new_stage: int — the index of the stage now entered
 signal stage_advanced(new_stage: int)
+
+## game_over
+## Emitted by: GameState
+## Listened to by: SceneManager, HUD
+## When: A lose condition is met
+## Payload:
+##   reason: String — a data-file key identifying the failure condition
 signal game_over(reason: String)
+
+## game_won
+## Emitted by: GameState
+## Listened to by: SceneManager, HUD
+## When: A win condition is met
+## Payload:
+##   ending_id: String — the ID key matching the endings JSON data file
 signal game_won(ending_id: String)

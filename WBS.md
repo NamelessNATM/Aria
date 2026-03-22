@@ -84,16 +84,17 @@
 - [x] `serialise()` / `deserialise()` — for save/load integration
 - [x] Emit signals on every state change (for UI binding)
 
-### 1.4 EventBus Autoload (`EventBus.gd`)
-- [ ] Define all global signals: `cp_changed`, `regulation_changed`, `infiltration_changed`, `upgrade_purchased`, `event_fired`, `tone_changed`, `game_over`, `game_won`
-- [ ] Document each signal's payload shape
+### 1.4 EventBus Autoload (`EventBus.gd`) [x]
+- [x] Define all global signals: `cp_changed`, `regulation_changed`, `infiltration_changed`, `upgrade_purchased`, `event_fired`, `tone_changed`, `game_over`, `game_won`, `burst_collected`, `stage_advanced`
+- [x] Document each signal's payload shape
+- [x] Wire EventBus in Project Settings autoload order (verify registration per GDD §11.9)
 
 ---
 
 ## PHASE 2 — WORLD MAP & VISUAL FOUNDATION
 
 ### 2.1 Map Design & Asset Generation
-- [ ] Sketch fictional world geography — 14 countries across 7 regions, all invented names and shapes [GDD §2.1]
+- [~] Sketch fictional world geography — 14 countries across 7 regions, all invented names and shapes [GDD §2.1]
 - [ ] Generate base map SVG / pixel art: dark terminal aesthetic, cold blue-green on near-black, glowing borders
 - [ ] Export map as layered source file (one layer per country shape)
 - [ ] Create country shape masks (used for fill/glow effects)
