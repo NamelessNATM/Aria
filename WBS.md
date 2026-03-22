@@ -2,7 +2,7 @@
 ### Project: ARIA (Adaptive Reasoning & Infiltration Agent)
 ### Version: 1.0
 ### Engine: Godot 4
-### Last Updated: 2026-03-22
+### Last Updated: 2026-03-23
 
 > **How to use this document:**
 > Tasks are organised by phase and system. Each task is atomic — one person, one session.
@@ -52,14 +52,14 @@
 ### 0.3 Dev Tooling
 - [x] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
 - [x] Add cheat keys for playtesting (instant CP, skip to endgame state, force events)
-- [ ] Add scene-switcher shortcut for rapid testing
+- [x] Add scene-switcher shortcut for rapid testing
 
 ---
 
 ## PHASE 1 — CORE DATA & ARCHITECTURE
 
 ### 1.1 JSON Data Files
-- [ ] `countries.json` — 14 countries: name, type, difficulty, starting bonus, geographic connections, region [GDD §2.4, §2.5, §2.6]
+- [~] `countries.json` — 14 countries: name, type, difficulty, starting bonus, geographic connections, region [GDD §2.4, §2.5, §2.6]
 - [ ] `sectors.json` — 6 sector types: name, base CP multiplier, resistance rating defaults, regulation weight [GDD §1.2B, §4.2]
 - [ ] `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3]
 - [ ] `upgrades.json` — All 18 upgrades (A1–A6, C1–C6, D1–D6): cost, effect, prerequisites, ARIA descriptions × 5 stages [GDD §3]

@@ -2,9 +2,17 @@ extends CanvasLayer
 
 const UPDATE_INTERVAL: float = 0.1
 
+const DEBUG_SCENES: Array[String] = [
+    "res://scenes/main.tscn",
+    "res://scenes/screens/main_menu.tscn",
+    "res://scenes/screens/defeat_screen.tscn",
+    "res://scenes/screens/stats_screen.tscn",
+]
+
 var _timer: float = 0.0
 var _label: Label
 var _bg: ColorRect
+var _debug_scene_index: int = 0
 
 func _ready() -> void:
     layer = 100
@@ -50,6 +58,17 @@ func _process(delta: float) -> void:
     if Input.is_action_just_pressed("debug_cheat_regulation"):
         GameState.regulation = 90.0
         print("[CHEAT] Regulation set to 90")
+
+    if Input.is_action_just_pressed("debug_scene_next"):
+        var next_index: int = (_debug_scene_index + 1) % DEBUG_SCENES.size()
+        var target: String = DEBUG_SCENES[next_index]
+        var err: Error = get_tree().change_scene_to_file(target)
+        if err == OK:
+            _debug_scene_index = next_index
+            print("[SCENE] Switching to: " + target)
+            get_viewport().grab_focus.call_deferred()
+        else:
+            print("[SCENE] ERROR — failed to load: " + target + " (error code: " + str(err) + ")")
 
     if not visible:
         return

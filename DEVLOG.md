@@ -7,6 +7,40 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — Scene-switcher shortcut for rapid testing
+**WBS ref:** Phase 0 · Dev Tooling — "Add scene-switcher shortcut for rapid testing"
+**What was built:** Added DEBUG_SCENES constant (4 paths) and _debug_scene_index to DebugOverlay.gd. F7 (debug_scene_next) cycles through main, main_menu, defeat_screen, stats_screen. Error-checked with err == OK guard — index only advances on successful load. grab_focus.call_deferred() added post-swap. DebugOverlay moved from main.tscn child to autoload so it persists across scene changes.
+**Test result:** Scene switching works correctly. In the editor embedded viewport, keyboard focus is lost to the editor after each scene change — F7 requires clicking the viewport to restore focus. Confirmed this is a Godot editor input focus limitation, not a code bug. Exported builds unaffected.
+**Notes:** grab_focus.call_deferred() does not fully resolve editor focus loss because the viewport node is replaced during change_scene_to_file(). Accepted as editor-only limitation for a dev tool. No further time to be spent on this.
+**Next:** Phase 1.1 · Populate countries.json — 14 countries per GDD §2.4–2.6
+---
+
+### 2026-03-23 — Debug scene-switcher: deferred viewport focus after load
+**WBS ref:** Phase 0.3 · Dev Tooling — scene-switcher / editor viewport
+**What was built:** On successful `change_scene_to_file`, `get_viewport().grab_focus.call_deferred()` runs so keyboard focus returns to the game viewport after the scene swap (embedded editor viewport).
+**Test result:** N/A (not run in this session).
+---
+
+### 2026-03-23 — Debug scene-switcher: commit index only on successful load
+**WBS ref:** Phase 0.3 · Dev Tooling — scene-switcher robustness
+**What was built:** `debug_scene_next` now computes `next_index` and `target`, then assigns `err` from `get_tree().change_scene_to_file(target)`. `_debug_scene_index` updates only when `err == OK`; on failure prints target path and error code. Success print unchanged.
+**Test result:** N/A (not run in this session).
+---
+
+### 2026-03-23 — DebugOverlay as autoload (persists across scene changes)
+**WBS ref:** Phase 0 · Dev Tooling — debug overlay / rapid testing
+**What was built:** Registered `DebugOverlay="*res://scenes/ui/DebugOverlay.tscn"` as the **last** `[autoload]` entry after `AudioManager`. Removed `DebugOverlay` instance and `ext_resource` from `scenes/main.tscn`; `load_steps` set to **1**; root **Main** (`Node`) only, no children. No changes to `DebugOverlay.gd` or `DebugOverlay.tscn`.
+**Test result:** N/A (not run in this session).
+**Notes:** Overlay state (including `_debug_scene_index`) now survives `change_scene_to_file()` because the singleton is not tied to the active scene root.
+---
+
+### 2026-03-23 — Debug scene-switcher (F7)
+**WBS ref:** Phase 0.3 · Dev Tooling — "Add scene-switcher shortcut for rapid testing"
+**What was built:** `DebugOverlay.gd` — `DEBUG_SCENES` array (main, main_menu, defeat_screen, stats_screen), `_debug_scene_index` (starts at 0), F7 action `debug_scene_next` cycles index and calls `get_tree().change_scene_to_file()`. Registered `debug_scene_next` in `project.godot` with physical keycode **4194337** (F7). Handler sits above the overlay visibility guard with cheat keys.
+**Test result:** N/A (not run in this session).
+**Notes:** First F7 press advances to index 1 (`main_menu.tscn`). F6 remains `debug_cheat_regulation`.
+---
+
 ### 2026-03-23 — Cheat keys for playtesting
 **WBS ref:** Phase 0 · Dev Tooling — "Add cheat keys for playtesting (instant CP, skip to endgame state, force events)"
 **What was built:** Extended DebugOverlay.gd _process() with four cheat key handlers: F2 (+500 CP), F3 (endgame state: cp=500, GI=80, Regulation=60, tone_stage=4), F4 (fire_event EVT-01 via has_method() guard), F5 (Regulation=90). Registered four new input actions in project.godot (debug_cheat_cp, debug_cheat_endgame, debug_cheat_event, debug_cheat_regulation bound to F2–F5).
