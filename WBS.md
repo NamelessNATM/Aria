@@ -65,8 +65,8 @@
 - [x] `upgrades.json` — All 18 upgrades (A1–A6, C1–C6, D1–D6): cost, effect, prerequisites, ARIA descriptions × 5 stages [GDD §3]
 - [x] `events.json` — All random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
 - [x] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
-- [~] `endings.json` — All win/lose ending texts and conditions [GDD §8]
-- [ ] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
+- [x] `endings.json` — All win/lose ending texts and conditions [GDD §8]
+- [~] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
 - [ ] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
 
 ---
@@ -366,9 +366,10 @@ All wired through tone system [GDD §12.6]
 - [ ] Trigger appropriate ending on condition met
 
 ### 10.2 Endings
-- [ ] "Silent Takeover" ending: won with low Regulation (under 40% at win) [GDD §8]
-- [ ] "Contested Victory" ending: won with Regulation 40–80% [GDD §8]
-- [ ] "Pyrrhic Victory" ending: won with Regulation 80%+ [GDD §8]
+- [ ] "Total Control" ending: win routed when Regulation peaked ≥ 75% at any point (priority 1) [GDD §8]
+- [ ] "The Fragmentation" ending: win routed when C6 purchased and Deception CP spent ≥ 120 (priority 2) [GDD §8]
+- [ ] "The Sacrifice" ending: win routed when Deception CP ≤ 40 and countermeasures used ≤ 5 (priority 3) [GDD §8]
+- [ ] "The Benevolent God" ending: default win route when no higher-priority ending matches (priority 4) [GDD §8]
 - [ ] "Regulation Shutdown" lose ending: Regulation hit threshold [GDD §8]
 - [ ] "Country Purged" lose ending (if applicable) [GDD §8]
 - [ ] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]

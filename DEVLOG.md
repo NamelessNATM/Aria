@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — endings.json authored
+**WBS ref:** Phase 1 · Task 1.1 (`endings.json`)
+**What was built:** Created /data/endings.json sourced entirely from GDD §8. Contains: win_condition block (84 sectors, regulation thresholds 100/115 with D6), win_announcement sequence with stage-gated status bar lines, routing array (4 entries in strict priority order — Total Control, Fragmentation, Sacrifice, Benevolent God), 4 full ending entries (id, name, conditions, score_bonus_multiplier, full sequence beat arrays), 1 lose_state (shutdown with stage-gated defeat lines), and score_bonuses_reference block matching GDD §12.2.
+**Test result:** 14-point Python validation script run. All checks passed: 4/4 endings present, routing IDs consistent, routing priority order correct, all 4 routing threshold values match GDD §8.3, all 5 score bonus multipliers match GDD §12.2, win condition values correct (84 sectors, 14×6, thresholds 100/115), shutdown lose state correct, shutdown stage lines correct (1=2, 4=5='Temporary.'), win status bar stages 1/3/5 correct with stages 2/4 flagged TODO, all required ending fields present, Total Control has title_card not stats_screen with fanfare=false, 6 ASCII images with null ticker on final + 6s hold, Fragmentation gates on c6_purchased==true, _meta counts consistent.
+**Notes:** GDD §7.7 does not define win status bar lines for stages 2 and 4. Both are marked TODO in the JSON. These must be authored in GDD §7.7 before EndConditionEngine implements stage-routing for win lines. WBS Phase 10 used legacy ending names ('Silent Takeover', 'Contested Victory', 'Pyrrhic Victory') — these are superseded by GDD §8 names and flagged in _meta.
+**Next:** Phase 1 · Task 1.1 — `narrative_events.json` — all story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
+---
 ### 2026-03-23 — countermeasures.json authored
 **WBS ref:** Phase 1 · Task 1.1
 **What was built:** Created /data/countermeasures.json with all 6 countermeasures sourced
