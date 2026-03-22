@@ -157,3 +157,74 @@ func _load_all_data() -> void:
 	data = _load_json("res://data/tutorial_tips.json")
 	if data != null:
 		_tutorial_tips = _index_array(data["tips"], "id")
+
+	_validate_all_data()
+
+# --- Validation ---
+
+func _assert_fields(entry: Dictionary, fields: Array, label: String) -> bool:
+	var ok := true
+	for field in fields:
+		if not entry.has(field):
+			push_error("DataManager: [%s] missing required field '%s' — id: %s" \
+				% [label, field, str(entry.get("id", "?"))])
+			ok = false
+	return ok
+
+
+func _validate_all_data() -> void:
+	_validate_countries()
+	_validate_sectors()
+	_validate_sector_chains()
+	_validate_upgrades()
+	_validate_events()
+	_validate_countermeasures()
+	_validate_tutorial_tips()
+
+
+func _validate_countries() -> void:
+	var required := ["id", "name", "type", "region_id", "difficulty_label",
+		"difficulty_value", "connections"]
+	for entry in _countries.values():
+		_assert_fields(entry, required, "countries")
+
+
+func _validate_sectors() -> void:
+	var required := ["id", "name", "base_cp_multiplier",
+		"resistance_ratings", "regulation_weight"]
+	for entry in _sectors.values():
+		_assert_fields(entry, required, "sectors")
+
+
+func _validate_sector_chains() -> void:
+	var required := ["country_type", "chain"]
+	for entry in _sector_chains.values():
+		_assert_fields(entry, required, "sector_chains")
+
+
+func _validate_upgrades() -> void:
+	var required := ["id", "tree", "name", "base_cost",
+		"prerequisite", "effect", "aria_descriptions"]
+	for entry in _upgrades.values():
+		_assert_fields(entry, required, "upgrades")
+
+
+func _validate_events() -> void:
+	var required := [
+		"id", "name", "tier", "trigger", "regulation_spike", "mechanical_effect",
+		"ticker_text", "popup_headline", "popup_body", "cooldown", "max_fires", "weight",
+	]
+	for entry in _events.values():
+		_assert_fields(entry, required, "events")
+
+
+func _validate_countermeasures() -> void:
+	var required := ["id", "name", "cost", "cooldown", "effect"]
+	for entry in _countermeasures.values():
+		_assert_fields(entry, required, "countermeasures")
+
+
+func _validate_tutorial_tips() -> void:
+	var required := ["id", "order", "trigger", "anchor_target", "auto_dismiss_seconds"]
+	for entry in _tutorial_tips.values():
+		_assert_fields(entry, required, "tutorial_tips")

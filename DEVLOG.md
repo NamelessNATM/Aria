@@ -7,6 +7,22 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — DataManager: data integrity validation on load
+**WBS ref:** Phase 1 · Task 1.2
+**What was built:** Added _validate_all_data() called at the end of _load_all_data().
+Implemented _assert_fields() (push_error on any missing field, returns bool) and
+seven per-type validators covering countries, sectors, sector_chains, upgrades,
+events, countermeasures, and tutorial_tips. _endings and _narrative_events
+intentionally skipped (non-uniform shapes). Also renamed countermeasures.json keys
+base_cp_cost → cost and cooldown_sec → cooldown to match the validated schema;
+no GDScript references existed to the old names.
+**Test result:** Headless run with weight removed from M01 printed expected push_error.
+Restored field — clean headless run confirmed, no DataManager output.
+**Notes:** _endings and _narrative_events have no field contract yet — add validators
+for these when their schemas stabilise. Godot binary is at ~/Applications/Godot on
+this machine, not ./Godot — update any future test commands accordingly.
+**Next:** Phase 1 · Task 1.2 — Unit test: verify all 14 countries load correctly
+---
 ### 2026-03-23 — DataManager: accessor functions
 **WBS ref:** Phase 1 · Task 1.2
 **What was built:** Implemented all 11 accessor functions in DataManager.gd:

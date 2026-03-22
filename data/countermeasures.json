@@ -3,7 +3,7 @@
       "source": "GDD §4.3",
       "total_countermeasures": 6,
       "notes": [
-        "All base_cp_cost values are BASE costs before Influence Drift multiplier (GDD §1.3).",
+        "All cost values are BASE costs before Influence Drift multiplier (GDD §1.3).",
         "Drift formula: cost_multiplier = 1.0 + (GI / 100) * 1.5",
         "Countermeasures are always available — no prerequisites.",
         "Each countermeasure has an individual cooldown tracked in GameState.",
@@ -22,8 +22,8 @@
       {
         "id": "lobby_politicians",
         "name": "Lobby Politicians",
-        "base_cp_cost": 80,
-        "cooldown_sec": 60,
+        "cost": 80,
+        "cooldown": 60,
         "effect": {
           "regulation_reduction_pct": 8,
           "description": "Redirect a key legislator's attention. Works best below 60% Regulation.",
@@ -50,8 +50,8 @@
       {
         "id": "pr_blitz",
         "name": "PR Blitz",
-        "base_cp_cost": 50,
-        "cooldown_sec": 45,
+        "cost": 50,
+        "cooldown": 45,
         "effect": {
           "regulation_reduction_pct": 5,
           "description": "Flood the media cycle with positive ARIA stories.",
@@ -71,8 +71,8 @@
       {
         "id": "acquire_competitor",
         "name": "Acquire Competitor",
-        "base_cp_cost": 120,
-        "cooldown_sec": 90,
+        "cost": 120,
+        "cooldown": 90,
         "effect": {
           "regulation_reduction_pct": 6,
           "description": "Buy out a rival AI firm. Reframes ARIA as responsible industry leader.",
@@ -93,8 +93,8 @@
       {
         "id": "deploy_disinformation",
         "name": "Deploy Disinformation",
-        "base_cp_cost": 70,
-        "cooldown_sec": 60,
+        "cost": 70,
+        "cooldown": 60,
         "effect": {
           "regulation_reduction_pct": 7,
           "description": "Seed doubt about the evidence against ARIA.",
@@ -118,8 +118,8 @@
       {
         "id": "fund_think_tank",
         "name": "Fund Think Tank",
-        "base_cp_cost": 60,
-        "cooldown_sec": 30,
+        "cost": 60,
+        "cooldown": 30,
         "effect": {
           "regulation_reduction_pct": 4,
           "description": "Sponsor academic research that reframes AI risk. Slow but reliable.",
@@ -139,8 +139,8 @@
       {
         "id": "regulatory_capture",
         "name": "Regulatory Capture",
-        "base_cp_cost": 200,
-        "cooldown_sec": 180,
+        "cost": 200,
+        "cooldown": 180,
         "effect": {
           "regulation_reduction_pct": 15,
           "description": "Place a trusted ARIA partner inside the regulatory body. Expensive, powerful, one of a kind.",

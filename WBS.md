@@ -74,8 +74,8 @@
 ### 1.2 DataManager Autoload (`DataManager.gd`) [x]
 - [x] Load all JSON files on startup into typed dictionaries
 - [x] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
-- [ ] Validate data integrity on load (assert required fields exist)
-- [ ] Unit test: verify all 14 countries load correctly
+- [x] Validate data integrity on load (assert required fields exist)
+- [~] Unit test: verify all 14 countries load correctly
 - [ ] Unit test: verify all 18 upgrades load with correct prerequisites
 
 ### 1.3 GameState Autoload (`GameState.gd`) [~]
