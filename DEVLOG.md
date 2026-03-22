@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — Unit test: upgrade prerequisites
+**WBS ref:** Phase 5 · UpgradeEngine — Unit test: verify all 18 upgrades load with correct prerequisites
+**What was built:** `tests/test_upgrade_prerequisites.py` — 4-check standalone Python test. Verifies: all 18 IDs present, every upgrade has a prerequisite field, all prerequisite values match GDD §3 exactly (null / string / dict shapes), all prerequisite references point to valid upgrade IDs.
+**Test result:** 4/4 checks passed. All 18 upgrades (A1–A6, C1–C6, D1–D6) confirmed with correct prerequisites. Prerequisite shapes: A-tree linear chain, C6 any_of ["C4","C5"], D-Tier 2 any_n_of ["D1","D2","D3"] n=2.
+**Notes:** Test file lives in /tests/ — run with `python3 tests/test_upgrade_prerequisites.py` from project root. Handles both flat dict and nested {"upgrades": {}} JSON structures. Safe to re-run any time upgrades.json is touched.
+**Next:** Phase 5 · Task 5.1 — UpgradeEngine.gd implementation (can_afford, purchase, refund, synergy detection)
+---
 ### 2026-03-23 — DataManager: data integrity validation on load
 **WBS ref:** Phase 1 · Task 1.2
 **What was built:** Added _validate_all_data() called at the end of _load_all_data().

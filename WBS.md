@@ -76,7 +76,7 @@
 - [x] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
 - [x] Validate data integrity on load (assert required fields exist)
 - [~] Unit test: verify all 14 countries load correctly
-- [ ] Unit test: verify all 18 upgrades load with correct prerequisites
+- [x] Unit test: verify all 18 upgrades load with correct prerequisites
 
 ### 1.3 GameState Autoload (`GameState.gd`) [~]
 - [~] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
@@ -199,7 +199,7 @@
 
 ## PHASE 5 — UPGRADE TREES
 
-### 5.1 Upgrade Engine (`UpgradeEngine.gd`)
+### 5.1 Upgrade Engine (`UpgradeEngine.gd`) [~]
 - [ ] Track purchased upgrades in `GameState`
 - [ ] `can_afford(upgrade_id)` — checks CP balance + Influence Drift multiplier
 - [ ] `purchase(upgrade_id)` — deduct CP, apply effect, mark owned, emit signal
