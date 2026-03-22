@@ -6,6 +6,10 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 
 ## [Unreleased]
 
+### Added
+
+- Placeholder **`.tscn`** stubs under `scenes/ui/`, `scenes/map/`, `scenes/screens/`, and `scenes/overlays/` (single root node per file, no scripts); `scenes/main.tscn` unchanged (already present).
+
 ### Changed
 
 - **WBS:** §0.2.1 naming conventions task marked complete (documented in GDD §11.3.1).
