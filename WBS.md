@@ -64,8 +64,8 @@
 - [x] `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3]
 - [x] `upgrades.json` — All 18 upgrades (A1–A6, C1–C6, D1–D6): cost, effect, prerequisites, ARIA descriptions × 5 stages [GDD §3]
 - [x] `events.json` — All random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
-- [~] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
-- [ ] `endings.json` — All win/lose ending texts and conditions [GDD §8]
+- [x] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
+- [~] `endings.json` — All win/lose ending texts and conditions [GDD §8]
 - [ ] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
 - [ ] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
 

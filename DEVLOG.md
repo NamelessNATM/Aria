@@ -7,6 +7,20 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — countermeasures.json authored
+**WBS ref:** Phase 1 · Task 1.1
+**What was built:** Created /data/countermeasures.json with all 6 countermeasures sourced
+from GDD §4.3. All values (base CP cost, cooldown, regulation reduction) are exact per the
+GDD table. Special mechanics encoded: Lobby Politicians ×1.5 cost penalty above 60%
+Regulation; Acquire Competitor event suppression flag; Deploy Disinformation 15% backfire
+with +3% regulation spike. Influence Drift applicability confirmed in _meta notes.
+**Test result:** JSON parsed successfully. All 6 entries present. All values confirmed against
+GDD §4.3. Special rules and backfire mechanics verified by manual inspection.
+**Notes:** GDD gap identified — §4.3 does not define ARIA voice lines per countermeasure
+(required by §9.4 Panel B UI). aria_descriptions arrays are stubbed as TODO. Must be
+authored in the GDD before Phase 8.3 begins.
+**Next:** Phase 1 · Task 1.1 — author endings.json [GDD §8]
+---
 ### 2026-03-23 — events.json authored
 **WBS ref:** Phase 1 · Task 1.1 (`events.json`)
 **What was built:** All 25 events (M01–M15, EVT-01–EVT-07, CRS-01–CRS-03) authored as structured JSON. Each entry contains: id, name, tier, trigger, trigger_condition, regulation_spike, mechanical_effect, ticker_text, popup_headline, popup_body, aria_comments (5 stage entries for MAJOR/CRISIS, null for MINOR), cooldown, max_fires, and weight. Schema comment block and field-level _comment header included for Cursor reference. Two bonus fields on CRS-03 (regulation_spike_countered) and CRS-01/CRS-03 (regulation_spike_note) capture dual-outcome spike logic. cooldown: -1 on CRS-01 signals threshold-managed repeat logic rather than time-based cooldown.
