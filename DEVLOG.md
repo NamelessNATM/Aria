@@ -8,6 +8,7 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 
 ### Changed
 
+- **WBS:** §0.2.1 naming conventions task marked complete (documented in GDD §11.3.1).
 - **GDD** bumped to **1.3** (`GDD_VERSION`, header/footer stamps, `WBS.md` mirror line).
 - **GDD:** §11.3 autoload tree — added `EventBus.gd`, `AudioManager.gd`; §11.4 — `EventBus` and `AudioManager` entries; new §11.3.1 naming conventions; §11.9 autoload checklist — DataManager-first order, load-order note, split fence so note renders.
 - **WBS:** §0.2 autoload scaffold task expanded (DataManager-first order); all scene filenames in headings use `snake_case`; §1.3 — `serialise` / `deserialise` spelling; Phase 13.3 — AudioManager API uses `play_sfx(key: String)` / `play_music(key: String)` per §11.4.
