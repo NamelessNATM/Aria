@@ -7,6 +7,20 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — events.json authored
+**WBS ref:** Phase 1 · Task 1.1 (`events.json`)
+**What was built:** All 25 events (M01–M15, EVT-01–EVT-07, CRS-01–CRS-03) authored as structured JSON. Each entry contains: id, name, tier, trigger, trigger_condition, regulation_spike, mechanical_effect, ticker_text, popup_headline, popup_body, aria_comments (5 stage entries for MAJOR/CRISIS, null for MINOR), cooldown, max_fires, and weight. Schema comment block and field-level _comment header included for Cursor reference. Two bonus fields on CRS-03 (regulation_spike_countered) and CRS-01/CRS-03 (regulation_spike_note) capture dual-outcome spike logic. cooldown: -1 on CRS-01 signals threshold-managed repeat logic rather than time-based cooldown.
+**Test result:** 25-event Python validation script run. All checks passed: 25/25 events present, correct tier counts (15 MINOR / 7 MAJOR / 3 CRISIS), all required fields present on all entries, aria_comments 5/5 on all MAJOR and CRISIS events, null on all MINOR events, all expected IDs present (M01–M15, EVT-01–EVT-07, CRS-01–CRS-03), all MINOR spikes ≤ 2.0%, all MAJOR spikes ≤ 10.0%. Live terminal test confirmed: `python3 -c "import json; d=json.load(open('data/events.json')); print(len([e for e in d['events'] if 'id' in e]), 'events')"` → `25 events`.
+**Notes:** Weight values are GDD-consistent but not explicitly specified in §5 — assigned sensible defaults (0.6–1.0 for MINOR, 0.4–0.6 for MAJOR, 0.8–1.0 for CRISIS). EventEngine should multiply base weights by dynamic modifiers at runtime (e.g. EVT-01 heavier above 30% Regulation). CRS-01 cooldown is -1 (no time cooldown) — repeat logic is threshold-driven, not scheduler-driven. EventEngine must handle this distinction in Phase 7.
+**Next:** Phase 1 · Task 1.1 — `countermeasures.json`
+---
+### 2026-03-23 — upgrades.json authored
+**WBS ref:** Phase 1 · Task 1.1 (`upgrades.json`)
+**What was built:** All 18 upgrades (A1–A6, C1–C6, D1–D6) authored as structured JSON. Each entry contains: id, tree, name, base_cost, prerequisite, a structured effect object with machine-readable keys, and an aria_descriptions array of 5 stage-appropriate voice lines. All 5 synergy combos from §3.5 included with hidden_until_triggered flag. tone_stages reference block included. C6 carries special flags: triggers_narrative_event, narrative_event_ref, and forces_tone_stage_minimum: 4.
+**Test result:** 10-point Python validation script run. All checks passed: 18/18 upgrades present, all aria_descriptions counts correct, all prerequisite references valid, adoption chain linearity confirmed, capabilities hex-web adjacency confirmed, deception tier structure confirmed, all 18 base costs match GDD §3 exactly, all 5 synergy combos correct, C6 special fields present, tone_stages block present.
+**Notes:** Prerequisite format uses three distinct shapes — null, string (single), and dict (any_of / any_n_of) — to handle all tree structures generically. UpgradeEngine and SynergyEngine should key off these shapes when reading prerequisites. Effect objects are split into machine-readable keys + a human-readable description field so both logic and UI can consume them cleanly.
+**Next:** events.json — all random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
+---
 ### 2026-03-23 — upgrades.json: all 18 upgrades (A1–A6, C1–C6, D1–D6)
 **WBS ref:** Phase 1 · Task 1.1 — `upgrades.json`
 **What was built:** Authored `data/upgrades.json` with 18 upgrades: id, tree, name, base_cost, prerequisite, structured effect (machine-readable keys + description), aria_descriptions × 5 stages, 5 synergy combos with hidden_until_triggered, tone_stages reference block; C6 has triggers_narrative_event, narrative_event_ref, forces_tone_stage_minimum: 4.

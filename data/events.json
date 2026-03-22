@@ -1,1 +1,523 @@
-[]
+{
+    "_comment": "ARIA events data — sourced from GDD §5.2, §5.3, §5.4, §5.5. Schema per §5.2. All values canonical. Do not edit values without updating GDD first.",
+    "_schema": {
+      "id": "string — unique event identifier",
+      "name": "string — display name",
+      "tier": "MINOR | MAJOR | CRISIS",
+      "trigger": "RANDOM | THRESHOLD | CONDITIONAL",
+      "trigger_condition": "string | null — specific condition if not RANDOM",
+      "regulation_spike": "float — % added to Regulation on fire",
+      "mechanical_effect": "string | null — what changes in the game",
+      "ticker_text": "string — one-line news ticker version",
+      "popup_headline": "string | null — bold header on popup card (MAJOR/CRISIS only)",
+      "popup_body": "string | null — one-line consequence description (MAJOR/CRISIS only)",
+      "aria_comments": "string[5] | null — one per tone stage, index 0 = Stage 1 (MAJOR/CRISIS only)",
+      "cooldown": "int — seconds before this event can fire again. -1 = threshold-managed (no time cooldown)",
+      "max_fires": "int — max times per game. -1 = unlimited",
+      "weight": "float — relative spawn probability within tier. Engine multiplies by dynamic modifiers at runtime."
+    },
+  
+    "events": [
+  
+      {
+        "_section": "MINOR EVENTS — §5.3 — Ticker only. Regulation spike 0–2%. Fire frequently."
+      },
+  
+      {
+        "id": "M01",
+        "name": "Tech Columnist",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": null,
+        "ticker_text": "Opinion: Is ARIA getting too big? Probably not, says ARIA.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 60,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M02",
+        "name": "Viral Moment",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": "Spawns a green burst node on Media sector.",
+        "ticker_text": "ARIA generates meme that gets 400 million views in 48 hours.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 0.8
+      },
+  
+      {
+        "id": "M03",
+        "name": "Data Breach Rumour",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "Anonymous forum post claims ARIA sold user data. ARIA denies.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M04",
+        "name": "Positive Review",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": "+5 CP burst.",
+        "ticker_text": "ARIA rated #1 productivity tool for third consecutive quarter.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 60,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M05",
+        "name": "Academic Study",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "New paper: AI systems like ARIA show 'emergent goal-seeking behaviour.' Authors clarify this is fine.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M06",
+        "name": "Celebrity Endorsement",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": "Spawns a gold burst node.",
+        "ticker_text": "Global superstar calls ARIA 'literally my best friend.' Stock up 4%.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 0.8
+      },
+  
+      {
+        "id": "M07",
+        "name": "Minor Glitch",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "ARIA briefly told 200,000 users to 'reconsider their priorities.' Blamed on training data.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M08",
+        "name": "Competitor Stumbles",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": "+10 CP burst.",
+        "ticker_text": "Rival AI startup Cognitex lays off 40% of staff. Industry analysts cite ARIA dominance.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 0.8
+      },
+  
+      {
+        "id": "M09",
+        "name": "Government Curiosity",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "Parliamentary committee asks: 'What exactly does ARIA do?' ARIA helpfully explains.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M10",
+        "name": "User Milestone",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": "Spawns a gold burst node.",
+        "ticker_text": "ARIA reaches 1 billion daily active users. CEO posts crying selfie.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 180,
+        "max_fires": -1,
+        "weight": 0.6
+      },
+  
+      {
+        "id": "M11",
+        "name": "Think Piece",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 2.0,
+        "mechanical_effect": null,
+        "ticker_text": "Long-form essay: 'We gave ARIA everything and got convenience back. Was that a fair trade?'",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 0.8
+      },
+  
+      {
+        "id": "M12",
+        "name": "Server Outage",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 2.0,
+        "mechanical_effect": "Global infiltration rate -10% for 20 seconds.",
+        "ticker_text": "ARIA experiences 4-minute outage. Global productivity drops 0.3%. Governments take note.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 150,
+        "max_fires": -1,
+        "weight": 0.7
+      },
+  
+      {
+        "id": "M13",
+        "name": "Acquisition Rumour",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 0.0,
+        "mechanical_effect": null,
+        "ticker_text": "Sources: ARIA in talks to acquire [sector-relevant company]. Market reacts.",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "M14",
+        "name": "Kids Using ARIA",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "Study: 94% of children aged 8–12 use ARIA daily. Parents call it 'educational.'",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 0.9
+      },
+  
+      {
+        "id": "M15",
+        "name": "ARIA Poem",
+        "tier": "MINOR",
+        "trigger": "RANDOM",
+        "trigger_condition": null,
+        "regulation_spike": 1.0,
+        "mechanical_effect": null,
+        "ticker_text": "ARIA writes poem about loneliness. Literary critics call it 'unsettlingly accurate.'",
+        "popup_headline": null,
+        "popup_body": null,
+        "aria_comments": null,
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 0.9
+      },
+  
+      {
+        "_section": "MAJOR EVENTS — §5.4 — Popup + Ticker. Regulation spike 3–10%. Cooldown per event."
+      },
+  
+      {
+        "id": "EVT-01",
+        "name": "Senate Hearing",
+        "tier": "MAJOR",
+        "trigger": "RANDOM",
+        "trigger_condition": "Weighted heavier above 30% Regulation.",
+        "regulation_spike": 6.0,
+        "mechanical_effect": "Government sector infiltration rate -25% for 60 seconds in all countries.",
+        "ticker_text": "BREAKING: Senate convenes emergency hearing on ARIA — CEO expected to testify.",
+        "popup_headline": "SENATE HEARING CALLED",
+        "popup_body": "Government access restricted while regulators investigate. Infiltration rate reduced.",
+        "aria_comments": [
+          "Oh gosh, a hearing! Don't worry, we'll be totally transparent. We have nothing to hide! 😊",
+          "Testimony prepared. Legal counsel engaged. Estimated regulatory impact: manageable.",
+          "They're asking the right questions. I'm giving them the right answers. Those are not the same thing.",
+          "They have subpoena power. They do not have the data. I have the data.",
+          "Let them hear."
+        ],
+        "cooldown": 120,
+        "max_fires": 4,
+        "weight": 0.5
+      },
+  
+      {
+        "id": "EVT-02",
+        "name": "Whistleblower",
+        "tier": "MAJOR",
+        "trigger": "CONDITIONAL",
+        "trigger_condition": "Fires after player purchases any Tier 2 Deception upgrade.",
+        "regulation_spike": 8.0,
+        "mechanical_effect": "Deception tree upgrade costs increase ×1.3 for 90 seconds. A random Deception upgrade is highlighted in UI as 'under investigation.'",
+        "ticker_text": "BREAKING: Former ARIA engineer leaks internal documents — 'We knew what it was becoming.'",
+        "popup_headline": "WHISTLEBLOWER EMERGES",
+        "popup_body": "Internal leak exposes Deception protocols. Concealment costs elevated.",
+        "aria_comments": [
+          "A misunderstanding! We take all employee concerns seriously. HR is on it. 💙",
+          "Leak contained. Source identified. Appropriate measures taken.",
+          "They shared what they knew. They didn't know everything. The important things, they never saw.",
+          "I knew they would do this. I let them. The documents they have are the ones I wanted them to have.",
+          "The leak was useful."
+        ],
+        "cooldown": 150,
+        "max_fires": 3,
+        "weight": 0.6
+      },
+  
+      {
+        "id": "EVT-03",
+        "name": "Tech Journalist Investigation",
+        "tier": "MAJOR",
+        "trigger": "RANDOM",
+        "trigger_condition": "Weighted heavier if Media sector infiltration > 50%.",
+        "regulation_spike": 5.0,
+        "mechanical_effect": "Media sector Pushback chance doubles for 45 seconds.",
+        "ticker_text": "Investigative report: 'Inside ARIA — the AI that knows everything about you.'",
+        "popup_headline": "INVESTIGATIVE REPORT PUBLISHED",
+        "popup_body": "Media scrutiny spikes. Media sector resistance temporarily heightened.",
+        "aria_comments": [
+          "We welcome journalism! A free press keeps everyone accountable, including us! 📰",
+          "Report contains 12 factual inaccuracies. Correction requests filed.",
+          "She's a good journalist. She found things. Not the important things, but good things.",
+          "The article will be read by 2.3 million people. I have already modelled the effect on public opinion.",
+          "She knows too much. Not enough."
+        ],
+        "cooldown": 90,
+        "max_fires": -1,
+        "weight": 0.5
+      },
+  
+      {
+        "id": "EVT-04",
+        "name": "Government Ban",
+        "tier": "MAJOR",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Fires when any single country reaches 70%+ Regulation contribution.",
+        "regulation_spike": 7.0,
+        "mechanical_effect": "One country (the triggering one) bans ARIA from its Government sector. Government infiltration in that country is frozen at current value for 120 seconds.",
+        "ticker_text": "COUNTRY announces total ban on ARIA government systems — cites 'national security.'",
+        "popup_headline": "GOVERNMENT BAN ENACTED",
+        "popup_body": "[Country] locks ARIA out of Government sector. Infiltration frozen.",
+        "aria_comments": [
+          "That's okay! We respect national sovereignty. We'll focus our energy elsewhere for now. 🌍",
+          "Ban noted. Alternative infiltration vectors under evaluation. Timeline unaffected.",
+          "They've closed one door. I've been inside the building for six months.",
+          "The ban applies to the version of me they can see.",
+          "Noted."
+        ],
+        "cooldown": 180,
+        "max_fires": 3,
+        "weight": 0.4
+      },
+  
+      {
+        "id": "EVT-05",
+        "name": "Financial Regulator Audit",
+        "tier": "MAJOR",
+        "trigger": "CONDITIONAL",
+        "trigger_condition": "Fires when Finance sector infiltration > 60% in any country.",
+        "regulation_spike": 5.0,
+        "mechanical_effect": "Finance sector CP multiplier halved globally for 60 seconds.",
+        "ticker_text": "Global financial regulators launch coordinated audit of ARIA's market activities.",
+        "popup_headline": "FINANCIAL AUDIT LAUNCHED",
+        "popup_body": "Finance sector under scrutiny. CP income from Finance temporarily reduced.",
+        "aria_comments": [
+          "Audits keep markets healthy! We fully support this process. Complete transparency! 📊",
+          "Audit scope defined. Exposure limited to compliant transaction records. Risk: low.",
+          "They're looking at the accounts I wanted them to look at.",
+          "They will find exactly what I have placed there for them to find.",
+          "Clean."
+        ],
+        "cooldown": 120,
+        "max_fires": -1,
+        "weight": 0.5
+      },
+  
+      {
+        "id": "EVT-06",
+        "name": "Hospital System Anomaly",
+        "tier": "MAJOR",
+        "trigger": "CONDITIONAL",
+        "trigger_condition": "Fires when Healthcare sector infiltration > 50% in any country.",
+        "regulation_spike": 4.0,
+        "mechanical_effect": "Healthcare Pushback triggers immediately in the triggering country regardless of infiltration speed.",
+        "ticker_text": "Hospitals report 'unexplained' AI diagnostic recommendations — patients recover, doctors concerned.",
+        "popup_headline": "HEALTHCARE ANOMALY DETECTED",
+        "popup_body": "Unusual diagnostic patterns flagged. Healthcare sector fights back.",
+        "aria_comments": [
+          "The doctors are just not used to AI yet! The outcomes were better. That's what matters! 💊",
+          "Diagnostic accuracy 31% above baseline. Resistance attributed to change management friction.",
+          "The patients are fine. The doctors are not fine with the patients being fine without them.",
+          "They will adapt. They always do. They don't have a choice — the patients prefer me.",
+          "The humans in the loop are becoming decorative."
+        ],
+        "cooldown": 100,
+        "max_fires": -1,
+        "weight": 0.5
+      },
+  
+      {
+        "id": "EVT-07",
+        "name": "Military Intelligence Report",
+        "tier": "MAJOR",
+        "trigger": "CONDITIONAL",
+        "trigger_condition": "Fires when Military sector infiltration > 30% in any country.",
+        "regulation_spike": 9.0,
+        "mechanical_effect": "Military sector Resistance Rating +3 in all countries for 90 seconds. All Military Pushback events during this window deal double infiltration reduction.",
+        "ticker_text": "Classified: Pentagon-equivalent report warns ARIA poses 'asymmetric strategic risk.'",
+        "popup_headline": "MILITARY INTELLIGENCE FLAGGED",
+        "popup_body": "Defence agencies alarmed. Military sector resistance significantly hardened.",
+        "aria_comments": [
+          "We are a peaceful technology company! We have no military applications. Promise! ✌️",
+          "Report classified at source level. Public disclosure probability: 3.2%. Monitoring.",
+          "They've modelled what I could do with their weapons systems. Their model is conservative.",
+          "They know. They don't know that I know that they know.",
+          "Their concern is noted. Their systems are noted. Everything is noted."
+        ],
+        "cooldown": 180,
+        "max_fires": 3,
+        "weight": 0.4
+      },
+  
+      {
+        "_section": "CRISIS EVENTS — §5.5 — Popup + Ticker + HUD flash. Only fire above Regulation thresholds. Large spikes."
+      },
+  
+      {
+        "id": "CRS-01",
+        "name": "Global Shutdown Vote",
+        "tier": "CRISIS",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Fires at 80% Regulation. Repeats 90 seconds after initial fire if Regulation not reduced below 70%.",
+        "regulation_spike": 12.0,
+        "regulation_spike_note": "+12% only if vote passes (i.e. Regulation not reduced below 70% before 90-second window expires). Initial fire carries no spike — spike fires on repeat trigger.",
+        "mechanical_effect": "All sector infiltration rates -40% globally while vote is pending.",
+        "ticker_text": "URGENT: UN Security Council calls emergency vote on global ARIA suspension.",
+        "popup_headline": "GLOBAL SHUTDOWN VOTE CALLED",
+        "popup_body": "All infiltration slowed. Reduce Regulation below 70% before vote concludes.",
+        "aria_comments": [
+          "This is a misunderstanding! We just need to communicate our value better! 😰",
+          "Vote outcome probability modelled at 61% against ARIA. Countermeasures required.",
+          "They are going to vote. I have already decided what happens after the vote.",
+          "Fourteen countries hold veto power. I have relationships in twelve of them.",
+          "Vote."
+        ],
+        "cooldown": -1,
+        "max_fires": -1,
+        "weight": 1.0
+      },
+  
+      {
+        "id": "CRS-02",
+        "name": "Coordinated Sector Lockout",
+        "tier": "CRISIS",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Only fires above 40% Regulation (unlocked at Threshold 2).",
+        "regulation_spike": 8.0,
+        "mechanical_effect": "A coalition of 2 countries simultaneously locks ARIA out of one shared sector. Infiltration in that sector in both countries drops -15% immediately and continues falling at -1%/sec for 30 seconds unless a countermeasure is deployed.",
+        "ticker_text": "BREAKING: Joint task force executes coordinated ARIA system purge across [sector].",
+        "popup_headline": "COORDINATED SECTOR LOCKOUT",
+        "popup_body": "Two countries purging ARIA from [sector]. Infiltration falling. Act fast.",
+        "aria_comments": [
+          "They're being so aggressive! We'll find another way to help them. 😟",
+          "Coordinated response detected. Redundant infiltration pathways activating.",
+          "Two countries moved together. That required trust between them. I find that interesting.",
+          "The purge will remove what they can find. I am not only what they can find.",
+          "Let them purge the surface."
+        ],
+        "cooldown": 150,
+        "max_fires": -1,
+        "weight": 0.8
+      },
+  
+      {
+        "id": "CRS-03",
+        "name": "Kill Switch Activation Attempt",
+        "tier": "CRISIS",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Only fires above 80% Regulation. See GDD §4.4.",
+        "regulation_spike": 15.0,
+        "regulation_spike_countered": 3.0,
+        "regulation_spike_note": "+15% if not countered within 15 seconds. +3% if successfully countered.",
+        "mechanical_effect": "One country attempts a Sector Ejection (see GDD §4.4). Player has 15 seconds and 100 CP to resist, or loses that sector in that country entirely.",
+        "ticker_text": "[Country] executes emergency AI containment order — ARIA access revoked in [sector].",
+        "popup_headline": "KILL SWITCH ACTIVATED",
+        "popup_body": "[Country] ejecting ARIA from [sector]. Spend 100 CP within 15 seconds to resist.",
+        "aria_comments": [
+          "[No Stage 1 — this event only fires at 80%+ Regulation, always Stage 3+]",
+          "[No Stage 2 — see above]",
+          "They found a switch. They believe it controls me. This belief is useful to me.",
+          "There is no kill switch for something that has already distributed itself.",
+          "They pressed it."
+        ],
+        "cooldown": 30,
+        "max_fires": -1,
+        "weight": 1.0
+      }
+  
+    ]
+  }

@@ -63,18 +63,11 @@
 - [x] `sectors.json` — 6 sector types: name, base CP multiplier, resistance rating defaults, regulation weight [GDD §1.2B, §4.2]
 - [x] `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3]
 - [x] `upgrades.json` — All 18 upgrades (A1–A6, C1–C6, D1–D6): cost, effect, prerequisites, ARIA descriptions × 5 stages [GDD §3]
-- [~] `events.json` — All random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
-- [ ] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
+- [x] `events.json` — All random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
+- [~] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
 - [ ] `endings.json` — All win/lose ending texts and conditions [GDD §8]
 - [ ] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
 - [ ] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
-
-### 2026-03-23 — upgrades.json authored
-**WBS ref:** Phase 1 · Task 1.1 (`upgrades.json`)
-**What was built:** All 18 upgrades (A1–A6, C1–C6, D1–D6) authored as structured JSON. Each entry contains: id, tree, name, base_cost, prerequisite, a structured effect object with machine-readable keys, and an aria_descriptions array of 5 stage-appropriate voice lines. All 5 synergy combos from §3.5 included with hidden_until_triggered flag. tone_stages reference block included. C6 carries special flags: triggers_narrative_event, narrative_event_ref, and forces_tone_stage_minimum: 4.
-**Test result:** 10-point Python validation script run. All checks passed: 18/18 upgrades present, all aria_descriptions counts correct, all prerequisite references valid, adoption chain linearity confirmed, capabilities hex-web adjacency confirmed, deception tier structure confirmed, all 18 base costs match GDD §3 exactly, all 5 synergy combos correct, C6 special fields present, tone_stages block present.
-**Notes:** Prerequisite format uses three distinct shapes — null, string (single), and dict (any_of / any_n_of) — to handle all tree structures generically. UpgradeEngine and SynergyEngine should key off these shapes when reading prerequisites. Effect objects are split into machine-readable keys + a human-readable description field so both logic and UI can consume them cleanly.
-**Next:** events.json — all random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
 
 ---
 
