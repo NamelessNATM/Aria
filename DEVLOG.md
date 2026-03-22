@@ -6,6 +6,15 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 
 ## [Unreleased]
 
+---
+### 2026-03-22 — Create /data/ folder and JSON scaffolds
+**WBS ref:** Phase 0.2 · Create `/data/` folder for all JSON config files
+**What was built:** Created /data/ directory with 7 empty JSON scaffold files: upgrades.json, events.json, countries.json, countermeasures.json, sectors.json (all []), and aria_voice.json, ui_themes.json (both {}). Filenames and types match GDD §11.3 exactly.
+**Test result:** All 7 files validated with Python json.load() — no parse errors. Correct [] or {} per file type.
+**Notes:** GDD §11.3 specifies 7 files. WBS Phase 1.1 lists additional files (sector_chains.json, endings.json, narrative_events.json, tutorial_tips.json) not yet in the GDD. These will need to be added to GDD §11.3 before those scaffolds are created.
+**Next:** Phase 1.1 — populate countries.json with all 14 countries per GDD §2.4, §2.5, §2.6
+---
+
 ### Added
 
 - Placeholder **`.tscn`** stubs under `scenes/ui/`, `scenes/map/`, `scenes/screens/`, and `scenes/overlays/` (single root node per file, no scripts); `scenes/main.tscn` unchanged (already present).
