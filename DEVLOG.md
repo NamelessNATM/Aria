@@ -7,6 +7,22 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — GameState: serialise() / deserialise() verified complete
+**WBS ref:** Phase 1 · Task 1.3 — serialise() / deserialise() — for save/load integration
+**What was built:** Confirmed serialise() and deserialise() fully cover all 16 instance
+variables including the infiltration_map round-trip via _serialise_infiltration_map().
+No new code required — implementation was already complete.
+**Test result:** 6-assertion round-trip test passed: cp, regulation, tone_stage,
+upgrades_owned, sector infiltration float, and sector unlocked bool all survived
+serialise → reset → deserialise without loss. Exit code 0, no errors.
+**Notes:** SECTOR_IDS and COUNTRY_IDS are constants — correctly excluded from serialise().
+Temporary _ready() test removed after verification.
+**Next:** WBS 1.3 — Emit signals on every state change (for UI binding)
+---
+### 2026-03-23 — GameState: temporary serialise round-trip `_ready()` test
+**What changed:** Added temporary `_ready()` in `GameState.gd`: mutates `cp`, `regulation`, `tone_stage`, `upgrades_owned`, and valleyton sector infiltration/unlock; then `serialise()` → `reset_state()` → `deserialise(saved)` with assertions; prints success line on pass.
+**Test result:** `godot --path . --headless --quit-after 3` — stdout: `serialise/deserialise round-trip: ALL PASS`. Pass.
+---
 ### 2026-03-23 — reset_state() cp_per_sec starting value
 **WBS ref:** Phase 1 · Task 1.3 — GameState Autoload (`GameState.gd`): `reset_state()` — clean new game
 **What was built:** Fixed reset_state() in GameState.gd — cp_per_sec now resets to 2.0 per GDD §1.2 instead of 0.0.
