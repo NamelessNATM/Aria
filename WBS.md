@@ -47,7 +47,7 @@
 - [ ] Define and document naming conventions (snake_case for files, PascalCase for nodes)
 - [ ] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
 - [ ] Create `/data/` folder for all JSON config files
-- [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventBus`, `AudioManager`
+- [ ] Create autoload singletons scaffold: `GameState`, `DataManager`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`
 
 ### 0.3 Dev Tooling
 - [ ] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
@@ -79,7 +79,7 @@
 ### 1.3 GameState Autoload (`GameState.gd`)
 - [ ] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
 - [ ] `reset_state()` — clean new game
-- [ ] `serialize()` / `deserialize()` — for save/load integration
+- [ ] `serialise()` / `deserialise()` — for save/load integration
 - [ ] Emit signals on every state change (for UI binding)
 
 ### 1.4 EventBus Autoload (`EventBus.gd`)
@@ -98,14 +98,14 @@
 - [ ] Design geographic connection lines (land bridges, sea routes) as separate layer
 - [ ] Generate connection-line art for all 14 adjacency pairs [GDD §2.5]
 
-### 2.2 Map Scene (`WorldMap.tscn`)
+### 2.2 Map Scene (`world_map.tscn`)
 - [ ] Import map background into scene
 - [ ] Place `CountryNode` instances for all 14 countries at correct positions
 - [ ] Place connection line drawables between adjacent countries
 - [ ] Implement camera: pan and zoom within map bounds, clamped to playfield
 - [ ] Add click detection per country (Area2D or Control region)
 
-### 2.3 CountryNode (`CountryNode.tscn` / `CountryNode.gd`)
+### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)
 - [ ] Display country name label
 - [ ] Infiltration fill shader: colour fill rises from 0–100% per average infiltration, per sector colour blend
 - [ ] Glow border effect: intensity scales with average infiltration
@@ -122,7 +122,7 @@
 - [ ] Cracking animation: plays at 25% when next sector unlocks [GDD §2.3]
 - [ ] Resistance indicator: subtle border thickness reflects RR [GDD §2.7]
 
-### 2.5 Seed Bubble (`SeedBubble.tscn` / `SeedBubble.gd`)
+### 2.5 Seed Bubble (`seed_bubble.tscn` / `SeedBubble.gd`)
 - [ ] Visual: glowing directional orb appearing on the connection line toward target country
 - [ ] Spawns when source sector crosses 40% infiltration (or lower with upgrades) [GDD §2.2]
 - [ ] Click → confirms seed: plants sector at 5% in target country
@@ -144,7 +144,7 @@
 - [ ] Unit test: verify formula at 0%, 50%, 100% GI
 - [ ] Unit test: verify sector bonus formula per GDD §1.2B table
 
-### 3.2 Clickable Map Event Nodes (`BurstNode.tscn` / `BurstNode.gd`)
+### 3.2 Clickable Map Event Nodes (`burst_node.tscn` / `BurstNode.gd`)
 - [ ] 5 node types: Data Harvest (blue), Viral Moment (green), Leaked Credentials (yellow), Whistleblower Silenced (red), Investment Round (gold) [GDD §1.2C]
 - [ ] Generate correct CP range per type on spawn
 - [ ] Visual: pulsing glow circle with type-specific colour
@@ -183,7 +183,7 @@
 - [ ] Pushback cooldown timer (30 seconds base, reducible by upgrades)
 - [ ] Apply starting country difficulty modifiers (Aethon ×1.5 resistance, etc.) [GDD §2.6]
 
-### 4.4 Starting Country Selection Screen (`CountrySelectScreen.tscn`)
+### 4.4 Starting Country Selection Screen (`country_select_screen.tscn`)
 - [ ] Display full 14-country map with country name labels
 - [ ] Click country → show preview card [GDD §2.6]
   - [ ] Country name, type, difficulty stars
@@ -206,25 +206,25 @@
 - [ ] Synergy bonus detection: check all combos on every purchase [GDD §3.5]
 - [ ] Unit test: verify refund always returns base cost regardless of current GI
 
-### 5.2 Adoption Tree UI (`AdoptionTree.tscn`)
+### 5.2 Adoption Tree UI (`adoption_tree.tscn`)
 - [ ] Linear chain layout: A1 → A2 → A3 → A4 → A5 → A6 [GDD §3.2]
 - [ ] Each node: upgrade name, ARIA description (stage-appropriate), cost (drift-adjusted), effect summary
 - [ ] State indicators: locked (dim), affordable (bright), purchased (filled), refundable (shows [Refund])
 - [ ] Click purchased upgrade → show refund confirmation if cascade-safe
 - [ ] Click affordable upgrade → purchase confirmation popup
 
-### 5.3 Capabilities Tree UI (`CapabilitiesTree.tscn`)
+### 5.3 Capabilities Tree UI (`capabilities_tree.tscn`)
 - [ ] Hexagonal web layout: C1 at top, branching to C2/C3, converging at C6 [GDD §3.3]
 - [ ] Render adjacency connection lines between nodes
 - [ ] Each node: all same states as Adoption tree
 - [ ] C6 special: triggers full-screen narrative event on purchase [GDD §3.3, §7]
 
-### 5.4 Deception Tree UI (`DeceptionTree.tscn`)
+### 5.4 Deception Tree UI (`deception_tree.tscn`)
 - [ ] Two-row layout: D1/D2/D3 (Tier 1), D4/D5/D6 (Tier 2) [GDD §3.4]
 - [ ] Tier 2 dimmed until 2× Tier 1 purchased; lights up when unlocked
 - [ ] "Tier 2 Unlocked" flash animation when threshold met
 
-### 5.5 Upgrade Panel (`UpgradePanel.tscn`)
+### 5.5 Upgrade Panel (`upgrade_panel.tscn`)
 - [ ] Slide-in panel from left edge (460px wide) [GDD §9]
 - [ ] Tab switcher: ADOPTION | CAPABILITIES | DECEPTION
 - [ ] Influence Drift badge: `INFLUENCE DRIFT ×1.8` displayed at top [GDD §1.3]
@@ -285,7 +285,7 @@
 - [ ] Investment Round: triggers gold burst node at infiltration milestones [GDD §1.2C]
 - [ ] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]
 
-### 7.4 Event UI (`EventPopup.tscn`)
+### 7.4 Event UI (`event_popup.tscn`)
 - [ ] Centre-screen modal popup with dark panel, glowing border
 - [ ] Event title, flavour text, ARIA's stage-appropriate comment
 - [ ] 2–3 response option buttons with CP cost labels and outcome previews
@@ -310,7 +310,7 @@
 - [ ] Information Suppression: removes active event, 60s cooldown, 50 CP
 - [ ] Jurisdictional Fog: -15% Regulation from Government/Military for 30s, 70 CP
 
-### 8.3 Countermeasures Panel (`CountermeasuresPanel.tscn`)
+### 8.3 Countermeasures Panel (`countermeasures_panel.tscn`)
 - [ ] Grid of countermeasure cards: name, effect, cost, cooldown progress bar
 - [ ] Greyed out + cooldown timer while on cooldown
 - [ ] Click → confirmation popup → execute
@@ -337,7 +337,7 @@
 - [ ] Idle messages rotate every 15–30 seconds (stage-appropriate pool)
 - [ ] Event-reactive: ARIA comments when: sector unlocks, country seeded, regulation spikes, upgrade purchased
 
-### 9.3 Narrative Cutscene System (`NarrativeEvent.tscn`)
+### 9.3 Narrative Cutscene System (`narrative_event.tscn`)
 - [ ] Full-screen darkened overlay with centre text card
 - [ ] Cannot be skipped (for C6 mandatory event) [GDD §3.3, §7]
 - [ ] ARIA logo, stage-appropriate font colour
@@ -372,7 +372,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]
 - [ ] Score calculation: base from speed + infiltration % + regulation managed + upgrades used
 
-### 10.3 Ending Screen (`EndingScreen.tscn`)
+### 10.3 Ending Screen (`ending_screen.tscn`)
 - [ ] Full-screen dark panel
 - [ ] ARIA's final message in stage-appropriate tone
 - [ ] Final stats display: run time, score, countries controlled, Regulation peak
@@ -382,7 +382,7 @@ All wired through tone system [GDD §12.6]
 
 ## PHASE 11 — UI / HUD SYSTEMS
 
-### 11.1 Main HUD (`MainHUD.tscn`)
+### 11.1 Main HUD (`main_hud.tscn`)
 - [ ] Top-left: CP total + `/sec` rate, live update [GDD §1.5]
 - [ ] Regulation bar (full width or prominent) + rate display [GDD §4.1]
 - [ ] Global Influence % display [GDD §1.3]
@@ -402,7 +402,7 @@ All wired through tone system [GDD §12.6]
   - Total line
 - [ ] Updates live while tooltip is visible
 
-### 11.3 Country Detail Panel (`CountryDetailPanel.tscn`) [GDD §9.4]
+### 11.3 Country Detail Panel (`country_detail_panel.tscn`) [GDD §9.4]
 - [ ] Slides in from right on country click (or bottom — match GDD §9)
 - [ ] Country name, type badge, difficulty stars
 - [ ] 6 sector nodes in chain order (left to right)
@@ -411,7 +411,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Active status effects (Formal Review, Pushback cooldown) listed
 - [ ] Seed bubble status: "Ready to seed [Country]" if applicable
 
-### 11.4 World Data Panel (`WorldDataPanel.tscn`) [GDD §12.5]
+### 11.4 World Data Panel (`world_data_panel.tscn`) [GDD §12.5]
 - [ ] Slide-in from right, 460px wide
 - [ ] Cannot be open simultaneously with Upgrade Panel
 - [ ] Tab 1 — OVERVIEW:
@@ -427,7 +427,7 @@ All wired through tone system [GDD §12.6]
   - [ ] Sort options: Country / Avg % / Lowest Sector / Highest Sector
   - [ ] Click row → opens Country Detail Panel for that country
 
-### 11.5 Pause Menu (`PauseMenu.tscn`) [GDD §12.6]
+### 11.5 Pause Menu (`pause_menu.tscn`) [GDD §12.6]
 - [ ] Escape key or `[ ‖ ]` button triggers pause
 - [ ] All game timers, Regulation growth, event scheduling fully stop
 - [ ] Semi-transparent overlay, centre card
@@ -436,7 +436,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Run time display, current score display
 - [ ] Save/Load: 3 slots + Quick Save. Occupied slots show: country, difficulty, run time, timestamp
 
-### 11.6 Settings Panel (`SettingsPanel.tscn`) [GDD §12.6]
+### 11.6 Settings Panel (`settings_panel.tscn`) [GDD §12.6]
 - [ ] Music Volume slider
 - [ ] SFX Volume slider
 - [ ] Fullscreen toggle
@@ -447,7 +447,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Show Influence Drift toggle
 - [ ] Apply + Back buttons
 
-### 11.7 Main Menu (`MainMenu.tscn`)
+### 11.7 Main Menu (`main_menu.tscn`)
 - [ ] ARIA logo / title card
 - [ ] New Game → Country Select
 - [ ] Continue (if save exists)
@@ -455,7 +455,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Quit
 - [ ] Atmospheric background: animated map in dim state, subtle pulsing
 
-### 11.8 Tutorial Tooltip System (`TutorialTooltip.tscn`) [GDD §12.4]
+### 11.8 Tutorial Tooltip System (`tutorial_tooltip.tscn`) [GDD §12.4]
 - [ ] 12 tooltip triggers, each anchored to a specific UI element [GDD §12.4 table]
 - [ ] 280px wide card, dark panel, 1px accent border, ARIA logo, arrow to anchor
 - [ ] Stage 1 ARIA voice text
@@ -718,6 +718,6 @@ All wired through tone system [GDD §12.6]
 
 ---
 
-*WBS Version 1.0 — mirrors GDD Version 1.1*
+*WBS Version 1.0 — mirrors GDD Version 1.2*
 *Tasks: ~280 atomic work items across 17 phases*
 *Update this document every session alongside the GDD.*

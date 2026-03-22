@@ -1,7 +1,7 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 0.1 (Living Document — update with every session)
-### Last Updated: [DATE]
+### Version: 1.2 (Living Document — update with every session)
+### Last Updated: 2026-03-22
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
 > Every mechanic, number, system, and design decision lives here.
@@ -2750,8 +2750,10 @@ ARIA/
 │   │   ├── GameState.gd            ← Master game state (GI, Regulation, CP, stage, etc.)
 │   │   ├── DataManager.gd          ← Loads and serves all JSON data
 │   │   ├── EventManager.gd         ← Event scheduling, firing, cooldown tracking
+│   │   ├── EventBus.gd             ← Global signal hub — signal declarations only, no logic
 │   │   ├── UIThemeManager.gd       ← Reads ui_themes.json, lerps theme on stage change
-│   │   └── SaveManager.gd          ← Save/load system (Section 10)
+│   │   ├── SaveManager.gd          ← Save/load system (Section 10)
+│   │   └── AudioManager.gd         ← Plays SFX and music by key; wraps all AudioStreamPlayers
 │   ├── /map/
 │   │   ├── WorldMap.gd             ← Map container logic, country instancing
 │   │   ├── CountryNode.gd          ← Per-country state, infiltration, visual updates
@@ -2810,9 +2812,73 @@ ARIA/
 
 ---
 
+### 11.3.1 Naming Conventions
+
+These conventions apply to every file, node, and line of code in the project.
+Cursor must follow these exactly. When in doubt, refer to this section before creating anything.
+
+#### Files and Folders
+
+| Asset type | Convention | Examples |
+|---|---|---|
+| Folders | lowercase snake_case | `/scenes/`, `/autoloads/`, `/ui/` |
+| Scene files | snake_case | `world_map.tscn`, `event_popup.tscn` |
+| GDScript files | PascalCase | `GameState.gd`, `CountryNode.gd` |
+| JSON data files | snake_case | `upgrades.json`, `aria_voice.json` |
+| Shader files | snake_case | `scanline.gdshader`, `map_fill.gdshader` |
+| Audio SFX files | snake_case | `burst_collect.wav`, `regulation_spike.wav` |
+| Font files | snake_case with hyphens for weight | `Inter-Regular.ttf`, `JetBrainsMono-Bold.ttf` |
+| Save files | snake_case with format token | `slot_%d.sav` |
+
+#### Godot Scene Tree — Node Names
+
+- All node names in the scene tree: **PascalCase**
+- The root node name must match the scene's purpose
+- Examples: scene `hud.tscn` → root node `HUD`; scene `country_node.tscn` → root node `CountryNode`
+
+#### GDScript Internals
+
+| Element | Convention | Examples |
+|---|---|---|
+| Variables | snake_case | `compute_points`, `regulation_level` |
+| Constants | SCREAMING_SNAKE_CASE | `MAX_REGULATION`, `BASE_CP_RATE` |
+| Functions | snake_case | `get_country()`, `on_burst_collected()` |
+| Signals | snake_case, past tense or event noun | `burst_collected`, `regulation_changed`, `stage_advanced` |
+| Enum types | PascalCase | `ToneStage`, `SectorType` |
+| Enum values | SCREAMING_SNAKE_CASE | `NASCENT`, `AWARE`, `CALCULATING` |
+| Autoload references | PascalCase matching script name | `GameState.regulation_level`, `DataManager.get_upgrade(id)` |
+| Private functions | snake_case prefixed with `_` | `_calculate_drift()`, `_on_timer_tick()` |
+
+#### JSON Data Keys
+
+- All JSON keys: snake_case
+- Examples: `"base_cp_multiplier"`, `"resistance_rating"`, `"aria_description"`
+
+#### Input Map Action Names
+
+- snake_case with functional prefix
+- UI actions: `ui_` prefix — e.g. `ui_upgrade_panel`, `ui_map_reset`
+- Speed actions: `speed_` prefix — e.g. `speed_normal`, `speed_fast`
+- Save actions: `quick_save`, `quick_load`
+
+#### Event and Content IDs
+
+- Narrative events: prefix + zero-padded number — `M01`, `M02`, `EVT-01`, `CRS-01`
+- These are data keys in JSON files, not Godot identifiers
+
+#### The Short Rules (for quick reference)
+
+- Files and data → snake_case
+- Godot nodes and GDScript class files → PascalCase
+- Everything inside a script → snake_case (except constants and enum values)
+- Signals → snake_case, past tense
+- Spelling throughout the codebase → British English (`serialise`, `initialise`)
+
+---
+
 ### 11.4 Autoload (Singleton) Architecture
 
-These five scripts are registered as Autoloads in Godot Project Settings.
+These autoload scripts are registered in Godot Project Settings.
 They are globally accessible from any script as `GameState.variable` etc.
 They are the backbone of the game — everything else reads from and writes to these.
 
@@ -2853,6 +2919,14 @@ EventManager.gd — the event engine
     - event_cooldowns: Dictionary   ← {event_id: remaining_cooldown}
     - event_fire_counts: Dictionary ← {event_id: times_fired}
     - event_queue: Array            ← events waiting to display
+
+EventBus.gd — Declares all global signals. No logic. Any script can connect to or
+emit signals here without a direct reference to the emitter. Example signals: cp_changed,
+regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased.
+
+AudioManager.gd — Wraps all AudioStreamPlayers. Provides play_sfx(key: String) and
+play_music(key: String). Reads filenames from a future audio_config.json. On startup,
+preloads all SFX listed in GDD §11.3 /assets/audio/sfx/.
 
 UIThemeManager.gd — manages visual theme transitions
     Functions:
@@ -2996,11 +3070,13 @@ Project Settings:
   Application/Config/Version: 0.1.0
 
 Autoloads (in order):
-  1. DataManager   → res://scripts/autoloads/DataManager.gd
-  2. GameState     → res://scripts/autoloads/GameState.gd
+  1. GameState     → res://scripts/autoloads/GameState.gd
+  2. DataManager   → res://scripts/autoloads/DataManager.gd
   3. EventManager  → res://scripts/autoloads/EventManager.gd
-  4. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
-  5. SaveManager   → res://scripts/autoloads/SaveManager.gd
+  4. EventBus      → res://scripts/autoloads/EventBus.gd
+  5. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
+  6. SaveManager   → res://scripts/autoloads/SaveManager.gd
+  7. AudioManager  → res://scripts/autoloads/AudioManager.gd
 
 Rendering:
   2D / Snap / Snap 2D Vertices: ON
@@ -3423,8 +3499,8 @@ Overwriting a slot shows a confirmation dialog.
 
 ---
 
-**GDD VERSION: 1.1 — COMPLETE**
+**GDD VERSION: 1.2 — COMPLETE**
 
-*Last updated: [DATE]*
+*Last updated: 2026-03-22*
 *Next session: Begin implementation with `DataManager.gd` and JSON data files.*
 

@@ -6,7 +6,11 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 
 ## [Unreleased]
 
-- _(none)_
+### Changed
+
+- **GDD** bumped to **1.2** (`GDD_VERSION`, header/footer stamps, `WBS.md` mirror line).
+- **GDD:** §11.3 autoload tree — added `EventBus.gd`, `AudioManager.gd`; §11.4 — `EventBus` and `AudioManager` entries; new §11.3.1 naming conventions; §11.9 autoload checklist aligned with seven autoloads and order.
+- **WBS:** §0.2 autoload scaffold task expanded; all scene filenames in headings use `snake_case`; §1.3 — `serialise` / `deserialise` spelling.
 
 ---
 
