@@ -1,7 +1,7 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.3 (Living Document — update with every session)
-### Last Updated: 2026-03-22
+### Version: 1.4 (Living Document — update with every session)
+### Last Updated: 2026-03-23
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
 > Every mechanic, number, system, and design decision lives here.
@@ -162,7 +162,7 @@ Target values for balance. Tune aggressively during playtesting.
 
 ## 2. SECTOR MAP & INFILTRATION SYSTEM
 
-### 2.1 Overview
+### 2.1 World Geography Overview
 
 The map is the central visual of the game — always visible, always active.
 It shows a **stylized, fictional world** of 14 countries rendered as a 2D top-down map.
@@ -173,6 +173,110 @@ glowing borders, pulsing infiltration fills. Plague Inc tone, not Google Maps.
 Each country contains **6 sectors underneath it** (Tech, Finance, Media, Healthcare, Government, Military).
 Each sector has its own **0–100% infiltration meter** per country.
 The player's goal is to reach 100% infiltration in all 6 sectors across all 14 countries.
+
+---
+
+#### World Shape & Layout
+
+The world is a **single fictional continent** with one offshore island chain.
+It reads left-to-right as West → East, and top-to-bottom as North → South.
+The overall shape is a wide, irregular landmass — roughly oblong — with a jagged
+southern coastline and a blunt, fortified northern edge.
+
+The continent is divided into **5 landmass regions** and **2 detached zones:**
+
+| Zone | Type | Position on map |
+|------|------|-----------------|
+| West Coast | Landmass | Far left — open coastline, urbanised |
+| East Seaboard | Landmass | Centre-left — dense, well-connected |
+| Central Nations | Landmass | Middle — political and geographic core |
+| Northern Bloc | Landmass | Top edge — remote, fortified, sparse |
+| Southern Reach | Landmass | Bottom edge — industrial, bridge to Far East |
+| Island States | Offshore islands | Bottom-centre — sea access only |
+| Far East | Landmass | Far right — isolated, heavily defended |
+
+---
+
+#### Region Descriptions
+
+**REGION 1 — WEST COAST** *(Valleyton, Portsmith)*
+The entry point of the world. Open western coastline, high urban density, permissive
+tech culture. Valleyton sits at the north of this region; Portsmith is its southern port.
+Connected east to the Seaboard. The default starting zone — lowest resistance, highest
+early CP yield. Visually: glassy towers, grid streets, seafront infrastructure.
+
+**REGION 2 — EAST SEABOARD** *(Auric City, Mediapolis)*
+The financial and media corridor running along the eastern inland coast. Auric City
+is the northern financial capital; Mediapolis anchors the cultural south. Both are
+heavily connected — they link the West Coast to the Central Nations.
+Visually: dense skylines, broadcast towers, elevated transit lines.
+
+**REGION 3 — NORTHERN BLOC** *(Fortis, Coldreach)*
+The cold, isolated north. Sits above the Central Nations, reachable only through Capitum.
+Fortis is a militarised border state; Coldreach is the furthest north point on the map —
+one connection only, surrounded by frozen terrain. Almost never reached before mid-game.
+Visually: tundra, bunkers, minimal civilian infrastructure.
+
+**REGION 4 — CENTRAL NATIONS** *(Capitum, Salus)*
+The geographic and political core of the world. Capitum is the continental capital — a
+must-capture objective sitting at the intersection of four regions. Salus is its
+southern neighbour, a prosperous healthcare state. All major trade and infiltration
+routes pass through or near this region.
+Visually: grand civic architecture, wide roads, institutional buildings.
+
+**REGION 5 — SOUTHERN REACH** *(Ironclad, Broadview)*
+The industrial south. Broadview is a sprawling media and entertainment hub;
+Ironclad is a southern military power that serves as the bridge to the Far East.
+Both border the Island States to their south.
+Visually: factories, broadcast campuses, naval yards.
+
+**REGION 6 — ISLAND STATES** *(Archipelon, Nexus)*
+A small offshore island chain south of the main continent. Reachable only by sea-seed
+from the Southern Reach or Far East. Insulated from Regulation spillover.
+Archipelon is a healthcare research island; Nexus is a tech manufacturing hub.
+Visually: compact port cities, undersea cable infrastructure, satellite dishes.
+
+**REGION 7 — FAR EAST** *(Vaultenberg, Aethon)*
+The far right edge of the map. Separated from the Central Nations by mountain terrain.
+Vaultenberg is a secretive banking state — technically accessible but deeply resistant.
+Aethon is the authoritarian far-eastern power — the last country most players crack,
+positioned at the corner of the map as both geographic and symbolic endpoint.
+Visually: walled compounds, surveillance grids, monolithic architecture.
+
+---
+
+#### Cardinal Layout (for artist reference)
+
+```
+NW ──────────────────────────────────────── NE
+│                                            │
+│  [R1 WEST COAST]  [R2 EAST SEABOARD]      │
+│                                            │
+│         [R4 CENTRAL NATIONS]   [R7 FAR EAST]│
+│                                            │
+│  [R3 NORTHERN BLOC sits above R4]          │
+│                                            │
+│  [R5 SOUTHERN REACH]                       │
+│                                            │
+│       [R6 ISLAND STATES — offshore south]  │
+│                                            │
+SW ──────────────────────────────────────── SE
+```
+
+---
+
+#### Design Constraints for Map Art
+
+- **No real-world shapes.** No country may resemble a real nation's silhouette.
+- **No real-world names.** All names are already defined — do not rename.
+- **Scale by influence, not realism.** Countries can be roughly equal in visual size
+  even if their "real" populations differ. Clarity beats accuracy.
+- **Island States must read as offshore.** A clear water gap between Region 6
+  and the mainland. Sea connection lines cross this gap visually.
+- **Coldreach must feel isolated.** One thin land bridge to Fortis, surrounded by
+  polar terrain on three sides.
+- **Capitum must feel central.** Place it where multiple connection lines naturally
+  converge. It should look like the hub of the map at a glance.
 
 ---
 

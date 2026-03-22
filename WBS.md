@@ -75,7 +75,7 @@
 - [x] Load all JSON files on startup into typed dictionaries
 - [x] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
 - [x] Validate data integrity on load (assert required fields exist)
-- [~] Unit test: verify all 14 countries load correctly
+- [x] Unit test: verify all 14 countries load correctly
 - [x] Unit test: verify all 18 upgrades load with correct prerequisites
 
 ### 1.3 GameState Autoload (`GameState.gd`) [x]
@@ -94,7 +94,7 @@
 ## PHASE 2 — WORLD MAP & VISUAL FOUNDATION
 
 ### 2.1 Map Design & Asset Generation
-- [~] Sketch fictional world geography — 14 countries across 7 regions, all invented names and shapes [GDD §2.1]
+- [x] Sketch fictional world geography — 14 countries across 7 regions, all invented names and shapes [GDD §2.1]
 - [ ] Generate base map SVG / pixel art: dark terminal aesthetic, cold blue-green on near-black, glowing borders
 - [ ] Export map as layered source file (one layer per country shape)
 - [ ] Create country shape masks (used for fill/glow effects)

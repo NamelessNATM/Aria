@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — WBS: mark geography sketch and 14-country load test complete
+**What changed:** `WBS.md` — Phase 1.2 item *Unit test: verify all 14 countries load correctly* marked `[x]`. Phase 2.1 item *Sketch fictional world geography* (GDD §2.1) marked `[x]`.
+**Notes:** Documentation-only status update; no code changes in this step.
+---
+### 2026-03-23 — GDD 1.4: World Geography Overview (§2.1)
+**What changed:** `GDD.md` version bumped to **1.4**. Section **§2.1** retitled *World Geography Overview* and expanded with world shape/layout (5 landmass regions + 2 zones), narrative region descriptions for all 7 regions, cardinal layout ASCII for artists, and map-art design constraints (fictional shapes/names, scale, islands, Coldreach, Capitum hub).
+**Notes:** §2.2–§2.8 numbering unchanged; mechanical/country tables remain in later subsections.
+**Next:** Align map implementation and art with new §2.1 constraints as needed.
+---
 ### 2026-03-23 — EventBus autoload order verified
 **WBS ref:** Phase 1 · Task 1.4
 **What was built:** No changes made. Verified that project.godot autoload order
