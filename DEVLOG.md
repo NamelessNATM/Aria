@@ -7,6 +7,42 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — DataManager: accessor functions
+**WBS ref:** Phase 1 · Task 1.2
+**What was built:** Implemented all 11 accessor functions in DataManager.gd:
+get_country, get_sector, get_sector_chain, get_upgrade, get_event,
+get_countermeasure, get_ending, get_narrative_event, get_tutorial_tip,
+get_aria_voice, get_theme. All guards push_error on unknown id and return
+safe defaults. get_aria_voice clamps stage 1–5 and validates aria_descriptions
+array. get_theme is a documented stub with push_warning and TODO comment.
+get_ending returns Variant (raw endings shape). get_all_events_of_tier
+filters _events.values() by tier key.
+**Test result:** All valid ids return correct data. Invalid id triggers
+push_error (confirmed in Output panel). get_theme triggers push_warning.
+get_aria_voice stages 1 and 5 return correct strings for A1.
+**Notes:** get_country("uk") correctly returned {} — no country with that id
+exists (fictional world, ids are valleyton/portsmith/etc). Output panel error
+filter must be enabled to see push_error/push_warning lines.
+**Next:** Phase 1 · Task 1.3 — GameState.gd runtime variables
+---
+### 2026-03-23 — DataManager: remove temporary accessor test prints
+**What changed:** Removed the TEMP TEST `print` block from `_ready()` in `DataManager.gd`;
+`_ready()` again only calls `_load_all_data()`.
+---
+### 2026-03-23 — DataManager: accessor functions (stub + lookups)
+**WBS ref:** Phase 1 · Task 1.2 — Provide accessor functions on DataManager
+**What was built:** Implemented all DataManager.gd accessors: `get_country`, `get_upgrade`,
+`get_event`, `get_aria_voice` (clamp stage 1–5, `aria_descriptions` array bounds),
+`get_theme` (stub: `push_warning` + TODO for `ui_themes.json` / GDD §11.3),
+`get_all_events_of_tier`, plus `get_sector`, `get_sector_chain`, `get_countermeasure`,
+`get_ending` (returns `Variant`; unknown key → `null`), `get_narrative_event`,
+`get_tutorial_tip`. Miss paths use `push_error` and `{}`/`null` as specified.
+**Test result:** Godot `--headless --quit-after 1` loads project without errors.
+**Notes:** `get_theme` remains unimplemented until `ui_themes.json` is authored and loaded in
+`_load_all_data()` (see TODO on `get_theme`).
+**Next:** Wire UI / game systems to accessors; implement theme loading when `ui_themes.json`
+exists (GDD §11.3).
+---
 ### 2026-03-23 — DataManager: load all JSON files on startup
 **WBS ref:** Phase 1 · Task 1.2 — Load all JSON files on startup into typed dictionaries
 **What was built:** Implemented _load_json(), _index_array(), and _load_all_data() in

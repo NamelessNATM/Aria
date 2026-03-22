@@ -14,22 +14,89 @@ func _ready() -> void:
 	_load_all_data()
 
 func get_upgrade(id: String) -> Dictionary:
-	return {}
+	if not _upgrades.has(id):
+		push_error("DataManager: get_upgrade() — unknown id: %s" % id)
+		return {}
+	return _upgrades[id]
 
 func get_event(id: String) -> Dictionary:
-	return {}
+	if not _events.has(id):
+		push_error("DataManager: get_event() — unknown id: %s" % id)
+		return {}
+	return _events[id]
 
 func get_country(id: String) -> Dictionary:
-	return {}
+	if not _countries.has(id):
+		push_error("DataManager: get_country() — unknown id: %s" % id)
+		return {}
+	return _countries[id]
 
 func get_aria_voice(upgrade_id: String, stage: int) -> String:
-	return ""
+	var upgrade := get_upgrade(upgrade_id)
+	if upgrade.is_empty():
+		return ""
+	var clamped_stage := clampi(stage, 1, 5)
+	if not upgrade.has("aria_descriptions"):
+		push_error("DataManager: get_aria_voice() — missing aria_descriptions for %s stage %d" % [upgrade_id, clamped_stage])
+		return ""
+	var descs: Variant = upgrade["aria_descriptions"]
+	if not descs is Array:
+		push_error("DataManager: get_aria_voice() — missing aria_descriptions for %s stage %d" % [upgrade_id, clamped_stage])
+		return ""
+	var arr := descs as Array
+	var idx := clamped_stage - 1
+	if idx >= arr.size():
+		push_error("DataManager: get_aria_voice() — missing aria_descriptions for %s stage %d" % [upgrade_id, clamped_stage])
+		return ""
+	return arr[idx]
 
+# TODO: load ui_themes.json in _load_all_data() — see GDD §11.3
 func get_theme(stage: int) -> Dictionary:
+	push_warning("DataManager: get_theme() — ui_themes not yet loaded (stub)")
 	return {}
 
 func get_all_events_of_tier(tier: String) -> Array:
-	return []
+	var out: Array = []
+	for entry in _events.values():
+		if entry.get("tier", "") == tier:
+			out.append(entry)
+	return out
+
+func get_sector(id: String) -> Dictionary:
+	if not _sectors.has(id):
+		push_error("DataManager: get_sector() — unknown id: %s" % id)
+		return {}
+	return _sectors[id]
+
+func get_sector_chain(country_type: String) -> Dictionary:
+	if not _sector_chains.has(country_type):
+		push_error("DataManager: get_sector_chain() — unknown country_type: %s" % country_type)
+		return {}
+	return _sector_chains[country_type]
+
+func get_countermeasure(id: String) -> Dictionary:
+	if not _countermeasures.has(id):
+		push_error("DataManager: get_countermeasure() — unknown id: %s" % id)
+		return {}
+	return _countermeasures[id]
+
+func get_ending(key: String) -> Variant:
+	if not _endings.has(key):
+		push_error("DataManager: get_ending() — unknown key: %s" % key)
+		return null
+	return _endings[key]
+
+func get_narrative_event(id: String) -> Dictionary:
+	if not _narrative_events.has(id):
+		push_error("DataManager: get_narrative_event() — unknown id: %s" % id)
+		return {}
+	return _narrative_events[id]
+
+func get_tutorial_tip(id: String) -> Dictionary:
+	if not _tutorial_tips.has(id):
+		push_error("DataManager: get_tutorial_tip() — unknown id: %s" % id)
+		return {}
+	return _tutorial_tips[id]
 
 func _load_json(path: String) -> Variant:
 	var file := FileAccess.open(path, FileAccess.READ)

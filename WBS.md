@@ -71,15 +71,15 @@
 
 ---
 
-### 1.2 DataManager Autoload (`DataManager.gd`) [~]
+### 1.2 DataManager Autoload (`DataManager.gd`) [x]
 - [x] Load all JSON files on startup into typed dictionaries
-- [~] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
+- [x] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
 - [ ] Validate data integrity on load (assert required fields exist)
 - [ ] Unit test: verify all 14 countries load correctly
 - [ ] Unit test: verify all 18 upgrades load with correct prerequisites
 
-### 1.3 GameState Autoload (`GameState.gd`)
-- [ ] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
+### 1.3 GameState Autoload (`GameState.gd`) [~]
+- [~] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
 - [ ] `reset_state()` — clean new game
 - [ ] `serialise()` / `deserialise()` — for save/load integration
 - [ ] Emit signals on every state change (for UI binding)
