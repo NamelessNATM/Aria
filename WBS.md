@@ -41,7 +41,7 @@
 - [x] Initialise Git repository with `.gitignore` for Godot
 - [x] Set up project settings: resolution (1920×1080), display mode, input map defaults
 - [x] Create `DEVLOG.md` for session notes
-- [ ] Pin GDD version in project root
+- [x] Pin GDD version in project root
 
 ### 0.2 Folder & File Conventions
 - [ ] Define and document naming conventions (snake_case for files, PascalCase for nodes)
