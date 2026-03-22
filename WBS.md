@@ -47,7 +47,7 @@
 - [ ] Define and document naming conventions (snake_case for files, PascalCase for nodes)
 - [ ] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
 - [ ] Create `/data/` folder for all JSON config files
-- [ ] Create autoload singletons scaffold: `GameState`, `DataManager`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`
+- [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`
 
 ### 0.3 Dev Tooling
 - [ ] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
@@ -532,7 +532,7 @@ All wired through tone system [GDD §12.6]
 - [ ] Music player: stream switcher with crossfade (1–2 second blend)
 - [ ] SFX pool: 8–12 simultaneous SFX channels
 - [ ] Volume control wired to Settings
-- [ ] `play_sfx(id)` and `play_music(stage)` API
+- [ ] `play_sfx(key: String)` and `play_music(key: String)` API
 
 ---
 
@@ -718,6 +718,6 @@ All wired through tone system [GDD §12.6]
 
 ---
 
-*WBS Version 1.0 — mirrors GDD Version 1.2*
+*WBS Version 1.0 — mirrors GDD Version 1.3*
 *Tasks: ~280 atomic work items across 17 phases*
 *Update this document every session alongside the GDD.*

@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.2 (Living Document — update with every session)
+### Version: 1.3 (Living Document — update with every session)
 ### Last Updated: 2026-03-22
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
@@ -3070,14 +3070,18 @@ Project Settings:
   Application/Config/Version: 0.1.0
 
 Autoloads (in order):
-  1. GameState     → res://scripts/autoloads/GameState.gd
-  2. DataManager   → res://scripts/autoloads/DataManager.gd
+  1. DataManager   → res://scripts/autoloads/DataManager.gd
+  2. GameState     → res://scripts/autoloads/GameState.gd
   3. EventManager  → res://scripts/autoloads/EventManager.gd
   4. EventBus      → res://scripts/autoloads/EventBus.gd
   5. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
   6. SaveManager   → res://scripts/autoloads/SaveManager.gd
   7. AudioManager  → res://scripts/autoloads/AudioManager.gd
+```
 
+> **Load order is load order.** Godot initialises autoloads top-to-bottom. DataManager must be first because every other autoload may call it during _ready(). Do not reorder without checking dependencies.
+
+```
 Rendering:
   2D / Snap / Snap 2D Vertices: ON
   Stretch Mode: canvas_items
@@ -3499,7 +3503,7 @@ Overwriting a slot shows a confirmation dialog.
 
 ---
 
-**GDD VERSION: 1.2 — COMPLETE**
+**GDD VERSION: 1.3 — COMPLETE**
 
 *Last updated: 2026-03-22*
 *Next session: Begin implementation with `DataManager.gd` and JSON data files.*
