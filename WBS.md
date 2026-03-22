@@ -67,11 +67,11 @@
 - [x] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
 - [x] `endings.json` — All win/lose ending texts and conditions [GDD §8]
 - [x] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
-- [~] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
+- [x] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
 
 ---
 
-### 1.2 DataManager Autoload (`DataManager.gd`)
+### 1.2 DataManager Autoload (`DataManager.gd`) [~]
 - [ ] Load all JSON files on startup into typed dictionaries
 - [ ] Provide accessor functions: `get_country(id)`, `get_sector(id)`, `get_upgrade(id)`, etc.
 - [ ] Validate data integrity on load (assert required fields exist)
@@ -466,9 +466,9 @@ All wired through tone system [GDD §12.6]
 - [ ] Respect "Reset Tutorial Tips" from Settings
 - [ ] Implement all 12 trigger conditions:
   1. Game starts
-  2. First CP earned
-  3. First sector infiltration begins
-  4. First country seeded
+  2. First burst node spawns
+  3. First sector reaches 10%
+  4. Regulation hits 5%
   5. First upgrade affordable
   6. First sector reaches 25%
   7. First sector reaches 40%

@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — tutorial_tips.json authored
+**WBS ref:** Phase 1 · Task 1.1 (`tutorial_tips.json`)
+**What was built:** Created /data/tutorial_tips.json sourced from GDD §12.4. Contains all 12 tutorial tooltip entries — each with id, order, trigger, trigger_condition, verbatim tooltip text, anchor_target, auto_dismiss_seconds (8), and dismiss_button_label ("Got it"). Visual spec recorded in _meta. WBS discrepancy flagged: WBS §11.8 trigger list items 2, 3, and 4 do not match GDD §12.4 — GDD is source of truth, WBS must be corrected before implementing TutorialTooltipManager.gd.
+**Test result:** 10-point Python validation script run. All checks passed: 12 tips present, orders 1–12, IDs unique, all texts verbatim from GDD §12.4, all anchor targets correct, all dismiss values correct, WBS discrepancy documented with 3 conflicts in _meta.
+**Notes:** WBS §11.8 trigger descriptions for items 2, 3, and 4 are incorrect — update them to match GDD §12.4 before Phase 11 implementation. The "affected_node" anchor for tip #9 (Pushback) is dynamic — it must bind to whichever node triggered Pushback, not a fixed UI element. Flag this in TutorialTooltipManager.gd when that phase begins.
+**Next:** Phase 1 · Task 1.2 — DataManager autoload (`DataManager.gd`)
+---
 ### 2026-03-23 — narrative_events.json authored
 **WBS ref:** Phase 1 · Task 1.1 (`narrative_events.json`)
 **What was built:** Created /data/narrative_events.json sourced from GDD §7.5, §7.6, and §7.2. Contains 6 events: opening_sequence (boot terminal, skippable after 3s, [BEGIN] button — GDD §7.6); c6_purchase (blocking overlay, skippable=false, 8s dismiss lock, all 9 required lines verbatim, [I understand] button, on_dismiss accelerates tone stage by one for 60s — GDD §7.5 and §7.2 C6 reconciliation); and 4 stage transition events (1→2 at 20%, 2→3 at 40%, 3→4 at 70%, 4→5 at 90% — all non-blocking status bar replacements, each fires tone_stage_changed on EventBus with from/to payload).
