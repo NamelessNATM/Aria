@@ -79,10 +79,10 @@
 - [x] Unit test: verify all 18 upgrades load with correct prerequisites
 
 ### 1.3 GameState Autoload (`GameState.gd`) [~]
-- [~] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
+- [x] Define master game state struct: CP total, CP/sec, GI, Regulation, infiltration map (14 × 6 grid), upgrade ownership, tone stage, run timer
 - [ ] `reset_state()` — clean new game
 - [ ] `serialise()` / `deserialise()` — for save/load integration
-- [ ] Emit signals on every state change (for UI binding)
+- [~] Emit signals on every state change (for UI binding)
 
 ### 1.4 EventBus Autoload (`EventBus.gd`)
 - [ ] Define all global signals: `cp_changed`, `regulation_changed`, `infiltration_changed`, `upgrade_purchased`, `event_fired`, `tone_changed`, `game_over`, `game_won`

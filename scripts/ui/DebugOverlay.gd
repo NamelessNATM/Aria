@@ -59,6 +59,11 @@ func _process(delta: float) -> void:
         GameState.regulation = 90.0
         print("[CHEAT] Regulation set to 90")
 
+    if Input.is_action_just_pressed("debug_test_infiltration"):
+        print("[F8] handler reached")
+        GameState._debug_test_infiltration_map()
+        print("[F8] handler returned")
+
     if Input.is_action_just_pressed("debug_scene_next"):
         var next_index: int = (_debug_scene_index + 1) % DEBUG_SCENES.size()
         var target: String = DEBUG_SCENES[next_index]

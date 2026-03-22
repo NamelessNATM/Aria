@@ -7,6 +7,39 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — GameState: master infiltration map struct
+**WBS ref:** Phase 1 · Task 1.3 — Define master game state struct
+**What was built:** Added `CountryState` inner class to `GameState.gd`
+with per-sector infiltration (float 0–100), unlocked (bool),
+active_effects (Array[String]), and is_seeded (bool). Added
+`SECTOR_IDS` and `COUNTRY_IDS` constants sourced from GDD §2.3 and
+countries.json. Replaced bare `countries: Dictionary` with typed
+`infiltration_map: Dictionary` (country_id → CountryState). Added
+four helpers: get_sector_infiltration, set_sector_infiltration,
+is_sector_unlocked, set_sector_unlocked. Updated reset_state(),
+serialise(), and deserialise() to build, flatten, and restore the
+full 14 × 6 grid. Serialise includes a private
+_serialise_infiltration_map() helper.
+**Test result:** 9/9 assertions passed: map size 14, valleyton key
+present, all sectors initialised to 0.0 and locked, serialise()
+contains infiltration_map and no longer contains countries,
+serialised size 14, round-trip of infiltration value and unlocked
+state both survive.
+**Notes:** Starting country sector unlock is intentionally deferred —
+CountrySelectScreen will call set_sector_unlocked() after the player
+confirms their choice. Signals on state change are the next sub-task
+(WBS 1.3). F8 and F9 are reserved Godot editor shortcuts — avoid
+both for future debug key bindings.
+**Next:** WBS 1.3 — Emit signals on every state change (for UI binding)
+---
+### 2026-03-23 — Debug: F8 runs infiltration map self-test
+**What changed:** `project.godot` — input action `debug_test_infiltration` (F8, `physical_keycode` 4194338). `DebugOverlay.gd` — `_process()` calls `GameState._debug_test_infiltration_map()` when the action fires (after existing cheat handlers, before scene switch).
+---
+### 2026-03-23 — GameState: CountryState + infiltration_map
+**WBS ref:** Phase 1 · Task 1.3 — runtime state (country/sector infiltration)
+**What changed:** `GameState.gd` — inner class `CountryState` (per-country infiltration, unlocks, `active_effects`, `is_seeded`); constants `SECTOR_IDS` (6) and `COUNTRY_IDS` (14); replaced `countries` with `infiltration_map` (country id → `CountryState`). `reset_state()` seeds all 14 countries; helpers `get/set_sector_infiltration`, `is_sector_unlocked`, `set_sector_unlocked`; save/load via `_serialise_infiltration_map()` and `infiltration_map` key (legacy saves without key rebuild empty map). No signals added.
+**Next:** Wire `CountrySelectScreen` to `set_sector_unlocked`; CPEngine / infiltration tick; migrate any save UI expecting `"countries"`.
+---
 ### 2026-03-23 — Unit test: upgrade prerequisites
 **WBS ref:** Phase 5 · UpgradeEngine — Unit test: verify all 18 upgrades load with correct prerequisites
 **What was built:** `tests/test_upgrade_prerequisites.py` — 4-check standalone Python test. Verifies: all 18 IDs present, every upgrade has a prerequisite field, all prerequisite values match GDD §3 exactly (null / string / dict shapes), all prerequisite references point to valid upgrade IDs.
