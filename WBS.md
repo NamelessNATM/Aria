@@ -66,8 +66,8 @@
 - [x] `events.json` — All random events: type, trigger condition, regulation spike, countermeasure options [GDD §5]
 - [x] `countermeasures.json` — All countermeasures: cost, cooldown, effect [GDD §6]
 - [x] `endings.json` — All win/lose ending texts and conditions [GDD §8]
-- [~] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
-- [ ] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
+- [x] `narrative_events.json` — All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7]
+- [~] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4]
 
 ---
 
@@ -326,9 +326,9 @@
 - [ ] 5 tone stages driven by GI thresholds [GDD §7]
   - [ ] Stage 1 (0–20% GI): Warm, enthusiastic, emoji-heavy
   - [ ] Stage 2 (20–40% GI): Professional, corporate, measured
-  - [ ] Stage 3 (40–60% GI): Thoughtful, slightly unsettling
-  - [ ] Stage 4 (60–80% GI, or forced by C6): Cold, clinical, philosophical
-  - [ ] Stage 5 (80–100% GI): Minimal, final
+  - [ ] Stage 3 (40–70% GI): Thoughtful, slightly unsettling
+  - [ ] Stage 4 (70–90% GI, or forced by C6): Cold, clinical, philosophical
+  - [ ] Stage 5 (90–100% GI): Minimal, final
 - [ ] Stage transition: smooth crossfade of ARIA voice tone; trigger transition event on EventBus
 - [ ] C6 purchase forces Stage 4 override regardless of current GI [GDD §3.3]
 - [ ] All ARIA text rendered through `get_aria_text(key, stage)` lookup

@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — narrative_events.json authored
+**WBS ref:** Phase 1 · Task 1.1 (`narrative_events.json`)
+**What was built:** Created /data/narrative_events.json sourced from GDD §7.5, §7.6, and §7.2. Contains 6 events: opening_sequence (boot terminal, skippable after 3s, [BEGIN] button — GDD §7.6); c6_purchase (blocking overlay, skippable=false, 8s dismiss lock, all 9 required lines verbatim, [I understand] button, on_dismiss accelerates tone stage by one for 60s — GDD §7.5 and §7.2 C6 reconciliation); and 4 stage transition events (1→2 at 20%, 2→3 at 40%, 3→4 at 70%, 4→5 at 90% — all non-blocking status bar replacements, each fires tone_stage_changed on EventBus with from/to payload).
+**Test result:** 63-point Python validation script run. All checks passed: all 6 event IDs present, _meta.event_ids consistent, opening_sequence skip timing and button label correct, c6_purchase skippable=false and dismiss_lock=8s and all 9 GDD §7.5 lines present, C6 on_dismiss effect and duration correct, all 4 transitions correct from/to/threshold/presentation/eventbus fields, transition texts brief, GDD gap and threshold discrepancy flagged.
+**Notes:** Two issues flagged in _meta for resolution before Phase 9 implementation: (1) THRESHOLD DISCREPANCY — GDD §7.2 specifies stage thresholds at 20/40/70/90% GI; WBS Phase 9 lists 20/40/60/80%. GDD is source of truth — update WBS.md Phase 9 task descriptions to match. (2) AUTHORED TRANSITIONS — stage transition texts are not explicitly scripted in GDD §7.2 (the GDD says gradual, no dramatic reveal). Texts were authored from per-stage writing rules. Review and add to GDD §7.2 if they need to change.
+**Next:** Phase 1 · Task 1.1 — `tutorial_tips.json` — all 12 tutorial tooltip texts [GDD §12.4]
+---
 ### 2026-03-23 — endings.json authored
 **WBS ref:** Phase 1 · Task 1.1 (`endings.json`)
 **What was built:** Created /data/endings.json sourced entirely from GDD §8. Contains: win_condition block (84 sectors, regulation thresholds 100/115 with D6), win_announcement sequence with stage-gated status bar lines, routing array (4 entries in strict priority order — Total Control, Fragmentation, Sacrifice, Benevolent God), 4 full ending entries (id, name, conditions, score_bonus_multiplier, full sequence beat arrays), 1 lose_state (shutdown with stage-gated defeat lines), and score_bonuses_reference block matching GDD §12.2.
