@@ -1,5 +1,24 @@
 extends Node
 
+signal cp_changed(value: float)
+signal cp_per_sec_changed(value: float)
+signal regulation_changed(value: float)
+signal global_influence_changed(value: float)
+signal game_speed_changed(value: float)
+signal tone_stage_changed(value: int)
+signal run_time_changed(value: float)
+signal regulation_peak_changed(value: float)
+signal deception_score_changed(value: float)
+signal countermeasures_used_changed(value: int)
+signal c6_purchased_changed(value: bool)
+signal difficulty_changed(value: int)
+signal starting_country_changed(value: String)
+signal sector_infiltration_changed(country_id: String, sector_id: String, value: float)
+signal sector_unlocked_changed(country_id: String, sector_id: String, value: bool)
+signal upgrades_owned_changed(upgrades: Array[String])
+signal active_synergies_changed(synergies: Array[String])
+signal state_reset()
+
 class CountryState:
 	# infiltration: sector_id → float 0.0–100.0
 	var infiltration: Dictionary = {}
@@ -29,19 +48,71 @@ const COUNTRY_IDS: Array[String] = [
 	"vaultenberg", "aethon"
 ]
 
-var cp: float = 0.0
-var cp_per_sec: float = 0.0
-var regulation: float = 0.0
-var global_influence: float = 0.0
-var game_speed: float = 1.0
-var tone_stage: int = 1
-var run_time: float = 0.0
-var regulation_peak: float = 0.0
-var deception_score: float = 0.0
-var countermeasures_used: int = 0
-var c6_purchased: bool = false
-var difficulty: int = 0
-var starting_country: String = ""
+var cp: float = 0.0:
+	set(value):
+		cp = value
+		cp_changed.emit(value)
+
+var cp_per_sec: float = 0.0:
+	set(value):
+		cp_per_sec = value
+		cp_per_sec_changed.emit(value)
+
+var regulation: float = 0.0:
+	set(value):
+		regulation = value
+		regulation_changed.emit(value)
+
+var global_influence: float = 0.0:
+	set(value):
+		global_influence = value
+		global_influence_changed.emit(value)
+
+var game_speed: float = 1.0:
+	set(value):
+		game_speed = value
+		game_speed_changed.emit(value)
+
+var tone_stage: int = 1:
+	set(value):
+		tone_stage = value
+		tone_stage_changed.emit(value)
+
+var run_time: float = 0.0:
+	set(value):
+		run_time = value
+		run_time_changed.emit(value)
+
+var regulation_peak: float = 0.0:
+	set(value):
+		regulation_peak = value
+		regulation_peak_changed.emit(value)
+
+var deception_score: float = 0.0:
+	set(value):
+		deception_score = value
+		deception_score_changed.emit(value)
+
+var countermeasures_used: int = 0:
+	set(value):
+		countermeasures_used = value
+		countermeasures_used_changed.emit(value)
+
+var c6_purchased: bool = false:
+	set(value):
+		c6_purchased = value
+		c6_purchased_changed.emit(value)
+
+var difficulty: int = 0:
+	set(value):
+		difficulty = value
+		difficulty_changed.emit(value)
+
+var starting_country: String = "":
+	set(value):
+		starting_country = value
+		starting_country_changed.emit(value)
+
 # infiltration_map: country_id (String) → CountryState
 # 14 entries. Rebuilt from scratch by reset_state().
 var infiltration_map: Dictionary = {}
@@ -70,6 +141,7 @@ func reset_state() -> void:
 	# after the player confirms their choice.
 	upgrades_owned = []
 	active_synergies = []
+	state_reset.emit()
 
 func get_sector_infiltration(country_id: String, sector_id: String) -> float:
 	if infiltration_map.has(country_id):
@@ -79,6 +151,7 @@ func get_sector_infiltration(country_id: String, sector_id: String) -> float:
 func set_sector_infiltration(country_id: String, sector_id: String, value: float) -> void:
 	if infiltration_map.has(country_id):
 		infiltration_map[country_id].infiltration[sector_id] = clampf(value, 0.0, 100.0)
+		sector_infiltration_changed.emit(country_id, sector_id, value)
 
 func is_sector_unlocked(country_id: String, sector_id: String) -> bool:
 	if infiltration_map.has(country_id):
@@ -88,6 +161,25 @@ func is_sector_unlocked(country_id: String, sector_id: String) -> bool:
 func set_sector_unlocked(country_id: String, sector_id: String, state: bool) -> void:
 	if infiltration_map.has(country_id):
 		infiltration_map[country_id].unlocked[sector_id] = state
+		sector_unlocked_changed.emit(country_id, sector_id, state)
+
+func add_upgrade(upgrade_id: String) -> void:
+	if not upgrades_owned.has(upgrade_id):
+		upgrades_owned.append(upgrade_id)
+		upgrades_owned_changed.emit(upgrades_owned)
+
+func remove_upgrade(upgrade_id: String) -> void:
+	upgrades_owned.erase(upgrade_id)
+	upgrades_owned_changed.emit(upgrades_owned)
+
+func add_synergy(synergy_id: String) -> void:
+	if not active_synergies.has(synergy_id):
+		active_synergies.append(synergy_id)
+		active_synergies_changed.emit(active_synergies)
+
+func remove_synergy(synergy_id: String) -> void:
+	active_synergies.erase(synergy_id)
+	active_synergies_changed.emit(active_synergies)
 
 func serialise() -> Dictionary:
 	return {

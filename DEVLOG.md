@@ -7,6 +7,50 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — GameState: signals on every state change
+**WBS ref:** Phase 1 · Task 1.3
+**What was built:** 19 signals declared on GameState. All 13 scalar vars converted
+to GDScript 4 property setters so assignments emit automatically. Emit calls added
+to set_sector_infiltration() and set_sector_unlocked(). Four array mutation helpers
+added (add_upgrade, remove_upgrade, add_synergy, remove_synergy). state_reset
+emitted at end of reset_state().
+**Test result:** Headless run confirmed all signals fired: scalar signals on
+reset_state(), sector_infiltration_changed and sector_unlocked_changed on direct
+setter calls, upgrades_owned_changed and active_synergies_changed on add/remove
+helpers, state_reset at end of reset. Exit code 0.
+**Notes:** reset_state() and deserialise() emit per-scalar signals individually
+before state_reset fires — UI listeners should use state_reset for a full sync
+rather than reacting to each intermediate emission. upgrades_owned and
+active_synergies are not emitted by deserialise(); callers should depend on
+state_reset after load. Future code must use the array helpers, never direct
+.append/.erase on those arrays.
+**Next:** WBS 1.2 — unit test: verify all 14 countries load correctly.
+---
+### 2026-03-23 — GameState: remove temporary `_ready()` signal test
+**What changed:** Deleted the temporary `_ready()` block from `GameState.gd` (WBS 1.3
+signal verification complete).
+---
+### 2026-03-23 — GameState: temporary `_ready()` signal test (remove after WBS 1.3 verified)
+**What changed:** Added `_ready()` in `GameState.gd` that connects lambdas to a subset of
+signals, calls `reset_state()`, sector setters, and array helpers; prints recorded
+results to stdout for manual verification.
+**Test result:** `godot --path . --headless --quit-after 2` — `--- SIGNAL TEST BEGIN/END ---`
+printed with expected lines; exit code 0.
+**Next:** Remove temporary `_ready()` once WBS 1.3 signal work is signed off.
+---
+### 2026-03-23 — GameState: signals, property setters, array mutation helpers
+**WBS ref:** Phase 1 · Task 1.3 — Emit signals on every state change (for UI binding)
+**What was built:** Declared 19 signals on `GameState.gd` (scalars, sector keys, array
+snapshots, `state_reset`). Replaced 13 scalar instance vars with GDScript 4 property
+setters that emit on assignment. `set_sector_infiltration` / `set_sector_unlocked` emit
+`sector_infiltration_changed` / `sector_unlocked_changed`. Added `add_upgrade`,
+`remove_upgrade`, `add_synergy`, `remove_synergy` as the supported mutation path for
+`upgrades_owned` and `active_synergies` (with matching changed signals). `reset_state()`
+ends with `state_reset.emit()`.
+**Test result:** `godot --path . --headless --quit-after 1` — project loads; no script errors.
+**Next:** Wire HUD / panels to `GameState` signals; migrate any future upgrade/synergy
+mutations to the new helpers; consider `EventBus` 1.4 alignment with signal names.
+---
 ### 2026-03-23 — GameState: serialise() / deserialise() verified complete
 **WBS ref:** Phase 1 · Task 1.3 — serialise() / deserialise() — for save/load integration
 **What was built:** Confirmed serialise() and deserialise() fully cover all 16 instance
