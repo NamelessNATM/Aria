@@ -50,7 +50,7 @@
 - [x] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`
 
 ### 0.3 Dev Tooling
-- [ ] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
+- [x] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
 - [ ] Add cheat keys for playtesting (instant CP, skip to endgame state, force events)
 - [ ] Add scene-switcher shortcut for rapid testing
 

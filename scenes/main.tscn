@@ -1,3 +1,7 @@
-[gd_scene format=3 uid="uid://b8k2m7n4p1q6r"]
+[gd_scene load_steps=2 format=3 uid="uid://b8k2m7n4p1q6r"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugOverlay.tscn" id="1"]
 
 [node name="Main" type="Node"]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("1")]

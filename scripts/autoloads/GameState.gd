@@ -4,6 +4,7 @@ var cp: float = 0.0
 var cp_per_sec: float = 0.0
 var regulation: float = 0.0
 var global_influence: float = 0.0
+var game_speed: float = 1.0
 var tone_stage: int = 1
 var run_time: float = 0.0
 var regulation_peak: float = 0.0
@@ -21,6 +22,7 @@ func reset_state() -> void:
 	cp_per_sec = 0.0
 	regulation = 0.0
 	global_influence = 0.0
+	game_speed = 1.0
 	tone_stage = 1
 	run_time = 0.0
 	regulation_peak = 0.0
@@ -39,6 +41,7 @@ func serialise() -> Dictionary:
 		"cp_per_sec": cp_per_sec,
 		"regulation": regulation,
 		"global_influence": global_influence,
+		"game_speed": game_speed,
 		"tone_stage": tone_stage,
 		"run_time": run_time,
 		"regulation_peak": regulation_peak,
@@ -57,6 +60,7 @@ func deserialise(data: Dictionary) -> void:
 	cp_per_sec = data.get("cp_per_sec", 0.0)
 	regulation = data.get("regulation", 0.0)
 	global_influence = data.get("global_influence", 0.0)
+	game_speed = data.get("game_speed", 1.0)
 	tone_stage = data.get("tone_stage", 1)
 	run_time = data.get("run_time", 0.0)
 	regulation_peak = data.get("regulation_peak", 0.0)

@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-22 — Debug overlay and `game_speed` state
+**WBS ref:** N/A (dev tooling / state)
+**What was built:** Added `game_speed` (default `1.0`) to `GameState.gd` with `serialise` / `deserialise` / `reset_state`; created `scripts/ui/DebugOverlay.gd` and `scenes/ui/DebugOverlay.tscn` (F1 `debug_toggle`); instanced overlay as last child of `scenes/main.tscn`; registered F1 in `project.godot` `[input]`; `_refresh()` in `_ready()` for immediate stats.
+**Test result:** N/A (manual: run main scene, F1 toggles overlay).
+**WBS:** “Set up debug overlay (show CP/sec, GI, Regulation, game speed)” marked complete (`[x]`).
+---
+
 ### 2026-03-22 — Register autoloads in `project.godot`
 **WBS ref:** GDD §11.3 / §11.4 — singleton registration
 **What was built:** Added `[autoload]` to `project.godot` with seven singletons in order: DataManager → GameState → EventManager → EventBus → UIThemeManager → SaveManager → AudioManager (`*` prefix). No other `project.godot` keys changed.
