@@ -2,7 +2,7 @@
 ### Project: ARIA (Adaptive Reasoning & Infiltration Agent)
 ### Version: 1.0
 ### Engine: Godot 4
-### Last Updated: [DATE]
+### Last Updated: 2026-03-22
 
 > **How to use this document:**
 > Tasks are organised by phase and system. Each task is atomic — one person, one session.
@@ -37,10 +37,10 @@
 ## PHASE 0 — PROJECT SETUP & INFRASTRUCTURE
 
 ### 0.1 Repository & Project Init
-- [ ] Create Godot 4 project with correct folder structure (`/scenes`, `/scripts`, `/assets`, `/data`, `/audio`)
-- [ ] Initialise Git repository with `.gitignore` for Godot
-- [ ] Set up project settings: resolution (1920×1080), display mode, input map defaults
-- [ ] Create `DEVLOG.md` for session notes
+- [x] Create Godot 4 project with correct folder structure (`/scenes`, `/scripts`, `/assets`, `/data`, `/audio`)
+- [x] Initialise Git repository with `.gitignore` for Godot
+- [x] Set up project settings: resolution (1920×1080), display mode, input map defaults
+- [x] Create `DEVLOG.md` for session notes
 - [ ] Pin GDD version in project root
 
 ### 0.2 Folder & File Conventions
