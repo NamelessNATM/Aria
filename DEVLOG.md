@@ -7,6 +7,13 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-23 — upgrades.json: all 18 upgrades (A1–A6, C1–C6, D1–D6)
+**WBS ref:** Phase 1 · Task 1.1 — `upgrades.json`
+**What was built:** Authored `data/upgrades.json` with 18 upgrades: id, tree, name, base_cost, prerequisite, structured effect (machine-readable keys + description), aria_descriptions × 5 stages, 5 synergy combos with hidden_until_triggered, tone_stages reference block; C6 has triggers_narrative_event, narrative_event_ref, forces_tone_stage_minimum: 4.
+**Test result:** 10-point Python validation — 18/18 upgrades, aria counts, prerequisites, adoption linearity, capabilities adjacency, deception tiers, GDD §3 base costs, synergies, C6 fields, tone_stages block — all passed.
+**Notes:** Prerequisites: null, string, or dict (any_of / any_n_of). UpgradeEngine and SynergyEngine should branch on these shapes. Effects split for logic + UI.
+**Next:** Phase 1.1 · `events.json` — random events [GDD §5]
+---
 ### 2026-03-23 — sector_chains.json: 6 country types × sector unlock order
 **WBS ref:** Phase 1.1 · JSON Data Files — `sector_chains.json`
 **What was built:** Populated `data/sector_chains.json` with a `_meta` block and a
