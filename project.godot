@@ -22,3 +22,12 @@ window/size/viewport_height=1080
 window/size/mode=0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[autoload]
+DataManager="*res://scripts/autoloads/DataManager.gd"
+GameState="*res://scripts/autoloads/GameState.gd"
+EventManager="*res://scripts/autoloads/EventManager.gd"
+EventBus="*res://scripts/autoloads/EventBus.gd"
+UIThemeManager="*res://scripts/autoloads/UIThemeManager.gd"
+SaveManager="*res://scripts/autoloads/SaveManager.gd"
+AudioManager="*res://scripts/autoloads/AudioManager.gd"

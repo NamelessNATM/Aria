@@ -7,6 +7,19 @@ All notable changes to this project are recorded here using **[Semantic Versioni
 ## [Unreleased]
 
 ---
+### 2026-03-22 — Register autoloads in `project.godot`
+**WBS ref:** GDD §11.3 / §11.4 — singleton registration
+**What was built:** Added `[autoload]` to `project.godot` with seven singletons in order: DataManager → GameState → EventManager → EventBus → UIThemeManager → SaveManager → AudioManager (`*` prefix). No other `project.godot` keys changed.
+**Test result:** N/A (config edit only).
+**WBS:** §0.2 — “Create autoload singletons scaffold …” marked complete (`[x]`).
+---
+
+### 2026-03-22 — Create `res://scripts/autoloads/` folder
+**WBS ref:** Autoload scripts location (GDD §11.3 / project structure)
+**What was built:** Created empty directory `scripts/autoloads/` (Godot `res://scripts/autoloads/`) for future autoload `.gd` files; `mkdir -p` used so creation is idempotent.
+**Test result:** Directory exists on disk after command.
+---
+
 ### 2026-03-22 — Create /data/ folder and JSON scaffolds
 **WBS ref:** Phase 0.2 · Create `/data/` folder for all JSON config files
 **What was built:** Created /data/ directory with 7 empty JSON scaffold files: upgrades.json, events.json, countries.json, countermeasures.json, sectors.json (all []), and aria_voice.json, ui_themes.json (both {}). Filenames and types match GDD §11.3 exactly.
