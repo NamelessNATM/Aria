@@ -103,10 +103,10 @@
 
 ### 2.2 Map Scene (`world_map.tscn`)
 - [x] Import map background into scene
-- [~] Place `CountryNode` instances for all 14 countries at correct positions (currently runtime `Polygon2D` + `Area2D` from `country_polygons.json`; swap to `country_node.tscn` when §2.3 is ready)
+- [x] Place `CountryNode` instances for all 14 countries at correct positions (country_node.tscn instantiated at runtime via WorldMap._build_country_nodes(); §2.3 visual tasks remain [ ])
 - [x] Connection lines between countries: art in layered `assets/map/world_map_layers.svg` (land/sea/internet/air + bloom), not separate scene drawables
-- [~] Camera: middle-drag pan and wheel zoom with zoom limits; pan bounds / playfield clamp not yet applied
-- [x] Click detection per country (`Polygon2D` geometry test + `Area2D` collision; replace with `CountryNode` input when instanced)
+- [~] Camera: pan bounds / playfield clamp
+- [x] Click detection per country (CountryNode `_unhandled_input` + `Geometry2D.is_point_in_polygon`)
 
 ### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)
 - [ ] Display country name label

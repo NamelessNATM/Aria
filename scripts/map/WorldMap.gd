@@ -19,6 +19,7 @@ const ZOOM_MAX := 3.0
 
 const PATH_POLYGONS := "res://data/country_polygons.json"
 const PATH_COUNTRIES := "res://data/countries.json"
+const COUNTRY_NODE_SCENE := preload("res://scenes/map/country_node.tscn")
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _map_root: Node2D = $MapRoot
@@ -103,27 +104,11 @@ func _build_country_nodes() -> void:
 			push_warning("WorldMap: polygon too small for %s" % country_id)
 			continue
 
-		var holder := Node2D.new()
-		holder.name = country_id
-		holder.set_meta("country_id", country_id)
-		_country_layer.add_child(holder)
-
-		var poly := Polygon2D.new()
-		poly.polygon = packed
-		poly.color = COLOR_UNTOUCHED_FILL
-		holder.add_child(poly)
-
-		var area := Area2D.new()
-		area.name = "Area2D"
-		area.input_pickable = true
-		area.monitoring = true
-		area.monitorable = true
-		holder.add_child(area)
-
-		var col := CollisionPolygon2D.new()
-		col.polygon = packed
-		col.build_mode = CollisionPolygon2D.BUILD_SEGMENTS
-		area.add_child(col)
+		var cn: CountryNode = COUNTRY_NODE_SCENE.instantiate()
+		cn.name = country_id
+		_country_layer.add_child(cn)
+		cn.initialise(country_id, packed)
+		cn.country_clicked.connect(_on_country_clicked)
 
 
 func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> PackedVector2Array:
@@ -147,20 +132,6 @@ func _on_country_clicked(country_id: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			var world := get_global_mouse_position()
-			var children := _country_layer.get_children()
-			for i in range(children.size() - 1, -1, -1):
-				var holder := children[i] as Node2D
-				if holder == null:
-					continue
-				var poly := holder.get_child(0) as Polygon2D
-				if poly == null or poly.polygon.size() < 3:
-					continue
-				if Geometry2D.is_point_in_polygon(holder.to_local(world), poly.polygon):
-					_on_country_clicked(holder.get_meta("country_id") as String)
-					get_viewport().set_input_as_handled()
-					return
 		if mb.button_index == MOUSE_BUTTON_MIDDLE:
 			if mb.pressed:
 				_panning = true

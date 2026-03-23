@@ -1,6 +1,30 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — CountryNode swap: runtime holders replaced with country_node.tscn instances
+**WBS ref:** Phase 2 · Task 2.2
+**What was built:** Created scripts/map/CountryNode.gd (class_name CountryNode, extends Node2D).
+Declares signal country_clicked(country_id). initialise(id, packed) builds Polygon2D child at
+runtime, stores polygon for hit-testing, calls set_process_unhandled_input(true).
+_unhandled_input handles left-click via Geometry2D.is_point_in_polygon and emits
+country_clicked. Attached to scenes/map/country_node.tscn (load_steps=2, no scene-file
+children). WorldMap._build_country_nodes() now instantiates COUNTRY_NODE_SCENE, calls
+initialise(), connects country_clicked → _on_country_clicked. Left-click geometry loop
+removed from WorldMap._unhandled_input(); pan and zoom unchanged.
+**Test result:** Godot v4.6.1 — `godot --headless --path . --quit` completed with exit code 0;
+no parse or load errors in Output. (Interactive F6 map run not re-executed in this session.)
+**Notes:** _on_country_clicked still prints only — Phase 3 wires it to GameState/UI/EventBus.
+Overlapping border misfires not observed but deferred to Phase 3 polish if needed.
+**Next:** Phase 2 · Task 2.3 — Camera pan bounds / playfield clamp
+---
+### 2026-03-23 — CountryNode scene + WorldMap instantiation
+**SemVer:** feature — `scripts/map/CountryNode.gd` (`class_name CountryNode`): `initialise()` builds
+`Polygon2D` fill, `country_clicked` signal, left-click hit-test via `Geometry2D.is_point_in_polygon`
+(no `Area2D`). `scenes/map/country_node.tscn` attaches script only. `WorldMap.gd` preloads scene,
+instantiates per `GameState.COUNTRY_IDS`, connects signal to `_on_country_clicked`; map-level
+`_unhandled_input` left-click loop removed (pan/zoom unchanged).
+**Next:** Wire `_on_country_clicked` to GameState / UI (Phase 3).
+---
 ### 2026-03-23 — Import map background into scene
 **WBS ref:** Phase 2 · Task 2.2
 **What was built:** Replaced Background ColorRect in world_map.tscn with a Sprite2D
