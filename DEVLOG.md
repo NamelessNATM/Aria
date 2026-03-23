@@ -1,5 +1,102 @@
 # Devlog — ARIA changelog
 
+---
+### 2026-03-23 — Country Detail Panel (GDD §9.4) — layout clipping resolved
+**WBS ref:** Phase 2 · Task 2.3
+**What was built:** CountryDetailPanel scene and script — slide-in panel with
+sector infiltration rows, country metadata, unlock chain, and status fields.
+Panel is parented to a CanvasLayer (layer=10) for screen-space rendering.
+Layout clipping resolved by enabling autowrap_mode=3 on variable-length labels
+so minimum_size collapses and Godot's layout pass cannot force containers beyond PANEL_WIDTH.
+**Test result:** Panel opens on country click, slides in from left over 150ms ease-out,
+displays correct country data, closes on [×] and on map click. No left or right clipping.
+**Notes:** Root cause of clipping was Label.minimum_size being enforced by Godot's layout
+engine above the manually set container sizes. autowrap_mode=3 collapses minimum_size to
+near-zero and was the correct fix. All sector rows, header, and footer labels display correctly.
+RegulationLabel, SeedingLabel, and StatusLabel remain TODO stubs pending runtime systems.
+**Next:** Phase 2 · Task 2.4 — Tooltip on hover: country name, type, avg infiltration %, difficulty stars
+---
+
+### 2026-03-23 — CountryDetailPanel debug cleanup and wrapping labels hardening
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — removed temporary layout debug print blocks from `scripts/ui/country_detail_panel.gd` and removed the remaining tween-finished debug hook in `open()`. Updated `scenes/ui/country_detail_panel.tscn` to set `autowrap_mode = 3` and `custom_minimum_size = Vector2(0, 0)` on variable-length labels: `ConnectionsLabel`, `UnlockChain`, `StatusLabel`, `RegulationLabel`, `SeedingLabel`.
+**Test result:** `godot --headless --path . --quit` exit code 0.
+---
+
+### 2026-03-23 — CountryDetailPanel temporary layout diagnostics (apply-layout + post-tween)
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — added temporary debug instrumentation in `scripts/ui/country_detail_panel.gd` only: print block at end of `_apply_layout()` and a tween-finished print block connected in `open()` (`CONNECT_ONE_SHOT`) to dump root/panel/margin/vbox sizes and minimum sizes, plus per-child and per-subchild `size`, `minimum_size`, and `size_flags_horizontal` for `VBoxContainer`/`HBoxContainer` analysis.
+**Test result:** Lint check on `country_detail_panel.gd` returned no errors.
+---
+
+### 2026-03-23 — CountryDetailPanel deferred layout pass and sector-row sizing flags update
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — removed temporary right-clip debug print hook and debug function from `scripts/ui/country_detail_panel.gd`. Reworked `_ready()` to call deferred `_apply_layout()` and added `_apply_layout()` method that applies root/panel/margin sizing from viewport height and sets `_vbox.size.x = PANEL_WIDTH - 24`. Updated all 6 sector rows in `scenes/ui/country_detail_panel.tscn`: each `Bar` now has `size_flags_horizontal = 3` and `custom_minimum_size = Vector2(60, 0)`; each `SectorName` now has `size_flags_horizontal = 0`.
+**Test result:** Lint check on updated scene + script returned no errors.
+---
+
+### 2026-03-23 — CountryDetailPanel width-constrain follow-up for MarginContainer/VBox and PanelContainer clipping
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — updated `scripts/ui/country_detail_panel.gd` with `_margin_container` and `_vbox` onready refs, then in `_ready()` set `_margin_container.size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)` and `_vbox.size.x = PANEL_WIDTH - 24` to keep inner layout constrained to panel width under manual `PanelContainer` layout mode. Updated `scenes/ui/country_detail_panel.tscn` `PanelContainer` with `clip_contents = true` in addition to root clip.
+**Test result:** Lint check on updated scene + script returned no errors.
+---
+
+### 2026-03-23 — CountryDetailPanel container layout-mode shift and debug harness removal
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — updated `scenes/ui/country_detail_panel.tscn` root `CountryDetailPanel` to `clip_contents = true`; changed `PanelContainer` to `layout_mode = 0`, removed fill-anchor/grow settings, and set `offset_left = 0.0`, `offset_top = 0.0`. Updated `scripts/ui/country_detail_panel.gd` `_ready()` to set `_panel_container.size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)` after root size assignment. Removed temporary panel debug print hook from `open()` and deleted `_print_panel_debug()`.
+**Test result:** Lint check on updated scene + script returned no errors.
+---
+
+### 2026-03-23 — CountryDetailPanel free-layout mode and _ready sizing cleanup
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — updated `scenes/ui/country_detail_panel.tscn` root `CountryDetailPanel` to `layout_mode = 0` (free-positioned Control). Updated `scripts/ui/country_detail_panel.gd` `_ready()` to use a single non-redundant sizing/position block: `custom_minimum_size = Vector2(PANEL_WIDTH, 0)`, `size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)`, `position = Vector2(-PANEL_WIDTH, 0)`, `visible = false`; removed prior redundant `size.x` write and `_panel_container.custom_minimum_size.x` write.
+**Test result:** Lint check on updated scene + script returned no errors.
+---
+
+### 2026-03-23 — Country Detail Panel root anchoring and explicit viewport-sized panel dimensions
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — updated `scenes/ui/country_detail_panel.tscn` root `CountryDetailPanel` anchors to top-left only (`anchor_left/top/right/bottom = 0.0`, `anchors_preset = 0`), removed previous `offset_right/offset_bottom`, and left only `offset_left = 0.0`, `offset_top = 0.0`. Updated `scripts/ui/country_detail_panel.gd` `_ready()` to explicitly size panel with `size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)` after `position.x = -PANEL_WIDTH` so width/height no longer depend on anchor-driven sizing.
+**Test result:** Lint check on updated scene + script returned no errors.
+---
+
+### 2026-03-23 — Country Detail Panel UI space fix via CanvasLayer and row-layout revert
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — `scripts/map/WorldMap.gd` now creates `_ui_layer = CanvasLayer.new()` with `layer = 10`, adds it to `WorldMap`, and parents `_country_detail_panel` under `_ui_layer` so panel UI stays in screen-space (no camera pan/zoom drift). Reverted `scripts/ui/country_detail_panel.gd` `open()` tween target back to `0.0` while preserving off-screen start and close target at `-PANEL_WIDTH`. Reverted `scenes/ui/country_detail_panel.tscn` six sector rows (`Row_Government`, `Row_Military`, `Row_Finance`, `Row_Healthcare`, `Row_Tech`, `Row_Media`) by resetting `SectorName` and `Bar` `custom_minimum_size` to `Vector2(0, 0)` and removing row-level `size_flags_horizontal` overrides on those nodes.
+**Test result:** Lint check on modified scene/script files returned no errors.
+---
+
+### 2026-03-23 — Country Detail Panel open offset and sector row sizing fixes
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — adjusted `scripts/ui/country_detail_panel.gd` `open()` tween target to `position:x = 8.0` (from `0.0`) to avoid left-edge clipping while keeping hidden/off-screen and close targets at `-PANEL_WIDTH`. Updated `scenes/ui/country_detail_panel.tscn` sector row layout for all six rows (`Row_Government`, `Row_Military`, `Row_Finance`, `Row_Healthcare`, `Row_Tech`, `Row_Media`): each `SectorName` now has `custom_minimum_size = Vector2(130, 0)` and `size_flags_horizontal = 0`; each `Bar` now has `size_flags_horizontal = 3` and `custom_minimum_size = Vector2(80, 0)`.
+**Test result:** Lint check on updated script + scene returned no errors.
+---
+
+### 2026-03-23 — Country Detail Panel inner margins adjusted for tighter vertical spacing
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — updated `scenes/ui/country_detail_panel.tscn` `MarginContainer` constants to `margin_left=12`, `margin_right=12`, `margin_top=10`, `margin_bottom=10`. Also set `PanelContainer.size_flags_horizontal = 3` (expand/fill) while keeping full-rect anchors so panel body reaches the right edge of the 420px panel width.
+---
+
+### 2026-03-23 — WorldMap wires Country Detail Panel open/close interactions
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** minor — `scripts/map/WorldMap.gd` now preloads and instantiates `res://scenes/ui/country_detail_panel.tscn` as `_country_detail_panel`, adds it as a direct child of `WorldMap` (overlay layer above map content), routes `_on_country_clicked(country_id)` to `_country_detail_panel.open(country_id)`, and implements GDD §9.4 map-area dismiss in `_unhandled_input`: on left mouse press, if panel is visible and click is outside `_country_detail_panel.get_global_rect()` (`Rect2.has_point`), call `_country_detail_panel.close()`.
+**Test result:** Lint check on `WorldMap.gd` returned no errors.
+**Notes:** `CountryNode.gd` and `CountryDetailPanel.gd` unchanged in this step.
+---
+
+### 2026-03-23 — Country Detail Panel data population pass (JSON + GameState)
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** minor — updated `scripts/ui/country_detail_panel.gd` to implement `_populate(country_id)` and call it from `open(country_id)`. Panel now reads country metadata and connections from `data/countries.json`, resistance tables from `data/sectors.json`, unlock chain from `data/sector_chains.json`, and sector infiltration/unlocked/effects from `GameState` (`get_sector_infiltration`, `is_sector_unlocked`, `get_active_effects`). Added robust JSON loaders/index maps, per-row sector binding, RR vs `[LOCKED]` tag formatting, and unlock-chain short-code rendering (`GOV → MIL → FIN → HLT...` style).
+**Runtime TODOs:** `status_timer_seconds`, `country_regulation_contribution_level`, and `seeding_available_text` are explicitly marked as TODO placeholders pending Event/Regulation/Infiltration system wiring.
+**Test result:** Lint check on `country_detail_panel.gd` returned no errors.
+---
+
+### 2026-03-23 — Country Detail Panel scaffold and slide animation
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** minor — built `scenes/ui/country_detail_panel.tscn` node tree scaffold per `GDD.md` §9.4 (header, connections, sector list rows for all 6 sectors, status block) and added `scripts/ui/country_detail_panel.gd` with `PANEL_WIDTH = 420`, `SLIDE_DURATION = 0.15`, left-edge off-screen hidden start state, `open(country_id)` slide-in tween (ease-out), `close()` slide-out tween (ease-out), `CloseButton.pressed -> close()` wiring, and single `_tween` cancellation guard for open/close race handling.
+**Test result:** Lint check on `country_detail_panel.tscn` and `country_detail_panel.gd` returned no errors.
+**Notes:** Data binding is intentionally deferred; `open(country_id)` includes a TODO for Step 2 JSON/game-state population.
+---
+
 ### 2026-03-23 — WBS update: Fully Controlled celebration state marked complete
 **WBS ref:** Phase 2 · Task 2.3
 **SemVer:** patch — updated `WBS.md` item “Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]” from `[ ]` to `[x]`.

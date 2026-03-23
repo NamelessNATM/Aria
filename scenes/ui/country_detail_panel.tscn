@@ -1,3 +1,251 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/country_detail_panel.gd" id="1_country_detail_panel"]
 
 [node name="CountryDetailPanel" type="Control"]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+clip_contents = true
+script = ExtResource("1_country_detail_panel")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+clip_contents = true
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CountryName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CAPITUM"
+
+[node name="CountryType" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "(Gov. Stronghold ⭐⭐⭐)"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header"]
+layout_mode = 2
+text = "×"
+
+[node name="ConnectionsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+text = "Connected to: Auric City, Fortis, Salus"
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="SectorTitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "SECTOR INFILTRATION"
+
+[node name="SectorList" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Row_Government" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Government"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Government"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Government"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 64.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Government"]
+layout_mode = 2
+text = "64%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Government"]
+layout_mode = 2
+text = "[RR: 2]"
+
+[node name="Row_Military" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Military"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Military"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Military"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 18.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Military"]
+layout_mode = 2
+text = "18%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Military"]
+layout_mode = 2
+text = "[RR: 4]"
+
+[node name="Row_Finance" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Finance"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Finance"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Finance"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Finance"]
+layout_mode = 2
+text = "0%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Finance"]
+layout_mode = 2
+text = "[LOCKED]"
+
+[node name="Row_Healthcare" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Healthcare"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Healthcare"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Healthcare"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Healthcare"]
+layout_mode = 2
+text = "0%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Healthcare"]
+layout_mode = 2
+text = "[LOCKED]"
+
+[node name="Row_Tech" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Tech"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Tech"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Tech"]
+layout_mode = 2
+text = "0%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Tech"]
+layout_mode = 2
+text = "[LOCKED]"
+
+[node name="Row_Media" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SectorName" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Media"]
+layout_mode = 2
+size_flags_horizontal = 0
+custom_minimum_size = Vector2(0, 0)
+text = "Media"
+
+[node name="Bar" type="ProgressBar" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Media"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(60, 0)
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Media"]
+layout_mode = 2
+text = "0%"
+
+[node name="ResistanceTag" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/SectorList/Row_Media"]
+layout_mode = 2
+text = "[LOCKED]"
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="UnlockChain" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+text = "Unlock chain: GOV → MIL → FIN → HLT..."
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+text = "STATUS: Under Formal Review (47s)"
+autowrap_mode = 3
+
+[node name="RegulationLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+text = "Regulation contribution: HIGH"
+autowrap_mode = 3
+
+[node name="SeedingLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 0)
+text = "Seeding available: Auric City (Tech 41%)"
+autowrap_mode = 3

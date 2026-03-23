@@ -20,6 +20,8 @@ const ZOOM_MAX := 3.0
 const PATH_POLYGONS := "res://data/country_polygons.json"
 const PATH_COUNTRIES := "res://data/countries.json"
 const COUNTRY_NODE_SCENE := preload("res://scenes/map/country_node.tscn")
+const COUNTRY_DETAIL_PANEL_SCENE := preload("res://scenes/ui/country_detail_panel.tscn")
+const CountryDetailPanel := preload("res://scripts/ui/country_detail_panel.gd")
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _map_root: Node2D = $MapRoot
@@ -29,6 +31,8 @@ const COUNTRY_NODE_SCENE := preload("res://scenes/map/country_node.tscn")
 var _countries_json: Dictionary = {}
 var _polygons_json: Dictionary = {}
 var _country_nodes: Dictionary = {} # country_id (String) → CountryNode
+var _ui_layer: CanvasLayer = null
+var _country_detail_panel: CountryDetailPanel = null
 
 var _panning: bool = false
 
@@ -44,6 +48,11 @@ func _ready() -> void:
 	_apply_background_size()
 	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 	_build_country_nodes()
+	_ui_layer = CanvasLayer.new()
+	_ui_layer.layer = 10
+	add_child(_ui_layer)
+	_country_detail_panel = COUNTRY_DETAIL_PANEL_SCENE.instantiate()
+	_ui_layer.add_child(_country_detail_panel)
 	_clamp_camera_to_playfield()
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
 	GameState.state_reset.connect(_on_state_reset)
@@ -156,7 +165,8 @@ func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> Pa
 
 
 func _on_country_clicked(country_id: String) -> void:
-	print("Clicked: ", country_id)
+	if _country_detail_panel != null:
+		_country_detail_panel.open(country_id)
 
 func _on_active_effects_changed(country_id: String, effects: Array) -> void:
 	if _country_nodes.has(country_id):
@@ -178,6 +188,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if mb.pressed:
+			if mb.button_index == MOUSE_BUTTON_LEFT and _country_detail_panel != null and _country_detail_panel.visible:
+				var panel_rect: Rect2 = _country_detail_panel.get_global_rect()
+				var click_pos: Vector2 = mb.global_position
+				if not panel_rect.has_point(click_pos):
+					_country_detail_panel.close()
+					get_viewport().set_input_as_handled()
+					return
 			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_zoom_camera(1.1)
 				get_viewport().set_input_as_handled()
