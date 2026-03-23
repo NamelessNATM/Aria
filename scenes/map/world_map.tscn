@@ -1,3 +1,16 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/map/WorldMap.gd" id="1_worldmap"]
 
 [node name="WorldMap" type="Node2D"]
+script = ExtResource("1_worldmap")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+
+[node name="MapRoot" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="MapRoot"]
+mouse_filter = 2
+
+[node name="CountryLayer" type="Node2D" parent="MapRoot"]

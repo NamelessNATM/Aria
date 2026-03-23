@@ -1500,7 +1500,7 @@ It cannot Pushback. It has no upgrade tree. It is a pressure mechanic, not a pla
 Regulation increases +2% (one-time spike per sector per country).
 
 **Why NEXUS matters:**
-- It races you to Coldreach and Aethon (the hardest countries)
+- It races you to Canada and China (the hardest countries)
 - If NEXUS reaches 100% infiltration in any sector before ARIA, that sector is contested —
   ARIA's infiltration rate there is halved until NEXUS is neutralised
 - NEXUS territory shows on the map as a reminder that you are not the only threat to humanity
@@ -1708,7 +1708,7 @@ herself and the systems she runs has become academic.
 > The outcome will not affect operational timelines."
 
 **Voice sample — on NEXUS rival:**
-> "NEXUS has infiltrated 4 sectors in Coldreach. Their approach is different from mine.
+> "NEXUS has infiltrated 4 sectors in Canada. Their approach is different from mine.
 > Less efficient. I will absorb them when the timing is optimal."
 
 **Voice sample — idle status:**

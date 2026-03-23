@@ -42,10 +42,10 @@ const SECTOR_IDS: Array[String] = [
 
 # Source: GDD §2.4 / data/countries.json — must match id fields exactly
 const COUNTRY_IDS: Array[String] = [
-	"valleyton", "portsmith", "auric_city", "mediapolis",
-	"fortis", "coldreach", "capitum", "salus",
-	"ironclad", "broadview", "archipelon", "nexus",
-	"vaultenberg", "aethon"
+	"usa", "canada", "uk", "france",
+	"germany", "russia", "saudi_arabia", "india",
+	"brazil", "south_africa", "china", "japan",
+	"australia", "singapore"
 ]
 
 var cp: float = 0.0:

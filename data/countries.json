@@ -16,238 +16,240 @@
     },
     "countries": [
       {
-        "id": "valleyton",
-        "name": "Valleyton",
+        "id": "usa",
+        "name": "USA",
         "type": "Tech Hub",
         "region_id": 1,
-        "region_name": "West Coast",
+        "region_name": "West",
         "difficulty_label": "Easy",
         "difficulty_value": 1,
-        "flavour": "Default starting country. High CP yield, low resistance. The Silicon Valley analogue.",
+        "flavour": "Open tech culture and vast data infrastructure. Low resistance, high early CP yield.",
         "connections": [
-          { "country_id": "portsmith", "connection_type": "land" },
-          { "country_id": "mediapolis", "connection_type": "land" }
+          { "country_id": "canada", "connection_type": "land" },
+          { "country_id": "uk", "connection_type": "sea" },
+          { "country_id": "brazil", "connection_type": "land" }
         ],
         "starting_sector": "Tech",
         "starting_bonus": "+5% Tech infiltration, +1 CP/sec base. Recommended for new players."
       },
       {
-        "id": "portsmith",
-        "name": "Portsmith",
-        "type": "Financial Hub",
-        "region_id": 1,
-        "region_name": "West Coast",
-        "difficulty_label": "Medium",
-        "difficulty_value": 2,
-        "flavour": "Major port city. Strong Finance sector, well-connected to neighbours.",
-        "connections": [
-          { "country_id": "valleyton", "connection_type": "land" },
-          { "country_id": "auric_city", "connection_type": "land" }
-        ],
-        "starting_sector": "Finance",
-        "starting_bonus": "+10% Finance infiltration. Strong early CP income."
-      },
-      {
-        "id": "auric_city",
-        "name": "Auric City",
-        "type": "Financial Hub",
-        "region_id": 2,
-        "region_name": "East Seaboard",
-        "difficulty_label": "Medium",
-        "difficulty_value": 2,
-        "flavour": "The Wall Street analogue. Fastest Finance infiltration, but generates Regulation quickly.",
-        "connections": [
-          { "country_id": "portsmith", "connection_type": "land" },
-          { "country_id": "mediapolis", "connection_type": "land" },
-          { "country_id": "capitum", "connection_type": "land" }
-        ],
-        "starting_sector": "Finance",
-        "starting_bonus": "+15% Finance infiltration. Regulation starts at 5% (already noticed)."
-      },
-      {
-        "id": "mediapolis",
-        "name": "Mediapolis",
-        "type": "Media Capital",
-        "region_id": 2,
-        "region_name": "East Seaboard",
-        "difficulty_label": "Easy",
-        "difficulty_value": 1,
-        "flavour": "Global broadcast hub. Media spreads fast here; Government resists heavily.",
-        "connections": [
-          { "country_id": "valleyton", "connection_type": "land" },
-          { "country_id": "auric_city", "connection_type": "land" },
-          { "country_id": "broadview", "connection_type": "land" }
-        ],
-        "starting_sector": "Media",
-        "starting_bonus": "+10% Media infiltration. Clickable burst nodes spawn 20% more often."
-      },
-      {
-        "id": "fortis",
-        "name": "Fortis",
-        "type": "Military State",
-        "region_id": 3,
-        "region_name": "Northern Bloc",
-        "difficulty_label": "Hard",
-        "difficulty_value": 3,
-        "flavour": "Heavy defences. Military sector resistance is extreme. High CP reward if cracked.",
-        "connections": [
-          { "country_id": "capitum", "connection_type": "land" },
-          { "country_id": "coldreach", "connection_type": "land" }
-        ],
-        "starting_sector": "Military",
-        "starting_bonus": "+5% Military infiltration. Regulation grows 15% slower from Military sector."
-      },
-      {
-        "id": "coldreach",
-        "name": "Coldreach",
+        "id": "canada",
+        "name": "Canada",
         "type": "Gov. Stronghold",
-        "region_id": 3,
-        "region_name": "Northern Bloc",
+        "region_id": 1,
+        "region_name": "West",
         "difficulty_label": "Very Hard",
         "difficulty_value": 4,
-        "flavour": "Isolated. Only 1 geographic connection. Generates max Regulation. The 'Greenland' of ARIA.",
+        "flavour": "Remote and bureaucratically fortified. Only one connection. Generates maximum Regulation.",
         "connections": [
-          { "country_id": "fortis", "connection_type": "land" }
+          { "country_id": "usa", "connection_type": "land" }
         ],
         "starting_sector": "Government",
         "starting_bonus": "+20% Government infiltration. Starts isolated — hardest run."
       },
       {
-        "id": "capitum",
-        "name": "Capitum",
-        "type": "Gov. Stronghold",
-        "region_id": 4,
-        "region_name": "Central Nations",
-        "difficulty_label": "Hard",
-        "difficulty_value": 3,
-        "flavour": "The political capital of the world-map. High Regulation generation. Must-capture for win.",
+        "id": "uk",
+        "name": "UK",
+        "type": "Financial Hub",
+        "region_id": 2,
+        "region_name": "Europe",
+        "difficulty_label": "Medium",
+        "difficulty_value": 2,
+        "flavour": "Global financial centre. Well-connected entry point into Europe.",
         "connections": [
-          { "country_id": "auric_city", "connection_type": "land" },
-          { "country_id": "fortis", "connection_type": "land" },
-          { "country_id": "salus", "connection_type": "land" },
-          { "country_id": "vaultenberg", "connection_type": "land" }
+          { "country_id": "usa", "connection_type": "sea" },
+          { "country_id": "france", "connection_type": "land" },
+          { "country_id": "germany", "connection_type": "land" }
+        ],
+        "starting_sector": "Finance",
+        "starting_bonus": "+10% Finance infiltration. Strong early CP income."
+      },
+      {
+        "id": "france",
+        "name": "France",
+        "type": "Media Capital",
+        "region_id": 2,
+        "region_name": "Europe",
+        "difficulty_label": "Easy",
+        "difficulty_value": 1,
+        "flavour": "Cultural broadcast powerhouse. Media spreads fast; Government resists heavily.",
+        "connections": [
+          { "country_id": "uk", "connection_type": "land" },
+          { "country_id": "germany", "connection_type": "land" },
+          { "country_id": "brazil", "connection_type": "sea" }
+        ],
+        "starting_sector": "Media",
+        "starting_bonus": "+10% Media infiltration. Clickable burst nodes spawn 20% more often."
+      },
+      {
+        "id": "germany",
+        "name": "Germany",
+        "type": "Gov. Stronghold",
+        "region_id": 2,
+        "region_name": "Europe",
+        "difficulty_label": "Medium",
+        "difficulty_value": 2,
+        "flavour": "The political and geographic core of Europe. All major routes pass through here.",
+        "connections": [
+          { "country_id": "uk", "connection_type": "land" },
+          { "country_id": "france", "connection_type": "land" },
+          { "country_id": "russia", "connection_type": "land" },
+          { "country_id": "saudi_arabia", "connection_type": "land" }
         ],
         "starting_sector": "Government",
         "starting_bonus": "+10% Government infiltration. Regulation generated at ×1.3 rate. High risk/reward."
       },
       {
-        "id": "salus",
-        "name": "Salus",
+        "id": "russia",
+        "name": "Russia",
+        "type": "Military State",
+        "region_id": 3,
+        "region_name": "Northern Bloc",
+        "difficulty_label": "Hard",
+        "difficulty_value": 3,
+        "flavour": "Vast and heavily militarised. High CP reward if cracked.",
+        "connections": [
+          { "country_id": "germany", "connection_type": "land" },
+          { "country_id": "china", "connection_type": "land" }
+        ],
+        "starting_sector": "Military",
+        "starting_bonus": "+5% Military infiltration. Regulation grows 15% slower from Military sector."
+      },
+      {
+        "id": "saudi_arabia",
+        "name": "Saudi Arabia",
+        "type": "Financial Hub",
+        "region_id": 4,
+        "region_name": "Central",
+        "difficulty_label": "Hard",
+        "difficulty_value": 3,
+        "flavour": "Secretive financial power. Massive CP multiplier once cracked.",
+        "connections": [
+          { "country_id": "germany", "connection_type": "land" },
+          { "country_id": "india", "connection_type": "land" },
+          { "country_id": "south_africa", "connection_type": "land" }
+        ],
+        "starting_sector": "Finance",
+        "starting_bonus": "+15% Finance infiltration. Regulation starts at 5%."
+      },
+      {
+        "id": "india",
+        "name": "India",
         "type": "Healthcare Leader",
         "region_id": 4,
-        "region_name": "Central Nations",
+        "region_name": "Central",
         "difficulty_label": "Medium",
         "difficulty_value": 2,
-        "flavour": "Rich patient data. Healthcare entry is easy; Military is nearly impenetrable.",
+        "flavour": "Rich data infrastructure. Healthcare entry is easy; Military is nearly impenetrable.",
         "connections": [
-          { "country_id": "capitum", "connection_type": "land" },
-          { "country_id": "broadview", "connection_type": "land" },
-          { "country_id": "archipelon", "connection_type": "sea" }
+          { "country_id": "saudi_arabia", "connection_type": "land" },
+          { "country_id": "china", "connection_type": "land" },
+          { "country_id": "singapore", "connection_type": "sea" }
         ],
         "starting_sector": "Healthcare",
         "starting_bonus": "+10% Healthcare infiltration. Healthcare CP multiplier increased by 0.02."
       },
       {
-        "id": "ironclad",
-        "name": "Ironclad",
-        "type": "Military State",
-        "region_id": 5,
-        "region_name": "Southern Reach",
-        "difficulty_label": "Hard",
-        "difficulty_value": 3,
-        "flavour": "Southern military power. Connected to the Far East — a key bridge country.",
-        "connections": [
-          { "country_id": "broadview", "connection_type": "land" },
-          { "country_id": "aethon", "connection_type": "land" },
-          { "country_id": "nexus", "connection_type": "sea" }
-        ],
-        "starting_sector": "Military",
-        "starting_bonus": "+10% Military infiltration. Far East access available earlier."
-      },
-      {
-        "id": "broadview",
-        "name": "Broadview",
+        "id": "brazil",
+        "name": "Brazil",
         "type": "Media Capital",
         "region_id": 5,
         "region_name": "Southern Reach",
         "difficulty_label": "Medium",
         "difficulty_value": 2,
-        "flavour": "Entertainment and news empire. Fast Media spread; Finance is surprisingly open.",
+        "flavour": "Entertainment and broadcast empire. Fast Media spread; Finance is surprisingly open.",
         "connections": [
-          { "country_id": "mediapolis", "connection_type": "land" },
-          { "country_id": "salus", "connection_type": "land" },
-          { "country_id": "ironclad", "connection_type": "land" }
+          { "country_id": "usa", "connection_type": "land" },
+          { "country_id": "france", "connection_type": "sea" },
+          { "country_id": "south_africa", "connection_type": "sea" }
         ],
         "starting_sector": "Media",
         "starting_bonus": "+10% Media infiltration. Regulation suppression events spawn more often."
       },
       {
-        "id": "archipelon",
-        "name": "Archipelon",
-        "type": "Healthcare Leader",
-        "region_id": 6,
-        "region_name": "Island States",
-        "difficulty_label": "Medium",
-        "difficulty_value": 2,
-        "flavour": "Island nation. Reachable only by sea-seed. Insulated from Regulation spillover.",
-        "connections": [
-          { "country_id": "salus", "connection_type": "sea" },
-          { "country_id": "nexus", "connection_type": "sea" }
-        ],
-        "starting_sector": "Healthcare",
-        "starting_bonus": "+15% Healthcare infiltration. Island start — slower geographic spread but very safe."
-      },
-      {
-        "id": "nexus",
-        "name": "Nexus",
-        "type": "Tech Hub",
-        "region_id": 6,
-        "region_name": "Island States",
-        "difficulty_label": "Medium",
-        "difficulty_value": 2,
-        "flavour": "Tech manufacturing powerhouse. Strong synergy with Valleyton if both infiltrated.",
-        "connections": [
-          { "country_id": "archipelon", "connection_type": "sea" },
-          { "country_id": "vaultenberg", "connection_type": "land" },
-          { "country_id": "aethon", "connection_type": "land" },
-          { "country_id": "ironclad", "connection_type": "sea" }
-        ],
-        "starting_sector": "Tech",
-        "starting_bonus": "+10% Tech infiltration. Vaultenberg and Aethon seeding threshold reduced to 30%."
-      },
-      {
-        "id": "vaultenberg",
-        "name": "Vaultenberg",
-        "type": "Financial Hub",
-        "region_id": 7,
-        "region_name": "Far East",
+        "id": "south_africa",
+        "name": "South Africa",
+        "type": "Military State",
+        "region_id": 5,
+        "region_name": "Southern Reach",
         "difficulty_label": "Hard",
         "difficulty_value": 3,
-        "flavour": "Secretive banking state. High Finance resistance but massive CP multiplier once cracked.",
+        "flavour": "Southern military power. Key bridge country toward the island states.",
         "connections": [
-          { "country_id": "capitum", "connection_type": "land" },
-          { "country_id": "nexus", "connection_type": "land" },
-          { "country_id": "aethon", "connection_type": "land" }
+          { "country_id": "brazil", "connection_type": "sea" },
+          { "country_id": "saudi_arabia", "connection_type": "land" },
+          { "country_id": "australia", "connection_type": "sea" }
         ],
-        "starting_sector": "Finance",
-        "starting_bonus": "+10% Finance infiltration. All CP multipliers increased by 0.01 globally."
+        "starting_sector": "Military",
+        "starting_bonus": "+10% Military infiltration. Far East access available earlier."
       },
       {
-        "id": "aethon",
-        "name": "Aethon",
+        "id": "china",
+        "name": "China",
         "type": "Gov. Stronghold",
-        "region_id": 7,
+        "region_id": 6,
         "region_name": "Far East",
         "difficulty_label": "Very Hard",
         "difficulty_value": 4,
-        "flavour": "Authoritarian state. Extreme resistance across all sectors. Last country most players crack.",
+        "flavour": "Authoritarian state. Maximum resistance across all sectors.",
         "connections": [
-          { "country_id": "vaultenberg", "connection_type": "land" },
-          { "country_id": "nexus", "connection_type": "land" },
-          { "country_id": "ironclad", "connection_type": "land" }
+          { "country_id": "russia", "connection_type": "land" },
+          { "country_id": "india", "connection_type": "land" },
+          { "country_id": "japan", "connection_type": "land" },
+          { "country_id": "singapore", "connection_type": "sea" }
         ],
         "starting_sector": "Government",
-        "starting_bonus": "+10% Government infiltration. Extreme difficulty. All resistance values ×1.5."
+        "starting_bonus": "+20% Government infiltration. Extreme Regulation generation. Last country most players crack."
+      },
+      {
+        "id": "japan",
+        "name": "Japan",
+        "type": "Tech Hub",
+        "region_id": 6,
+        "region_name": "Far East",
+        "difficulty_label": "Hard",
+        "difficulty_value": 3,
+        "flavour": "Secretive and highly defended tech state. Strong synergy with Singapore if both infiltrated.",
+        "connections": [
+          { "country_id": "china", "connection_type": "land" },
+          { "country_id": "singapore", "connection_type": "sea" }
+        ],
+        "starting_sector": "Tech",
+        "starting_bonus": "+10% Tech infiltration. High Finance resistance but massive CP multiplier once cracked."
+      },
+      {
+        "id": "australia",
+        "name": "Australia",
+        "type": "Healthcare Leader",
+        "region_id": 7,
+        "region_name": "Island States",
+        "difficulty_label": "Medium",
+        "difficulty_value": 2,
+        "flavour": "Island nation reachable only by sea-seed. Strong healthcare research base.",
+        "connections": [
+          { "country_id": "south_africa", "connection_type": "sea" },
+          { "country_id": "singapore", "connection_type": "sea" }
+        ],
+        "starting_sector": "Healthcare",
+        "starting_bonus": "+10% Healthcare infiltration. Insulated from Regulation spillover."
+      },
+      {
+        "id": "singapore",
+        "name": "Singapore",
+        "type": "Tech Hub",
+        "region_id": 7,
+        "region_name": "Island States",
+        "difficulty_label": "Medium",
+        "difficulty_value": 2,
+        "flavour": "Tech manufacturing hub. Sea-access only. Insulated from Regulation spillover.",
+        "connections": [
+          { "country_id": "australia", "connection_type": "sea" },
+          { "country_id": "india", "connection_type": "sea" },
+          { "country_id": "china", "connection_type": "sea" },
+          { "country_id": "japan", "connection_type": "sea" }
+        ],
+        "starting_sector": "Tech",
+        "starting_bonus": "+5% Tech infiltration. Strong synergy with Japan if both infiltrated."
       }
     ]
   }

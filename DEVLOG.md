@@ -1,6 +1,48 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Base map rendered in Godot with terminal aesthetic
+**WBS ref:** Phase 2 · Task 2.1
+**What was built:** world_map.tscn and WorldMap.gd implemented. Real-world SVG
+map imported, 14 country polygons extracted from SVG via Python script into
+data/country_polygons.json. Countries rendered as Polygon2D nodes with
+#1A2030 fill on #0A0E14 background per GDD §9.5. Click detection implemented
+via Geometry2D.is_point_in_polygon(). Camera2D pan and zoom working.
+CollisionPolygon2D BUILD_SEGMENTS bug found and resolved — replaced with
+point-in-polygon hit testing.
+**Test result:** Scene runs at 1920×1080. All 14 countries visible and clickable.
+Clicking a country prints correct country_id to Output. Zoom clamps between
+0.3 and 3.0. Middle mouse pan works. No errors in Output panel.
+**Notes:** SVG viewbox (2000×857) stretched to 1920×1080 — slight vertical
+distortion present but acceptable for now. Can be corrected with uniform
+scaling in a later polish pass.
+**Next:** Phase 2 · Task 2.1 — Export map as layered source file (one layer
+per country shape)
+---
+### 2026-03-23 — WorldMap.gd: country click via Geometry2D (PATCH)
+**What changed:** Left-click country selection uses `Geometry2D.is_point_in_polygon` on each `Polygon2D` (BUILD_SEGMENTS collision is edge-only / hollow, so interior clicks never reached `Area2D`). Explicit `input_pickable` / `monitoring` / `monitorable` on `Area2D`; removed unused `input_event` handler.
+**Notes:** `_on_country_clicked` unchanged; wheel/pan logic unchanged.
+---
+### 2026-03-23 — WorldMap.gd: collision segments + input_event bind (PATCH)
+**What changed:** `CollisionPolygon2D.build_mode = BUILD_SEGMENTS` for complex country outlines; `input_event` handler args reordered to match `.bind(country_id)` after signal parameters.
+**Notes:** Fixes convex decomposition error and String/Object bind mismatch.
+---
+### 2026-03-23 — World map scene + WorldMap.gd (MINOR)
+**What was built:** `scenes/map/world_map.tscn` — `WorldMap` → `Camera2D`, `MapRoot` → `Background` (`ColorRect`, mouse ignore), `CountryLayer`. `scripts/map/WorldMap.gd` loads `country_polygons.json` + `countries.json`, builds `Polygon2D` + `Area2D`/`CollisionPolygon2D` per `GameState.COUNTRY_IDS`, scales from SVG viewBox to 1920×1080, GDD §9.5 colour constants, left-click prints country id, wheel zoom (0.3–3.0), middle-mouse pan.
+**Notes:** Burst nodes / grid overlay not in scope; reserved GDD §9.5 hex constants for future border and state visuals.
+---
+### 2026-03-23 — scripts/tools/extract_country_polygons.py (MINOR)
+**What was built:** New Python tool `scripts/tools/extract_country_polygons.py` — parses `assets/map/world_map_base.svg` with `xml.etree.ElementTree`, finds `<path>` elements by the 14 country ids, samples curves via `svgpathtools` (~50 samples per non-line segment), applies ancestor `transform` chains, keeps the largest subpath per path, writes `data/country_polygons.json` with viewBox metadata and a printed summary (found/missing ids, point counts). Dependency: `pip install svgpathtools`.
+**Notes:** Script not executed in this step; run locally after installing the dependency.
+---
+### 2026-03-23 — GDD: NEXUS copy aligned with real country IDs (PATCH)
+**What changed:** `GDD.md` §5.6 — “Coldreach and Aethon” → “Canada and China” in the NEXUS bullet on hardest countries. §7.2 — NEXUS voice sample “Coldreach” → “Canada”.
+**Notes:** Text-only; no mechanic changes.
+---
+### 2026-03-23 — data/countries.json: real-world country set (PATCH)
+**What changed:** Replaced the 14 fictional countries with **usa, canada, uk, france, germany, russia, saudi_arabia, india, brazil, south_africa, china, japan, australia, singapore** per authored connections, regions (7), difficulties, flavours, and starting bonuses. `_meta` structure unchanged (`total_countries` 14, `regions` 7). Updated `GameState.gd` `COUNTRY_IDS` to match JSON `id` fields exactly.
+**Notes:** Connection graph is symmetric (land/sea). No fictional country IDs remain in `countries.json`.
+---
 ### 2026-03-23 — WBS: mark geography sketch and 14-country load test complete
 **What changed:** `WBS.md` — Phase 1.2 item *Unit test: verify all 14 countries load correctly* marked `[x]`. Phase 2.1 item *Sketch fictional world geography* (GDD §2.1) marked `[x]`.
 **Notes:** Documentation-only status update; no code changes in this step.
