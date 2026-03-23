@@ -15,6 +15,7 @@ signal difficulty_changed(value: int)
 signal starting_country_changed(value: String)
 signal sector_infiltration_changed(country_id: String, sector_id: String, value: float)
 signal sector_unlocked_changed(country_id: String, sector_id: String, value: bool)
+signal active_effects_changed(country_id: String, effects: Array)
 signal upgrades_owned_changed(upgrades: Array[String])
 signal active_synergies_changed(synergies: Array[String])
 signal state_reset()
@@ -162,6 +163,16 @@ func set_sector_unlocked(country_id: String, sector_id: String, state: bool) -> 
 	if infiltration_map.has(country_id):
 		infiltration_map[country_id].unlocked[sector_id] = state
 		sector_unlocked_changed.emit(country_id, sector_id, state)
+
+func get_active_effects(country_id: String) -> Array:
+	if infiltration_map.has(country_id):
+		return infiltration_map[country_id].active_effects.duplicate()
+	return []
+
+func set_active_effects(country_id: String, effects: Array) -> void:
+	if infiltration_map.has(country_id):
+		infiltration_map[country_id].active_effects.assign(effects)
+		active_effects_changed.emit(country_id, effects)
 
 func add_upgrade(upgrade_id: String) -> void:
 	if not upgrades_owned.has(upgrade_id):

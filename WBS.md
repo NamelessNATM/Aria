@@ -114,7 +114,7 @@
 - [x] Glow border effect: intensity scales with average infiltration
 - [x] Pushback flash animation (red pulse)
 - [x] Formal Review status indicator (pulsing amber outline) [GDD §4.3]
-- [~] Wire `_sync_status_effects()` caller (WorldMap.gd or RegulationManager) on `active_effects` change for correct CountryNode
+- [x] Wire `_sync_status_effects()` caller (WorldMap.gd or RegulationManager) on `active_effects` change for correct CountryNode
 - [ ] Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]
 - [ ] Click → open Country Detail Panel [GDD §9.4]
 - [ ] Tooltip on hover: country name, type, avg infiltration %, difficulty stars

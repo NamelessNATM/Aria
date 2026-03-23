@@ -30,29 +30,26 @@ void fragment() {
 		|| mask_down.a >= MASK_ALPHA_CUTOFF
 		|| mask_up.a >= MASK_ALPHA_CUTOFF
 	);
-	bool is_border_pixel = (not is_inside) && has_inside_neighbour;
+	bool is_border_pixel = (!is_inside) && has_inside_neighbour;
 
 	if (is_border_pixel) {
 		float glow_alpha = border_glow_intensity * BORDER_GLOW_MAX_INTENSITY;
 		COLOR = fill_colour * glow_alpha;
 		COLOR.a = glow_alpha;
-		return;
-	}
-
-	if (not is_inside) {
+	} else if (!is_inside) {
 		discard;
-	}
-
-	float country_height = country_uv_y_max - country_uv_y_min;
-	float local_t = (UV.y - country_uv_y_min) / max(country_height, 0.0001);
-	// local_t = 0.0 at top of country, 1.0 at bottom
-	bool is_filled = (1.0 - local_t) < fill_amount;
-
-	if (is_filled) {
-		COLOR = fill_colour;
-	} else if ((1.0 - local_t) < (fill_amount + GLOW_BAND_HEIGHT_UV)) {
-		COLOR = mix(base_colour, fill_colour, GLOW_MIX);
 	} else {
-		COLOR = base_colour;
+		float country_height = country_uv_y_max - country_uv_y_min;
+		float local_t = (UV.y - country_uv_y_min) / max(country_height, 0.0001);
+		// local_t = 0.0 at top of country, 1.0 at bottom
+		bool is_filled = (1.0 - local_t) < fill_amount;
+
+		if (is_filled) {
+			COLOR = fill_colour;
+		} else if (fill_amount > 0.0 && (1.0 - local_t) < (fill_amount + GLOW_BAND_HEIGHT_UV)) {
+			COLOR = mix(base_colour, fill_colour, GLOW_MIX);
+		} else {
+			COLOR = base_colour;
+		}
 	}
 }

@@ -1,6 +1,57 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Cleanup: remove temporary active-effects harness/logs; mark wiring done
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — removed temporary `_ready()` test lines from `scripts/map/WorldMap.gd` (`await process_frame`, `GameState.reset_state()`, `GameState.set_active_effects("usa", ["formal_review"])`), removed debug print from `WorldMap._on_active_effects_changed()`, and removed two debug prints from `CountryNode.trigger_formal_review()` while preserving logic.
+**WBS update:** Marked “Wire `_sync_status_effects()` caller (WorldMap.gd or RegulationManager) on `active_effects` change for correct CountryNode” as complete (`[x]`) in `WBS.md`.
+**Test result:** Lint check on updated map scripts returned no errors.
+---
+### 2026-03-23 — CountryNode FormalReviewOverlay color alpha reverted to transparent
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `scripts/map/CountryNode.gd` `initialise()` now sets `_formal_review_overlay.color` alpha back to `0.0` (from `1.0`), keeping `_formal_review_overlay.modulate = Color(1.0, 1.0, 1.0, 0.0)` unchanged so parent modulate alpha remains the sole visibility control path.
+**Test result:** Lint check on `CountryNode.gd` returned no errors.
+---
+### 2026-03-23 — GameState set_active_effects uses typed Array assign
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `scripts/autoloads/GameState.gd` `set_active_effects()` now uses `active_effects.assign(effects)` instead of assigning `effects.duplicate()`, preserving typed-array semantics for `Array[String]`.
+**Test result:** Lint check on `GameState.gd` returned no errors.
+---
+### 2026-03-23 — WorldMap temp harness seeds GameState before effects test
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — updated temporary `_ready()` harness in `scripts/map/WorldMap.gd` to call `GameState.reset_state()` after one-frame await and before `GameState.set_active_effects("usa", ["formal_review"])`, ensuring `infiltration_map` exists for the test.
+**Test result:** Lint check on `WorldMap.gd` returned no errors.
+---
+### 2026-03-23 — Debug prints for active-effects signal and formal-review trigger
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — added temporary debug prints in `scripts/map/WorldMap.gd` `_on_active_effects_changed()` (country/effects payload) and in `scripts/map/CountryNode.gd` `trigger_formal_review()` (entry log + null-overlay skip log).
+**Test result:** Lint check on both files returned no errors.
+---
+### 2026-03-23 — Shader glow-band guard when fill is zero
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `assets/shaders/map_fill.gdshader` inside-pixel branch now gates glow-band blend with `fill_amount > 0.0` so no glow band renders when there is zero fill.
+---
+### 2026-03-23 — Shader parse fix: replace `not` with `!` on border test
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `assets/shaders/map_fill.gdshader` line 33 changed from `(not is_inside)` to `(!is_inside)` in `is_border_pixel` assignment for GLSL-compatible scalar bool negation.
+**Notes:** A separate `not` usage remains on line 42 (`if (not is_inside)`), untouched in this scoped edit.
+---
+### 2026-03-23 — Shader fragment() Godot GLSL fixes (no return, no not)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — rewrote `assets/shaders/map_fill.gdshader` `fragment()` branching as `if / else if / else` to eliminate invalid `return;` and scalar-bool `not` usage, while keeping the exact sampling and color/alpha math unchanged.
+**Test result:** Shader text scan confirms `return` and `not` keywords removed from `fragment()`.
+---
+### 2026-03-23 — CountryNode FormalReviewOverlay base color alpha fix
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `scripts/map/CountryNode.gd` `initialise()` now sets `_formal_review_overlay.color` alpha to `1.0` (was `0.0`), while keeping `_formal_review_overlay.modulate = Color(1.0, 1.0, 1.0, 0.0)` unchanged so tweened `modulate:a` controls visibility correctly.
+**Test result:** Lint check on `CountryNode.gd` returned no errors.
+---
+### 2026-03-23 — WorldMap temporary active-effects smoke test in `_ready()`
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `scripts/map/WorldMap.gd` `_ready()` now temporarily awaits one frame, then calls `GameState.set_active_effects("usa", ["formal_review"])` after signal connections. This is a short-lived wiring smoke test to validate that `active_effects_changed` reaches `CountryNode._sync_status_effects()`.
+**Test result:** Lint check on `WorldMap.gd` returned no errors.
+**Removal:** Remove these two temporary lines once end-to-end visual verification is complete.
+---
 ### 2026-03-23 — Formal Review status indicator (CountryNode)
 **WBS ref:** Phase 2 · Task 2.3
 **What was built:** Formal Review pulsing amber outline indicator on CountryNode. Implemented as a Polygon2D (`_formal_review_overlay`) with a Line2D child (`_formal_review_outline`) for the 3px amber stroke. Pulse tween cycles opacity between 0.35 and 1.0 over 1.2s (TRANS_SINE / EASE_IN_OUT, infinite loop). Guard bool `_formal_review_active` prevents tween restart on redundant calls. Cleared via `clear_formal_review()` with 0.3s fade-out.

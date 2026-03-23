@@ -262,5 +262,3 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Geometry2D.is_point_in_polygon(local_pos, _polygon):
 		country_clicked.emit(country_id)
 		get_viewport().set_input_as_handled()
-
-

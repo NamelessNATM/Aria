@@ -28,6 +28,7 @@ const COUNTRY_NODE_SCENE := preload("res://scenes/map/country_node.tscn")
 
 var _countries_json: Dictionary = {}
 var _polygons_json: Dictionary = {}
+var _country_nodes: Dictionary = {} # country_id (String) → CountryNode
 
 var _panning: bool = false
 
@@ -44,6 +45,8 @@ func _ready() -> void:
 	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 	_build_country_nodes()
 	_clamp_camera_to_playfield()
+	GameState.active_effects_changed.connect(_on_active_effects_changed)
+	GameState.state_reset.connect(_on_state_reset)
 
 
 func _clamp_camera_to_playfield() -> void:
@@ -135,6 +138,7 @@ func _build_country_nodes() -> void:
 				break
 		cn.initialise(country_id, packed, display_name)
 		cn.country_clicked.connect(_on_country_clicked)
+		_country_nodes[country_id] = cn
 
 
 func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> PackedVector2Array:
@@ -153,6 +157,14 @@ func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> Pa
 
 func _on_country_clicked(country_id: String) -> void:
 	print("Clicked: ", country_id)
+
+func _on_active_effects_changed(country_id: String, effects: Array) -> void:
+	if _country_nodes.has(country_id):
+		_country_nodes[country_id]._sync_status_effects(effects)
+
+func _on_state_reset() -> void:
+	for cid in _country_nodes:
+		_country_nodes[cid]._sync_status_effects([])
 
 
 func _unhandled_input(event: InputEvent) -> void:
