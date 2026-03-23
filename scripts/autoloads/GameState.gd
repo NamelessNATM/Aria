@@ -254,3 +254,6 @@ func deserialise(data: Dictionary) -> void:
 			infiltration_map[cid] = CountryState.new()
 	upgrades_owned = data.get("upgrades_owned", [])
 	active_synergies = data.get("active_synergies", [])
+
+func _ready() -> void:
+	reset_state()

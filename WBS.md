@@ -120,14 +120,14 @@
 - [x] Tooltip on hover: country name, type, avg infiltration %, difficulty stars
 
 ### 2.4 Sector Node Visual (within Country Detail Panel)
-- [~] Sector node: circular icon, colour-coded per sector type
-- [ ] Infiltration arc fill (0–100% arc around icon)
-- [ ] Locked state: dim icon + lock symbol until unlock threshold met
-- [ ] Cracking animation: plays at 25% when next sector unlocks [GDD §2.3]
-- [ ] Resistance indicator: subtle border thickness reflects RR [GDD §2.7]
+- [x] Sector node: circular icon, colour-coded per sector type
+- [x] Infiltration arc fill (0–100% arc around icon)
+- [x] Locked state: dim icon + lock symbol until unlock threshold met
+- [x] Cracking animation: plays at 25% when next sector unlocks [GDD §2.3]
+- [x] Resistance indicator: RR-tier colour border (green/amber/red) per GDD §2.7
 
 ### 2.5 Seed Bubble (`seed_bubble.tscn` / `SeedBubble.gd`)
-- [ ] Visual: glowing directional orb appearing on the connection line toward target country
+- [~] Visual: glowing directional orb appearing on the connection line toward target country
 - [ ] Spawns when source sector crosses 40% infiltration (or lower with upgrades) [GDD §2.2]
 - [ ] Click → confirms seed: plants sector at 5% in target country
 - [ ] Expires after 20 seconds with fade-out animation

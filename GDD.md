@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.7 (Living Document — update with every session)
+### Version: 1.8 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
@@ -497,6 +497,14 @@ that sector triggers a Pushback Event.
 
 > **Reading the table:** A Tech Hub has RR 2 for its own Tech sector (easy home turf)
 > but RR 8 for Military (nearly impenetrable). A Military State is the reverse.
+
+**RR Border Visual (Country Detail Panel):**
+Each sector node displays a colour-coded stroke ring at radius 22px, width 2px.
+Colour maps to RR tier:
+- RR 1–3: `#2ECC71` (Green — low resistance)
+- RR 4–6: `#F39C12` (Amber — medium resistance)
+- RR 7–10: `#E74C3C` (Red — high resistance)
+Border is only visible when sector is unlocked.
 
 ---
 

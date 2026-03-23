@@ -1,6 +1,80 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Sector Node Visual complete
+**WBS ref:** Phase 2 · Task 2.4
+**What was built:** Reusable SectorNode scene with colour-coded circular icons,
+clockwise infiltration arc, lock state with 🔒 emoji, crack animation on unlock,
+and RR-tier colour border (green/amber/red). Wired into CountryDetailPanel
+replacing static ProgressBar rows. Fixed child accumulation bug on repeated
+panel opens, fixed PanelContainer height expansion, fixed infiltration_map
+never being populated (reset_state() not called), fixed signal delivery
+blocked by evaluator breakpoint during testing.
+**Test result:** All 5 tests passed — icons visible and colour-coded, lock state
+correct, crack animation fires on unlock transition, RR border colour distinct
+per tier, infiltration arc fills live via signal.
+**Notes:** RR border thickness (1–4px) was replaced with colour-tier system
+(GDD §2.7 updated to v1.8) as thickness was imperceptible at 48px icon size.
+IconCircle (ColorRect) child was made permanently hidden as _draw() handles
+all rendering. reset_state() added to GameState._ready() — was never called.
+**Next:** Phase 2 · Task 2.5 — next uncompleted sector node sub-task or
+next WBS phase task.
+---
+
+---
+### 2026-03-23 — Debug print and temp node cleanup
+**WBS ref:** Phase 11 · Task 11.3
+**SemVer:** patch — removed temporary debug `print()` lines from `scripts/ui/sector_node.gd`, `scripts/ui/country_detail_panel.gd`, and `scripts/autoloads/GameState.gd`; removed temporary `_ready()` test node load/add block from `GameState`; deleted `scripts/debug/test_unlock.gd` and deleted placeholder `scripts/main.gd`.
+**Test result:** Verified with targeted searches that `[SectorNode]`, `[CDP]`, and `[GameState]` print tags are gone; verified `GameState._ready()` starts with `reset_state()` and no `test_unlock` references remain.
+---
+
+---
+### 2026-03-23 — GDD 1.8: RR border visual spec in §2.7
+**WBS ref:** Documentation update
+**SemVer:** patch — updated `GDD.md` Section 2.7 (`Sector Resistance & Pushback`) by adding the **RR Border Visual (Country Detail Panel)** block under the RR table, defining ring radius `22px`, stroke width `2px`, RR-tier colour mapping (`#2ECC71`, `#F39C12`, `#E74C3C`), and unlocked-only visibility. Bumped GDD version from `1.7` to `1.8`.
+**Test result:** Documentation-only update; no runtime code changes.
+---
+
+---
+### 2026-03-23 — SectorNode signal/unlock debug prints
+**WBS ref:** Phase 2 · Task 2.4
+**SemVer:** patch — added two debug `print()` calls in `scripts/ui/sector_node.gd` only: one after both `GameState` signal `connect()` checks in `setup()` to report connection state, and one at the start of `_on_sector_unlocked_changed()` before the early-return guard to report incoming and node IDs.
+**Test result:** File edit only; no logic or control flow changes.
+---
+
+---
+### 2026-03-23 — SectorNode lock emoji via label
+**WBS ref:** Phase 2 · Task 2.4
+**SemVer:** patch — updated `scripts/ui/sector_node.gd` to remove lock `draw_arc()`/`draw_rect()` primitives from `_draw()` and drive `SectorLabel` by lock state (`"🔒"` + `modulate.a=0.8` when locked, 2-letter sector code + full alpha when unlocked), while keeping existing circle/arc/RR border draws intact. Updated `scenes/ui/sector_node.tscn` `SectorLabel` to full-rect anchoring (`anchors_preset = 15`), centered alignment, and fill size flags (`size_flags_horizontal = 3`, `size_flags_vertical = 3`).
+**Test result:** File edits only; no runtime execution in this step.
+---
+
+---
+### 2026-03-23 — SectorNode temporary draw/setup diagnostics
+**WBS ref:** Phase 2 · Task 2.4
+**SemVer:** patch — added temporary debug `print()` instrumentation in `scripts/ui/sector_node.gd` only: `_draw()` entry state dump (sector, unlocked flag, node/icon geometry, computed draw center), lock-symbol geometry/constants dump inside the locked branch before `draw_arc`, and setup-state dump in `setup()` after `_was_unlocked` assignment.
+**Test result:** File edit only; no logic or control flow changes introduced.
+**Notes:** Prints are temporary diagnostics for draw-state verification and lock symbol placement checks.
+---
+
+---
+### 2026-03-23 — SectorNode RR border + CountryDetailPanel SectorNode wiring
+**WBS ref:** Phase 2 · Task 2.4
+**SemVer:** minor — updated `scripts/ui/sector_node.gd` to add unlocked-only RR border rendering (`radius=22`) with width mapped linearly from RR 1→10 to 1px→4px via `lerpf(1.0, 4.0, (rr - 1) / 9.0)`, plus public `update_rr(value: int)` clamped to 1..10. Updated `scripts/ui/country_detail_panel.gd` to replace row-based ProgressBar population with dynamic `SectorNode` instances (`SECTOR_NODE_SCENE.instantiate()` + `setup(sector_id, country_id, infiltration, unlocked, rr)`) and switched row clearing to child cleanup on `SectorList`. Updated `scenes/ui/country_detail_panel.tscn` so `SectorList` is an `HBoxContainer` and removed static `Row_*`/`ProgressBar`/`[RR]` placeholder nodes.
+**Test result:** Lint check on updated files returned no errors.
+**Notes:** Data-loading helpers and sector metadata methods remain intact (`_resistance_rating`, `_sector_display_name`, JSON loaders/indexing).
+**Next:** Visual spacing/theming pass for horizontally arranged sector nodes and optional labels/tooltips in the panel.
+---
+
+---
+### 2026-03-23 — Reusable SectorNode scene/script scaffold
+**WBS ref:** Phase 2 · Task 2.4
+**SemVer:** patch — added new reusable UI component files `scenes/ui/sector_node.tscn` and `scripts/ui/sector_node.gd`. Scene tree now provides `SectorNode -> SectorIcon -> (IconCircle, SectorLabel)`. Script exposes `@export var sector_id`, implements `setup(s_id, infiltration, is_unlocked, rr)`, runtime colour loading from `data/sectors.json`, and `_draw()` circle rendering with lock-state darkening and 2-letter short code labels.
+**Notes:** No arc, lock symbol, crack animation, or RR border added in this step by design.
+**Next:** Wire `SectorNode` instances into `CountryDetailPanel` row rendering.
+---
+
+---
 ### 2026-03-23 — CountryNode hover tooltip
 **WBS ref:** Phase 2 · Task 2.3
 **What was built:** Hover tooltip on CountryNode showing country name, type,

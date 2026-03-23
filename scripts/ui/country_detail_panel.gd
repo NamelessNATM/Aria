@@ -5,6 +5,7 @@ const SLIDE_DURATION := 0.15
 const PATH_COUNTRIES := "res://data/countries.json"
 const PATH_SECTORS := "res://data/sectors.json"
 const PATH_SECTOR_CHAINS := "res://data/sector_chains.json"
+const SECTOR_NODE_SCENE := preload("res://scenes/ui/sector_node.tscn")
 const DISPLAY_SECTOR_ORDER: Array[String] = [
 	"government",
 	"military",
@@ -21,6 +22,7 @@ const DISPLAY_SECTOR_ORDER: Array[String] = [
 @onready var _country_name: Label = $PanelContainer/MarginContainer/VBoxContainer/Header/CountryName
 @onready var _country_type: Label = $PanelContainer/MarginContainer/VBoxContainer/Header/CountryType
 @onready var _connections_label: Label = $PanelContainer/MarginContainer/VBoxContainer/ConnectionsLabel
+@onready var _sector_list: HBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/SectorList
 @onready var _unlock_chain: Label = $PanelContainer/MarginContainer/VBoxContainer/UnlockChain
 @onready var _status_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StatusLabel
 @onready var _regulation_label: Label = $PanelContainer/MarginContainer/VBoxContainer/RegulationLabel
@@ -105,27 +107,16 @@ func _populate(country_id: String) -> void:
 
 	var country_type_key := _country_type_to_key(type_label)
 	_unlock_chain.text = "Unlock chain: %s" % _build_unlock_chain(country_type_key)
+	_clear_sector_rows()
+	await get_tree().process_frame
 
 	for sector_id in DISPLAY_SECTOR_ORDER:
-		var row := $PanelContainer/MarginContainer/VBoxContainer/SectorList.get_node_or_null("Row_%s" % _title_case_sector_id(sector_id))
-		if row == null:
-			continue
-		var row_hb := row as HBoxContainer
-		var sector_name := row_hb.get_node("SectorName") as Label
-		var bar := row_hb.get_node("Bar") as ProgressBar
-		var percent := row_hb.get_node("Percent") as Label
-		var resistance := row_hb.get_node("ResistanceTag") as Label
-
-		sector_name.text = _sector_display_name(sector_id)
 		var infiltration_pct := GameState.get_sector_infiltration(country_id, sector_id)
-		bar.value = infiltration_pct
-		percent.text = "%d%%" % int(round(infiltration_pct))
 		var unlocked := GameState.is_sector_unlocked(country_id, sector_id)
-		if unlocked:
-			var rr := _resistance_rating(sector_id, country_type_key)
-			resistance.text = "[RR: %d]" % rr
-		else:
-			resistance.text = "[LOCKED]"
+		var rr := _resistance_rating(sector_id, country_type_key)
+		var node := SECTOR_NODE_SCENE.instantiate()
+		_sector_list.add_child(node)
+		node.setup(sector_id, country_id, infiltration_pct, unlocked, rr)
 
 	var active_effects: Array = GameState.get_active_effects(country_id)
 	var status_text := _status_text_from_effects(active_effects)
@@ -146,15 +137,8 @@ func _populate(country_id: String) -> void:
 
 
 func _clear_sector_rows() -> void:
-	for sector_id in DISPLAY_SECTOR_ORDER:
-		var row := $PanelContainer/MarginContainer/VBoxContainer/SectorList.get_node_or_null("Row_%s" % _title_case_sector_id(sector_id))
-		if row == null:
-			continue
-		var row_hb := row as HBoxContainer
-		(row_hb.get_node("SectorName") as Label).text = _sector_display_name(sector_id)
-		(row_hb.get_node("Bar") as ProgressBar).value = 0.0
-		(row_hb.get_node("Percent") as Label).text = "0%"
-		(row_hb.get_node("ResistanceTag") as Label).text = "[LOCKED]"
+	for child in _sector_list.get_children():
+		child.queue_free()
 
 
 func _load_static_data() -> void:
@@ -276,7 +260,9 @@ func _status_text_from_effects(active_effects: Array) -> String:
 func _apply_layout() -> void:
 	var h := get_viewport().get_visible_rect().size.y
 	size = Vector2(PANEL_WIDTH, h)
-	_panel_container.size = Vector2(PANEL_WIDTH, h)
-	_margin_container.size = Vector2(PANEL_WIDTH, h)
+	_panel_container.custom_minimum_size = Vector2(PANEL_WIDTH, h)
+	_margin_container.custom_minimum_size = Vector2(PANEL_WIDTH, h)
 	_vbox.size.x = PANEL_WIDTH - 24
 	_vbox.queue_sort()
+	await get_tree().process_frame
+	_panel_container.size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)
