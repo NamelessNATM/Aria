@@ -105,7 +105,7 @@
 - [x] Import map background into scene
 - [x] Place `CountryNode` instances for all 14 countries at correct positions (country_node.tscn instantiated at runtime via WorldMap._build_country_nodes(); §2.3 visual tasks remain [ ])
 - [x] Connection lines between countries: art in layered `assets/map/world_map_layers.svg` (land/sea/internet/air + bloom), not separate scene drawables
-- [~] Camera: pan bounds / playfield clamp
+- [x] Camera: pan bounds / playfield clamp
 - [x] Click detection per country (CountryNode `_unhandled_input` + `Geometry2D.is_point_in_polygon`)
 
 ### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)

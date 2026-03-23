@@ -43,6 +43,26 @@ func _ready() -> void:
 	_apply_background_size()
 	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 	_build_country_nodes()
+	_clamp_camera_to_playfield()
+
+
+func _clamp_camera_to_playfield() -> void:
+	## Keep the 1920×1080 map rect in view; when zoomed out past the playfield, lock to center.
+	var zoom := _camera.zoom.x
+	var vs := get_viewport().get_visible_rect().size
+	var half_w := vs.x / (2.0 * zoom)
+	var half_h := vs.y / (2.0 * zoom)
+	var cx := _camera.position.x
+	var cy := _camera.position.y
+	if half_w >= VIEWPORT_WIDTH * 0.5:
+		cx = VIEWPORT_WIDTH * 0.5
+	else:
+		cx = clampf(cx, half_w, VIEWPORT_WIDTH - half_w)
+	if half_h >= VIEWPORT_HEIGHT * 0.5:
+		cy = VIEWPORT_HEIGHT * 0.5
+	else:
+		cy = clampf(cy, half_h, VIEWPORT_HEIGHT - half_h)
+	_camera.position = Vector2(cx, cy)
 
 
 func _load_json_files() -> void:
@@ -151,6 +171,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _panning:
 		var mm := event as InputEventMouseMotion
 		_camera.position -= mm.relative / _camera.zoom
+		_clamp_camera_to_playfield()
 		get_viewport().set_input_as_handled()
 
 
@@ -158,3 +179,4 @@ func _zoom_camera(factor: float) -> void:
 	var z := _camera.zoom.x * factor
 	z = clampf(z, ZOOM_MIN, ZOOM_MAX)
 	_camera.zoom = Vector2(z, z)
+	_clamp_camera_to_playfield()
