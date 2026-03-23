@@ -206,7 +206,7 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 		GameState.set_sector_infiltration(country_id, sector_id, reduced)
 		GameState.regulation = clampf(GameState.regulation + reg_spike, 0.0, 100.0)
 
-		_pushback_cooldowns[key] = PUSHBACK_COOLDOWN_BASE
+		_pushback_cooldowns[key] = _get_pushback_cooldown()
 		_visibility_accum.erase(key)
 		_visibility_timer.erase(key)
 
@@ -221,6 +221,19 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 
 		# TODO: The Panopticon synergy (GDD §3.5, "the_panopticon") requires EventBus.pushback_predicted
 		# to fire 10 seconds BEFORE this point. Implement when synergy UI and prediction timer are built.
+
+
+func _get_pushback_cooldown() -> float:
+	# GDD §3.3 — C3 reduces pushback cooldown to 20s
+	var cooldown: float = PUSHBACK_COOLDOWN_BASE
+	if "C3" in GameState.upgrades_owned:
+		var upgrade: Dictionary = DataManager.get_upgrade("C3")
+		if not upgrade.is_empty():
+			var effect: Dictionary = upgrade.get("effect", {})
+			cooldown = float(effect.get("pushback_cooldown_secs", PUSHBACK_COOLDOWN_BASE))
+	if cooldown <= 0.0:
+		return PUSHBACK_COOLDOWN_BASE
+	return cooldown
 
 
 func _check_unlock(country_id: String, sector_id: String, chain_data: Dictionary) -> void:

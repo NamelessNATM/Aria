@@ -1,6 +1,41 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Resistance Ratings verification & C3 cooldown hook
+**WBS ref:** Phase 4 · Task 4.3
+**What was built:** Verified per-country per-sector RR table in data/sectors.json
+matches GDD §2.7 exactly (6 sectors × 6 country types, all values 1–10, no
+mismatches). Confirmed _check_pushback() visibility threshold (>3% in 10s window)
+and Aethon ×1.5 RR multiplier were already correctly implemented in Phase 4.1.
+Added _get_pushback_cooldown() to InfiltrationEngine.gd: reads C3 effect value
+from DataManager when C3 is owned, falls back to PUSHBACK_COOLDOWN_BASE (30.0).
+Replaced hardcoded PUSHBACK_COOLDOWN_BASE assignment in _check_pushback() with
+_get_pushback_cooldown() call. No constants changed, no values hardcoded.
+**Test result:** tests/test_resistance_ratings_4_3.py — 5/5 checks passed.
+RR completeness, GDD spot-checks, cooldown constant, C3 hook wiring, and C3
+upgrade data all verified.
+**Notes:** C3 cooldown value (20s) is always read from DataManager — never
+hardcoded. EventBus.pushback_triggered TODO remains in _check_pushback() and
+is deferred to Phase 7 (EventEngine). Panopticon synergy prediction timer also
+deferred to Phase 7.
+**Next:** WBS 4.4 — Starting Country Selection Screen (country_select_screen.tscn)
+---
+
+---
+### 2026-03-23 — Added WBS 4.3 resistance ratings verification test
+**WBS ref:** Phase 4 · Task 4.3
+**SemVer:** patch — added `tests/test_resistance_ratings_4_3.py` with five PASS/FAIL checks covering resistance table completeness in `data/sectors.json`, GDD §2.7 RR spot values, `PUSHBACK_COOLDOWN_BASE` constant presence, `_get_pushback_cooldown()` hook wiring inside `_check_pushback()`, and `C3` cooldown value in `data/upgrades.json`.
+**Test result:** `python3 tests/test_resistance_ratings_4_3.py` — 5/5 checks passed.
+---
+
+---
+### 2026-03-23 — Pushback cooldown resolved via C3 upgrade data
+**WBS ref:** Phase 4 · Pushback behavior tuning
+**SemVer:** patch — in `scripts/autoloads/InfiltrationEngine.gd`, replaced the hardcoded pushback cooldown assignment in `_check_pushback()` with `_get_pushback_cooldown()`, and added `_get_pushback_cooldown()` to resolve cooldown from `DataManager.get_upgrade("C3").effect.pushback_cooldown_secs` when C3 is owned, with `PUSHBACK_COOLDOWN_BASE` fallback for missing/empty/0 values.
+**Test result:** Direct file verification confirms only the `_check_pushback()` cooldown assignment line and the new `_get_pushback_cooldown()` helper were changed.
+---
+
+---
 ### 2026-03-23 — WBS 4.2 Country Type Sector Chains
 **WBS ref:** Phase 4 · Task 4.2
 **What was built:** Confirmed all 6 country type sector chains are fully data-driven

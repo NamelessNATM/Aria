@@ -183,13 +183,13 @@
   - [x] Healthcare Leader: Healthcare → Government → Finance → Tech → Media → Military
   - [x] Gov. Stronghold: Government → Military → Finance → Healthcare → Tech → Media
 
-### [~] 4.3 Resistance Ratings
-- [ ] Implement per-country, per-sector resistance rating table [GDD §2.7]
-- [ ] Pushback trigger probability formula per GDD §2.7
-- [ ] Pushback cooldown timer (30 seconds base, reducible by upgrades)
-- [ ] Apply starting country difficulty modifiers (Aethon ×1.5 resistance, etc.) [GDD §2.6]
+### [x] 4.3 Resistance Ratings
+- [x] Implement per-country, per-sector resistance rating table [GDD §2.7]
+- [x] Pushback trigger probability formula per GDD §2.7
+- [x] Pushback cooldown timer (30 seconds base, reducible by upgrades)
+- [x] Apply starting country difficulty modifiers (Aethon ×1.5 resistance, etc.) [GDD §2.6]
 
-### 4.4 Starting Country Selection Screen (`country_select_screen.tscn`)
+### [~] 4.4 Starting Country Selection Screen (`country_select_screen.tscn`)
 - [ ] Display full 14-country map with country name labels
 - [ ] Click country → show preview card [GDD §2.6]
   - [ ] Country name, type, difficulty stars
