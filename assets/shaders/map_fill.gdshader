@@ -8,6 +8,7 @@ uniform vec4 base_colour : source_color = vec4(0.102, 0.125, 0.188, 1.0);
 uniform float country_uv_y_min = 0.0;
 uniform float country_uv_y_max = 1.0;
 uniform float border_glow_intensity : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 border_glow_colour : source_color = vec4(0.0, 1.0, 1.0, 1.0);
 
 // Thresholds (see task spec — no undocumented literals)
 const float MASK_ALPHA_CUTOFF = 0.5;
@@ -34,7 +35,7 @@ void fragment() {
 
 	if (is_border_pixel) {
 		float glow_alpha = border_glow_intensity * BORDER_GLOW_MAX_INTENSITY;
-		COLOR = fill_colour * glow_alpha;
+		COLOR = border_glow_colour * glow_alpha;
 		COLOR.a = glow_alpha;
 	} else if (!is_inside) {
 		discard;

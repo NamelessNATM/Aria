@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.6 (Living Document — update with every session)
+### Version: 1.7 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
@@ -524,6 +524,26 @@ Each country is rendered as a shaped region on the map with the following visual
 When multiple sectors are infiltrated in a country, the fill colour blends proportionally.
 A country with 80% Tech and 80% Government shows a cyan-blue blend.
 A fully controlled country (all 6 sectors at 100%) glows **white.**
+
+**Fully Controlled Celebration — Animation Spec**
+
+Trigger rule:
+- Fires once when country average infiltration crosses 100% (all 6 sectors at 100%).
+- One-shot only per country — does not repeat on subsequent ticks.
+
+| Parameter | Value |
+|-----------|-------|
+| Fill transition to white | 0.6s ease-in-out |
+| Border glow intensity (permanent, post-celebration) | 1.0 |
+| Particle count | 18 |
+| Particle spawn radius | 0-8px from centroid (randomised per particle) |
+| Particle travel distance | 40-80px (randomised) |
+| Particle duration | 0.8s |
+| Particle fade (alpha 1.0 -> 0.0) | last 0.3s of particle duration |
+| Particle colour | white (`#FFFFFF`), alpha 0.85 |
+| Particle size | 3x3px |
+| ARIA watermark opacity | 0.18 |
+| ARIA watermark size | 48x48px, centred on country centroid |
 
 ---
 

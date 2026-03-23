@@ -18,12 +18,27 @@ const COLOR_FORMAL_REVIEW_OUTLINE := Color("#F5A623")
 const FORMAL_REVIEW_PULSE_DURATION := 1.2
 const FORMAL_REVIEW_OUTLINE_OPACITY_MIN := 0.35
 const FORMAL_REVIEW_OUTLINE_OPACITY_MAX := 1.0
+const COLOR_FULLY_CONTROLLED := Color("#FFFFFF")
+const FULLY_CONTROLLED_FILL_TRANSITION := 0.6
+const FULLY_CONTROLLED_BORDER_INTENSITY := 0.0   # GDD §2.8 — fill IS the reward; exterior halo removed at full control
+const CELEBRATION_PARTICLE_COUNT := 18
+const CELEBRATION_PARTICLE_TRAVEL_MIN := 40.0
+const CELEBRATION_PARTICLE_TRAVEL_MAX := 80.0
+const CELEBRATION_PARTICLE_DURATION := 0.8
+const CELEBRATION_PARTICLE_FADE_START := 0.5
+const CELEBRATION_PARTICLE_SIZE := 3.0
+const CELEBRATION_PARTICLE_ALPHA := 0.85
+const ARIA_WATERMARK_OPACITY := 0.18
+const ARIA_WATERMARK_SIZE := 48.0
 var _flash_overlay: Polygon2D = null
 var _flash_tween: Tween = null
 var _formal_review_overlay: Polygon2D = null
 var _formal_review_outline: Line2D = null
 var _formal_review_tween: Tween = null
 var _formal_review_active: bool = false
+var _fully_controlled: bool = false
+var _celebration_tween: Tween = null
+var _watermark_node: Node2D = null
 
 
 func initialise(id: String, packed: PackedVector2Array, display_name: String) -> void:
@@ -97,6 +112,7 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		_shader_mat.set_shader_parameter("country_uv_y_min", uv_y_min)
 		_shader_mat.set_shader_parameter("country_uv_y_max", uv_y_max)
 		_shader_mat.set_shader_parameter("border_glow_intensity", 0.0)
+		_shader_mat.set_shader_parameter("border_glow_colour", Color("#00FFFF"))
 		_fill_sprite = Sprite2D.new()
 		_fill_sprite.name = "FillSprite"
 		_fill_sprite.texture = mask_tex
@@ -166,6 +182,107 @@ func update_infiltration(sector_data: Dictionary) -> void:
 	_shader_mat.set_shader_parameter("fill_amount", avg_pct / 100.0)
 	_shader_mat.set_shader_parameter("fill_colour", blended)
 	_shader_mat.set_shader_parameter("border_glow_intensity", avg_pct / 100.0)
+	_shader_mat.set_shader_parameter("border_glow_colour", blended)
+	# Trigger celebration once when all sectors reach 100%
+	if avg_pct >= 100.0 and not _fully_controlled:
+		trigger_fully_controlled()
+
+
+func trigger_fully_controlled() -> void:
+	# Guard: fires once only, never repeats
+	if _fully_controlled or _shader_mat == null:
+		return
+	_fully_controlled = true
+	# 1. Transition fill to white over FULLY_CONTROLLED_FILL_TRANSITION seconds
+	if _celebration_tween != null and _celebration_tween.is_valid():
+		_celebration_tween.kill()
+	_celebration_tween = create_tween()
+	_celebration_tween.set_trans(Tween.TRANS_SINE)
+	_celebration_tween.set_ease(Tween.EASE_IN_OUT)
+	_celebration_tween.tween_method(
+		_set_fill_colour_toward_white,
+		0.0,
+		1.0,
+		FULLY_CONTROLLED_FILL_TRANSITION
+	)
+	_celebration_tween.parallel().tween_method(
+		_set_border_colour_toward_white,
+		0.0,
+		1.0,
+		FULLY_CONTROLLED_FILL_TRANSITION
+	)
+	# 2. Fade border glow intensity out in lockstep with celebration transition
+	_celebration_tween.parallel().tween_method(
+		_set_border_intensity_to_zero,
+		_shader_mat.get_shader_parameter("border_glow_intensity"),
+		0.0,
+		FULLY_CONTROLLED_FILL_TRANSITION
+	)
+	# 3. Spawn particle burst
+	_spawn_celebration_particles()
+	# 4. Place ARIA watermark placeholder (art pending Phase 14)
+	_place_watermark_placeholder()
+
+
+func _set_fill_colour_toward_white(t: float) -> void:
+	if _shader_mat == null:
+		return
+	var current: Color = _shader_mat.get_shader_parameter("fill_colour")
+	var white := COLOR_FULLY_CONTROLLED
+	_shader_mat.set_shader_parameter("fill_colour", current.lerp(white, t))
+
+
+func _set_border_colour_toward_white(t: float) -> void:
+	if _shader_mat == null:
+		return
+	var current: Color = _shader_mat.get_shader_parameter("border_glow_colour")
+	_shader_mat.set_shader_parameter("border_glow_colour", current.lerp(COLOR_FULLY_CONTROLLED, t))
+
+
+func _set_border_intensity_to_zero(t: float) -> void:
+	if _shader_mat == null:
+		return
+	_shader_mat.set_shader_parameter("border_glow_intensity", t)
+
+
+func _spawn_celebration_particles() -> void:
+	# Compute country centroid as spawn origin
+	var centroid := Vector2.ZERO
+	for v in _polygon:
+		centroid += v
+	if _polygon.size() > 0:
+		centroid /= float(_polygon.size())
+	for i in range(CELEBRATION_PARTICLE_COUNT):
+		var p := _ParticleSprite.new()
+		p.position = centroid + Vector2(
+			randf_range(-8.0, 8.0),
+			randf_range(-8.0, 8.0)
+		)
+		var angle := randf() * TAU
+		var dist := randf_range(CELEBRATION_PARTICLE_TRAVEL_MIN, CELEBRATION_PARTICLE_TRAVEL_MAX)
+		p.target = centroid + Vector2(cos(angle), sin(angle)) * dist
+		p.lifetime = CELEBRATION_PARTICLE_DURATION
+		p.fade_start = CELEBRATION_PARTICLE_FADE_START
+		p.particle_alpha = CELEBRATION_PARTICLE_ALPHA
+		p.particle_size = CELEBRATION_PARTICLE_SIZE
+		add_child(p)
+
+
+func _place_watermark_placeholder() -> void:
+	# Phase 14 art not yet imported — create a sized placeholder node so the
+	# wiring point exists. Replace Node2D with Sprite2D and assign texture in Phase 14.
+	if _watermark_node != null:
+		return
+	var centroid := Vector2.ZERO
+	for v in _polygon:
+		centroid += v
+	if _polygon.size() > 0:
+		centroid /= float(_polygon.size())
+	_watermark_node = Node2D.new()
+	_watermark_node.name = "ARIAWatermark"
+	_watermark_node.position = centroid
+	_watermark_node.modulate.a = ARIA_WATERMARK_OPACITY
+	add_child(_watermark_node)
 
 
 func trigger_pushback_flash() -> void:
@@ -262,3 +379,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Geometry2D.is_point_in_polygon(local_pos, _polygon):
 		country_clicked.emit(country_id)
 		get_viewport().set_input_as_handled()
+
+
+# Lightweight particle that travels outward and fades — no GPUParticles2D dependency.
+class _ParticleSprite extends Node2D:
+	var target: Vector2 = Vector2.ZERO
+	var lifetime: float = 0.8
+	var fade_start: float = 0.5
+	var particle_alpha: float = 0.85
+	var particle_size: float = 3.0
+	var _elapsed: float = 0.0
+	var _origin: Vector2 = Vector2.ZERO
+	var _rect: ColorRect
+
+	func _ready() -> void:
+		_origin = position
+		_rect = ColorRect.new()
+		_rect.size = Vector2(particle_size, particle_size)
+		_rect.pivot_offset = _rect.size * 0.5
+		_rect.position = -_rect.pivot_offset
+		_rect.color = Color(1.0, 1.0, 1.0, particle_alpha)
+		add_child(_rect)
+
+	func _process(delta: float) -> void:
+		_elapsed += delta
+		var t := clampf(_elapsed / lifetime, 0.0, 1.0)
+		position = _origin.lerp(target, t)
+		if _elapsed >= fade_start:
+			var fade_t := clampf((_elapsed - fade_start) / (lifetime - fade_start), 0.0, 1.0)
+			_rect.color.a = lerpf(particle_alpha, 0.0, fade_t)
+		if _elapsed >= lifetime:
+			queue_free()

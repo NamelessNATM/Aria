@@ -1,5 +1,23 @@
 # Devlog — ARIA changelog
 
+### 2026-03-23 — WBS update: Fully Controlled celebration state marked complete
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — updated `WBS.md` item “Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]” from `[ ]` to `[x]`.
+---
+### 2026-03-23 — Border glow colour decoupled from fill colour for celebration
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `assets/shaders/map_fill.gdshader` adds `border_glow_colour` uniform (default cyan) and uses it in the border-pixel branch instead of `fill_colour`. `scripts/map/CountryNode.gd` now initialises `border_glow_colour` to `#00FFFF`, updates it to blended sector colour in `update_infiltration()`, and explicitly preserves current border glow colour in `trigger_fully_controlled()` while fill transitions to white.
+**Test result:** Lint check on `CountryNode.gd` returned no errors.
+---
+### 2026-03-23 — WorldMap temporary full-control celebration test hook
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — added a temporary `_ready()` runtime hook in `scripts/map/WorldMap.gd` immediately after `_build_country_nodes()` to call `update_infiltration({"tech": 100, "finance": 100, "media": 100, "healthcare": 100, "government": 100, "military": 100})` on a live `CountryNode` (`usa`) for celebration verification.
+**Test intent:** Force one country into fully controlled state on scene load to validate one-shot white transition + particle burst + watermark placeholder behavior.
+**Removal:** Remove this temporary hook after visual QA pass.
+---
+### 2026-03-23 — GDD update: Fully Controlled Celebration animation spec
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — updated `GDD.md` §2.8 with a fully specified one-shot "Fully Controlled Celebration" animation block for countries crossing full control (all 6 sectors at 100%): white fill transition timing, permanent post-celebration glow intensity, particle system counts/ranges/duration/fade, and ARIA watermark opacity/size placement. Bumped GDD version `1.6 → 1.7` and synced `GDD_VERSION` to `1.7`.
 ---
 ### 2026-03-23 — Cleanup: remove temporary active-effects harness/logs; mark wiring done
 **WBS ref:** Phase 2 · Task 2.3
