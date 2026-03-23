@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.11 (Living Document — update with every session)
+### Version: 1.13 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
 
 ### Changelog
@@ -78,13 +78,16 @@ CP accumulates from three simultaneous sources:
 
 | Node Type              | Visual       | CP Award    | Spawn Condition                         |
 |------------------------|--------------|-------------|-----------------------------------------|
-| Data Harvest           | Blue pulse   | +15–30 CP   | Random, increases with infiltration     |
-| Viral Moment           | Green pulse  | +25–50 CP   | Triggered by Media sector progress      |
-| Leaked Credentials     | Yellow pulse | +40–80 CP   | Random, rare                            |
-| Whistleblower Silenced | Red pulse    | +60–120 CP  | Triggered after surviving an event      |
-| Investment Round       | Gold pulse   | +100–200 CP | Triggered at infiltration milestones    |
+| Harvest Data           | Blue pulse (`#4A90D9`)   | +15–30 CP   | Random, increases with infiltration     |
+| Go Viral               | Green pulse (`#5DBF6A`)  | +25–50 CP   | Triggered by Media sector progress      |
+| Leak Credentials       | Yellow pulse (`#E8C84A`) | +40–80 CP   | Random, rare                            |
+| Silence Whistleblower  | Red pulse (`#D94A4A`)    | +60–120 CP  | Triggered after surviving an event      |
+| Close Investment       | Gold pulse (`#F0A500`)   | +100–200 CP | Triggered at infiltration milestones    |
 
-- **Spawn rate:** 1 node every 8–15 seconds (random), scaling up slightly with total infiltration.
+- **Spawn rate scaling formula:**
+  `spawn_interval = clamp(base_interval * (1.0 - total_infiltration_ratio * 0.4), MIN_INTERVAL, MAX_INTERVAL)`
+  Constants: `MIN_INTERVAL = 5.0`, `MAX_INTERVAL = 15.0`, `base_interval = random float in [8.0, 15.0]`
+  `total_infiltration_ratio = sum of all sector infiltration values / maximum possible sum`, clamped `0.0–1.0`
 - **Nodes expire** after 20 seconds if not clicked (they fade out with a brief animation).
 - Nodes appear on or near the sector they originated from.
 - Max 4 nodes on screen at any time to prevent overwhelming the player.

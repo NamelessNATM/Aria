@@ -1,6 +1,34 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Clickable Map Event Nodes (BurstNode) — Task Complete
+**WBS ref:** Phase 3 · Task 3.2
+**What was built:** BurstNode.gd and burst_node.tscn (5 typed clickable map events
+with pulsing glow, 20s expiry, pop animation, and correct CP award ranges);
+BurstNodeManager.gd autoload (infiltration-scaled spawn loop, max-4 cap,
+sector-proximate positioning via get_centroid()); CountryNode.get_centroid()
+public method. Input handling moved to _input() to prevent CountryNode click
+conflict. Burst node type labels renamed to present-tense action phrases per
+GDD §1.2C v1.13.
+**Test result:** All 5 tests passed. Spawn position correct (centroid-based).
+Max 4 cap enforced. 20s expiry confirmed. Click awards correct CP range and
+consumes input. Infiltration scaling confirmed (ratio 0.0→1.0 tightened
+interval from ~13s to ~7.7s).
+**Notes:** Null-safety risk in _pick_spawn_position() if CountryLayer not found
+(returns Vector2.ZERO, guarded by spawn skip). Debug cheat I key added
+(sets all sectors to 100 infiltration). All [BurstNode] debug print statements
+still present — to be stripped in cleanup pass.
+**Next:** Task 3.3
+---
+
+---
+### 2026-03-23 — Reverted BurstNodeManager TEMP TEST 2 timing values
+**WBS ref:** Runtime tuning rollback
+**SemVer:** patch — in `scripts/autoloads/BurstNodeManager.gd`, restored `MIN_INTERVAL` to `5.0`, restored `base_interval` to `randf_range(8.0, 15.0)`, and removed both `# TEMP TEST 2` comments with no other logic changes.
+**Test result:** Direct file verification confirms both target values are restored and no additional edits were made in the file for this rollback.
+---
+
+---
 ### 2026-03-23 — CPEngine.gd — CP resource engine
 **WBS ref:** Phase 3 · Task 3.1
 **What was built:** Created `scripts/systems/CPEngine.gd`. Implements `tick(delta)` accumulating fractional CP from Stream A (`2.0 + adoption_passive_bonus`) and Stream B (per-country × per-sector infiltration × `SECTOR_CP_MULTIPLIERS`). `get_drift_multiplier()`, `get_actual_cost()`, and `get_refund_amount()` implement GDD §1.3 and §1.4. `award_burst()` and `_on_burst_collected()` hook Stream C via EventBus. All numeric values declared as named constants — nothing hardcoded.
@@ -1040,3 +1068,36 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Notes
 
 - **Engine:** Godot **4.6** (Forward Plus), per `project.godot` `config/features`.
+
+---
+
+## [0.2.2] — 2026-03-23
+
+**WBS:** Map burst node scaffold and interaction flow (BurstNode scene/script wiring).
+
+### Added
+
+- New scene tree in `scenes/map/burst_node.tscn` with `GlowCircle/PulseRing`, `ClickArea/CollisionShape2D` (`CircleShape2D` radius 28), centered `Label`, `AnimationPlayer`, and `ExpiryTimer`.
+- New script `scripts/map/BurstNode.gd` implementing burst enum/type data map, CP amount randomisation, click collect flow, expiry fade-out flow, and signal emission (`burst_node_clicked`, `burst_node_expired`, `EventBus.burst_collected`).
+- New procedural drawing helper `scripts/map/PulseRing.gd` with `_draw()` for filled/stroked ring visuals using burst type colour.
+
+### Notes
+
+- `BurstNodeManager` wiring is still pending in this repo (no existing burst manager script currently detected); manager must instantiate `burst_node.tscn`, assign `burst_type`, and connect `burst_node_clicked` / `burst_node_expired`.
+
+---
+
+## [0.2.3] — 2026-03-23
+
+**WBS:** Burst node lifecycle manager autoload integration.
+
+### Added
+
+- New autoload-ready manager `scripts/autoloads/BurstNodeManager.gd` with timer-driven spawn cadence, active burst-node tracking, and max concurrency guard (`MAX_NODES = 4`).
+- Infiltration-weighted spawn scheduling that computes a global infiltration ratio from `GameState.infiltration_map[*].infiltration` values and scales next spawn delay between `MIN_INTERVAL` and `MAX_INTERVAL`.
+- Burst spawn flow that selects random burst type, prefers countries with any sector infiltration above 0, offsets spawn around the selected `CountryNode`, resolves parent at `WorldMap/MapRoot` fallback chain, and wires click/expiry cleanup handlers.
+- Registered `BurstNodeManager` autoload in `project.godot`.
+
+### Notes
+
+- Burst CP award remains single-source in `BurstNode.gd` via `EventBus.burst_collected`; manager intentionally performs no additional CP mutation on click.

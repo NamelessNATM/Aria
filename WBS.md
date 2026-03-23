@@ -148,15 +148,17 @@
 - [x] Unit test: verify formula at 0%, 50%, 100% GI
 - [x] Unit test: verify sector bonus formula per GDD §1.2B table
 
-### [~] 3.2 Clickable Map Event Nodes (`burst_node.tscn` / `BurstNode.gd`)
-- [ ] 5 node types: Data Harvest (blue), Viral Moment (green), Leaked Credentials (yellow), Whistleblower Silenced (red), Investment Round (gold) [GDD §1.2C]
-- [ ] Generate correct CP range per type on spawn
-- [ ] Visual: pulsing glow circle with type-specific colour
-- [ ] Spawn logic: 1 node every 8–15 seconds (random), max 4 on screen [GDD §1.2C]
-- [ ] Expire after 20 seconds with fade animation
-- [ ] Click → award CP burst, play sound, despawn with pop animation
-- [ ] Spawn position: near or on originating sector's country node
-- [ ] Scaling: spawn rate increases slightly with total infiltration
+### [x] 3.2 Clickable Map Event Nodes (`burst_node.tscn` / `BurstNode.gd`)
+- [x] 5 node types: Data Harvest (blue), Viral Moment (green), Leaked Credentials (yellow), Whistleblower Silenced (red), Investment Round (gold) [GDD §1.2C]
+- [x] Generate correct CP range per type on spawn
+- [x] Visual: pulsing glow circle with type-specific colour
+- [x] Spawn logic: 1 node every 8–15 seconds (random), max 4 on screen [GDD §1.2C]
+- [x] Expire after 20 seconds with fade animation
+- [x] Click → award CP burst, play sound, despawn with pop animation
+- [x] Spawn position: near or on originating sector's country node
+- [x] Scaling: spawn rate increases slightly with total infiltration
+
+### [~] 3.3
 
 ---
 

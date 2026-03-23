@@ -155,6 +155,15 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	set_process_unhandled_input(true)
 
 
+func get_centroid() -> Vector2:
+	var centroid := Vector2.ZERO
+	for pt: Vector2 in _polygon:
+		centroid += pt
+	if _polygon.size() > 0:
+		centroid /= float(_polygon.size())
+	return centroid
+
+
 func set_sector_colours(colours: Dictionary) -> void:
 	_sector_colours = colours
 
