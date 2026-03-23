@@ -102,11 +102,11 @@
 - [x] Generate connection-line art for all assets/map/world_map_layers.svg
 
 ### 2.2 Map Scene (`world_map.tscn`)
-- [~] Import map background into scene
-- [ ] Place `CountryNode` instances for all 14 countries at correct positions
-- [ ] Place connection line drawables between adjacent countries
-- [ ] Implement camera: pan and zoom within map bounds, clamped to playfield
-- [ ] Add click detection per country (Area2D or Control region)
+- [x] Import map background into scene
+- [~] Place `CountryNode` instances for all 14 countries at correct positions (currently runtime `Polygon2D` + `Area2D` from `country_polygons.json`; swap to `country_node.tscn` when §2.3 is ready)
+- [x] Connection lines between countries: art in layered `assets/map/world_map_layers.svg` (land/sea/internet/air + bloom), not separate scene drawables
+- [~] Camera: middle-drag pan and wheel zoom with zoom limits; pan bounds / playfield clamp not yet applied
+- [x] Click detection per country (`Polygon2D` geometry test + `Area2D` collision; replace with `CountryNode` input when instanced)
 
 ### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)
 - [ ] Display country name label

@@ -1,6 +1,24 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Import map background into scene
+**WBS ref:** Phase 2 · Task 2.2
+**What was built:** Replaced Background ColorRect in world_map.tscn with a Sprite2D
+using res://assets/map/world_map_layers.svg (uid://brw23lcpw8w8a). Set centered=false
+and scale Vector2(1920/2000, 1080/857) so the SVG fills 1920×1080 exactly. Ocean
+background, connection lines (land/sea/internet/air) and bloom effects all render
+from the single SVG asset. Country Polygon2D nodes render on top via CountryLayer.
+**Test result:** F6 confirmed — SVG background visible, all connection line layers
+present with bloom, 14 country polygons rendering on top, no Output errors.
+F5 shows grey screen because main.tscn is a placeholder Node with no children.
+Workaround: use F6 for all Phase 2 testing, or set world_map.tscn as temporary
+main scene in project.godot.
+**Notes:** F5 is also bound to debug_cheat_regulation in the input map — conflicts
+with Godot's Run Project shortcut. Rebind that cheat key before Phase 3.
+main.tscn scaffolding deferred to later phase per GDD §11.9.
+**Next:** Phase 2 · Task 2.2 — Place CountryNode instances for all 14 countries
+at correct positions
+---
 ### 2026-03-23 — World map background: SVG Sprite2D
 **SemVer:** scene / map — `scenes/map/world_map.tscn` Background `ColorRect` → `Sprite2D`
 with `res://assets/map/world_map_layers.svg`, `centered = false`, top-left at MapRoot origin.
