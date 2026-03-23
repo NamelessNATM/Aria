@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — World map background: SVG Sprite2D
+**SemVer:** scene / map — `scenes/map/world_map.tscn` Background `ColorRect` → `Sprite2D`
+with `res://assets/map/world_map_layers.svg`, `centered = false`, top-left at MapRoot origin.
+`scripts/map/WorldMap.gd`: `_background` typed `Sprite2D`; scale
+`Vector2(1920/2000, 1080/857)` after `_apply_background_size()` so 2000×857 viewBox maps to
+1920×1080; removed ColorRect `mouse_filter` / `color`. Camera, CountryLayer, input unchanged.
+**Check in editor:** SVG import `svg/scale`, mipmaps off for crisp UI map if needed.
+---
 ### 2026-03-23 — Generate connection-line art for world_map_layers.svg
 **WBS ref:** Phase 2 · Task 2.1
 **What was built:** scripts/tools/enhance_connection_art.py — stdlib-only Python script

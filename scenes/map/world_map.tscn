@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/map/WorldMap.gd" id="1_worldmap"]
+[ext_resource type="Texture2D" uid="uid://brw23lcpw8w8a" path="res://assets/map/world_map_layers.svg" id="2_bg"]
 
 [node name="WorldMap" type="Node2D"]
 script = ExtResource("1_worldmap")
@@ -10,7 +11,8 @@ current = true
 
 [node name="MapRoot" type="Node2D" parent="."]
 
-[node name="Background" type="ColorRect" parent="MapRoot"]
-mouse_filter = 2
+[node name="Background" type="Sprite2D" parent="MapRoot"]
+centered = false
+texture = ExtResource("2_bg")
 
 [node name="CountryLayer" type="Node2D" parent="MapRoot"]

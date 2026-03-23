@@ -22,7 +22,7 @@ const PATH_COUNTRIES := "res://data/countries.json"
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _map_root: Node2D = $MapRoot
-@onready var _background: ColorRect = $MapRoot/Background
+@onready var _background: Sprite2D = $MapRoot/Background
 @onready var _country_layer: Node2D = $MapRoot/CountryLayer
 
 var _countries_json: Dictionary = {}
@@ -35,13 +35,12 @@ func _ready() -> void:
 	_camera.make_current()
 	# Map polygons are in [0, VIEWPORT_WIDTH] × [0, VIEWPORT_HEIGHT]; center camera on that rect.
 	_camera.position = Vector2(VIEWPORT_WIDTH * 0.5, VIEWPORT_HEIGHT * 0.5)
-	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_background.color = COLOR_OCEAN_BACKGROUND
 
 	_load_json_files()
 	if not _countries_json.has("countries"):
 		push_warning("WorldMap: countries.json missing top-level \"countries\"")
 	_apply_background_size()
+	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 	_build_country_nodes()
 
 
@@ -65,7 +64,6 @@ func _load_json(path: String) -> Dictionary:
 
 func _apply_background_size() -> void:
 	_background.position = Vector2.ZERO
-	_background.size = Vector2(VIEWPORT_WIDTH, VIEWPORT_HEIGHT)
 
 
 func _build_country_nodes() -> void:
