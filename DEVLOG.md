@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — WBS update: Phase 2.3 glow border effect marked complete
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — updated `WBS.md` item "Glow border effect: intensity scales with average infiltration" from `[ ]` to `[x]` to reflect completed shader + CountryNode wiring.
+---
+### 2026-03-23 — Country border glow shader + CountryNode wiring
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `assets/shaders/map_fill.gdshader` adds `border_glow_intensity` uniform and border-neighbour sampling (4 cardinal taps) so outside-border pixels render a fill-colour glow scaled by infiltration while non-border outside pixels discard; inside-country fill/band/base logic unchanged. `scripts/map/CountryNode.gd` now sets `border_glow_intensity` in `initialise()` and updates it from `avg_pct / 100.0` in `update_infiltration()`. Removed temporary `_ready()` infiltration visual test block.
+---
 ### 2026-03-23 — Infiltration shader: per-country local Y fill range
 **WBS ref:** Phase 2 · Task 2.3
 **SemVer:** patch — `map_fill.gdshader` now uses `country_uv_y_min/max` uniforms to compute local country-space fill/glow; `CountryNode.initialise()` computes packed polygon y-bounds and passes UV min/max to shader params.

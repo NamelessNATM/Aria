@@ -53,6 +53,7 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		_shader_mat.set_shader_parameter("fill_amount", 0.0)
 		_shader_mat.set_shader_parameter("country_uv_y_min", uv_y_min)
 		_shader_mat.set_shader_parameter("country_uv_y_max", uv_y_max)
+		_shader_mat.set_shader_parameter("border_glow_intensity", 0.0)
 		_fill_sprite = Sprite2D.new()
 		_fill_sprite.name = "FillSprite"
 		_fill_sprite.texture = mask_tex
@@ -121,6 +122,7 @@ func update_infiltration(sector_data: Dictionary) -> void:
 
 	_shader_mat.set_shader_parameter("fill_amount", avg_pct / 100.0)
 	_shader_mat.set_shader_parameter("fill_colour", blended)
+	_shader_mat.set_shader_parameter("border_glow_intensity", avg_pct / 100.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -135,16 +137,3 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# TEMP — remove before marking WBS §2.3 done: visual test for infiltration fill shader.
-# One frame so WorldMap.initialise() runs first (shader + mask must exist).
-func _ready() -> void:
-	await get_tree().process_frame
-	set_sector_colours({
-		"tech":       Color("#00FFFF"),
-		"finance":    Color("#FFD700"),
-		"media":      Color("#9B59B6"),
-		"healthcare": Color("#2ECC71"),
-		"government": Color("#2980B9"),
-		"military":   Color("#E74C3C"),
-	})
-	update_infiltration({ "tech": 75.0, "finance": 50.0 })

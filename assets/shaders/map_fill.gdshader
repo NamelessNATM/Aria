@@ -7,15 +7,39 @@ uniform vec4 fill_colour : source_color = vec4(0.0, 1.0, 1.0, 1.0);
 uniform vec4 base_colour : source_color = vec4(0.102, 0.125, 0.188, 1.0);
 uniform float country_uv_y_min = 0.0;
 uniform float country_uv_y_max = 1.0;
+uniform float border_glow_intensity : hint_range(0.0, 1.0) = 0.0;
 
 // Thresholds (see task spec — no undocumented literals)
 const float MASK_ALPHA_CUTOFF = 0.5;
 const float GLOW_BAND_HEIGHT_UV = 0.015;
 const float GLOW_MIX = 0.3;
+const float BORDER_GLOW_WIDTH_UV = 0.012;   // GDD §9.5
+const float BORDER_GLOW_MAX_INTENSITY = 0.85; // GDD §9.5
 
 void fragment() {
 	vec4 mask_sample = texture(mask_texture, UV);
-	if (mask_sample.a < MASK_ALPHA_CUTOFF) {
+	vec4 mask_right = texture(mask_texture, UV + vec2(BORDER_GLOW_WIDTH_UV, 0.0));
+	vec4 mask_left = texture(mask_texture, UV - vec2(BORDER_GLOW_WIDTH_UV, 0.0));
+	vec4 mask_down = texture(mask_texture, UV + vec2(0.0, BORDER_GLOW_WIDTH_UV));
+	vec4 mask_up = texture(mask_texture, UV - vec2(0.0, BORDER_GLOW_WIDTH_UV));
+
+	bool is_inside = mask_sample.a >= MASK_ALPHA_CUTOFF;
+	bool has_inside_neighbour = (
+		mask_right.a >= MASK_ALPHA_CUTOFF
+		|| mask_left.a >= MASK_ALPHA_CUTOFF
+		|| mask_down.a >= MASK_ALPHA_CUTOFF
+		|| mask_up.a >= MASK_ALPHA_CUTOFF
+	);
+	bool is_border_pixel = (not is_inside) && has_inside_neighbour;
+
+	if (is_border_pixel) {
+		float glow_alpha = border_glow_intensity * BORDER_GLOW_MAX_INTENSITY;
+		COLOR = fill_colour * glow_alpha;
+		COLOR.a = glow_alpha;
+		return;
+	}
+
+	if (not is_inside) {
 		discard;
 	}
 

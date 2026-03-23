@@ -111,7 +111,7 @@
 ### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)
 - [x] Display country name label
 - [x] Infiltration fill shader: colour fill rises from 0–100% per average infiltration, per sector colour blend
-- [ ] Glow border effect: intensity scales with average infiltration
+- [x] Glow border effect: intensity scales with average infiltration
 - [ ] Pushback flash animation (red pulse)
 - [ ] Formal Review status indicator (pulsing amber outline) [GDD §4.3]
 - [ ] Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]
