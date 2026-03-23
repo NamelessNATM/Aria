@@ -3,7 +3,7 @@
       "source": "GDD.md §2.4 (country definitions), §2.5 (adjacency), §2.6 (starting bonuses)",
       "total_countries": 14,
       "regions": 7,
-      "connection_types": ["land", "sea"],
+      "connection_types": ["land", "sea", "air", "internet"],
       "difficulty_scale": "1=Easy, 2=Medium, 3=Hard, 4=Very Hard",
       "country_types": [
         "Tech Hub",
@@ -27,7 +27,11 @@
         "connections": [
           { "country_id": "canada", "connection_type": "land" },
           { "country_id": "uk", "connection_type": "sea" },
-          { "country_id": "brazil", "connection_type": "land" }
+          { "country_id": "brazil", "connection_type": "land" },
+          { "country_id": "japan", "connection_type": "air" },
+          { "country_id": "singapore", "connection_type": "air" },
+          { "country_id": "uk", "connection_type": "internet" },
+          { "country_id": "saudi_arabia", "connection_type": "internet" }
         ],
         "starting_sector": "Tech",
         "starting_bonus": "+5% Tech infiltration, +1 CP/sec base. Recommended for new players."
@@ -59,7 +63,12 @@
         "connections": [
           { "country_id": "usa", "connection_type": "sea" },
           { "country_id": "france", "connection_type": "land" },
-          { "country_id": "germany", "connection_type": "land" }
+          { "country_id": "germany", "connection_type": "land" },
+          { "country_id": "india", "connection_type": "air" },
+          { "country_id": "singapore", "connection_type": "air" },
+          { "country_id": "usa", "connection_type": "internet" },
+          { "country_id": "japan", "connection_type": "internet" },
+          { "country_id": "singapore", "connection_type": "internet" }
         ],
         "starting_sector": "Finance",
         "starting_bonus": "+10% Finance infiltration. Strong early CP income."
@@ -127,7 +136,11 @@
         "connections": [
           { "country_id": "germany", "connection_type": "land" },
           { "country_id": "india", "connection_type": "land" },
-          { "country_id": "south_africa", "connection_type": "land" }
+          { "country_id": "south_africa", "connection_type": "land" },
+          { "country_id": "singapore", "connection_type": "air" },
+          { "country_id": "usa", "connection_type": "internet" },
+          { "country_id": "japan", "connection_type": "internet" },
+          { "country_id": "singapore", "connection_type": "internet" }
         ],
         "starting_sector": "Finance",
         "starting_bonus": "+15% Finance infiltration. Regulation starts at 5%."
@@ -144,7 +157,8 @@
         "connections": [
           { "country_id": "saudi_arabia", "connection_type": "land" },
           { "country_id": "china", "connection_type": "land" },
-          { "country_id": "singapore", "connection_type": "sea" }
+          { "country_id": "singapore", "connection_type": "sea" },
+          { "country_id": "uk", "connection_type": "air" }
         ],
         "starting_sector": "Healthcare",
         "starting_bonus": "+10% Healthcare infiltration. Healthcare CP multiplier increased by 0.02."
@@ -212,7 +226,11 @@
         "flavour": "Secretive and highly defended tech state. Strong synergy with Singapore if both infiltrated.",
         "connections": [
           { "country_id": "china", "connection_type": "land" },
-          { "country_id": "singapore", "connection_type": "sea" }
+          { "country_id": "singapore", "connection_type": "sea" },
+          { "country_id": "usa", "connection_type": "air" },
+          { "country_id": "australia", "connection_type": "air" },
+          { "country_id": "uk", "connection_type": "internet" },
+          { "country_id": "saudi_arabia", "connection_type": "internet" }
         ],
         "starting_sector": "Tech",
         "starting_bonus": "+10% Tech infiltration. High Finance resistance but massive CP multiplier once cracked."
@@ -228,7 +246,8 @@
         "flavour": "Island nation reachable only by sea-seed. Strong healthcare research base.",
         "connections": [
           { "country_id": "south_africa", "connection_type": "sea" },
-          { "country_id": "singapore", "connection_type": "sea" }
+          { "country_id": "singapore", "connection_type": "sea" },
+          { "country_id": "japan", "connection_type": "air" }
         ],
         "starting_sector": "Healthcare",
         "starting_bonus": "+10% Healthcare infiltration. Insulated from Regulation spillover."
@@ -246,7 +265,12 @@
           { "country_id": "australia", "connection_type": "sea" },
           { "country_id": "india", "connection_type": "sea" },
           { "country_id": "china", "connection_type": "sea" },
-          { "country_id": "japan", "connection_type": "sea" }
+          { "country_id": "japan", "connection_type": "sea" },
+          { "country_id": "usa", "connection_type": "air" },
+          { "country_id": "uk", "connection_type": "air" },
+          { "country_id": "saudi_arabia", "connection_type": "air" },
+          { "country_id": "uk", "connection_type": "internet" },
+          { "country_id": "saudi_arabia", "connection_type": "internet" }
         ],
         "starting_sector": "Tech",
         "starting_bonus": "+5% Tech infiltration. Strong synergy with Japan if both infiltrated."

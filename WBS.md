@@ -98,8 +98,8 @@
 - [x] Generate base map SVG / pixel art: dark terminal aesthetic, cold blue-green on near-black, glowing borders
 - [x] Export map as layered source file (one layer per country shape)
 - [x] Create country shape masks (used for fill/glow effects)
-- [~] Design geographic connection lines (land bridges, sea routes) as separate layer
-- [ ] Generate connection-line art for all 14 adjacency pairs [GDD §2.5]
+- [x] Design geographic connection lines (land, sea, air, internet cable) as separate layers
+- [~] Generate connection-line art for all assets/map/world_map_layers.svg
 
 ### 2.2 Map Scene (`world_map.tscn`)
 - [ ] Import map background into scene

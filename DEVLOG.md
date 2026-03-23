@@ -1,6 +1,49 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Design geographic connection lines (land, sea, air, internet)
+**WBS ref:** Phase 2 · Task 2.1
+**What was built:** Added air and internet cable connection types to GDD §2.2
+and §2.5 (GDD bumped to v1.5). Updated data/countries.json with 6 air pairs
+and 6 internet pairs across Tech Hub and Financial Hub countries;
+_meta.connection_types updated to ["land", "sea", "air", "internet"].
+Extended scripts/tools/export_layered_map.py with build_connection_layers() —
+reads connections from countries.json, deduplicates by (frozenset({a,b}), type),
+computes centroids from country_polygons.json, and writes four named Inkscape
+layers (connections_land, connections_sea, connections_internet, connections_air)
+below the 14 country polygon layers in world_map_layers.svg.
+**Test result:** Exit code 0, no stderr. 19 layers exported. Line counts
+12/8/6/6 match expected pairs exactly. Layer order confirmed correct — country
+fills paint above all connection lines; air above internet. Stroke styles
+verified distinct per GDD §2.5. Manual browser visual check pending.
+**Notes:** Singapore has 9 total connections (sea + air + internet) — flag for
+Phase 4 balance playtesting; it will function as a natural relay hub. GDD §2.1
+still contains fictional country/region names (Coldreach, Capitum etc.) —
+needs a dedicated cleanup pass before Phase 3.
+**Next:** Phase 2 · Task 2.1 — Generate connection-line art for all assets
+(next [  ] task in WBS)
+---
+### 2026-03-23 — export_layered_map.py connection layers
+**SemVer:** tooling — `build_connection_layers()` reads `data/countries.json`, dedupes edges
+by `(frozenset(pair), connection_type)`, draws centroid-to-centroid `<line>`s from
+`country_polygons.json`, four Inkscape layers (`connections_land` … `connections_air`)
+inserted after background, before country polygons; GDD §2.5 stroke values.
+**Test:** script run — land 12, sea 8, internet 6, air 6 lines; no missing-id warnings.
+---
+### 2026-03-23 — data/countries.json air & internet connections
+**SemVer:** data — `_meta.connection_types` adds `air`, `internet`; bidirectional GDD §2.5
+pairs appended (land/sea entries unchanged). `usa`–`uk` and `singapore`–`uk`/`saudi_arabia`
+may list the same neighbour twice with different `connection_type` (e.g. sea + internet).
+**Note:** `uk`, `singapore`, `usa`, `saudi_arabia`, `japan` now exceed 5 total connection edges.
+---
+### 2026-03-23 — GDD 1.5 — air & internet cable routes (§2.2, §2.5)
+**SemVer:** documentation / design — GDD `1.4` → `1.5`
+**What changed:** `GDD.md` §2.2 and §2.5 — infrastructure links (air routes, internet cable routes)
+with canonical `country_id` pairs (`usa`, `uk`, `japan`, `singapore`, `india`, `australia`,
+`saudi_arabia`). Cable v1 same as sea seeding (all six sectors); Tech/Finance-only cable
+option deferred (v2, not Phase 4). Visual language and z-order per §2.5 table; §9.5 palette
+reference.
+---
 ### 2026-03-23 — Create country shape masks
 **WBS ref:** Phase 2 · Task 2.1
 **What was built:** scripts/tools/generate_country_masks.py — Pillow-based Python

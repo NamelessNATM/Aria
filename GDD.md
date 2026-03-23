@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.4 (Living Document — update with every session)
+### Version: 1.5 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
@@ -293,6 +293,12 @@ connected neighbouring country once your infiltration in the *same sector* cross
 - You can have multiple countries seeding simultaneously.
 - Geographic connections are fixed (see Section 2.5).
 
+**Infrastructure links (air routes and internet cable routes)**  
+In addition to land and sea edges, the map includes **air routes** and **internet cable routes** (see Section 2.5 for canonical `country_id` pairs). Seeding uses the **same rules** as land/sea: same-sector **40%** threshold in the source country, **5%** seed in the destination, and the same growth rules thereafter.
+
+- **Air routes** and **internet cable routes** are **undirected** adjacency for seeding. **Visibility:** these lines are always drawn on the map layer (stroke style and z-order: Section 2.5).
+- **Cable routes (v1):** mechanically **identical to sea** — **all six sectors** are eligible for seeding across a cable connection. **v2 option (design only):** restrict cable seeding to Tech and Finance sectors only; **do not implement in Phase 4** — leave this as a future balance lever if playtesting shows cables are too strong as a six-sector shortcut.
+
 **Layer 2 — Sector Spread (sector to sector within a country)**
 Within a single country, sectors unlock in a **chain based on country type.**
 You cannot infiltrate a locked sector until the preceding sector reaches **25% infiltration.**
@@ -402,6 +408,25 @@ Mediapolis ─────────────────── Broadview  
 - Nexus: Archipelon, Vaultenberg, Aethon
 - Vaultenberg: Capitum, Nexus, Aethon
 - Aethon: Vaultenberg, Nexus, Ironclad
+
+**Air routes (canonical `country_id` pairs, undirected):**  
+Supplement land/sea; same seeding rules as above. Pairs:
+
+- `(usa, japan)`, `(usa, singapore)`, `(uk, india)`, `(uk, singapore)`, `(japan, australia)`, `(saudi_arabia, singapore)`
+
+**Internet cable routes (canonical `country_id` pairs, undirected):**  
+Cross-product of **Tech Hub** × **Financial Hub** countries (`usa`, `japan`, `singapore` × `uk`, `saudi_arabia`). v1 seeding: Section 2.2.
+
+- `(usa, uk)`, `(usa, saudi_arabia)`, `(japan, uk)`, `(japan, saudi_arabia)`, `(singapore, uk)`, `(singapore, saudi_arabia)`
+
+**Visual language (map layer)** — stroke colours sit in the same cold terminal range as Section 9.5 (map background `#0A0E14`, ocean `#0D1520`).
+
+| Link type | Stroke colour | Pattern | Width |
+|-----------|---------------|---------|-------|
+| Air | `#B8D4F0` | Long dash-dot | 1.25–1.5 px |
+| Internet cable | `#00AA88` | Short regular dashes | 1.25 px |
+
+**Z-order (bottom → top):** land and sea connection lines **below** country polygon fills; **internet cable** lines **above** fills; **air** lines **above** cable (so cable stays readable where routes cross).
 
 ---
 
