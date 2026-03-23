@@ -1,6 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.5 (Living Document — update with every session)
+### Version: 1.6 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
@@ -1066,6 +1066,13 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
   **Formal Review.** While under Formal Review, that country's infiltration rate is halved
   and Pushback frequency doubles.
 - Formal Review lasts 90 seconds before expiring, unless a negative event fires in that country.
+
+**Formal Review UI Indicator**
+- Outline colour: `#F5A623` (amber)
+- Outline width: `3px`
+- Pulse: fade opacity `0.35 → 1.0`, period `1.2 s`, ease in-out sine, loop indefinitely
+- Outline target: `CountryNode` polygon border (same node as `border_glow_intensity`)
+- Dismissed visually when: `active_effects` no longer contains `"formal_review"`
 
 **ARIA comment (Stage 1):** *"Oh no, some people have concerns! That's okay, we'll just keep being transparent and helpful! 😊"*
 **ARIA comment (Stage 4):** *"One country. I have noted which one."*

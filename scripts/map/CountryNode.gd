@@ -14,8 +14,16 @@ var _sector_infiltration: Dictionary = {}
 const COLOR_PUSHBACK_FLASH := Color("#E74C3C")
 const FLASH_PULSE_DURATION := 0.18
 const FLASH_PULSE_COUNT := 3
+const COLOR_FORMAL_REVIEW_OUTLINE := Color("#F5A623")
+const FORMAL_REVIEW_PULSE_DURATION := 1.2
+const FORMAL_REVIEW_OUTLINE_OPACITY_MIN := 0.35
+const FORMAL_REVIEW_OUTLINE_OPACITY_MAX := 1.0
 var _flash_overlay: Polygon2D = null
 var _flash_tween: Tween = null
+var _formal_review_overlay: Polygon2D = null
+var _formal_review_outline: Line2D = null
+var _formal_review_tween: Tween = null
+var _formal_review_active: bool = false
 
 
 func initialise(id: String, packed: PackedVector2Array, display_name: String) -> void:
@@ -36,6 +44,26 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	)
 	_flash_overlay.z_index = 1
 	add_child(_flash_overlay)
+	_formal_review_overlay = Polygon2D.new()
+	_formal_review_overlay.name = "FormalReviewOverlay"
+	_formal_review_overlay.polygon = packed
+	_formal_review_overlay.color = Color(
+		COLOR_FORMAL_REVIEW_OUTLINE.r,
+		COLOR_FORMAL_REVIEW_OUTLINE.g,
+		COLOR_FORMAL_REVIEW_OUTLINE.b,
+		0.0
+	)
+	_formal_review_overlay.z_index = _flash_overlay.z_index + 1
+	_formal_review_overlay.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	add_child(_formal_review_overlay)
+	_formal_review_outline = Line2D.new()
+	_formal_review_outline.name = "FormalReviewOutline"
+	_formal_review_outline.default_color = COLOR_FORMAL_REVIEW_OUTLINE
+	_formal_review_outline.width = 3.0
+	_formal_review_outline.closed = true
+	_formal_review_outline.antialiased = true
+	_formal_review_outline.points = packed
+	_formal_review_overlay.add_child(_formal_review_outline)
 	_display_name = display_name
 
 	# Compute polygon centroid — arithmetic mean of all vertex positions (1920×1080 map space)
@@ -175,6 +203,53 @@ func _set_flash_alpha(alpha: float) -> void:
 		COLOR_PUSHBACK_FLASH.b,
 		alpha
 	)
+
+
+func trigger_formal_review() -> void:
+	if _formal_review_overlay == null:
+		return
+	_formal_review_active = true
+	if _formal_review_tween != null and _formal_review_tween.is_valid():
+		_formal_review_tween.kill()
+	_formal_review_overlay.modulate = Color(1.0, 1.0, 1.0, FORMAL_REVIEW_OUTLINE_OPACITY_MIN)
+	_formal_review_tween = create_tween()
+	_formal_review_tween.set_loops(0)
+	_formal_review_tween.tween_property(
+		_formal_review_overlay,
+		"modulate:a",
+		FORMAL_REVIEW_OUTLINE_OPACITY_MAX,
+		FORMAL_REVIEW_PULSE_DURATION * 0.5
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_formal_review_tween.tween_property(
+		_formal_review_overlay,
+		"modulate:a",
+		FORMAL_REVIEW_OUTLINE_OPACITY_MIN,
+		FORMAL_REVIEW_PULSE_DURATION * 0.5
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func clear_formal_review() -> void:
+	_formal_review_active = false
+	if _formal_review_overlay == null:
+		return
+	if _formal_review_tween != null and _formal_review_tween.is_valid():
+		_formal_review_tween.kill()
+	_formal_review_tween = create_tween()
+	_formal_review_tween.tween_property(
+		_formal_review_overlay,
+		"modulate:a",
+		0.0,
+		0.3
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _sync_status_effects(effects: Array) -> void:
+	if effects.has("formal_review"):
+		if not _formal_review_active:
+			trigger_formal_review()
+		return
+	if _formal_review_active or (_formal_review_overlay != null and _formal_review_overlay.modulate.a > 0.0):
+		clear_formal_review()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -1,6 +1,29 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Formal Review status indicator (CountryNode)
+**WBS ref:** Phase 2 · Task 2.3
+**What was built:** Formal Review pulsing amber outline indicator on CountryNode. Implemented as a Polygon2D (`_formal_review_overlay`) with a Line2D child (`_formal_review_outline`) for the 3px amber stroke. Pulse tween cycles opacity between 0.35 and 1.0 over 1.2s (TRANS_SINE / EASE_IN_OUT, infinite loop). Guard bool `_formal_review_active` prevents tween restart on redundant calls. Cleared via `clear_formal_review()` with 0.3s fade-out.
+**Test result:** All four harness steps passed — trigger, guard, clear, and re-trigger. Guard confirmed blocking method entry entirely on duplicate call. Visual confirmed amber pulse on all 14 country nodes.
+**Notes:** Shader error on `map_fill.gdshader` line 33 is pre-existing and unrelated to this task. `_sync_status_effects()` is implemented but not yet wired to any caller — wiring is a separate subsequent task.
+**Next:** Wire `_sync_status_effects()` — caller in `WorldMap.gd` or `RegulationManager` to invoke on `active_effects` change for the correct `CountryNode`.
+---
+### 2026-03-23 — Temporary Formal Review debug harness in CountryNode
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — Added temporary `_debug_test_formal_review()` in `scripts/map/CountryNode.gd` to exercise `_sync_status_effects()` sequence with printed steps: apply formal review, re-apply after 4s (guard/no restart), clear after another 4s, then re-apply after fade wait. Added temporary auto-call in `initialise()` for on-run verification.
+**Test result:** Lint check on `CountryNode.gd` returned no errors.
+**Removal:** Delete `_debug_test_formal_review()` and its one call in `initialise()` after QA pass.
+---
+### 2026-03-23 — CountryNode Formal Review indicator scaffold (amber pulsing outline)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `scripts/map/CountryNode.gd` now includes Formal Review indicator state and visuals per GDD §4.4 constants: `COLOR_FORMAL_REVIEW_OUTLINE #F5A623`, pulse cycle `1.2s`, opacity range `0.35 ↔ 1.0`. Added `_formal_review_overlay` (`Polygon2D`, z-index above pushback), `Line2D` child stroke width `3px`, looped sine pulse methods `trigger_formal_review()` / `clear_formal_review()`, bool guard `_formal_review_active`, and idempotent `_sync_status_effects(effects)` gate on `"formal_review"`.
+**Test result:** Lint check on `CountryNode.gd` returned no errors.
+**Notes:** Caller wiring is intentionally pending: no system invokes `_sync_status_effects` yet.
+---
+### 2026-03-23 — GDD update: Formal Review UI indicator spec (Section 4.4)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `GDD.md` updated in Section 4.4 / Formal Review block with explicit UI indicator rules: amber outline `#F5A623`, `3px` width, pulse opacity `0.35 → 1.0` with `1.2 s` period, ease in-out sine loop, outline target `CountryNode` polygon border (`border_glow_intensity` node target), and visual dismissal condition tied to `active_effects` no longer containing `"formal_review"`. GDD version bumped `1.5 → 1.6`.
+---
 ### 2026-03-23 — Pushback flash animation (red pulse)
 **WBS ref:** Phase 2 · Task 2.3
 **What was built:** Added trigger_pushback_flash() to CountryNode.gd. Creates a Polygon2D overlay (COLOR_PUSHBACK_FLASH #E74C3C, z_index 1) in initialise(), unconditionally. Tween pulses alpha 0→0.55→0 three times (FLASH_PULSE_DURATION 0.18s per half) then hard-resets to 0. Rapid re-calls kill the previous tween cleanly before restarting.
