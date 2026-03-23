@@ -112,8 +112,8 @@
 - [x] Display country name label
 - [x] Infiltration fill shader: colour fill rises from 0–100% per average infiltration, per sector colour blend
 - [x] Glow border effect: intensity scales with average infiltration
-- [ ] Pushback flash animation (red pulse)
-- [ ] Formal Review status indicator (pulsing amber outline) [GDD §4.3]
+- [x] Pushback flash animation (red pulse)
+- [~] Formal Review status indicator (pulsing amber outline) [GDD §4.3]
 - [ ] Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]
 - [ ] Click → open Country Detail Panel [GDD §9.4]
 - [ ] Tooltip on hover: country name, type, avg infiltration %, difficulty stars

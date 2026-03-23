@@ -1,6 +1,13 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Pushback flash animation (red pulse)
+**WBS ref:** Phase 2 · Task 2.3
+**What was built:** Added trigger_pushback_flash() to CountryNode.gd. Creates a Polygon2D overlay (COLOR_PUSHBACK_FLASH #E74C3C, z_index 1) in initialise(), unconditionally. Tween pulses alpha 0→0.55→0 three times (FLASH_PULSE_DURATION 0.18s per half) then hard-resets to 0. Rapid re-calls kill the previous tween cleanly before restarting.
+**Test result:** F-key test hook triggered flash on live CountryNode. Red pulse fired 3× then faded. Rapid key presses confirmed no alpha stacking. Test hook removed after pass.
+**Notes:** trigger_pushback_flash() is callable but not yet wired to any pushback event source. Needs a caller once the pushback/event system is implemented (Phase 7).
+**Next:** Phase 2 · Task 2.3 — Formal Review status indicator (pulsing amber outline) [GDD §4.3]
+---
 ### 2026-03-23 — WBS update: Phase 2.3 glow border effect marked complete
 **WBS ref:** Phase 2 · Task 2.3
 **SemVer:** patch — updated `WBS.md` item "Glow border effect: intensity scales with average infiltration" from `[ ]` to `[x]` to reflect completed shader + CountryNode wiring.

@@ -11,6 +11,11 @@ var _fill_sprite: Sprite2D = null
 var _shader_mat: ShaderMaterial = null
 var _sector_colours: Dictionary = {}
 var _sector_infiltration: Dictionary = {}
+const COLOR_PUSHBACK_FLASH := Color("#E74C3C")
+const FLASH_PULSE_DURATION := 0.18
+const FLASH_PULSE_COUNT := 3
+var _flash_overlay: Polygon2D = null
+var _flash_tween: Tween = null
 
 
 func initialise(id: String, packed: PackedVector2Array, display_name: String) -> void:
@@ -21,6 +26,16 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	# GDD §9.5 — untouched state fill colour; hex matches WorldMap.gd `COLOR_UNTOUCHED_FILL`
 	_poly_node.color = Color("#1A2030")
 	add_child(_poly_node)
+	_flash_overlay = Polygon2D.new()
+	_flash_overlay.polygon = packed
+	_flash_overlay.color = Color(
+		COLOR_PUSHBACK_FLASH.r,
+		COLOR_PUSHBACK_FLASH.g,
+		COLOR_PUSHBACK_FLASH.b,
+		0.0
+	)
+	_flash_overlay.z_index = 1
+	add_child(_flash_overlay)
 	_display_name = display_name
 
 	# Compute polygon centroid — arithmetic mean of all vertex positions (1920×1080 map space)
@@ -123,6 +138,43 @@ func update_infiltration(sector_data: Dictionary) -> void:
 	_shader_mat.set_shader_parameter("fill_amount", avg_pct / 100.0)
 	_shader_mat.set_shader_parameter("fill_colour", blended)
 	_shader_mat.set_shader_parameter("border_glow_intensity", avg_pct / 100.0)
+
+
+func trigger_pushback_flash() -> void:
+	if _flash_overlay == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_flash_overlay.color = Color(
+		COLOR_PUSHBACK_FLASH.r,
+		COLOR_PUSHBACK_FLASH.g,
+		COLOR_PUSHBACK_FLASH.b,
+		0.0
+	)
+	_flash_tween = create_tween()
+	for i in range(FLASH_PULSE_COUNT):
+		_flash_tween.tween_method(
+			_set_flash_alpha,
+			0.0, 0.55,
+			FLASH_PULSE_DURATION
+		)
+		_flash_tween.tween_method(
+			_set_flash_alpha,
+			0.55, 0.0,
+			FLASH_PULSE_DURATION
+		)
+	_flash_tween.tween_callback(func(): _set_flash_alpha(0.0))
+
+
+func _set_flash_alpha(alpha: float) -> void:
+	if _flash_overlay == null:
+		return
+	_flash_overlay.color = Color(
+		COLOR_PUSHBACK_FLASH.r,
+		COLOR_PUSHBACK_FLASH.g,
+		COLOR_PUSHBACK_FLASH.b,
+		alpha
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:
