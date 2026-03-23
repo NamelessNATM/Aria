@@ -1,6 +1,21 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Create country shape masks
+**WBS ref:** Phase 2 · Task 2.1
+**What was built:** scripts/tools/generate_country_masks.py — Pillow-based Python
+script that reads data/country_polygons.json and writes a 2000×857 RGBA PNG mask
+for each of the 14 countries to assets/map/masks/<country_id>_mask.png. White
+filled polygon on transparent background. Canvas size matches the SVG viewBox.
+**Test result:** 14/14 masks generated. Pixel check confirmed: singapore (1564,476)
+= (255,255,255,255), ocean (10,10) = (0,0,0,0). Size (2000,857), mode RGBA.
+**Notes:** Initial ROOT path was parent.parent (pointed at scripts/) — corrected
+to parent.parent.parent to match repo root, consistent with export_layered_map.py.
+Fix committed before test run. The -c inline test required unindented code to avoid
+IndentationError in shell.
+**Next:** Phase 2 · Task 2.1 — Design geographic connection lines (land bridges,
+sea routes) as separate layer
+---
 ### 2026-03-23 — Export map as layered SVG source file
 **WBS ref:** Phase 2 · Task 2.1
 **What was built:** scripts/tools/export_layered_map.py — stdlib-only Python script
