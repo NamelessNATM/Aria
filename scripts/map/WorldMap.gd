@@ -1,5 +1,7 @@
 extends Node2D
 
+signal country_selected(country_id: String)
+
 ## World map: country polygons from data/country_polygons.json, pan/zoom camera.
 ## Colours: GDD §9.5 Map Visual Specifications
 
@@ -167,6 +169,7 @@ func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> Pa
 func _on_country_clicked(country_id: String) -> void:
 	if _country_detail_panel != null:
 		_country_detail_panel.open(country_id)
+	country_selected.emit(country_id)
 
 func _on_active_effects_changed(country_id: String, effects: Array) -> void:
 	if _country_nodes.has(country_id):

@@ -1,6 +1,40 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Country Selection Screen complete + F5 boot chain wired (WBS 4.4)
+**WBS ref:** Phase 4 · Task 4.4
+**What was built:** CountrySelect.gd and country_select.tscn implemented.
+WorldMap instanced at runtime inside CountrySelect. Camera2D disabled via
+cam.enabled = false (cam.current is read-only in Godot 4). country_selected
+signal patched into WorldMap.gd. Preview card populated from DataManager.get_country()
+- name, type, difficulty stars, starting sector, bonus text, flavour. Confirm calls
+reset_state(), sets GameState.starting_country, unlocks starting sector, seeds
+starting infiltration % parsed from bonus text. Permanent F5 boot chain wired:
+main.tscn -> country_select.tscn -> world_map.tscn. Root Control node required
+mouse_filter = MOUSE_FILTER_IGNORE to pass clicks through to WorldMap beneath it.
+CP/sec, regulation-rate, and spawn-rate bonuses deferred to their respective systems.
+**Test result:** Full chain verified via debug logs and manual play. Country click ->
+preview card populates correctly. Confirm -> game starts. Back -> returns to main_menu.
+**Notes:** cam.current = false throws in Godot 4 - must use cam.enabled = false.
+Control node mouse_filter must be MOUSE_FILTER_IGNORE when a Node2D map sits beneath it.
+_on_country_clicked fires 3x on single click for some countries - likely overlapping
+polygon vertices, not breaking, flagged for later review.
+main_menu.tscn has no script or start button yet - deferred to UI polish phase.
+Non-infiltration starting bonuses (CP/sec, regulation rate, spawn rate) marked with
+inline comment in _on_confirm_pressed() and deferred to Phase 5+.
+**Next:** Phase 5 · Task 5.1 - UpgradeEngine.gd
+---
+
+---
+### 2026-03-24 — WBS 4.4 Part B CountrySelect screen script
+**WBS ref:** Phase 4 · Task 4.4 (Starting Country Selection Screen)
+**SemVer:** minor — added new `scripts/screens/CountrySelect.gd` `Control` screen script with world map embedding, preview-card UI construction, country selection wiring via `WorldMap.country_selected`, data-driven preview rendering via `DataManager.get_country()`, confirm/back flow, and helper parsing for star display plus starting infiltration seeding from `starting_bonus` text.
+**Data policy:** All country-facing values are resolved from `data/countries.json` through `DataManager`; no country names, bonuses, or balance values were hardcoded in this screen.
+**Notes:** Starting sector unlock/seed is applied to `GameState` on confirm, while CP/sec, regulation, and burst-rate bonuses remain deferred to their respective systems reading `GameState.starting_country`.
+**Next:** WBS 4.4 Part C scene wiring and integration verification.
+---
+
+---
 ### 2026-03-23 — Resistance Ratings verification & C3 cooldown hook
 **WBS ref:** Phase 4 · Task 4.3
 **What was built:** Verified per-country per-sector RR table in data/sectors.json
@@ -1230,3 +1264,13 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Updated `scripts/autoloads/DataManager.gd` to cache `sector_chains.json` `_meta` into `_sector_chains_meta` during `_load_all_data()` and return that cached dictionary from `get_sector_chains_meta()` (no per-call JSON reload).
+
+---
+
+## [0.2.7] — 2026-03-24
+
+**WBS:** 4.4 starting country selection scene shell replacement.
+
+### Changed
+
+- Replaced `scenes/screens/country_select.tscn` with a minimal `Control` root scene that anchors fullscreen and binds `res://scripts/screens/CountrySelect.gd` as its script.

@@ -189,15 +189,15 @@
 - [x] Pushback cooldown timer (30 seconds base, reducible by upgrades)
 - [x] Apply starting country difficulty modifiers (Aethon ×1.5 resistance, etc.) [GDD §2.6]
 
-### [~] 4.4 Starting Country Selection Screen (`country_select_screen.tscn`)
-- [ ] Display full 14-country map with country name labels
-- [ ] Click country → show preview card [GDD §2.6]
-  - [ ] Country name, type, difficulty stars
-  - [ ] Starting sector (first in chain)
-  - [ ] Starting bonus text
-  - [ ] Flavour description
-- [ ] Confirm button → begins game with that country's starting bonus applied
-- [ ] Back button to return
+### [x] 4.4 Starting Country Selection Screen (`country_select_screen.tscn`)
+- [x] Display full 14-country map with country name labels
+- [x] Click country → show preview card [GDD §2.6]
+  - [x] Country name, type, difficulty stars
+  - [x] Starting sector (first in chain)
+  - [x] Starting bonus text
+  - [x] Flavour description
+- [x] Confirm button → begins game with that country's starting bonus applied
+- [x] Back button to return
 
 ---
 
