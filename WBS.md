@@ -109,7 +109,7 @@
 - [x] Click detection per country (CountryNode `_unhandled_input` + `Geometry2D.is_point_in_polygon`)
 
 ### 2.3 CountryNode (`country_node.tscn` / `CountryNode.gd`)
-- [ ] Display country name label
+- [x] Display country name label
 - [ ] Infiltration fill shader: colour fill rises from 0–100% per average infiltration, per sector colour blend
 - [ ] Glow border effect: intensity scales with average infiltration
 - [ ] Pushback flash animation (red pulse)

@@ -1,13 +1,31 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — WorldMap: name-lookup loop variable rename (`c_entry`)
+**WBS ref:** Phase 2 · Task 2.3 (follow-up)
+**SemVer:** patch — `scripts/map/WorldMap.gd` `_build_country_nodes()`: inner `countries_list`
+loop variable renamed from `entry` to `c_entry` to avoid shadowing the polygon
+`var entry` from `country_polygons.json`.
+**Task status:** WBS §2.3 **Display country name label** — done (labels shipped in prior entry).
+---
+### 2026-03-23 — Country name labels on map (CountryNode + WorldMap)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** minor — `CountryNode.initialise(id, packed, display_name)` adds centroid-placed
+`Label` (`NameLabel`) with GDD §9.5 colour `#8FBAAA` and 11px font size; Phase 14.8 TODO for
+Inter-Regular.ttf. `WorldMap._build_country_nodes()` resolves display names from
+`countries.json` (`countries` list) with `country_id` fallback.
+**Task status:** WBS §2.3 **Display country name label** — done.
+**Test result:** `godot --headless --path . --quit` exit code 0.
+**Next:** Phase 14.8 — wire theme font; Phase 3 — wire `country_clicked` to GameState/UI;
+remaining WBS §2.3 CountryNode visuals (infiltration fill, glow, pushback, …).
+---
 ### 2026-03-23 — Camera pan bounds / playfield clamp (WorldMap)
 **WBS ref:** Phase 2 · Task 2.2 (camera)
 **SemVer:** patch — `scripts/map/WorldMap.gd`: `_clamp_camera_to_playfield()` clamps `Camera2D.position`
 to the 1920×1080 map rect using viewport size and current zoom (when zoomed wider than the playfield,
 camera locks to center). Called after `_ready` build, after middle-mouse pan, and after wheel zoom.
 **Test result:** `godot --headless --path . --quit` exit code 0.
-**Next:** Phase 2 · Task 2.3 — Display country name label on `CountryNode`
+**Next:** Phase 2 · §2.3 — remaining CountryNode visuals (see WBS; name labels done in later entry).
 ---
 ### 2026-03-23 — CountryNode swap: runtime holders replaced with country_node.tscn instances
 **WBS ref:** Phase 2 · Task 2.2
@@ -23,7 +41,7 @@ removed from WorldMap._unhandled_input(); pan and zoom unchanged.
 no parse or load errors in Output. (Interactive F6 map run not re-executed in this session.)
 **Notes:** _on_country_clicked still prints only — Phase 3 wires it to GameState/UI/EventBus.
 Overlapping border misfires not observed but deferred to Phase 3 polish if needed.
-**Next:** Phase 2 · Task 2.3 — Display country name label (camera clamp completed in later entry)
+**Next:** Phase 2 · §2.3 — remaining CountryNode visuals (name labels done in later entry).
 ---
 ### 2026-03-23 — CountryNode scene + WorldMap instantiation
 **SemVer:** feature — `scripts/map/CountryNode.gd` (`class_name CountryNode`): `initialise()` builds

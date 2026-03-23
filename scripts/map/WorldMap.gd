@@ -127,7 +127,13 @@ func _build_country_nodes() -> void:
 		var cn: CountryNode = COUNTRY_NODE_SCENE.instantiate()
 		cn.name = country_id
 		_country_layer.add_child(cn)
-		cn.initialise(country_id, packed)
+		var countries_list: Array = _countries_json.get("countries", [])
+		var display_name := country_id
+		for c_entry: Variant in countries_list:
+			if c_entry is Dictionary and c_entry.get("id", "") == country_id:
+				display_name = str(c_entry.get("name", country_id))
+				break
+		cn.initialise(country_id, packed, display_name)
 		cn.country_clicked.connect(_on_country_clicked)
 
 
