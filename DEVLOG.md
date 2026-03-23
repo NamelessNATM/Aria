@@ -1,6 +1,26 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Generate connection-line art for world_map_layers.svg
+**WBS ref:** Phase 2 · Task 2.1
+**What was built:** scripts/tools/enhance_connection_art.py — stdlib-only Python script
+that upgrades all four connection layers in assets/map/world_map_layers.svg from bare
+<line> elements to polished terminal art. Each layer receives a three-pass bloom stack
+(outer: 5× width @ 0.12 opacity, inner: 2.5× @ 0.30, sharp: 1× @ 1.0). Sea routes use
+quadratic bezier curves bowing away from the map centre; air routes arc northward to
+suggest great-circle flight paths. Land and internet routes remain straight. Internet
+cables gain midpoint relay dots. Every centroid receives a node group: outer halo bloom,
+ring stroke, centre fill dot. All colours sourced from GDD §9.5 / §2.5.
+**Test result:** Script ran clean — 32/32 lines enhanced across 4 layers, zero warnings.
+Visual check passed: bloom glows visible on all types, sea curves confirmed, air arcs
+confirmed, relay dots on internet cables, node rings at all centroids, country fills
+render above all connection lines.
+**Notes:** Script is non-destructive re-run safe — it replaces the <g> blocks by regex
+each time, so re-running after any SVG regeneration from export_layered_map.py will
+re-apply the art. Run order must always be: export_layered_map.py → enhance_connection_art.py.
+**Next:** Phase 2 · Task 2.2 — Implement WorldMap scene in Godot (load SVG layers,
+bind country click → GameState)
+---
 ### 2026-03-23 — Design geographic connection lines (land, sea, air, internet)
 **WBS ref:** Phase 2 · Task 2.1
 **What was built:** Added air and internet cable connection types to GDD §2.2

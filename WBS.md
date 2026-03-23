@@ -99,10 +99,10 @@
 - [x] Export map as layered source file (one layer per country shape)
 - [x] Create country shape masks (used for fill/glow effects)
 - [x] Design geographic connection lines (land, sea, air, internet cable) as separate layers
-- [~] Generate connection-line art for all assets/map/world_map_layers.svg
+- [x] Generate connection-line art for all assets/map/world_map_layers.svg
 
 ### 2.2 Map Scene (`world_map.tscn`)
-- [ ] Import map background into scene
+- [~] Import map background into scene
 - [ ] Place `CountryNode` instances for all 14 countries at correct positions
 - [ ] Place connection line drawables between adjacent countries
 - [ ] Implement camera: pan and zoom within map bounds, clamped to playfield
