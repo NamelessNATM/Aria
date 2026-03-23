@@ -139,16 +139,16 @@
 ## PHASE 3 — RESOURCE SYSTEM (COMPUTE POINTS)
 
 ### 3.1 CP Engine (`CPEngine.gd`)
-- [ ] Implement `tick(delta)` — runs every frame, accumulates fractional CP
-- [ ] Stream A: base passive income (`2 + adoption_passive_bonus`) [GDD §1.2A]
-- [ ] Stream B: sector infiltration bonuses per country × per sector [GDD §1.2B]
-- [ ] Stream C: clickable node burst awards (hooked via EventBus) [GDD §1.2C]
-- [ ] Influence Drift cost multiplier calculation: `1.0 + (GI / 100) * 1.5` [GDD §1.3]
-- [ ] Refund logic: return base cost (not drift-inflated cost) [GDD §1.4]
-- [ ] Unit test: verify formula at 0%, 50%, 100% GI
-- [ ] Unit test: verify sector bonus formula per GDD §1.2B table
+- [x] Implement `tick(delta)` — runs every frame, accumulates fractional CP
+- [x] Stream A: base passive income (`2 + adoption_passive_bonus`) [GDD §1.2A]
+- [x] Stream B: sector infiltration bonuses per country × per sector [GDD §1.2B]
+- [x] Stream C: clickable node burst awards (hooked via EventBus) [GDD §1.2C]
+- [x] Influence Drift cost multiplier calculation: `1.0 + (GI / 100) * 1.5` [GDD §1.3]
+- [x] Refund logic: return base cost (not drift-inflated cost) [GDD §1.4]
+- [x] Unit test: verify formula at 0%, 50%, 100% GI
+- [x] Unit test: verify sector bonus formula per GDD §1.2B table
 
-### 3.2 Clickable Map Event Nodes (`burst_node.tscn` / `BurstNode.gd`)
+### [~] 3.2 Clickable Map Event Nodes (`burst_node.tscn` / `BurstNode.gd`)
 - [ ] 5 node types: Data Harvest (blue), Viral Moment (green), Leaked Credentials (yellow), Whistleblower Silenced (red), Investment Round (gold) [GDD §1.2C]
 - [ ] Generate correct CP range per type on spawn
 - [ ] Visual: pulsing glow circle with type-specific colour

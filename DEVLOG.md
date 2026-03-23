@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — CPEngine.gd — CP resource engine
+**WBS ref:** Phase 3 · Task 3.1
+**What was built:** Created `scripts/systems/CPEngine.gd`. Implements `tick(delta)` accumulating fractional CP from Stream A (`2.0 + adoption_passive_bonus`) and Stream B (per-country × per-sector infiltration × `SECTOR_CP_MULTIPLIERS`). `get_drift_multiplier()`, `get_actual_cost()`, and `get_refund_amount()` implement GDD §1.3 and §1.4. `award_burst()` and `_on_burst_collected()` hook Stream C via EventBus. All numeric values declared as named constants — nothing hardcoded.
+**Test result:** `python3 tests/test_cp_engine_formulas.py` — 7/7 tests passed. Drift formula verified at 0%, 50%, 100% GI. Sector bonus formula verified for Finance and Military. Refund-ignores-drift verified. Stream A base rate verified.
+**Notes:** `tick(delta)` must be called by the main game loop (Phase 4+). `CPEngine` must be instanced into the scene tree so `_ready()` connects `burst_collected`. `UpgradeEngine` (Phase 5) writes `adoption_passive_bonus`. No `_process()` added by design.
+**Next:** Phase 3 · Task 3.2 — BurstNode (`burst_node.tscn` / `BurstNode.gd`)
+---
+
+---
 ### 2026-03-23 — Seed Bubble system complete
 **WBS ref:** Phase 2 · Task 2.5
 **What was built:** Full seed bubble lifecycle — SeedBubble.gd, seed_bubble.tscn,
