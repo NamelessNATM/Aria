@@ -1,6 +1,19 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Export map as layered SVG source file
+**WBS ref:** Phase 2 · Task 2.1
+**What was built:** scripts/tools/export_layered_map.py — stdlib-only Python script
+that reads data/country_polygons.json and writes assets/map/world_map_layers.svg
+with 15 Inkscape-compatible layers (1 background + 14 country polygons). Colours
+sourced from GDD §9.5. Float noise stripped from point coordinates.
+**Test result:** Script ran clean from project root, 14 confirmation lines printed,
+no stderr. Inkscape showed 15 named layers correctly. Browser render confirmed all
+14 country shapes visible, correct colours, no off-canvas shapes.
+**Notes:** Script placed alongside extract_country_polygons.py in scripts/tools/.
+Warns to stderr if country_polygons.json ever gains keys outside the fixed 14.
+**Next:** Phase 2 · Task 2.1 — Create country shape masks (used for fill/glow effects)
+---
 ### 2026-03-23 — Base map rendered in Godot with terminal aesthetic
 **WBS ref:** Phase 2 · Task 2.1
 **What was built:** world_map.tscn and WorldMap.gd implemented. Real-world SVG

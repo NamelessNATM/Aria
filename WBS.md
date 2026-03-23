@@ -96,8 +96,8 @@
 ### 2.1 Map Design & Asset Generation
 - [x] Sketch fictional world geography — 14 countries across 7 regions, all invented names and shapes [GDD §2.1]
 - [x] Generate base map SVG / pixel art: dark terminal aesthetic, cold blue-green on near-black, glowing borders
-- [~] Export map as layered source file (one layer per country shape)
-- [ ] Create country shape masks (used for fill/glow effects)
+- [x] Export map as layered source file (one layer per country shape)
+- [~] Create country shape masks (used for fill/glow effects)
 - [ ] Design geographic connection lines (land bridges, sea routes) as separate layer
 - [ ] Generate connection-line art for all 14 adjacency pairs [GDD §2.5]
 
