@@ -34,6 +34,15 @@ signal infiltration_changed(country_id: String, sector_id: String, new_value: fl
 ##   upgrade_id: String — the ID key matching the upgrades JSON data file
 signal upgrade_purchased(upgrade_id: String)
 
+## synergy_unlocked
+## Emitted by: UpgradeEngine
+## Listened to by: HUD (toast notification), any system gated on synergy activation
+## When: A new synergy combo is activated for the first time this run
+## Payload:
+##   synergy_id: String — the id key from upgrades.json synergy_combos
+##   synergy_name: String — the human-readable name (for toast display)
+signal synergy_unlocked(synergy_id: String, synergy_name: String)
+
 ## burst_collected
 ## Emitted by: BurstSystem
 ## Listened to by: GameState, HUD

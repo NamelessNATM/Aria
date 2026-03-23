@@ -5,6 +5,7 @@ var _sectors: Dictionary = {}
 var _sector_chains: Dictionary = {}
 var _sector_chains_meta: Dictionary = {}
 var _upgrades: Dictionary = {}
+var _synergy_combos: Array = []
 var _events: Dictionary = {}
 var _countermeasures: Dictionary = {}
 var _endings: Dictionary = {}
@@ -19,6 +20,9 @@ func get_upgrade(id: String) -> Dictionary:
 		push_error("DataManager: get_upgrade() — unknown id: %s" % id)
 		return {}
 	return _upgrades[id]
+
+func get_synergy_combos() -> Array:
+	return _synergy_combos
 
 func get_event(id: String) -> Dictionary:
 	if not _events.has(id):
@@ -143,6 +147,7 @@ func _load_all_data() -> void:
 	data = _load_json("res://data/upgrades.json")
 	if data != null:
 		_upgrades = data["upgrades"]
+		_synergy_combos = data.get("synergy_combos", [])
 
 	data = _load_json("res://data/events.json")
 	if data != null:

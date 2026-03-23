@@ -203,16 +203,16 @@
 
 ## PHASE 5 — UPGRADE TREES
 
-### 5.1 Upgrade Engine (`UpgradeEngine.gd`) [~]
-- [ ] Track purchased upgrades in `GameState`
-- [ ] `can_afford(upgrade_id)` — checks CP balance + Influence Drift multiplier
-- [ ] `purchase(upgrade_id)` — deduct CP, apply effect, mark owned, emit signal
-- [ ] `refund(upgrade_id)` — return BASE cost (not inflated), remove effect [GDD §1.4]
-- [ ] Cascade refund check: block refund if dependent upgrade owned [GDD §1.4]
-- [ ] Synergy bonus detection: check all combos on every purchase [GDD §3.5]
-- [ ] Unit test: verify refund always returns base cost regardless of current GI
+### 5.1 Upgrade Engine (`UpgradeEngine.gd`) [x]
+- [x] Track purchased upgrades in `GameState`
+- [x] `can_afford(upgrade_id)` — checks CP balance + Influence Drift multiplier
+- [x] `purchase(upgrade_id)` — deduct CP, apply effect, mark owned, emit signal
+- [x] `refund(upgrade_id)` — return BASE cost (not inflated), remove effect [GDD §1.4]
+- [x] Cascade refund check: block refund if dependent upgrade owned [GDD §1.4]
+- [x] Synergy bonus detection: check all combos on every purchase [GDD §3.5]
+- [x] Unit test: verify refund always returns base cost regardless of current GI
 
-### 5.2 Adoption Tree UI (`adoption_tree.tscn`)
+### 5.2 Adoption Tree UI (`adoption_tree.tscn`) [~]
 - [ ] Linear chain layout: A1 → A2 → A3 → A4 → A5 → A6 [GDD §3.2]
 - [ ] Each node: upgrade name, ARIA description (stage-appropriate), cost (drift-adjusted), effect summary
 - [ ] State indicators: locked (dim), affordable (bright), purchased (filled), refundable (shows [Refund])

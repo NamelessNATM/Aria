@@ -1,6 +1,54 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — UpgradeEngine.gd (Phase 5 · Task 5.1)
+**WBS ref:** Phase 5 · Task 5.1
+**What was built:** Created scripts/systems/UpgradeEngine.gd. Implements can_afford()
+(prerequisite check + drift-adjusted cost gate via CPEngine), purchase() (deduct CP,
+mark owned, apply effect, emit upgrade_purchased, check synergies), and refund()
+(base cost return per GDD §1.4, cascade safety guard, synergy removal). Prerequisite
+resolution handles all three JSON shapes: null, String, and Dictionary (any_of /
+any_n_of). Synergy detection and removal wired to DataManager.get_synergy_combos() and
+EventBus.synergy_unlocked. Effect application handles base_passive_income_bonus_per_sec
+and c6_purchased; Regulation-related effects stubbed with Phase 6 TODOs. Registered as
+autoload after EventBus. Fixed a DataManager bug where synergy_combos (JSON root-level)
+was not being parsed — added _synergy_combos: Array and populated it in _load_all_data().
+Added EventBus.synergy_unlocked(synergy_id, synergy_name) signal.
+**Test result:** python3 tests/test_upgrade_engine.py — 11/11 tests passed. Covers:
+cost gate, refund always returns base cost (GDD §1.4), all three prerequisite shapes,
+cascade refund blocking, synergy activation and removal, and JSON structure guard
+confirming synergy_combos lives at root not inside upgrades{}.
+**Notes:** All spread-rate and seed-threshold effects are intentionally not applied here —
+InfiltrationEngine reads upgrades_owned live. Regulation effects (D1, D4, D5, D6) are
+stubbed; wire in Phase 6. EventBus.synergy_unlocked has no listeners yet — HUD toast
+wired in Phase 5.5.
+**Next:** Phase 5 · Task 5.2 — Adoption Tree UI (adoption_tree.tscn)
+---
+
+---
+## [0.2.9] — 2026-03-24
+
+**WBS:** DataManager synergy combos root parsing fix.
+
+### Changed
+
+- In `scripts/autoloads/DataManager.gd`, added `_synergy_combos` cache, loaded from `data.get("synergy_combos", [])` on the same `_load_all_data()` code path as `_upgrades`, and updated `get_synergy_combos()` to return `_synergy_combos` directly.
+- In `tests/test_upgrade_engine.py`, added TEST 11 to assert `synergy_combos` exists at the JSON root (and not under `upgrades`), with expected combo count of 5.
+
+---
+
+---
+## [0.2.8] — 2026-03-24
+
+**WBS:** DataManager upgrades accessor extension.
+
+### Changed
+
+- Added `get_synergy_combos() -> Array` to `scripts/autoloads/DataManager.gd`, reading from the existing in-memory `_upgrades` dictionary and returning `[]` with explicit `push_error` messages when `synergy_combos` is missing or not an array.
+
+---
+
+---
 ### 2026-03-24 — Country Selection Screen complete + F5 boot chain wired (WBS 4.4)
 **WBS ref:** Phase 4 · Task 4.4
 **What was built:** CountrySelect.gd and country_select.tscn implemented.
@@ -1274,3 +1322,43 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Replaced `scenes/screens/country_select.tscn` with a minimal `Control` root scene that anchors fullscreen and binds `res://scripts/screens/CountrySelect.gd` as its script.
+
+---
+
+## [0.2.8] — 2026-03-24
+
+**WBS:** Upgrade purchase/refund orchestration and synergy unlock flow.
+
+### Added
+
+- Added `scripts/systems/UpgradeEngine.gd` autoload class with typed public API:
+  - `can_afford(upgrade_id: String) -> bool`
+  - `purchase(upgrade_id: String) -> bool`
+  - `refund(upgrade_id: String) -> bool`
+- Implemented prerequisite evaluation for `null`, string, `any_of`, and `any_n_of` prerequisite shapes from `data/upgrades.json`, including error reporting for invalid shapes/types.
+- Implemented cascade-safe refund guard that prevents refund when owned upgrades reference the target as a prerequisite.
+- Implemented synergy activation/deactivation logic using `DataManager.get_synergy_combos()`, including `EventBus.synergy_unlocked` emission on first unlock.
+
+### Changed
+
+- Registered `UpgradeEngine` in `project.godot` autoloads directly after `EventBus`.
+
+### Notes
+
+- Upgrade cost and refund arithmetic delegates fully to `CPEngine.get_actual_cost()` and `CPEngine.get_refund_amount()`; no local formulas added.
+- Regulation-oriented upgrade effects remain intentionally unimplemented with TODO placeholders for Phase 6 `RegulationEngine` hooks.
+
+---
+
+## [0.2.9] — 2026-03-24
+
+**WBS:** UpgradeEngine arithmetic and prerequisite behavior test coverage.
+
+### Added
+
+- Added `tests/test_upgrade_engine.py` as a pure-Python validation script with inline helper logic (no Godot runtime imports) covering:
+  - drift-adjusted purchase cost gate arithmetic
+  - base-only refund rule from GDD §1.4
+  - prerequisite evaluation for `null`, string, `any_of`, and `any_n_of` shapes
+  - cascade-safe refund blocking/allow behavior
+  - synergy activation and removal behavior tied to owned upgrade components
