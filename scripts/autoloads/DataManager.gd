@@ -3,6 +3,7 @@ extends Node
 var _countries: Dictionary = {}
 var _sectors: Dictionary = {}
 var _sector_chains: Dictionary = {}
+var _sector_chains_meta: Dictionary = {}
 var _upgrades: Dictionary = {}
 var _events: Dictionary = {}
 var _countermeasures: Dictionary = {}
@@ -74,6 +75,9 @@ func get_sector_chain(country_type: String) -> Dictionary:
 		return {}
 	return _sector_chains[country_type]
 
+func get_sector_chains_meta() -> Dictionary:
+	return _sector_chains_meta
+
 func get_countermeasure(id: String) -> Dictionary:
 	if not _countermeasures.has(id):
 		push_error("DataManager: get_countermeasure() — unknown id: %s" % id)
@@ -132,7 +136,9 @@ func _load_all_data() -> void:
 
 	data = _load_json("res://data/sector_chains.json")
 	if data != null:
+		var sector_chains_dict := data as Dictionary
 		_sector_chains = _index_array(data["sector_chains"], "country_type")
+		_sector_chains_meta = sector_chains_dict.get("_meta", {})
 
 	data = _load_json("res://data/upgrades.json")
 	if data != null:

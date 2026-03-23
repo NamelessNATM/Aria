@@ -174,16 +174,16 @@
 - [x] Pushback effect: reduce infiltration by RR × 2%, spike Regulation, start cooldown
 - [x] Unit test: verify chain unlock fires correctly for each country type
 
-### [~] 4.2 Country Type Sector Chains
-- [ ] Implement all 6 country type chains from `sector_chains.json` [GDD §2.3]
-  - [ ] Tech Hub: Tech → Finance → Media → Healthcare → Government → Military
-  - [ ] Financial Hub: Finance → Tech → Government → Media → Healthcare → Military
-  - [ ] Military State: Military → Government → Finance → Healthcare → Tech → Media
-  - [ ] Media Capital: Media → Tech → Finance → Government → Healthcare → Military
-  - [ ] Healthcare Leader: Healthcare → Government → Finance → Tech → Media → Military
-  - [ ] Gov. Stronghold: Government → Military → Finance → Healthcare → Tech → Media
+### [x] 4.2 Country Type Sector Chains
+- [x] Implement all 6 country type chains from `sector_chains.json` [GDD §2.3]
+  - [x] Tech Hub: Tech → Finance → Media → Healthcare → Government → Military
+  - [x] Financial Hub: Finance → Tech → Government → Media → Healthcare → Military
+  - [x] Military State: Military → Government → Finance → Healthcare → Tech → Media
+  - [x] Media Capital: Media → Tech → Finance → Government → Healthcare → Military
+  - [x] Healthcare Leader: Healthcare → Government → Finance → Tech → Media → Military
+  - [x] Gov. Stronghold: Government → Military → Finance → Healthcare → Tech → Media
 
-### 4.3 Resistance Ratings
+### [~] 4.3 Resistance Ratings
 - [ ] Implement per-country, per-sector resistance rating table [GDD §2.7]
 - [ ] Pushback trigger probability formula per GDD §2.7
 - [ ] Pushback cooldown timer (30 seconds base, reducible by upgrades)

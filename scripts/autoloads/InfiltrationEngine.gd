@@ -1,7 +1,7 @@
 extends Node
 
 const BASE_SPREAD_RATE := 0.5 # %/sec — GDD §2.7
-const UNLOCK_THRESHOLD := 25.0 # % — GDD §2.3
+var UNLOCK_THRESHOLD := 25.0 # % — GDD §2.3
 const SEED_THRESHOLD_BASE := 40.0 # % — GDD §2.2
 const PUSHBACK_COOLDOWN_BASE := 30.0 # seconds — GDD §2.7
 const PUSHBACK_REDUCE_MIN := 5.0 # % reduction — GDD §2.7
@@ -18,6 +18,10 @@ const AETHON_COUNTRY_ID := "china" # GDD §2.6
 var _pushback_cooldowns: Dictionary = {} # key -> float (seconds remaining)
 var _visibility_accum: Dictionary = {} # key -> float (% gained in current window)
 var _visibility_timer: Dictionary = {} # key -> float (seconds elapsed in window)
+
+
+func _ready() -> void:
+	UNLOCK_THRESHOLD = float(DataManager.get_sector_chains_meta().get("unlock_threshold_pct", 25.0))
 
 
 func tick(delta: float) -> void:
@@ -67,6 +71,38 @@ func tick(delta: float) -> void:
 			_check_pushback(cid, sector_id, country_type, gain, new_value, scaled_delta)
 			_check_unlock(cid, sector_id, chain_data)
 			_check_seed(cid, sector_id)
+
+
+func get_chain_for_country(country_id: String) -> Array:
+	var country_data: Dictionary = DataManager.get_country(country_id)
+	if country_data.is_empty():
+		push_warning("InfiltrationEngine: get_chain_for_country() — country not found for country_id: %s" % country_id)
+		return []
+
+	var country_type: String = str(country_data.get("type", ""))
+	if country_type.is_empty():
+		push_warning("InfiltrationEngine: get_chain_for_country() — missing country type for country_id: %s" % country_id)
+		return []
+
+	var chain_data: Dictionary = DataManager.get_sector_chain(country_type)
+	if chain_data.is_empty() or not chain_data.has("chain"):
+		push_warning("InfiltrationEngine: get_chain_for_country() — chain not found for country_type: %s" % country_type)
+		return []
+
+	var chain_steps: Array = chain_data.get("chain", [])
+	chain_steps.sort_custom(Callable(self, "_sort_chain_steps"))
+
+	var out: Array = []
+	for step_v in chain_steps:
+		if step_v is not Dictionary:
+			continue
+		var step: Dictionary = step_v
+		var sector_id: String = str(step.get("sector_id", ""))
+		if sector_id.is_empty():
+			continue
+		out.append(sector_id)
+
+	return out
 
 
 func _compute_gain(country_id: String, sector_id: String, country_type: String, current_infiltration: float, delta: float) -> float:

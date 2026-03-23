@@ -1,6 +1,25 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — WBS 4.2 Country Type Sector Chains
+**WBS ref:** Phase 4 · Task 4.2
+**What was built:** Confirmed all 6 country type sector chains are fully data-driven
+from sector_chains.json via DataManager. Fixed UNLOCK_THRESHOLD to source from
+DataManager.get_sector_chains_meta() at _ready() rather than a hardcoded literal.
+Added get_chain_for_country(country_id) helper to InfiltrationEngine for future UI
+consumers. Fixed DataManager.get_sector_chains_meta() to return a cached
+_sector_chains_meta dict populated once in _load_all_data() — no per-call file reload.
+**Test result:** tests/test_sector_chains_4_2.py — 4/4 checks passed. All 6 chains
+verified for correct order, entry sector null, and self-consistent unlock links.
+Caching fix confirmed — get_sector_chains_meta() no longer calls _load_json().
+**Notes:** get_chain_for_country() returns ordered sector_id strings — ready for
+Country Detail Panel (§11.3) to consume without replicating lookup logic. No UI
+consumer wired yet.
+**Next:** WBS 4.3 — Resistance Ratings: standalone verification of per-country
+per-sector resistance rating table and pushback formula [GDD §2.7]
+---
+
+---
 ### 2026-03-23 — InfiltrationEngine.gd: Phase 4.1 tick system
 **WBS ref:** Phase 4 · Task 4.1
 **What was built:** New autoload `scripts/autoloads/InfiltrationEngine.gd` implementing
@@ -1132,3 +1151,47 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Notes
 
 - Burst CP award remains single-source in `BurstNode.gd` via `EventBus.burst_collected`; manager intentionally performs no additional CP mutation on click.
+
+---
+
+## [0.2.4] — 2026-03-23
+
+**WBS:** 4.2 infiltration chain metadata sourcing and country-chain lookup helper.
+
+### Changed
+
+- Updated `scripts/autoloads/InfiltrationEngine.gd` to source `UNLOCK_THRESHOLD` at runtime from `DataManager.get_sector_chains_meta().get("unlock_threshold_pct", 25.0)` in `_ready()` instead of a hardcoded constant.
+- Added `get_chain_for_country(country_id: String) -> Array` in `InfiltrationEngine` to resolve country type -> sector chain and return ordered sector IDs for future UI reuse.
+- Added `get_sector_chains_meta() -> Dictionary` to `scripts/autoloads/DataManager.gd` to expose `_meta` values from `data/sector_chains.json`.
+
+### Notes
+
+- Existing unlock/tick/sort logic in `InfiltrationEngine` remains unchanged; this step only wires metadata sourcing and chain retrieval access.
+
+---
+
+## [0.2.5] — 2026-03-23
+
+**WBS:** 4.2 sector-chain validation test coverage.
+
+### Added
+
+- New direct JSON validation script `tests/test_sector_chains_4_2.py` that checks:
+  - `_meta.unlock_threshold_pct == 25`
+  - presence and exact ordered sector sequence for all six `country_type` chains
+  - `order == 1` entries use `unlocked_by: null`
+  - every non-entry chain step links to the preceding `sector_id` via `unlocked_by`
+
+### Notes
+
+- `DataManager.get_sector_chains_meta()` currently reparses `res://data/sector_chains.json` per call rather than reading from an initialized cache field.
+
+---
+
+## [0.2.6] — 2026-03-23
+
+**WBS:** 4.2 sector-chain metadata cache fix in DataManager.
+
+### Changed
+
+- Updated `scripts/autoloads/DataManager.gd` to cache `sector_chains.json` `_meta` into `_sector_chains_meta` during `_load_all_data()` and return that cached dictionary from `get_sector_chains_meta()` (no per-call JSON reload).
