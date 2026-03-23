@@ -219,13 +219,13 @@
 - [x] Click purchased upgrade → show refund confirmation if cascade-safe
 - [x] Click affordable upgrade → purchase confirmation popup
 
-### 5.3 Capabilities Tree UI (`capabilities_tree.tscn`) [~]
-- [ ] Hexagonal web layout: C1 at top, branching to C2/C3, converging at C6 [GDD §3.3]
-- [ ] Render adjacency connection lines between nodes
-- [ ] Each node: all same states as Adoption tree
-- [ ] C6 special: triggers full-screen narrative event on purchase [GDD §3.3, §7]
+### 5.3 Capabilities Tree UI (`capabilities_tree.tscn`) [x]
+- [x] Hexagonal web layout: C1 at top, branching to C2/C3, converging at C6 [GDD §3.3]
+- [x] Render adjacency connection lines between nodes
+- [x] Each node: all same states as Adoption tree
+- [x] C6 special: triggers full-screen narrative event on purchase [GDD §3.3, §7]
 
-### 5.4 Deception Tree UI (`deception_tree.tscn`)
+### 5.4 Deception Tree UI (`deception_tree.tscn`) [~]
 - [ ] Two-row layout: D1/D2/D3 (Tier 1), D4/D5/D6 (Tier 2) [GDD §3.4]
 - [ ] Tier 2 dimmed until 2× Tier 1 purchased; lights up when unlocked
 - [ ] "Tier 2 Unlocked" flash animation when threshold met

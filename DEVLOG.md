@@ -1,6 +1,37 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Capabilities Tree UI (Phase 5 · Task 5.3)
+**WBS ref:** Phase 5 · Task 5.3
+**What was built:** Created scenes/ui/capabilities_tree.tscn and
+scripts/ui/CapabilitiesTree.gd. Hex-web layout of 6 nodes (C1 at top,
+C2/C3 second row, C4/C5 third row, C6 at bottom) with 7 adjacency
+connection lines drawn via _draw() using NODE_CENTRES lookup. Each node
+shows upgrade name, drift-adjusted cost, and action button. AriaDesc and
+EffectSummary are populated but hidden (compact node design — detail
+deferred to upgrade panel tooltip in Task 5.5). Four visual states:
+locked (dim), affordable (bright), purchased (green), refundable
+([Refund]). C6 purchase instantiates res://scenes/overlays/c6_event.tscn
+on success. Live refresh wired to EventBus upgrade_purchased, cp_changed,
+tone_changed. WorldMap wired with C key (ui_capabilities_tree action)
+to toggle panel, mirroring the U key adoption tree pattern.
+Removed temporary debug prints from CapabilitiesTree.gd and WorldMap.gd
+before closing.
+**Test result:** Hex layout renders correctly. All 6 nodes in correct
+positions with no overlap. 7 connector lines visible. C1 affordable at
+game start. Purchase flow: C1 → C2/C3 unlock, C2 → C4 unlocks, C4 → C6
+unlocks. Refund cascade-safe (refund blocked when dependent owned).
+C key toggle open/close confirmed. C6 overlay instantiates without crash
+(blank CanvasLayer stub — content deferred to Phase 9 Task 9.3).
+**Notes:** AriaDesc and EffectSummary hidden in compact nodes — data is
+still populated for future tooltip use in Task 5.5. root layout_mode
+reports as 3 at runtime (Godot 4 CanvasLayer override) but has no effect
+on child positioning since all nodes use layout_mode = 0 with explicit
+offsets. Debug prints added and removed during layout diagnosis.
+**Next:** Phase 5 · Task 5.4 — Deception Tree UI (deception_tree.tscn)
+---
+
+---
 ### 2026-03-24 — Adoption Tree UI (Phase 5 · Task 5.2)
 **WBS ref:** Phase 5 · Task 5.2
 **What was built:** Created scenes/ui/adoption_tree.tscn and scripts/ui/AdoptionTree.gd.
@@ -1421,3 +1452,13 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Extended `scripts/systems/UpgradeEngine.gd` with `can_refund(upgrade_id: String) -> bool` as a pure-read guard that mirrors `refund()` ownership + cascade-safety checks.
+
+---
+
+## [0.2.11] — 2026-03-24
+
+**WBS:** Capabilities tree root sizing offsets for deterministic Control bounds.
+
+### Changed
+
+- Updated `scenes/ui/capabilities_tree.tscn` root node `CapabilitiesTree` to include explicit `offset_right = 380.0` and `offset_bottom = 520.0` while preserving existing minimum size and script binding.
