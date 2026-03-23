@@ -154,6 +154,10 @@ func set_sector_infiltration(country_id: String, sector_id: String, value: float
 		infiltration_map[country_id].infiltration[sector_id] = clampf(value, 0.0, 100.0)
 		sector_infiltration_changed.emit(country_id, sector_id, value)
 
+func set_country_seeded(country_id: String, value: bool) -> void:
+	if infiltration_map.has(country_id):
+		infiltration_map[country_id].is_seeded = value
+
 func is_sector_unlocked(country_id: String, sector_id: String) -> bool:
 	if infiltration_map.has(country_id):
 		return infiltration_map[country_id].unlocked.get(sector_id, false)

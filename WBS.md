@@ -126,13 +126,13 @@
 - [x] Cracking animation: plays at 25% when next sector unlocks [GDD §2.3]
 - [x] Resistance indicator: RR-tier colour border (green/amber/red) per GDD §2.7
 
-### 2.5 Seed Bubble (`seed_bubble.tscn` / `SeedBubble.gd`)
-- [~] Visual: glowing directional orb appearing on the connection line toward target country
-- [ ] Spawns when source sector crosses 40% infiltration (or lower with upgrades) [GDD §2.2]
-- [ ] Click → confirms seed: plants sector at 5% in target country
-- [ ] Expires after 20 seconds with fade-out animation
-- [ ] Spawn logic: one bubble per valid adjacency, max 6 on screen simultaneously
-- [ ] Sound effect on appear, click, expire
+### 2.5 Seed Bubble (`seed_bubble.tscn` / `SeedBubble.gd`) [x]
+- [x] Visual: glowing directional orb appears at 75% along the connection line toward target country
+- [x] Spawns when source sector crosses 40% infiltration (or lower with upgrades) [GDD §2.2]
+- [x] Click → confirms seed: plants sector at 5% in target country
+- [x] Expires after 20 seconds with fade-out animation
+- [x] Spawn logic: one bubble per valid adjacency, max 6 on screen simultaneously
+- [x] Sound effect on appear, click, expire
 
 ---
 

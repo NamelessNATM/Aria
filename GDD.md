@@ -1,7 +1,11 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.8 (Living Document — update with every session)
+### Version: 1.11 (Living Document — update with every session)
 ### Last Updated: 2026-03-23
+
+### Changelog
+- v1.11 (2026-03-23): Updated Seed Bubble spawn-position spec in Section 2.5 from 25% to 75%.
+- v1.10 (2026-03-23): Added Seed Bubble spawn-position spec in Section 2.5.
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
 > Every mechanic, number, system, and design decision lives here.
@@ -291,6 +295,8 @@ connected neighbouring country once your infiltration in the *same sector* cross
 - The seed plants that sector at **5% infiltration** in the new country.
 - From there it grows autonomously (slowly) or faster with player investment.
 - You can have multiple countries seeding simultaneously.
+- **Seed Bubble expiry duration:** **20 seconds** (auto-despawn if not clicked).
+- **Max simultaneous Seed Bubbles on screen:** **6**.
 - Geographic connections are fixed (see Section 2.5).
 
 **Infrastructure links (air routes and internet cable routes)**  
@@ -420,6 +426,8 @@ Cross-product of **Tech Hub** × **Financial Hub** countries (`usa`, `japan`, `s
 - `(usa, uk)`, `(usa, saudi_arabia)`, `(japan, uk)`, `(japan, saudi_arabia)`, `(singapore, uk)`, `(singapore, saudi_arabia)`
 
 **Visual language (map layer)** — stroke colours sit in the same cold terminal range as Section 9.5 (map background `#0A0E14`, ocean `#0D1520`).
+
+- Seed Bubble spawn position: 75% of the way along the connection line from source country centroid toward target country centroid.
 
 | Link type | Stroke colour | Pattern | Width |
 |-----------|---------------|---------|-------|

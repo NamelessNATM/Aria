@@ -1,6 +1,63 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Seed Bubble system complete
+**WBS ref:** Phase 2 · Task 2.5
+**What was built:** Full seed bubble lifecycle — SeedBubble.gd, seed_bubble.tscn,
+SeedBubbleManager.gd autoload. Spawn triggered by sector_infiltration_changed signal
+at 40% threshold, upgrade-aware thresholds (A2/A6/Nexus), 6-bubble cap, 75% lerp
+positioning on connection lines, click-to-seed writing 5% infiltration to target
+country, 20s expiry with fade, input isolation via _unhandled_input to prevent
+country drawer bleed-through. main.gd boot shim added targeting world_map.tscn.
+SeedBubbleTest.gd debug injector added under scripts/debug/.
+**Test result:** All 7 tests passed — scene load, autoload registration,
+set_country_seeded, spawn at threshold, expiry + cleanup, click confirm seed write,
+6-bubble cap enforcement.
+**Notes:** _on_input_event replaced by _unhandled_input for click handling — Area2D
+input_event fires on mouse movement, not suitable for click detection in this context.
+Debug prints remain in place — strip before release. Boot target is world_map.tscn
+intentionally until main menu phase.
+**Next:** Phase 2 · Task 2.6 — or next unblocked WBS task
+---
+
+---
+### 2026-03-23 — Added SeedBubble click diagnostics
+**WBS ref:** Runtime diagnostics (temporary instrumentation)
+**SemVer:** patch — added four requested debug `print(...)` lines in `scripts/map/SeedBubble.gd` at `_unhandled_input()` and `_on_input_event()` click checkpoints; no logic/control-flow changes.
+**Test result:** Manual file verification confirms only the specified print statements were inserted.
+---
+
+---
+### 2026-03-23 — Added spawn/ready diagnostics for SeedBubble
+**WBS ref:** Runtime diagnostics (temporary instrumentation)
+**SemVer:** patch — added requested debug prints only in `scripts/autoloads/SeedBubbleManager.gd` and `scripts/map/SeedBubble.gd` to log bubble parent, position, and modulate values immediately after spawn and at bubble `_ready()` end.
+**Test result:** Lint check on both edited scripts reports no errors; no logic/control-flow changes.
+---
+
+---
+### 2026-03-23 — SeedBubble scene and script scaffold
+**WBS ref:** Phase 4 · Seed bubble interaction scaffold
+**SemVer:** patch — added `scenes/map/seed_bubble.tscn` with `SeedBubble` root/script, `Glow`, `AnimationPlayer`, `ExpiryTimer` (`20.0s`, one-shot), `ClickArea` + circle `CollisionShape2D` (`radius 24`), and `SFX`. Added `scripts/map/SeedBubble.gd` implementing exported IDs, `bubble_clicked` / `bubble_expired` signals, click-confirm flow (`GameState.set_sector_infiltration(..., 5.0)`), expiry fade-out tween, and SFX/animation stubs.
+**Test result:** Static verification and lint pass on touched script; `GameState.set_country_seeded` method not present yet, guarded with `has_method()` + warning.
+**Notes:** Boot target set to world_map.tscn intentionally — main_menu.tscn is unbuilt. 
+This will be reverted to main_menu.tscn when the main menu WBS phase begins.
+---
+
+---
+### 2026-03-23 — Diagnostic prints for seed bubble flow
+**WBS ref:** Runtime diagnostics (temporary instrumentation)
+**SemVer:** patch — added debug `print(...)` statements to `scripts/main.gd`, `scripts/autoloads/SeedBubbleManager.gd`, `scripts/autoloads/GameState.gd`, `scripts/debug/SeedBubbleTest.gd`, and `scripts/map/SeedBubble.gd` to trace `_ready()` calls, infiltration signal emission, and bubble spawn/change handlers without changing gameplay logic.
+**Test result:** Static verification of inserted prints and line locations completed; no logic-path edits.
+---
+
+---
+### 2026-03-23 — GDD 1.9: Seed Bubble lifetime and on-screen cap
+**WBS ref:** Documentation update
+**SemVer:** patch — updated `GDD.md` Section 2.2 (`The Two Layers of Spread`) to specify Seed Bubble runtime limits: expiry duration `20 seconds` and max simultaneous bubbles on screen `6`. Bumped GDD version from `1.8` to `1.9`.
+**Test result:** Documentation-only update; no runtime code changes.
+---
+
+---
 ### 2026-03-23 — Sector Node Visual complete
 **WBS ref:** Phase 2 · Task 2.4
 **What was built:** Reusable SectorNode scene with colour-coded circular icons,
@@ -936,6 +993,25 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 **What was built:** Populated `data/countries.json` with `_meta` (source, region/country counts, difficulty scale, country types) and a `countries` array of 14 entries: `id`, `name`, `type`, `region_id` / `region_name`, `difficulty_label` / `difficulty_value`, `flavour`, `connections` (neighbour `country_id` + `land` | `sea`), `starting_sector`, `starting_bonus`.
 **Test result:** `python3 -m json.tool data/countries.json` — valid JSON; `_meta.total_countries` is 14.
 **Next:** Phase 1.1 · `sectors.json` — 6 sector types [GDD §1.2B, §4.2]
+
+---
+
+## [0.2.1] — 2026-03-23
+
+**WBS:** Seed-bubble lifecycle manager wiring (map seeding flow).
+
+### Added
+
+- New autoload-ready script `scripts/autoloads/SeedBubbleManager.gd` to manage seed bubble spawn lifecycle (`MAX_BUBBLES = 6`, `BASE_THRESHOLD = 40.0`, scene preload, active-bubble tracking).
+- `GameState.sector_infiltration_changed` hookup in `_ready()` and threshold resolution logic for `A6` (25), `A2` (35), and Nexus/Far-East bonus path (30) with compatibility guards.
+- Spawn pipeline for adjacency fan-out, seeded-country checks, duplicate-triplet suppression, bubble instancing, midpoint positioning, signal wiring, and cleanup on click/expiry.
+
+### Notes
+
+- Used `GameState.upgrades_owned` as the active-upgrade store.
+- Used `DataManager.get_country(country_id).connections` as adjacency source because no dedicated adjacency helper currently exists.
+- Country map positions are resolved via centroid fallback from `data/country_polygons.json` (scaled to 1920x1080) because no public `WorldMap` position API currently exists.
+- Bubble parent resolves to `WorldMap/MapRoot` when present, then falls back to `WorldMap`, then `current_scene`.
 
 ---
 

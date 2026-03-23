@@ -25,6 +25,7 @@ UIThemeManager="*res://scripts/autoloads/UIThemeManager.gd"
 SaveManager="*res://scripts/autoloads/SaveManager.gd"
 AudioManager="*res://scripts/autoloads/AudioManager.gd"
 DebugOverlay="*res://scenes/ui/DebugOverlay.tscn"
+SeedBubbleManager="*res://scripts/autoloads/SeedBubbleManager.gd"
 
 [display]
 
