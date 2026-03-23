@@ -7,6 +7,10 @@ var country_id: String = ""
 var _display_name: String = ""
 var _polygon: PackedVector2Array = PackedVector2Array()
 var _poly_node: Polygon2D
+var _fill_sprite: Sprite2D = null
+var _shader_mat: ShaderMaterial = null
+var _sector_colours: Dictionary = {}
+var _sector_infiltration: Dictionary = {}
 
 
 func initialise(id: String, packed: PackedVector2Array, display_name: String) -> void:
@@ -25,6 +29,27 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		centroid += pt
 	if packed.size() > 0:
 		centroid /= float(packed.size())
+
+	var mask_tex: Texture2D = load("res://assets/map/masks/" + id + "_mask.png") as Texture2D
+	if mask_tex != null:
+		var shader_res: Shader = load("res://assets/shaders/map_fill.gdshader") as Shader
+		_shader_mat = ShaderMaterial.new()
+		_shader_mat.shader = shader_res
+		_shader_mat.set_shader_parameter("mask_texture", mask_tex)
+		# GDD §9.5 — untouched state fill #1A2030
+		_shader_mat.set_shader_parameter("base_colour", Color("#1A2030"))
+		_shader_mat.set_shader_parameter("fill_amount", 0.0)
+		_fill_sprite = Sprite2D.new()
+		_fill_sprite.name = "FillSprite"
+		_fill_sprite.texture = mask_tex
+		_fill_sprite.centered = false # top-left origin — pixel (0,0) of texture = scene (0,0)
+		# Scale mask from 2000×857 canvas to 1920×1080 viewport — matches WorldMap scale_x/scale_y
+		_fill_sprite.scale = Vector2(1920.0 / 2000.0, 1080.0 / 857.0)
+		_fill_sprite.position = Vector2.ZERO # align mask pixel-space with map polygon space
+		_fill_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_fill_sprite.material = _shader_mat
+		add_child(_fill_sprite)
+		# Label is added after this — it stays on top automatically
 
 	# GDD §9.5 — Stage 1 primary text colour
 	const COLOR_LABEL := Color("#8FBAAA")
@@ -49,6 +74,41 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	set_process_unhandled_input(true)
 
 
+func set_sector_colours(colours: Dictionary) -> void:
+	_sector_colours = colours
+
+
+func update_infiltration(sector_data: Dictionary) -> void:
+	if _shader_mat == null:
+		return
+	_sector_infiltration.merge(sector_data, true)
+
+	var total := 0.0
+	var count := 0
+	for pct in _sector_infiltration.values():
+		total += pct
+		count += 1
+	var avg_pct := (total / count) if count > 0 else 0.0
+
+	var blended := Color(0, 0, 0, 0)
+	var weight_sum := 0.0
+	for sector_id in _sector_infiltration:
+		var w: float = float(_sector_infiltration[sector_id])
+		if _sector_colours.has(sector_id) and w > 0.0:
+			blended.r += _sector_colours[sector_id].r * w
+			blended.g += _sector_colours[sector_id].g * w
+			blended.b += _sector_colours[sector_id].b * w
+			weight_sum += w
+	if weight_sum > 0.0:
+		blended /= weight_sum
+		blended.a = 1.0
+	else:
+		blended = Color("#00FFFF")  # GDD §2.8 — tech colour as default
+
+	_shader_mat.set_shader_parameter("fill_amount", avg_pct / 100.0)
+	_shader_mat.set_shader_parameter("fill_colour", blended)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is not InputEventMouseButton:
 		return
@@ -59,3 +119,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Geometry2D.is_point_in_polygon(local_pos, _polygon):
 		country_clicked.emit(country_id)
 		get_viewport().set_input_as_handled()
+
+
+# TEMP — remove before marking WBS §2.3 done: visual test for infiltration fill shader.
+# One frame so WorldMap.initialise() runs first (shader + mask must exist).
+func _ready() -> void:
+	await get_tree().process_frame
+	set_sector_colours({
+		"tech":       Color("#00FFFF"),
+		"finance":    Color("#FFD700"),
+		"media":      Color("#9B59B6"),
+		"healthcare": Color("#2ECC71"),
+		"government": Color("#2980B9"),
+		"military":   Color("#E74C3C"),
+	})
+	update_infiltration({ "tech": 75.0, "finance": 50.0 })

@@ -1,6 +1,32 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — CountryNode FillSprite: viewport scale (2000×857 → 1920×1080)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `CountryNode.initialise()`: `FillSprite.scale` =
+`Vector2(1920/2000, 1080/857)` so mask space matches `Polygon2D` / WorldMap background.
+**Test result:** `godot --headless --path . --quit` exit code 0.
+---
+### 2026-03-23 — CountryNode FillSprite: top-left mask alignment (Phase 2.3)
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `CountryNode.initialise()`: `FillSprite` uses `centered = false`,
+`position = Vector2.ZERO` so mask pixel space aligns with map polygon space; shader setup
+unchanged (runs before sprite assignment).
+**Test result:** `godot --headless --path . --quit` exit code 0.
+---
+### 2026-03-23 — WBS Phase 2.3: infiltration fill shader (CountryNode + map_fill.gdshader)
+**WBS ref:** Phase 2 · Task 2.3 — infiltration fill shader
+**SemVer:** minor — `assets/shaders/map_fill.gdshader`: CanvasItem shader with `mask_texture`,
+`fill_amount`, `fill_colour`, `base_colour` (GDD §9.5 — #1A2030); mask alpha discard,
+bottom-up fill via `(1.0 - UV.y)`, soft glow band (0.015 UV, mix 0.3). `CountryNode`.
+`initialise()` loads `res://assets/map/masks/<id>_mask.png`, adds `FillSprite` (linear
+filter, centroid-centred) with `ShaderMaterial` before `NameLabel`; `set_sector_colours()`,
+`update_infiltration()` merge sector %, average fill + weighted blend → shader uniforms.
+**Task status:** WBS §2.3 infiltration fill shader — done (WorldMap wiring pending).
+**Test result:** `godot --headless --path . --quit` exit code 0.
+**Next:** `WorldMap` — call `set_sector_colours()` from DataManager sector colours; call
+`update_infiltration()` when country sector infiltration changes.
+---
 ### 2026-03-23 — WorldMap: name-lookup loop variable rename (`c_entry`)
 **WBS ref:** Phase 2 · Task 2.3 (follow-up)
 **SemVer:** patch — `scripts/map/WorldMap.gd` `_build_country_nodes()`: inner `countries_list`
