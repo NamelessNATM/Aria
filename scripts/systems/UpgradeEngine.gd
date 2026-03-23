@@ -53,6 +53,14 @@ func refund(upgrade_id: String) -> bool:
 	return true
 
 
+func can_refund(upgrade_id: String) -> bool:
+	# Returns true if the upgrade is owned AND no owned upgrade depends on it.
+	# Pure read — no state mutation. Mirrors the guard inside refund().
+	if not GameState.upgrades_owned.has(upgrade_id):
+		return false
+	return _cascade_safe(upgrade_id)
+
+
 func _prerequisite_met(upgrade_id: String, upgrade: Dictionary) -> bool:
 	var prereq: Variant = upgrade.get("prerequisite", null)
 
@@ -138,7 +146,6 @@ func _apply_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 	#   "regulation_lose_threshold_pct"             (D6)
 
 	# Spread-rate and threshold keys are read live by InfiltrationEngine.
-	_ = upgrade_id
 
 
 func _remove_effect(upgrade_id: String, upgrade: Dictionary) -> void:
@@ -158,7 +165,6 @@ func _remove_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 	#   "regulation_lose_threshold_pct"             (D6)
 
 	# Spread-rate and threshold keys are read live by InfiltrationEngine.
-	_ = upgrade_id
 
 
 func _check_synergies() -> void:

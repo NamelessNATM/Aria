@@ -212,14 +212,14 @@
 - [x] Synergy bonus detection: check all combos on every purchase [GDD §3.5]
 - [x] Unit test: verify refund always returns base cost regardless of current GI
 
-### 5.2 Adoption Tree UI (`adoption_tree.tscn`) [~]
-- [ ] Linear chain layout: A1 → A2 → A3 → A4 → A5 → A6 [GDD §3.2]
-- [ ] Each node: upgrade name, ARIA description (stage-appropriate), cost (drift-adjusted), effect summary
-- [ ] State indicators: locked (dim), affordable (bright), purchased (filled), refundable (shows [Refund])
-- [ ] Click purchased upgrade → show refund confirmation if cascade-safe
-- [ ] Click affordable upgrade → purchase confirmation popup
+### 5.2 Adoption Tree UI (`adoption_tree.tscn`) [x]
+- [x] Linear chain layout: A1 → A2 → A3 → A4 → A5 → A6 [GDD §3.2]
+- [x] Each node: upgrade name, ARIA description (stage-appropriate), cost (drift-adjusted), effect summary
+- [x] State indicators: locked (dim), affordable (bright), purchased (filled), refundable (shows [Refund])
+- [x] Click purchased upgrade → show refund confirmation if cascade-safe
+- [x] Click affordable upgrade → purchase confirmation popup
 
-### 5.3 Capabilities Tree UI (`capabilities_tree.tscn`)
+### 5.3 Capabilities Tree UI (`capabilities_tree.tscn`) [~]
 - [ ] Hexagonal web layout: C1 at top, branching to C2/C3, converging at C6 [GDD §3.3]
 - [ ] Render adjacency connection lines between nodes
 - [ ] Each node: all same states as Adoption tree

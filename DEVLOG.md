@@ -1,6 +1,39 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Adoption Tree UI (Phase 5 · Task 5.2)
+**WBS ref:** Phase 5 · Task 5.2
+**What was built:** Created scenes/ui/adoption_tree.tscn and scripts/ui/AdoptionTree.gd.
+Linear chain of 6 upgrade nodes (A1–A6) with dark gray connector lines drawn via _draw().
+Each node displays upgrade name, drift-adjusted cost, stage-appropriate ARIA voice via
+DataManager.get_aria_voice(), and effect summary. Four visual states: locked (dim),
+affordable (bright), purchased (green tint), refundable ([Refund] button). Purchase and
+refund confirmation dialogs implemented — refund dialog explicitly shows base cost vs
+current drift-adjusted repurchase cost per GDD §1.4. Live refresh wired to
+EventBus.upgrade_purchased, EventBus.cp_changed, and EventBus.tone_changed.
+Added can_refund(upgrade_id: String) -> bool to UpgradeEngine.gd as a pure read
+(no state mutation) exposing the cascade-safety check for UI use.
+Hooked into live game flow via WorldMap.gd: adoption_tree.tscn instanced into the
+runtime CanvasLayer in _ready(), toggled by U key (ui_upgrade_panel action) via
+_toggle_adoption_tree(). Registered CPEngine as autoload in project.godot (was missing).
+Fixed _draw() connector line offset — replaced global_position subtraction with
+connector.get_rect().position for correct CanvasLayer-relative rendering.
+Removed _ = upgrade_id no-op discard stubs from _apply_effect() and _remove_effect()
+in UpgradeEngine.gd (GDScript 4 does not support bare _ discard).
+**Test result:** All 7 cases passed in live game flow (country select → world map → U key).
+Toggle open/close confirmed. Initial render correct (dim at zero CP). Affordable state
+triggers on cp_changed signal. Purchase flow: dialog correct, A1 turns green, [Refund]
+appears. Cascade block confirmed: A1 [Refund] hidden when A2 owned. Refund dialog shows
+base cost (25 CP), not inflated cost. Connector lines visible between all node pairs.
+**Notes:** CP balance HUD not yet implemented — affordability verified behaviourally
+(nodes brightened when CP threshold crossed) rather than by reading a number on screen.
+Connector line color confirmed as #444444 in code; visual dark gray verified by logic.
+adoption_tree.tscn is not yet instanced inside upgrade_panel.tscn — the WorldMap toggle
+is a test harness that will be superseded by the full panel in Task 5.5.
+**Next:** Phase 5 · Task 5.3 — Capabilities Tree UI (capabilities_tree.tscn)
+---
+
+---
 ### 2026-03-24 — UpgradeEngine.gd (Phase 5 · Task 5.1)
 **WBS ref:** Phase 5 · Task 5.1
 **What was built:** Created scripts/systems/UpgradeEngine.gd. Implements can_afford()
@@ -1362,3 +1395,29 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
   - prerequisite evaluation for `null`, string, `any_of`, and `any_n_of` shapes
   - cascade-safe refund blocking/allow behavior
   - synergy activation and removal behavior tied to owned upgrade components
+
+---
+
+## [0.2.10] — 2026-03-24
+
+**WBS:** Adoption tree UI scene and runtime controller for A-chain upgrades.
+
+### Added
+
+- Added `scenes/ui/adoption_tree.tscn` with `AdoptionTree` root (`Control`) and script binding to `res://scripts/ui/AdoptionTree.gd`.
+- Built `ChainContainer` vertical chain layout with nodes `Node_A1` through `Node_A6`, each including:
+  - `UpgradeName`
+  - `CostLabel`
+  - `AriaDesc`
+  - `EffectSummary`
+  - `ActionButton`
+- Added connector controls `Connector_A1A2` through `Connector_A5A6` using `custom_minimum_size = Vector2(4, 24)`.
+- Added `scripts/ui/AdoptionTree.gd` to:
+  - populate upgrade content from `DataManager`
+  - resolve purchased/refundable/affordable node state
+  - wire purchase/refund confirmation dialogs
+  - react to `EventBus` signals and redraw connector lines
+
+### Changed
+
+- Extended `scripts/systems/UpgradeEngine.gd` with `can_refund(upgrade_id: String) -> bool` as a pure-read guard that mirrors `refund()` ownership + cascade-safety checks.

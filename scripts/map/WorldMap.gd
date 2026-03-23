@@ -34,6 +34,7 @@ var _countries_json: Dictionary = {}
 var _polygons_json: Dictionary = {}
 var _country_nodes: Dictionary = {} # country_id (String) → CountryNode
 var _ui_layer: CanvasLayer = null
+var _adoption_tree: Node = null
 var _country_detail_panel: CountryDetailPanel = null
 
 var _panning: bool = false
@@ -53,6 +54,13 @@ func _ready() -> void:
 	_ui_layer = CanvasLayer.new()
 	_ui_layer.layer = 10
 	add_child(_ui_layer)
+	var adoption_scene: PackedScene = load("res://scenes/ui/adoption_tree.tscn")
+	if adoption_scene != null:
+		_adoption_tree = adoption_scene.instantiate()
+		_adoption_tree.visible = false
+		_ui_layer.add_child(_adoption_tree)
+	else:
+		push_error("WorldMap: could not load adoption_tree.tscn")
 	_country_detail_panel = COUNTRY_DETAIL_PANEL_SCENE.instantiate()
 	_ui_layer.add_child(_country_detail_panel)
 	_clamp_camera_to_playfield()
@@ -181,6 +189,10 @@ func _on_state_reset() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_action_pressed("ui_upgrade_panel"):
+		_toggle_adoption_tree()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_MIDDLE:
@@ -211,6 +223,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera.position -= mm.relative / _camera.zoom
 		_clamp_camera_to_playfield()
 		get_viewport().set_input_as_handled()
+
+
+func _toggle_adoption_tree() -> void:
+	if _adoption_tree == null:
+		push_error("WorldMap: _adoption_tree is null — scene failed to load in _ready()")
+		return
+	_adoption_tree.visible = not _adoption_tree.visible
 
 
 func _zoom_camera(factor: float) -> void:
