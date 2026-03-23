@@ -1,0 +1,281 @@
+extends Node
+
+const BASE_SPREAD_RATE := 0.5 # %/sec — GDD §2.7
+const UNLOCK_THRESHOLD := 25.0 # % — GDD §2.3
+const SEED_THRESHOLD_BASE := 40.0 # % — GDD §2.2
+const PUSHBACK_COOLDOWN_BASE := 30.0 # seconds — GDD §2.7
+const PUSHBACK_REDUCE_MIN := 5.0 # % reduction — GDD §2.7
+const PUSHBACK_REDUCE_MAX := 15.0 # % reduction — GDD §2.7
+const PUSHBACK_REG_MIN := 3.0 # % regulation spike — GDD §2.7
+const PUSHBACK_REG_MAX := 8.0 # % regulation spike — GDD §2.7
+const PUSHBACK_HALVED_RATE := 0.5 # multiplier during cooldown — GDD §2.7
+const VISIBILITY_WINDOW := 10.0 # seconds — GDD §2.7
+const VISIBILITY_THRESHOLD := 3.0 # % gain in window triggers pushback — GDD §2.7
+const AETHON_RESISTANCE_MULT := 1.5 # ×RR for china — GDD §2.6
+const AETHON_COUNTRY_ID := "china" # GDD §2.6
+
+# key format: "country_id:sector_id"
+var _pushback_cooldowns: Dictionary = {} # key -> float (seconds remaining)
+var _visibility_accum: Dictionary = {} # key -> float (% gained in current window)
+var _visibility_timer: Dictionary = {} # key -> float (seconds elapsed in window)
+
+
+func tick(delta: float) -> void:
+	var scaled_delta: float = delta * GameState.game_speed
+
+	for country_id in GameState.COUNTRY_IDS:
+		var cid: String = str(country_id)
+		var country_data: Dictionary = DataManager.get_country(cid)
+		if country_data.is_empty():
+			push_error("InfiltrationEngine: tick() — empty country_data for country_id: %s" % cid)
+			continue
+
+		var country_type: String = str(country_data.get("type", ""))
+		if country_type.is_empty():
+			push_error("InfiltrationEngine: tick() — missing country type for country_id: %s" % cid)
+			continue
+
+		var chain_data: Dictionary = DataManager.get_sector_chain(country_type)
+		if chain_data.is_empty() or not chain_data.has("chain"):
+			push_error("InfiltrationEngine: tick() — invalid chain data for country_type: %s" % country_type)
+			continue
+
+		_tick_country_pushback_cooldowns(cid, scaled_delta)
+		_tick_country_visibility_windows(cid, scaled_delta)
+
+		var chain_steps: Array = chain_data.get("chain", [])
+		chain_steps.sort_custom(Callable(self, "_sort_chain_steps"))
+		for step_v in chain_steps:
+			if step_v is not Dictionary:
+				continue
+			var step: Dictionary = step_v
+			var sector_id: String = str(step.get("sector_id", ""))
+			if sector_id.is_empty():
+				continue
+
+			if not GameState.is_sector_unlocked(cid, sector_id):
+				continue
+
+			var current: float = GameState.get_sector_infiltration(cid, sector_id)
+			if current >= 100.0:
+				continue
+
+			var gain: float = _compute_gain(cid, sector_id, country_type, current, scaled_delta)
+			var new_value: float = minf(current + gain, 100.0)
+			GameState.set_sector_infiltration(cid, sector_id, new_value)
+
+			_check_pushback(cid, sector_id, country_type, gain, new_value, scaled_delta)
+			_check_unlock(cid, sector_id, chain_data)
+			_check_seed(cid, sector_id)
+
+
+func _compute_gain(country_id: String, sector_id: String, country_type: String, current_infiltration: float, delta: float) -> float:
+	var _current: float = current_infiltration
+	var sector_data: Dictionary = DataManager.get_sector(sector_id)
+	if sector_data.is_empty():
+		push_error("InfiltrationEngine: _compute_gain() — empty sector_data for sector_id: %s" % sector_id)
+		return 0.0
+
+	var resistance_ratings: Dictionary = sector_data.get("resistance_ratings", {})
+	var rr: float = float(resistance_ratings.get(country_type, 5.0))
+	if rr <= 0.0:
+		rr = 1.0
+
+	if country_id == AETHON_COUNTRY_ID:
+		rr *= AETHON_RESISTANCE_MULT
+
+	var key: String = country_id + ":" + sector_id
+	var effective_rate: float = BASE_SPREAD_RATE * _get_spread_multiplier(sector_id)
+	if _pushback_cooldowns.has(key):
+		effective_rate *= PUSHBACK_HALVED_RATE
+
+	var gain: float = (effective_rate / rr) * delta
+
+	# Autonomous Expansion synergy — GDD §3.5
+	# If active AND this country is seeded, double the gain.
+	if "autonomous_expansion" in GameState.active_synergies:
+		if GameState.infiltration_map.has(country_id):
+			var country_state = GameState.infiltration_map[country_id]
+			if bool(country_state.is_seeded):
+				gain *= 2.0
+
+	return gain
+
+
+func _get_spread_multiplier(sector_id: String) -> float:
+	var owned: Array[String] = GameState.upgrades_owned
+	var synergies: Array[String] = GameState.active_synergies
+	var bonus: float = 0.0
+
+	# Adoption tree — global spread bonuses — GDD §3.2
+	if "A1" in owned:
+		bonus += 0.10
+	if "A3" in owned:
+		bonus += 0.15
+
+	# Capabilities tree — sector-specific rate bonuses — GDD §3.3
+	if "C1" in owned and sector_id in ["media", "healthcare"]:
+		bonus += 0.20
+	if "C3" in owned and sector_id == "government":
+		bonus += 0.15
+	if "C4" in owned:
+		bonus += 0.10
+
+	# Synergies — GDD §3.5
+	if "full_spectrum_dominance" in synergies:
+		bonus += 0.25
+
+	var multiplier: float = 1.0 + bonus
+	if "information_warfare" in synergies and sector_id == "media":
+		multiplier *= 2.0
+
+	return multiplier
+
+
+func _check_pushback(country_id: String, sector_id: String, country_type: String, gain: float, current_infiltration: float, delta: float) -> void:
+	var _tick_delta: float = delta
+	var key: String = country_id + ":" + sector_id
+
+	if _pushback_cooldowns.has(key):
+		return
+
+	# A4 lock-in: disable pushback once sector >= 50% — GDD §3.2
+	if "A4" in GameState.upgrades_owned and current_infiltration >= 50.0:
+		return
+
+	if not _visibility_accum.has(key):
+		_visibility_accum[key] = 0.0
+	if not _visibility_timer.has(key):
+		_visibility_timer[key] = 0.0
+	_visibility_accum[key] = float(_visibility_accum.get(key, 0.0)) + gain
+
+	if float(_visibility_accum.get(key, 0.0)) > VISIBILITY_THRESHOLD:
+		var sector_data: Dictionary = DataManager.get_sector(sector_id)
+		if sector_data.is_empty():
+			push_error("InfiltrationEngine: _check_pushback() — empty sector_data for sector_id: %s" % sector_id)
+			return
+
+		var resistance_ratings: Dictionary = sector_data.get("resistance_ratings", {})
+		var rr: float = float(resistance_ratings.get(country_type, 5.0))
+		if rr <= 0.0:
+			rr = 1.0
+		if country_id == AETHON_COUNTRY_ID:
+			rr *= AETHON_RESISTANCE_MULT
+
+		var t: float = clampf((rr - 1.0) / 9.0, 0.0, 1.0)
+		var reduce_amount: float = lerpf(PUSHBACK_REDUCE_MIN, PUSHBACK_REDUCE_MAX, t)
+		var reg_spike: float = randf_range(PUSHBACK_REG_MIN, PUSHBACK_REG_MAX)
+
+		var reduced: float = maxf(current_infiltration - reduce_amount, 0.0)
+		GameState.set_sector_infiltration(country_id, sector_id, reduced)
+		GameState.regulation = clampf(GameState.regulation + reg_spike, 0.0, 100.0)
+
+		_pushback_cooldowns[key] = PUSHBACK_COOLDOWN_BASE
+		_visibility_accum.erase(key)
+		_visibility_timer.erase(key)
+
+		var effects: Array = GameState.get_active_effects(country_id)
+		var effect_tag: String = "pushback:" + sector_id
+		if effect_tag not in effects:
+			effects.append(effect_tag)
+			GameState.set_active_effects(country_id, effects)
+
+		# TODO: Emit EventBus.pushback_triggered(country_id, sector_id, reduce_amount, reg_spike)
+		# Signal not yet declared on EventBus — add in a future step before Phase 7 (EventEngine).
+
+		# TODO: The Panopticon synergy (GDD §3.5, "the_panopticon") requires EventBus.pushback_predicted
+		# to fire 10 seconds BEFORE this point. Implement when synergy UI and prediction timer are built.
+
+
+func _check_unlock(country_id: String, sector_id: String, chain_data: Dictionary) -> void:
+	var current: float = GameState.get_sector_infiltration(country_id, sector_id)
+	if current < UNLOCK_THRESHOLD:
+		return
+
+	if not chain_data.has("chain"):
+		push_error("InfiltrationEngine: _check_unlock() — chain_data missing 'chain' for country_id: %s" % country_id)
+		return
+
+	var chain_steps: Array = chain_data.get("chain", [])
+	for step_v in chain_steps:
+		if step_v is not Dictionary:
+			continue
+		var step: Dictionary = step_v
+		if str(step.get("unlocked_by", "")) == sector_id:
+			var next_sector: String = str(step.get("sector_id", ""))
+			if next_sector.is_empty():
+				continue
+			if not GameState.is_sector_unlocked(country_id, next_sector):
+				GameState.set_sector_unlocked(country_id, next_sector, true)
+
+
+func _check_seed(country_id: String, sector_id: String) -> void:
+	if not GameState.infiltration_map.has(country_id):
+		return
+
+	var country_state = GameState.infiltration_map[country_id]
+	if bool(country_state.is_seeded):
+		return
+
+	var owned: Array[String] = GameState.upgrades_owned
+	var threshold: float = SEED_THRESHOLD_BASE
+	if "A6" in owned:
+		threshold = 25.0
+	elif "A2" in owned:
+		threshold = 35.0
+
+	# Nexus starting bonus threshold reduction — GDD §2.6.
+	if GameState.starting_country == "nexus":
+		threshold = minf(threshold, 30.0)
+
+	if GameState.get_sector_infiltration(country_id, sector_id) >= threshold:
+		GameState.set_country_seeded(country_id, true)
+		# TODO: Emit EventBus.seed_threshold_reached(country_id, sector_id)
+		# Signal not yet declared on EventBus — add in a future step alongside SeedBubbleManager wiring.
+
+
+func _sort_chain_steps(a: Dictionary, b: Dictionary) -> bool:
+	return int(a.get("order", 0)) < int(b.get("order", 0))
+
+
+func _tick_country_pushback_cooldowns(country_id: String, scaled_delta: float) -> void:
+	var prefix: String = country_id + ":"
+	var keys: Array = _pushback_cooldowns.keys()
+	for key_v in keys:
+		var key: String = str(key_v)
+		if not key.begins_with(prefix):
+			continue
+		var remaining: float = float(_pushback_cooldowns.get(key, 0.0)) - scaled_delta
+		if remaining <= 0.0:
+			_pushback_cooldowns.erase(key)
+			_remove_pushback_effect_tag(country_id, key)
+		else:
+			_pushback_cooldowns[key] = remaining
+
+
+func _tick_country_visibility_windows(country_id: String, scaled_delta: float) -> void:
+	var prefix: String = country_id + ":"
+	var keys: Array = _visibility_timer.keys()
+	for key_v in keys:
+		var key: String = str(key_v)
+		if not key.begins_with(prefix):
+			continue
+		var elapsed: float = float(_visibility_timer.get(key, 0.0)) + scaled_delta
+		if elapsed >= VISIBILITY_WINDOW:
+			_visibility_timer.erase(key)
+			if _visibility_accum.has(key):
+				_visibility_accum.erase(key)
+		else:
+			_visibility_timer[key] = elapsed
+
+
+func _remove_pushback_effect_tag(country_id: String, key: String) -> void:
+	var split: PackedStringArray = key.split(":")
+	if split.size() != 2:
+		return
+	var sector_id: String = split[1]
+	var effect_tag: String = "pushback:" + sector_id
+	var effects: Array = GameState.get_active_effects(country_id)
+	if effect_tag in effects:
+		effects.erase(effect_tag)
+		GameState.set_active_effects(country_id, effects)

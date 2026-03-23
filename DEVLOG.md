@@ -1,6 +1,37 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — InfiltrationEngine.gd: Phase 4.1 tick system
+**WBS ref:** Phase 4 · Task 4.1
+**What was built:** New autoload `scripts/autoloads/InfiltrationEngine.gd` implementing
+the full infiltration tick system. Methods: tick(), _compute_gain(), _get_spread_multiplier(),
+_check_pushback(), _check_unlock(), _check_seed(), plus three private helpers
+(_sort_chain_steps, _tick_country_pushback_cooldowns, _tick_country_visibility_windows,
+_remove_pushback_effect_tag). All 13 GDD constants declared with source references.
+Upgrade modifiers applied for A1, A3, C1, C3, C4 and all relevant synergies (full_spectrum_dominance,
+information_warfare, autonomous_expansion). Aethon mapped to country_id "china" per current
+countries.json. Three EventBus TODOs left in file (pushback_triggered, pushback_predicted,
+seed_threshold_reached) — to be declared when Phase 7 EventEngine is built.
+**Test result:** Headless parse check — no errors. Static chain unlock test
+(tests/test_infiltration_engine_unlock.py) — 5/5 checks passed.
+**Notes:** tick() is not self-called — no _process in this file. Must be wired into
+the main game loop in a subsequent step. AETHON_COUNTRY_ID = "china" — update GDD §2.6
+to reflect the real-world country mapping if it has drifted. C2 has no infiltration
+rate effect in upgrades.json — confirmed absent from _get_spread_multiplier() intentionally.
+**Next:** Register InfiltrationEngine in project.godot autoloads (after GameState).
+Then Phase 4.2 — country type sector chains validation, and Phase 4.3 — resistance
+ratings integration (already implemented inside InfiltrationEngine but 4.3 tasks
+cover the standalone table verification).
+---
+
+---
+### 2026-03-23 — InfiltrationEngine autoload registration order
+**WBS ref:** Runtime/autoload wiring
+**SemVer:** patch — updated `project.godot` `[autoload]` order by inserting `InfiltrationEngine="*res://scripts/autoloads/InfiltrationEngine.gd"` immediately after `GameState`, preserving existing singleton order for all other entries.
+**Test result:** Direct config verification confirms the new autoload line is present and positioned directly after `GameState`.
+---
+
+---
 ### 2026-03-23 — Clickable Map Event Nodes (BurstNode) — Task Complete
 **WBS ref:** Phase 3 · Task 3.2
 **What was built:** BurstNode.gd and burst_node.tscn (5 typed clickable map events

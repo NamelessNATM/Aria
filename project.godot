@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 DataManager="*res://scripts/autoloads/DataManager.gd"
 GameState="*res://scripts/autoloads/GameState.gd"
+InfiltrationEngine="*res://scripts/autoloads/InfiltrationEngine.gd"
 EventManager="*res://scripts/autoloads/EventManager.gd"
 EventBus="*res://scripts/autoloads/EventBus.gd"
 UIThemeManager="*res://scripts/autoloads/UIThemeManager.gd"

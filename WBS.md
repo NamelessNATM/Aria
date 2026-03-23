@@ -164,17 +164,17 @@
 
 ## PHASE 4 — INFILTRATION & SECTOR SYSTEM
 
-### 4.1 Infiltration Engine (`InfiltrationEngine.gd`)
-- [ ] `tick(delta)` — process all active sectors across all 14 countries
-- [ ] Per-sector gain formula: `base_spread_rate / resistance_rating` [GDD §2.7]
-- [ ] Apply upgrade modifiers to spread rate (Adoption, Capabilities tree effects)
-- [ ] Sector lock/unlock logic: check 25% threshold in preceding sector [GDD §2.3]
-- [ ] Cross-country seeding: check 40% threshold → trigger seed bubble [GDD §2.2]
-- [ ] Pushback system: random check per sector per tick at high infiltration [GDD §2.7]
-- [ ] Pushback effect: reduce infiltration by RR × 2%, spike Regulation, start cooldown
-- [ ] Unit test: verify chain unlock fires correctly for each country type
+### [x] 4.1 Infiltration Engine (`InfiltrationEngine.gd`)
+- [x] `tick(delta)` — process all active sectors across all 14 countries
+- [x] Per-sector gain formula: `base_spread_rate / resistance_rating` [GDD §2.7]
+- [x] Apply upgrade modifiers to spread rate (Adoption, Capabilities tree effects)
+- [x] Sector lock/unlock logic: check 25% threshold in preceding sector [GDD §2.3]
+- [x] Cross-country seeding: check 40% threshold → trigger seed bubble [GDD §2.2]
+- [x] Pushback system: random check per sector per tick at high infiltration [GDD §2.7]
+- [x] Pushback effect: reduce infiltration by RR × 2%, spike Regulation, start cooldown
+- [x] Unit test: verify chain unlock fires correctly for each country type
 
-### 4.2 Country Type Sector Chains
+### [~] 4.2 Country Type Sector Chains
 - [ ] Implement all 6 country type chains from `sector_chains.json` [GDD §2.3]
   - [ ] Tech Hub: Tech → Finance → Media → Healthcare → Government → Military
   - [ ] Financial Hub: Finance → Tech → Government → Media → Healthcare → Military
