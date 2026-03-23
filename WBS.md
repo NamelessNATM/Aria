@@ -117,10 +117,10 @@
 - [x] Wire `_sync_status_effects()` caller (WorldMap.gd or RegulationManager) on `active_effects` change for correct CountryNode
 - [x] Fully Controlled celebration state (bright fill + brief particle burst) [GDD §2.1]
 - [x] Click → open Country Detail Panel [GDD §9.4]
-- [~] Tooltip on hover: country name, type, avg infiltration %, difficulty stars
+- [x] Tooltip on hover: country name, type, avg infiltration %, difficulty stars
 
 ### 2.4 Sector Node Visual (within Country Detail Panel)
-- [ ] Sector node: circular icon, colour-coded per sector type
+- [~] Sector node: circular icon, colour-coded per sector type
 - [ ] Infiltration arc fill (0–100% arc around icon)
 - [ ] Locked state: dim icon + lock symbol until unlock threshold met
 - [ ] Cracking animation: plays at 25% when next sector unlocks [GDD §2.3]

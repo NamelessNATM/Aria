@@ -39,6 +39,12 @@ var _formal_review_active: bool = false
 var _fully_controlled: bool = false
 var _celebration_tween: Tween = null
 var _watermark_node: Node2D = null
+var _tooltip_root: PanelContainer = null
+var _tt_name_label: Label = null
+var _tt_type_label: Label = null
+var _tt_infil_label: Label = null
+var _tt_stars_label: Label = null
+var _mouse_inside: bool = false
 
 
 func initialise(id: String, packed: PackedVector2Array, display_name: String) -> void:
@@ -144,6 +150,7 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	label.position = centroid - label.pivot_offset
 	# TODO Phase 14.8 — wire Inter-Regular.ttf once font assets are imported
 	add_child(label)
+	_build_tooltip_ui()
 
 	set_process_unhandled_input(true)
 
@@ -369,7 +376,91 @@ func _sync_status_effects(effects: Array) -> void:
 		clear_formal_review()
 
 
+func _build_tooltip_ui() -> void:
+	if _tooltip_root != null:
+		return
+	_tooltip_root = PanelContainer.new()
+	_tooltip_root.name = "TooltipRoot"
+	_tooltip_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tooltip_root.visible = false
+	_tooltip_root.z_index = 10
+	_tooltip_root.position = Vector2(16.0, -80.0)
+	add_child(_tooltip_root)
+
+	var box := VBoxContainer.new()
+	box.name = "TooltipVBox"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tooltip_root.add_child(box)
+
+	_tt_name_label = Label.new()
+	_tt_name_label.name = "TooltipNameLabel"
+	_tt_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tt_name_label.add_theme_font_size_override("font_size", 12)
+	box.add_child(_tt_name_label)
+
+	_tt_type_label = Label.new()
+	_tt_type_label.name = "TooltipTypeLabel"
+	_tt_type_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_tt_type_label)
+
+	_tt_infil_label = Label.new()
+	_tt_infil_label.name = "TooltipInfiltrationLabel"
+	_tt_infil_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_tt_infil_label)
+
+	_tt_stars_label = Label.new()
+	_tt_stars_label.name = "TooltipStarsLabel"
+	_tt_stars_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(_tt_stars_label)
+
+
+func _on_mouse_entered() -> void:
+	if _tooltip_root == null:
+		return
+	var cdata: Dictionary = DataManager.get_country(country_id)
+	_tt_name_label.text = _display_name
+	_tt_type_label.text = str(cdata.get("type", ""))
+	_tt_infil_label.text = "Avg: " + _get_avg_infiltration_str()
+	_tt_stars_label.text = _get_star_string(int(cdata.get("difficulty_value", 1)))
+	_tooltip_root.visible = true
+
+
+func _on_mouse_exited() -> void:
+	if _tooltip_root == null:
+		return
+	_tooltip_root.visible = false
+
+
+func _get_avg_infiltration_str() -> String:
+	if _sector_infiltration.is_empty():
+		return "0.0%"
+	var total := 0.0
+	var count := 0
+	for pct in _sector_infiltration.values():
+		total += float(pct)
+		count += 1
+	if count == 0:
+		return "0.0%"
+	var avg := snappedf(total / float(count), 0.1)
+	return "%.1f%%" % avg
+
+
+func _get_star_string(difficulty_value: int) -> String:
+	var clamped := clampi(difficulty_value, 1, 4)
+	return "★".repeat(clamped) + "☆".repeat(4 - clamped)
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var local_motion_pos := to_local(get_global_mouse_position())
+		var is_inside := Geometry2D.is_point_in_polygon(local_motion_pos, _polygon)
+		if is_inside and not _mouse_inside:
+			_mouse_inside = true
+			_on_mouse_entered()
+		elif not is_inside and _mouse_inside:
+			_mouse_inside = false
+			_on_mouse_exited()
+		return
 	if event is not InputEventMouseButton:
 		return
 	var mb := event as InputEventMouseButton

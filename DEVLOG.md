@@ -1,6 +1,19 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — CountryNode hover tooltip
+**WBS ref:** Phase 2 · Task 2.3
+**What was built:** Hover tooltip on CountryNode showing country name, type,
+avg infiltration %, and difficulty stars. Built entirely in CountryNode.gd via
+_build_tooltip_ui() called from initialise(). Mouse detection uses _unhandled_input
+MOUSE_MOTION polling with polygon hit-test (no Area2D required). All data sourced
+from DataManager.get_country(country_id) and _sector_infiltration.
+**Notes:** Tooltip position offset is Vector2(16, -80) — may need per-country
+adjustment for edge-of-screen nodes. No WorldMap.gd changes required.
+If hover ever stops firing, check for upstream Control nodes consuming MOUSE_MOTION.
+**Next:** Phase 2.4 — Sector Node Visual (circular icon, colour-coded, infiltration arc)
+---
+
 ### 2026-03-23 — Country Detail Panel (GDD §9.4) — layout clipping resolved
 **WBS ref:** Phase 2 · Task 2.3
 **What was built:** CountryDetailPanel scene and script — slide-in panel with
