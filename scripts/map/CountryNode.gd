@@ -29,6 +29,18 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		centroid += pt
 	if packed.size() > 0:
 		centroid /= float(packed.size())
+	var y_min := INF
+	var y_max := -INF
+	for pt: Vector2 in packed:
+		if pt.y < y_min:
+			y_min = pt.y
+		if pt.y > y_max:
+			y_max = pt.y
+	# Convert viewport Y coords (0–1080) to UV space (0.0–1.0)
+	# Viewport height = 1080.0 — matches VIEWPORT_HEIGHT in WorldMap.gd
+	const VIEWPORT_H := 1080.0
+	var uv_y_min := y_min / VIEWPORT_H
+	var uv_y_max := y_max / VIEWPORT_H
 
 	var mask_tex: Texture2D = load("res://assets/map/masks/" + id + "_mask.png") as Texture2D
 	if mask_tex != null:
@@ -39,6 +51,8 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		# GDD §9.5 — untouched state fill #1A2030
 		_shader_mat.set_shader_parameter("base_colour", Color("#1A2030"))
 		_shader_mat.set_shader_parameter("fill_amount", 0.0)
+		_shader_mat.set_shader_parameter("country_uv_y_min", uv_y_min)
+		_shader_mat.set_shader_parameter("country_uv_y_max", uv_y_max)
 		_fill_sprite = Sprite2D.new()
 		_fill_sprite.name = "FillSprite"
 		_fill_sprite.texture = mask_tex

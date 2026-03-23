@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-23 — Infiltration shader: per-country local Y fill range
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — `map_fill.gdshader` now uses `country_uv_y_min/max` uniforms to compute local country-space fill/glow; `CountryNode.initialise()` computes packed polygon y-bounds and passes UV min/max to shader params.
+**Test result:** `godot --headless --path . --quit` exit code 0.
+---
+### 2026-03-23 — WBS update: Phase 2.3 infiltration fill shader marked complete
+**WBS ref:** Phase 2 · Task 2.3
+**SemVer:** patch — checklist status updated in `WBS.md` for "Infiltration fill shader" from pending to done.
+---
 ### 2026-03-23 — CountryNode FillSprite: viewport scale (2000×857 → 1920×1080)
 **WBS ref:** Phase 2 · Task 2.3
 **SemVer:** patch — `CountryNode.initialise()`: `FillSprite.scale` =
