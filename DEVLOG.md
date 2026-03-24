@@ -1,6 +1,62 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — CountermeasureEngine (Task 8.1)
+**WBS ref:** Phase 8 · Task 8.1
+**What was built:** CountermeasureEngine.gd autoload implementing the full countermeasure
+runtime: per-countermeasure cooldown tracking written to GameState.countermeasure_cooldowns,
+game_speed-scaled cooldown decay in _process(), use() with CP deduction, Influence Drift
+multiplier, lobby_politicians ×1.5 special rule above 60% Regulation, deploy_disinformation
+15% backfire, acquire_competitor event suppression flag, and RegulationEngine.apply_spike()
+for all regulation reductions. Three signals added to EventBus: countermeasure_used,
+countermeasure_cooldown_changed, countermeasure_backfired. GameState extended with
+countermeasure_cooldowns dict (reset, serialise, deserialise). EventEngine._fire_event()
+MINOR branch now calls CountermeasureEngine.consume_event_suppression() before processing.
+CountermeasureEngine registered as autoload in project.godot.
+**Test result:** python3 tests/test_countermeasure_engine_8_1.py → 12/12 passed.
+**Notes:** sector_defense_boost effect key is structurally handled (silent pass) — no
+countermeasure in countermeasures.json currently carries this effect; wiring deferred to
+Phase 8.2 if needed. WBS 8.2 task descriptions use stale names (Lobby Congress, Media Blitz,
+etc.) — canonical IDs from countermeasures.json are: lobby_politicians, pr_blitz,
+acquire_competitor, deploy_disinformation, fund_think_tank, regulatory_capture. WBS updated
+below to reflect this. UI call path (EventPopup → CountermeasureEngine.use()) still pending
+— popup currently resolves via EventEngine.resolve_event() only; CountermeasureEngine.use()
+will be wired in 8.3.
+**Next:** Phase 8 · Task 8.3 — Countermeasures Panel (countermeasures_panel.tscn)
+---
+
+---
+## [0.2.26] — 2026-03-24
+
+**WBS:** Phase 8 · Task 8.1 static validation coverage for CountermeasureEngine integration points.
+
+### Added
+
+- Added `tests/test_countermeasure_engine_8_1.py`, a static-analysis verifier with 12 checks covering: `CountermeasureEngine.gd` presence and API surface (`use() -> bool`, cooldown helpers), drift formula in `get_effective_cost()`, `EventBus` countermeasure signal declarations, `GameState.countermeasure_cooldowns` reset/serialise wiring, `project.godot` autoload registration, `EventEngine._fire_event()` suppression hook call, and `_apply_effect()` backfire + `RegulationEngine.apply_spike()` usage.
+- Standardized check output in PASS/FAIL format with per-check failure reasons and canonical completion line: `12/12 checks passed`.
+
+---
+## [0.2.25] — 2026-03-24
+
+**WBS:** Phase 8 · Task 8.1 countermeasure runtime engine and suppression hook wiring.
+
+### Added
+
+- Added `scripts/autoloads/CountermeasureEngine.gd` with typed runtime API for countermeasure usage, game-speed-scaled cooldown ticking, influence-drift-aware effective cost calculation, JSON-driven special rule handling, regulation reduction/backfire application via `RegulationEngine.apply_spike()`, and one-shot minor-event suppression consumption for `acquire_competitor`.
+- Added `EventBus` signals for countermeasure lifecycle events: `countermeasure_used`, `countermeasure_cooldown_changed`, and `countermeasure_backfired`.
+- Added `GameState.countermeasure_cooldowns` persistence support (reset, serialise, deserialise) to allow UI-side cooldown reads and save/load continuity.
+- Added `CountermeasureEngine` singleton registration in `project.godot` autoloads immediately after `EventBus`.
+
+### Changed
+
+- Updated `scripts/autoloads/EventEngine.gd` `MINOR` branch in `_fire_event()` to early-return when `CountermeasureEngine.consume_event_suppression()` is true, preventing mechanical effect execution for the suppressed event.
+
+### Notes
+
+- `sector_defense_boost` is intentionally a no-op in `CountermeasureEngine._apply_effect()` and remains pending for Phase 8.2 wiring.
+- `EventPopup` currently resolves counter choices through `EventEngine.resolve_event()` without invoking `CountermeasureEngine.use()`; UI/flow integration is still needed in follow-up Phase 8 wiring.
+
+---
 ### 2026-03-24 — News Ticker: HUD top-edge scrolling ticker (Task 7.4 final bullet)
 **WBS ref:** Phase 7 · Task 7.4
 **What was built:** NewsTicker subtree added to hud.tscn as first child of HUD CanvasLayer

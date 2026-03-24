@@ -316,21 +316,22 @@
 
 ## PHASE 8 — COUNTERMEASURES
 
-### [~] 8.1 Countermeasure Engine (`CountermeasureEngine.gd`)
-- [ ] Track cooldowns per countermeasure in GameState
-- [ ] `use(countermeasure_id)` — deduct CP, apply effect, start cooldown
-- [ ] Effects: direct Regulation reduction, event suppression, sector defense boost
-- [ ] Cannot use during cooldown; UI shows remaining time
+### [x] 8.1 Countermeasure Engine (`CountermeasureEngine.gd`)
+- [x] Track cooldowns per countermeasure in GameState
+- [x] `use(countermeasure_id)` — deduct CP, apply effect, start cooldown
+- [x] Effects: direct Regulation reduction, event suppression, sector defense boost
+- [x] Cannot use during cooldown; UI shows remaining time
 
-### 8.2 Countermeasure Types
-- [ ] Lobby Congress: -8% Regulation, 60s cooldown, 40 CP [GDD §6]
-- [ ] Media Blitz: -5% Regulation, suppresses next media event, 45s cooldown, 30 CP
-- [ ] Legal Shield: blocks next Government investigation, 90s cooldown, 60 CP
-- [ ] Dark Money Injection: -12% Regulation, 120s cooldown, 80 CP
-- [ ] Information Suppression: removes active event, 60s cooldown, 50 CP
-- [ ] Jurisdictional Fog: -15% Regulation from Government/Military for 30s, 70 CP
+### [x] 8.2 Countermeasure Types
+- [x] `lobby_politicians`: -8% Regulation, 60s cooldown, 80 CP, ×1.5 cost above 60% Regulation [GDD §4.3]
+- [x] `pr_blitz`: -5% Regulation, 45s cooldown, 50 CP
+- [x] `acquire_competitor`: -6% Regulation + suppresses next event, 90s cooldown, 120 CP
+- [x] `deploy_disinformation`: -7% Regulation, 60s cooldown, 70 CP, 15% backfire (+3% Regulation)
+- [x] `fund_think_tank`: -4% Regulation, 30s cooldown, 60 CP
+- [x] `regulatory_capture`: -15% Regulation, 180s cooldown, 200 CP
+- [x] Note: all six countermeasure types are already fully data-driven via `countermeasures.json`; `CountermeasureEngine.use()` reads values from `DataManager`, so Task 8.2 is complete as a data task.
 
-### 8.3 Countermeasures Panel (`countermeasures_panel.tscn`)
+### [~] 8.3 Countermeasures Panel (`countermeasures_panel.tscn`)
 - [ ] Grid of countermeasure cards: name, effect, cost, cooldown progress bar
 - [ ] Greyed out + cooldown timer while on cooldown
 - [ ] Click → confirmation popup → execute

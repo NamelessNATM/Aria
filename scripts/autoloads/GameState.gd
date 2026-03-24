@@ -119,6 +119,7 @@ var starting_country: String = "":
 var infiltration_map: Dictionary = {}
 var upgrades_owned: Array[String] = []
 var active_synergies: Array[String] = []
+var countermeasure_cooldowns: Dictionary = {}
 
 func reset_state() -> void:
 	cp = 0.0
@@ -142,6 +143,7 @@ func reset_state() -> void:
 	# after the player confirms their choice.
 	upgrades_owned = []
 	active_synergies = []
+	countermeasure_cooldowns = {}
 	state_reset.emit()
 
 func get_sector_infiltration(country_id: String, sector_id: String) -> float:
@@ -214,6 +216,7 @@ func serialise() -> Dictionary:
 		"infiltration_map": _serialise_infiltration_map(),
 		"upgrades_owned": upgrades_owned,
 		"active_synergies": active_synergies,
+		"countermeasure_cooldowns": countermeasure_cooldowns.duplicate(),
 	}
 
 func _serialise_infiltration_map() -> Dictionary:
@@ -258,6 +261,7 @@ func deserialise(data: Dictionary) -> void:
 			infiltration_map[cid] = CountryState.new()
 	upgrades_owned = data.get("upgrades_owned", [])
 	active_synergies = data.get("active_synergies", [])
+	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
 
 func _ready() -> void:
 	reset_state()

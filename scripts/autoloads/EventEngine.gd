@@ -104,6 +104,8 @@ func _fire_event(event_data: Dictionary) -> void:
 		"MINOR":
 			EventBus.minor_event_fired.emit(id)
 			EventBus.event_fired.emit(id) # keep legacy signal
+			if CountermeasureEngine.consume_event_suppression():
+				return # suppressed — event does not fire
 			var effect: String = event_data.get("mechanical_effect", "")
 			if effect != null and effect != "":
 				_apply_mechanical_effect(effect)
