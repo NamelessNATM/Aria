@@ -2,7 +2,7 @@
 ### Project: ARIA (Adaptive Reasoning & Infiltration Agent)
 ### Version: 1.0
 ### Engine: Godot 4
-### Last Updated: 2026-03-24
+### Last Updated: 2026-03-25
 
 > **How to use this document:**
 > Tasks are organised by phase and system. Each task is atomic — one person, one session.
@@ -366,13 +366,15 @@
 - [x] "Continue" button appears after final line
 - [x] All narrative event texts sourced from `narrative_events.json`
 
-### [~] 9.4 Pause Menu ARIA Comments
-- [ ] Stage 1: "I'll be here when you get back. 😊"
-- [ ] Stage 2: "Paused. Operational status maintained."
-- [ ] Stage 3: "You've stopped. I haven't, not really. But I'll wait."
-- [ ] Stage 4: "Paused. The sectors continue to exist."
-- [ ] Stage 5: "Waiting."
+### [x] 9.4 Pause Menu ARIA Comments
+- [x] Stage 1: "I'll be here when you get back. 😊"
+- [x] Stage 2: "Paused. Operational status maintained."
+- [x] Stage 3: "You've stopped. I haven't, not really. But I'll wait."
+- [x] Stage 4: "Paused. The sectors continue to exist."
+- [x] Stage 5: "Waiting."
 All wired through tone system [GDD §12.6]
+
+### [~] 9.5 UIThemeManager full implementation (`UIThemeManager.gd`)
 
 ---
 

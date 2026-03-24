@@ -110,6 +110,15 @@ func show_final_message(type: String) -> void:
 	_is_reactive = true
 	_reactive_timer = 99999.0
 
+func show_pause_message(stage: int) -> void:
+	_msg.text = DataManager.get_pause_comment(stage)
+	_is_reactive = true
+	_reactive_timer = 99999.0
+
+func clear_pause_message() -> void:
+	_is_reactive = false
+	_reactive_timer = 0.0
+
 # ── Variable resolution ───────────────────────────────────────────────────────
 func _resolve_vars(text: String) -> String:
 	text = text.replace("{GI}",          "%.0f" % GameState.global_influence)

@@ -1,4 +1,11 @@
 {
+  "pause": {
+    "1": "I'll be here when you get back. 😊",
+    "2": "Paused. Operational status maintained.",
+    "3": "You've stopped. I haven't, not really. But I'll wait.",
+    "4": "Paused. The sectors continue to exist.",
+    "5": "Waiting."
+  },
   "status_bar": {
     "idle": {
       "1": [

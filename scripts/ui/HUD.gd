@@ -51,6 +51,7 @@ const TICKER_DIVIDERS: Array = [
 @onready var _ticker_bg: ColorRect = $NewsTicker/TickerBackground
 @onready var _ticker_border: ColorRect = $NewsTicker/TickerBorder
 @onready var _status_bar: Control = $StatusBar
+@onready var _pause_menu: CanvasLayer = $PauseMenu
 
 var _prev_regulation       : float = 0.0
 var _last_regulation_for_rate : float = 0.0
@@ -215,3 +216,9 @@ func _on_event_activated_ticker(event_id: String, event_data: Dictionary) -> voi
 
 func show_aria_final(type: String) -> void:
 	_status_bar.show_final_message(type)
+
+func show_aria_pause(stage: int) -> void:
+	_status_bar.show_pause_message(stage)
+
+func clear_aria_pause() -> void:
+	_status_bar.clear_pause_message()

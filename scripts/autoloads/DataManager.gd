@@ -85,6 +85,15 @@ func get_status_bar_reactive(key: String, stage: int) -> String:
 		return ""
 	return str(msg)
 
+func get_pause_comment(stage: int) -> String:
+	if not _aria_voice.has("pause"):
+		return ""
+	var p: Dictionary = _aria_voice["pause"]
+	var key := str(stage)
+	if not p.has(key):
+		return ""
+	return str(p[key])
+
 func get_status_bar_final(type: String, stage: int) -> String:
 	if _aria_voice.is_empty():
 		return ""

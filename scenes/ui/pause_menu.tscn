@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_pausemenu"]
+
+[sub_resource type="SystemFont" id="SystemFont_italic"]
+font_italic = true
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_pausemenu")
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -150.0
+offset_right = 240.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardMargin" type="MarginContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="CardVBox" type="VBoxContainer" parent="Card/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Card/CardMargin/CardVBox"]
+layout_mode = 2
+text = "‖ PAUSED"
+
+[node name="AriaLabel" type="Label" parent="Card/CardMargin/CardVBox"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_italic")
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="ResumeButton" type="Button" parent="Card/CardMargin/CardVBox"]
+layout_mode = 2
+text = "Resume"
+
+[node name="QuitButton" type="Button" parent="Card/CardMargin/CardVBox"]
+layout_mode = 2
+text = "Quit to Main Menu"
+
+# TODO: Save slot — not implemented in this task (GDD)
+# TODO: Load slot — not implemented in this task (GDD)
+# TODO: Settings — not implemented in this task (GDD)

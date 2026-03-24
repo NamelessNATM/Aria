@@ -1,6 +1,40 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-25] — Pause Menu ARIA Comments (Task 9.4)
+**WBS ref:** Phase 9 · Task 9.4
+**What was built:** pause_menu.tscn (CanvasLayer layer=90, Overlay + Card with TitleLabel, AriaLabel, ResumeButton, QuitButton) and PauseMenu.gd. Escape opens pause from WorldMap._unhandled_input (tree-not-paused guard) and closes via PauseMenu._unhandled_input (PROCESS_MODE_ALWAYS, visible guard). open_pause() calls ToneEngine.get_current_stage(), sets AriaLabel text from DataManager.get_pause_comment(), pauses tree, and forwards stage to StatusBar.show_pause_message() via HUD group lookup. close_pause() unpauses tree and calls StatusBar.clear_pause_message() to resume idle rotation. All 5 stage-appropriate pause lines sourced from data/aria_voice.json "pause" block per GDD §12.6. Save/Load/Settings slots are TODO placeholders only.
+**Test result:** All 4 tests passed. Escape opens menu at correct stage. Escape again closes and status bar resumes idle. Stage 4 (GI=75) shows correct line on both AriaLabel and status bar. Quit reloads map (main menu not yet built — expected stub behaviour).
+**Notes:** Space as pause toggle deferred — TODO comment in WorldMap.gd references GDD §9.8; implement when game-speed controls are built. Save/Load/Settings from pause menu deferred to Phase 12. Quit will route to main menu scene once Phase 11 main menu is built.
+**Next:** Phase 9 · Task 9.5 — UIThemeManager full implementation (crossfade stub)
+---
+
+### [2026-03-25] — Pause: Escape while tree paused (Task 9.4 unblock)
+**WBS ref:** Phase 9 · Task 9.4
+**What changed:** `PauseMenu` (`PROCESS_MODE_ALWAYS`) gains `_unhandled_input`: when
+visible, Escape calls `close_pause()` and marks input handled. `WorldMap` Escape
+only opens the menu when `not get_tree().paused` (when paused, `WorldMap` does
+not receive input; avoids duplicate handling). Fixes Escape not closing the menu
+while `get_tree().paused == true`.
+**Test result:** Not run in-session.
+---
+
+### [2026-03-25] — Pause Menu ARIA Comments (Task 9.4)
+**WBS ref:** Phase 9 · Task 9.4
+**What was built:** Top-level `pause` strings in `aria_voice.json` (stages 1–5, GDD
+§12.6). `DataManager.get_pause_comment()` reads `_aria_voice["pause"][str(stage)]`
+with empty fallback. `StatusBar.show_pause_message()` / `clear_pause_message()` pin
+or release the status bar for pause copy. New `pause_menu.tscn` + `PauseMenu.gd`
+(CanvasLayer layer 90, overlay, centred card, Resume / Quit to Main Menu; TODO
+comments for Save/Load/Settings). `HUD` gains `show_aria_pause` / `clear_aria_pause`
+and instances `PauseMenu`; root HUD `groups=["hud"]` for `PauseMenu` ↔ StatusBar
+signalling. `WorldMap._unhandled_input`: Escape toggles pause; TODO for Space
+(GDD §9.8) when game-speed controls exist.
+**Test result:** Not run in-session (headless boot OK).
+**Next:** Manual playtest — Escape while paused may require `WorldMap` or input
+`PROCESS_MODE_ALWAYS` if ESC does not unpause (tree paused stops default input).
+---
+
 ### [2026-03-25] — Narrative Cutscene System (Task 9.3)
 **WBS ref:** Phase 9 · Task 9.3
 **What was built:** narrative_event.tscn (CanvasLayer layer=100,
@@ -30,6 +64,35 @@ wiring step (separate from this task). opening_sequence (terminal_boot)
 and stage transitions (non_blocking_status) are handled by separate UI
 paths, not this overlay.
 **Next:** Phase 9 · Task 9.4 — Pause Menu ARIA Comments
+---
+
+## [0.2.48] — 2026-03-25
+
+**WBS:** Phase 9 · Task 9.4 — Escape closes pause while tree paused.
+
+### Changed
+
+- `scripts/ui/PauseMenu.gd` — `_unhandled_input`: visible + Escape → `close_pause()`, input handled.
+- `scripts/map/WorldMap.gd` — Escape opens pause only when `not get_tree().paused`.
+
+---
+
+## [0.2.47] — 2026-03-25
+
+**WBS:** Phase 9 · Task 9.4 — Pause Menu ARIA Comments.
+
+### Added
+
+- `data/aria_voice.json` — top-level `pause` stage strings (GDD §12.6).
+- `DataManager.get_pause_comment(stage)` — reads `_aria_voice["pause"][str(stage)]`, `""` if missing.
+- `StatusBar.show_pause_message(stage)` / `clear_pause_message()` — pin / release status line for pause.
+- `scenes/ui/pause_menu.tscn`, `scripts/ui/PauseMenu.gd` — pause overlay (layer 90), Resume / Quit to main menu; TODO comments for Save/Load/Settings.
+- `HUD.show_aria_pause` / `clear_aria_pause`, `HUD` group `hud`, `PauseMenu` instanced under HUD.
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — Escape toggles pause menu; TODO for Space pause (GDD §9.8).
+
 ---
 
 ## [0.2.46] — 2026-03-25

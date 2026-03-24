@@ -200,6 +200,16 @@ func _on_state_reset() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# TODO: GDD §9.8 lists Space for pause — implement when game-speed controls are built.
+	if event is InputEventKey and event.pressed and \
+			event.keycode == KEY_ESCAPE and not event.echo:
+		if get_tree().paused:
+			pass  # PauseMenu handles its own close while paused
+		else:
+			var pm := get_node("HUD/PauseMenu")
+			pm.open_pause()
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.is_action_pressed("ui_countermeasures_panel"):
 		if _countermeasures_panel != null and bool(_countermeasures_panel.get("visible")):
 			if _countermeasures_panel.has_method("close"):
@@ -251,4 +261,3 @@ func _zoom_camera(factor: float) -> void:
 	z = clampf(z, ZOOM_MIN, ZOOM_MAX)
 	_camera.zoom = Vector2(z, z)
 	_clamp_camera_to_playfield()
-
