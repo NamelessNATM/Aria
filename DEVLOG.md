@@ -1,6 +1,47 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Event Engine (Phase 7 · Task 7.1)
+**WBS ref:** Phase 7 · Task 7.1
+**What was built:** EventEngine.gd autoload implementing the full random events
+system: timer-based scheduler (45s base interval, regulation-scaled frequency,
+±5s jitter), weighted candidate selection, MINOR/MAJOR/CRISIS tier routing,
+2-event queue cap, 60s/90s auto-expiry with negative resolution, and threshold
+wiring for all four regulation thresholds. Three GDD gaps filled during this task:
+EVT-08 (Formal Review, 20%), CRS-04 (Treaty Ratification Cascade, 60%), CRS-05
+(Emergency Powers, 80%) authored in GDD §4.4 v1.16 and added to events.json
+(total: 28 events). Threshold 4 resolved as a sequenced escalation: CRS-05
+auto-fires at 80%, starts a 90s window, CRS-01 fires if Regulation stays above
+70% — suppressed if the player responds in time. CRS-02 scheduler-unlock at 40%
+implemented via _crs02_scheduler_unlocked gate in _try_fire_event. 4 new signals
+added to EventBus: minor_event_fired, event_activated, event_resolved, event_expired.
+**Test result:** test_event_engine_7_1.py → 14/14 passed.
+test_event_engine_7_1b.py → 12/12 passed. All threshold wiring, escalation timer,
+suppression logic, state reset, and GDD version checks clean.
+**Notes:** EventEngine owns no scene references — pure autoload. CountermeasureEngine
+(Phase 8) is responsible for CP deduction on "counter" resolution; EventEngine only
+applies the regulation outcome. Mechanical effects in EVT-08, CRS-04, CRS-05
+(Formal Review country penalty, Treaty Nations flag, Kill Switch Legislation, D5
+halving) are data-defined but not yet enforced in game logic — these need dedicated
+enforcement hooks in Phase 8 or a future MechanicalEffectEngine pass. CRS-01
+re-trigger above 80% is live; suppression only applies per escalation cycle.
+**Next:** Phase 7 · Task 7.2 — Event Types: Negative (Regulation Spikes)
+---
+### 2026-03-24 — Phase 7.1b Static Regression Check (Threshold Wiring + Gap Fill)
+**What was built:** Added `tests/test_event_engine_7_1b.py`, a headless static-analysis + JSON-only verifier for threshold-event data (`EVT-08`, `CRS-04`, `CRS-05`), `CRS-02` scheduler-unlock wording, event-count integrity (28 IDs), `EventEngine.gd` threshold branch wiring (20/40/60/80), escalation timer constants/flow/reset logic, scheduler gate use, and `GDD.md` v`1.16` Threshold 4 references.
+**SemVer:** patch increment — test coverage + regression guardrails only (no gameplay runtime behavior change).
+**Test result:** `python3 tests/test_event_engine_7_1b.py` -> `12/12 checks passed.`
+---
+### 2026-03-24 — GDD §4.4 Threshold 4 Sequenced Escalation
+**What was built:** Updated `GDD.md` §4.4 Threshold 4 (80% Regulation) to replace dual-fire behavior with sequenced escalation: `CRS-05` auto-fires immediately, then `CRS-01` auto-fires after 90 seconds only if Regulation remains >= 70%.
+**SemVer:** patch doc increment — GDD version `1.15` -> `1.16`.
+**Next:** Keep `events.json` and `scripts/autoloads/EventEngine.gd` unchanged until implementation pass.
+---
+### 2026-03-24 — GDD §4.4 Threshold Events Authoring
+**What was built:** Updated `GDD.md` §4.4 with three missing threshold-event entries and explicit trigger semantics: `EVT-08` (20% Formal Review Order, auto-fire), `CRS-04` (60% Treaty Ratification Cascade, auto-fire), `CRS-05` (80% Emergency Powers Enacted, auto-fire). Clarified Threshold 2 so `CRS-02` is scheduler-unlock at 40% (not auto-fire).
+**SemVer:** minor doc increment — GDD version `1.14` -> `1.15`.
+**Next:** Use these IDs/trigger rules as source of truth before touching `events.json` or threshold wiring.
+---
 ### 2026-03-24 — Regulation HUD Display
 **WBS ref:** Phase 6 · Task 6.2
 **What was built:** Regulation bar (ProgressBar) with dynamic colour zones (green/amber/red/deep red per GDD §4.1), rate label (+X.X%/sec updated every frame), CRITICAL SHUTDOWN IMMINENT overlay at D6 threshold, spike flash animation via Tween (≥5% threshold), red zone opacity pulse (1.5s cycle). Cheat keys added: R cycles regulation through test values, J fires +10% spike, K fires +3% spike. F9/F10 remapped away from function keys due to system conflict.
@@ -50,6 +91,17 @@ are intentional stubs for Phase 7/8.
 
 - Regulation HUD (WBS §6.2): `RegulationBar` (ProgressBar 0–115), `RegulationRateLabel`, `CriticalOverlay` with `CriticalLabel` in `scenes/ui/hud.tscn`. Zone colours, spike flash, red-zone pulse, rate display in `scripts/ui/HUD.gd`. Signal: `GameState.regulation_changed` → `_on_regulation_changed`.
 - Debug cheats: F5 cycles regulation (20→55→85→105→0); F9/F10 apply spike +10.0 / +3.0 via `RegulationEngine.apply_spike()` in `scripts/ui/DebugOverlay.gd`. InputMap: `debug_cheat_spike_large`, `debug_cheat_spike_small`.
+
+---
+## [0.2.23] — 2026-03-24
+
+### Added
+
+- `scripts/autoloads/EventEngine.gd` (Phase 7 · Task 7.1): event scheduler with regulation-scaled interval, weighted RANDOM candidate selection, per-event cooldown/fire-limit tracking, active-event timeout handling (MAJOR/CRISIS), threshold trigger wiring, and event resolution flow emitting new EventBus lifecycle signals.
+- `scripts/autoloads/EventBus.gd`: added `minor_event_fired`, `event_activated`, `event_resolved`, and `event_expired` signals while preserving legacy `event_fired`.
+- `scripts/autoloads/DataManager.gd`: added `get_all_events() -> Array` to expose full event definitions for EventEngine candidate pool construction.
+- `project.godot`: registered `EventEngine` autoload directly after `RegulationEngine`.
+- `scripts/map/WorldMap.gd`: main loop now ticks `EventEngine.tick(delta)` alongside infiltration and regulation systems.
 
 ---
 ## [0.2.21] — 2026-03-24
@@ -1783,3 +1835,24 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Updated `project.godot` InputMap action `debug_cheat_regulation` to use `physical_keycode = 82` (`R`) and removed the prior `physical_keycode = 4194336` (`F5`) binding.
+
+---
+
+## [0.2.19] — 2026-03-24
+
+**WBS:** Headless static validation coverage for EventEngine 7.1 integration requirements.
+
+### Added
+
+- Added `tests/test_event_engine_7_1.py` as a pure-Python static-analysis + JSON inspection test (no Godot runtime dependency) that validates 14 integration checks:
+  - autoload registration order for `EventEngine` in `project.godot`
+  - `EventBus` signal surface including legacy `event_fired`
+  - `EventEngine` constants and scheduler multiplier usage
+  - MAJOR/CRISIS queue cap enforcement and MINOR no-slot behavior
+  - cooldown `-1` bypass handling
+  - `resolve_event()` spike behavior for `ignore` vs `counter`
+  - expiry path emitting `event_expired` and invoking `resolve_event`
+  - `WorldMap` tick wiring for `EventEngine` alongside `RegulationEngine`
+  - `DataManager.get_all_events()` presence
+  - 80% threshold wiring to `CRS-01` and corresponding `events.json` trigger condition
+  - required threshold TODO markers and full state reset cleanup paths

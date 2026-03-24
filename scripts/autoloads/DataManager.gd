@@ -30,6 +30,9 @@ func get_event(id: String) -> Dictionary:
 		return {}
 	return _events[id]
 
+func get_all_events() -> Array:
+	return _events.values()
+
 func get_country(id: String) -> Dictionary:
 	if not _countries.has(id):
 		push_error("DataManager: get_country() — unknown id: %s" % id)

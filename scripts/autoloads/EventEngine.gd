@@ -1,0 +1,191 @@
+extends Node
+
+const BASE_INTERVAL := 45.0 # GDD §4.2 — base event frequency, 1 event per ~45s
+const INTERVAL_JITTER := 5.0 # GDD §4.2 — ±5s randomisation, prevents metronome feel
+const MAX_ACTIVE_EVENTS := 2 # GDD §5 — no more than 2 simultaneous active events
+const MAJOR_TIMEOUT := 60.0 # GDD §5 — MAJOR events auto-resolve after 60s
+const CRISIS_TIMEOUT := 90.0 # GDD §5 — CRISIS events auto-resolve after 90s
+const CRS01_ESCALATION_WINDOW := 90.0
+# GDD §4.4 Threshold 4 — seconds between CRS-05 and CRS-01 if Regulation stays above 70%
+const CRS01_SUPPRESSION_THRESHOLD := 70.0
+# GDD §4.4 Threshold 4 — if Regulation drops below this during the window, CRS-01 is suppressed
+
+var _scheduler_countdown: float = BASE_INTERVAL
+var _active_events: Dictionary = {} # event_id -> { data, elapsed }
+var _cooldown_tracker: Dictionary = {} # event_id -> time_since_last_fire (float)
+var _fire_count: Dictionary = {} # event_id -> int
+var _crs02_scheduler_unlocked: bool = false
+# GDD §4.4 Threshold 2 — CRS-02 becomes eligible for RANDOM scheduler above 40% Regulation
+var _crs05_escalation_timer: float = -1.0
+# GDD §4.4 Threshold 4 — counts down 90s after CRS-05 fires before CRS-01 auto-fires
+# -1.0 means inactive
+
+func _ready() -> void:
+	EventBus.regulation_threshold_crossed.connect(_on_regulation_threshold_crossed)
+	GameState.state_reset.connect(_on_state_reset)
+
+func tick(delta: float) -> void:
+	var scaled := delta * GameState.game_speed
+	_advance_scheduler(scaled)
+	_advance_active_event_timers(scaled)
+	_advance_cooldown_timers(scaled)
+	_advance_crs05_escalation_timer(scaled)
+
+func _advance_scheduler(scaled_delta: float) -> void:
+	_scheduler_countdown -= scaled_delta
+	if _scheduler_countdown <= 0.0:
+		_try_fire_event()
+		var multiplier := RegulationEngine.get_event_frequency_multiplier()
+		_scheduler_countdown = (BASE_INTERVAL / multiplier) + randf_range(-INTERVAL_JITTER, INTERVAL_JITTER)
+
+func _try_fire_event() -> void:
+	# Queue cap applies only to MAJOR/CRISIS — MINORs do not consume a slot
+	# Build RANDOM-only candidate pool:
+	var candidates: Array = []
+	var all_events: Array = DataManager.get_all_events()
+
+	for event_data in all_events:
+		var id: String = event_data.get("id", "")
+		if id == "":
+			continue
+		var trigger: String = event_data.get("trigger", "")
+		var event_id: String = event_data.get("id", "")
+		var is_random: bool = trigger == "RANDOM"
+		var is_scheduler_unlocked: bool = (event_id == "CRS-02" and _crs02_scheduler_unlocked)
+		if not is_random and not is_scheduler_unlocked:
+			continue
+		if not _cooldown_elapsed(id, event_data.get("cooldown", 60)):
+			continue
+		if not _under_fire_limit(id, event_data.get("max_fires", -1)):
+			continue
+		candidates.append(event_data)
+
+	if candidates.is_empty():
+		return
+
+	var chosen: Dictionary = _weighted_random(candidates)
+	_fire_event(chosen)
+
+func _weighted_random(candidates: Array) -> Dictionary:
+	var total_weight: float = 0.0
+	for c in candidates:
+		total_weight += c.get("weight", 1.0)
+
+	var roll := randf() * total_weight
+	var running := 0.0
+	for c in candidates:
+		running += c.get("weight", 1.0)
+		if roll <= running:
+			return c
+
+	return candidates[-1]
+
+func _fire_event(event_data: Dictionary) -> void:
+	var id: String = event_data.get("id", "")
+	var tier: String = event_data.get("tier", "MINOR")
+
+	# Record fire
+	_fire_count[id] = _fire_count.get(id, 0) + 1
+	_cooldown_tracker[id] = 0.0 # reset elapsed-since-fire timer
+
+	match tier:
+		"MINOR":
+			EventBus.minor_event_fired.emit(id)
+			EventBus.event_fired.emit(id) # keep legacy signal
+		"MAJOR", "CRISIS":
+			if _active_events.size() >= MAX_ACTIVE_EVENTS:
+				return # queue full — silently drop
+			_active_events[id] = {"data": event_data, "elapsed": 0.0}
+			EventBus.event_activated.emit(id, event_data)
+			EventBus.event_fired.emit(id)
+
+func fire_threshold_event(event_id: String) -> void:
+	var event_data: Dictionary = DataManager.get_event(event_id)
+	if event_data.is_empty():
+		push_error("EventEngine: fire_threshold_event() — unknown id: %s" % event_id)
+		return
+	_fire_event(event_data)
+
+func fire_conditional_event(event_id: String) -> void:
+	fire_threshold_event(event_id) # same mechanic, different semantic caller
+
+func resolve_event(event_id: String, player_choice: String) -> void:
+	if not _active_events.has(event_id):
+		return
+
+	var event_data: Dictionary = _active_events[event_id].get("data", {})
+	var spike: float = event_data.get("regulation_spike", 0.0)
+
+	match player_choice:
+		"ignore":
+			RegulationEngine.apply_spike(spike)
+		"counter":
+			# Countermeasure cost deduction is CountermeasureEngine's responsibility (Phase 8)
+			# EventEngine only decides: spike applies or not
+			# For now: no spike on counter. Phase 8 will hook in here if partial reduction needed.
+			pass
+
+	_active_events.erase(event_id)
+	EventBus.event_resolved.emit(event_id, player_choice)
+
+func _advance_active_event_timers(scaled_delta: float) -> void:
+	for event_id in _active_events.keys():
+		_active_events[event_id]["elapsed"] += scaled_delta
+		var event_data: Dictionary = _active_events[event_id].get("data", {})
+		var tier: String = event_data.get("tier", "MAJOR")
+		var timeout: float = CRISIS_TIMEOUT if tier == "CRISIS" else MAJOR_TIMEOUT
+		if _active_events[event_id]["elapsed"] >= timeout:
+			EventBus.event_expired.emit(event_id)
+			resolve_event(event_id, "ignore")
+
+func _advance_cooldown_timers(scaled_delta: float) -> void:
+	for id in _cooldown_tracker.keys():
+		_cooldown_tracker[id] += scaled_delta
+
+func _advance_crs05_escalation_timer(scaled_delta: float) -> void:
+	if _crs05_escalation_timer < 0.0:
+		return # not active
+	_crs05_escalation_timer -= scaled_delta
+	if _crs05_escalation_timer <= 0.0:
+		_crs05_escalation_timer = -1.0
+		# GDD §4.4 Threshold 4 Step 2: only fire CRS-01 if Regulation is still above suppression threshold
+		if GameState.regulation >= CRS01_SUPPRESSION_THRESHOLD:
+			fire_threshold_event("CRS-01")
+		# if below threshold: CRS-01 suppressed this cycle — player responded in time
+
+func _cooldown_elapsed(event_id: String, cooldown_secs: int) -> bool:
+	if cooldown_secs == -1:
+		return true # threshold-managed — no time cooldown (e.g. CRS-01)
+	if not _cooldown_tracker.has(event_id):
+		return true # never fired — eligible
+	return _cooldown_tracker[event_id] >= float(cooldown_secs)
+
+func _under_fire_limit(event_id: String, max_fires: int) -> bool:
+	if max_fires == -1:
+		return true # unlimited
+	return _fire_count.get(event_id, 0) < max_fires
+
+func _on_regulation_threshold_crossed(threshold_pct: float) -> void:
+	match threshold_pct:
+		20.0:
+			# GDD §4.4 Threshold 1 — Formal Review Order: auto-fire EVT-08
+			fire_threshold_event("EVT-08")
+		40.0:
+			# GDD §4.4 Threshold 2 — CRS-02 becomes eligible for RANDOM scheduler (not auto-fire)
+			_crs02_scheduler_unlocked = true
+		60.0:
+			# GDD §4.4 Threshold 3 — Treaty Ratification Cascade: auto-fire CRS-04
+			fire_threshold_event("CRS-04")
+		80.0:
+			# GDD §4.4 Threshold 4 Step 1 — Emergency Powers: auto-fire CRS-05
+			# Step 2 (CRS-01) will fire after CRS01_ESCALATION_WINDOW seconds if Regulation stays high
+			fire_threshold_event("CRS-05")
+			_crs05_escalation_timer = CRS01_ESCALATION_WINDOW
+
+func _on_state_reset() -> void:
+	_active_events.clear()
+	_cooldown_tracker.clear()
+	_fire_count.clear()
+	_scheduler_countdown = BASE_INTERVAL
+	_crs02_scheduler_unlocked = false
+	_crs05_escalation_timer = -1.0

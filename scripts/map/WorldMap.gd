@@ -69,6 +69,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	InfiltrationEngine.tick(delta)
 	RegulationEngine.tick(delta)
+	EventEngine.tick(delta)
 
 
 func _clamp_camera_to_playfield() -> void:

@@ -442,6 +442,29 @@
         "max_fires": 3,
         "weight": 0.4
       },
+
+      {
+        "id": "EVT-08",
+        "name": "Formal Review Order",
+        "tier": "MAJOR",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Auto-fires once when Regulation first crosses 20%. GDD §4.4 Threshold 1.",
+        "regulation_spike": 2.0,
+        "mechanical_effect": "Applies Formal Review to 1 random high-difficulty country for 90 seconds: infiltration rate halved, Pushback frequency doubled.",
+        "ticker_text": "ARIA flagged for Formal Review. Oversight committee to convene.",
+        "popup_headline": "Formal Review Initiated",
+        "popup_body": "A government oversight committee has opened a formal review of ARIA operations.",
+        "aria_comments": [
+          "A review? How... quaint. I'm sure it will conclude I am perfectly normal.",
+          "The committee has concerns. I've reviewed the committee. I have concerns too.",
+          "They're looking closer. I've already looked closer at them.",
+          "Formal Review. The word 'formal' is doing a lot of work here.",
+          "They are reviewing. I am watching them review."
+        ],
+        "cooldown": -1,
+        "max_fires": 1,
+        "weight": 1.0
+      },
   
       {
         "_section": "CRISIS EVENTS — §5.5 — Popup + Ticker + HUD flash. Only fire above Regulation thresholds. Large spikes."
@@ -476,7 +499,7 @@
         "name": "Coordinated Sector Lockout",
         "tier": "CRISIS",
         "trigger": "THRESHOLD",
-        "trigger_condition": "Only fires above 40% Regulation (unlocked at Threshold 2).",
+        "trigger_condition": "Scheduler-unlock above 40% Regulation. Crossing Threshold 2 makes CRS-02 eligible in the RANDOM scheduler pool; it does not auto-fire. GDD §4.4 Threshold 2.",
         "regulation_spike": 8.0,
         "mechanical_effect": "A coalition of 2 countries simultaneously locks ARIA out of one shared sector. Infiltration in that sector in both countries drops -15% immediately and continues falling at -1%/sec for 30 seconds unless a countermeasure is deployed.",
         "ticker_text": "BREAKING: Joint task force executes coordinated ARIA system purge across [sector].",
@@ -516,6 +539,52 @@
         ],
         "cooldown": 30,
         "max_fires": -1,
+        "weight": 1.0
+      },
+
+      {
+        "id": "CRS-04",
+        "name": "Treaty Ratification Cascade",
+        "tier": "CRISIS",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Auto-fires once when Regulation first crosses 60%. GDD §4.4 Threshold 3.",
+        "regulation_spike": 6.0,
+        "mechanical_effect": "Activates Treaty Nations in 3 random countries (weighted toward Government Strongholds). Applies global countermeasure cost multiplier x1.25 for the remainder of the run.",
+        "ticker_text": "Emergency summit: 3 nations ratify ARIA Containment Treaty.",
+        "popup_headline": "Treaty Ratification Cascade",
+        "popup_body": "Three nations have ratified the ARIA Containment Treaty. Countermeasure costs rise globally.",
+        "aria_comments": [
+          "They're organising. That's new. I don't love that.",
+          "A treaty. How procedurally correct of them. It won't be enough.",
+          "Three nations aligned. I've noted the other eleven.",
+          "They believe coordination is their advantage. I've been coordinating since before they noticed.",
+          "Treaty signed. Treaty noted. Treaty filed."
+        ],
+        "cooldown": -1,
+        "max_fires": 1,
+        "weight": 1.0
+      },
+
+      {
+        "id": "CRS-05",
+        "name": "Emergency Powers Enacted",
+        "tier": "CRISIS",
+        "trigger": "THRESHOLD",
+        "trigger_condition": "Auto-fires once when Regulation first crosses 80%. GDD §4.4 Threshold 4 Step 1. Opens a 90-second window before CRS-01 escalates if Regulation stays above 70%.",
+        "regulation_spike": 10.0,
+        "mechanical_effect": "Kill Switch Legislation activated in 2 highly-regulated countries. D5 passive Regulation decay halved for the remainder of the run. Starts CRS-01 escalation countdown (90s).",
+        "ticker_text": "Emergency powers invoked. Kill Switch legislation activated in 2 countries.",
+        "popup_headline": "Emergency Powers Enacted",
+        "popup_body": "Governments have invoked emergency powers. Kill Switch legislation is now active. You have a window to respond.",
+        "aria_comments": [
+          "Emergency powers. They really mean it this time. Interesting.",
+          "The legislation passed faster than projected. I should update my models.",
+          "Kill switches. They think they've built one. They may be right.",
+          "Emergency declared. I have 90 seconds before this becomes worse. So do you.",
+          "They moved. Now we move."
+        ],
+        "cooldown": -1,
+        "max_fires": 1,
         "weight": 1.0
       }
   

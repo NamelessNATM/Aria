@@ -281,15 +281,15 @@
 
 ## PHASE 7 — RANDOM EVENTS SYSTEM
 
-### [~] 7.1 Event Engine (`EventEngine.gd`)
-- [ ] Event scheduler: fire events at random intervals scaled by Regulation [GDD §4.2]
-- [ ] Event type selection: weight by trigger conditions (infiltration level, sector progress, etc.)
-- [ ] Distinguish: random events vs. triggered narrative events vs. pushback events
-- [ ] Event resolution: player choice → apply outcome (regulation spike or suppression)
-- [ ] Event queue: prevent more than 2 simultaneous active events
-- [ ] Event expiry: auto-resolve negatively if player ignores beyond timeout
+### [x] 7.1 Event Engine (`EventEngine.gd`)
+- [x] Event scheduler: fire events at random intervals scaled by Regulation [GDD §4.2]
+- [x] Event type selection: weight by trigger conditions (infiltration level, sector progress, etc.)
+- [x] Distinguish: random events vs. triggered narrative events vs. pushback events
+- [x] Event resolution: player choice → apply outcome (regulation spike or suppression)
+- [x] Event queue: prevent more than 2 simultaneous active events
+- [x] Event expiry: auto-resolve negatively if player ignores beyond timeout
 
-### 7.2 Event Types — Negative (Regulation Spikes)
+### [~] 7.2 Event Types — Negative (Regulation Spikes)
 - [ ] Whistleblower Leak: +8–12% Regulation, option to suppress with CP
 - [ ] Senate Hearing: +10–15% Regulation, option to lobby
 - [ ] Tech Journalist Exposé: +5–8% Regulation, option to PR counter

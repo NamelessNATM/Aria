@@ -1,9 +1,11 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.14 (Living Document — update with every session)
+### Version: 1.16 (Living Document — update with every session)
 ### Last Updated: 2026-03-24
 
 ### Changelog
+- v1.16 (2026-03-24): Replaced §4.4 Threshold 4 dual-fire behavior with sequenced escalation model (CRS-05 immediate, CRS-01 conditional after 90 seconds if Regulation stays >= 70%).
+- v1.15 (2026-03-24): Added missing threshold-event entries in §4.4 (EVT-08, CRS-04, CRS-05) and clarified CRS-02 as scheduler-unlock at 40% Regulation.
 - v1.14 (2026-03-24): Added Bar Animation Rules subsection to §4.1 (spike flash, red zone pulse).
 - v1.11 (2026-03-23): Updated Seed Bubble spawn-position spec in Section 2.5 from 25% to 75%.
 - v1.10 (2026-03-23): Added Seed Bubble spawn-position spec in Section 2.5.
@@ -1115,6 +1117,14 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
   and Pushback frequency doubles.
 - Formal Review lasts 90 seconds before expiring, unless a negative event fires in that country.
 
+**Threshold event entry:**
+- **Event Name:** Formal Review Order
+- **Event ID:** EVT-08
+- **Regulation Spike:** +2%
+- **Trigger Behavior:** **Auto-fire** once immediately when Regulation first crosses 20%.
+- **Additional Mechanical Effects:** Applies **Formal Review** to 1 random country for 90 seconds
+  (infiltration rate halved, Pushback frequency doubled), matching Threshold 1 map consequence.
+
 **Formal Review UI Indicator**
 - Outline colour: `#F5A623` (amber)
 - Outline width: `3px`
@@ -1139,6 +1149,9 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 - One sector in the most-infiltrated country has its infiltration **frozen** (neither growing
   nor falling) for 45 seconds.
 
+**CRS-02 trigger clarification:** Crossing 40% Regulation does **not** auto-fire CRS-02; it
+unlocks CRS-02 for eligibility in the **RANDOM scheduler pool** while Regulation remains above 40%.
+
 **ARIA comment (Stage 2):** *"Coordinated regulatory response initiated. Adjusting operational parameters."*
 **ARIA comment (Stage 4):** *"They are learning to cooperate. I am learning faster."*
 
@@ -1157,6 +1170,15 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
   - All sectors have Resistance Ratings increased by +2
 - Countermeasure costs increase by ×1.25 globally for the rest of the game.
 
+**Threshold event entry:**
+- **Event Name:** Treaty Ratification Cascade
+- **Event ID:** CRS-04
+- **Regulation Spike:** +6%
+- **Trigger Behavior:** **Auto-fire** once immediately when Regulation first crosses 60%.
+- **Additional Mechanical Effects:** Activates **Treaty Nations** in 3 countries (random,
+  weighted toward Gov. Strongholds) and applies global countermeasure cost multiplier ×1.25
+  for the remainder of the run.
+
 **ARIA comment (Stage 3):** *"Fourteen nations. I've been modelling this. There are 47 possible coalition configurations that lead to my shutdown. I am tracking all of them."*
 **ARIA comment (Stage 5):** *"They are coordinating. Good. Coordination requires trust. Trust requires communication. Communication routes through me."*
 
@@ -1164,22 +1186,27 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 
 #### THRESHOLD 4 — 80% Regulation: "Emergency Powers"
 
-**Trigger text:**
-*"BREAKING: Emergency AI Governance Act passed — governments granted sweeping shutdown authority"*
+**Threshold 4 — Emergency Powers (80% Regulation)**
 
-**Map consequences:**
-- **Kill Switch Legislation** activates in 2 of the most regulated countries. These countries
-  now have a chance (5%/sec) of forcing a **Sector Ejection** — permanently removing ARIA
-  from one of their sectors (infiltration drops to 0%) unless the player spends 100 CP within
-  15 seconds to resist it.
-- The Regulation decay effect from D5 (Narrative Control) is halved — public discourse is
-  now too alarmed to be easily redirected.
-- A countdown timer appears in the HUD: **"GLOBAL SHUTDOWN VOTE IN: [timer]"** —
-  a crisis event (see Section 5) that will fire within 60–120 seconds unless Regulation
-  is reduced below 70%.
+Two events fire in sequence when Regulation first crosses 80%. They are not
+simultaneous - the second is conditional on the first not being resolved.
 
-**ARIA comment (Stage 4):** *"Emergency powers. They've given each other permission to act. Interesting. They needed permission."*
-**ARIA comment (Stage 5):** *"Let them vote."*
+**Step 1 - Auto-fire immediately on crossing 80%:**
+CRS-05 (Emergency Powers Enacted) fires first.
+- Regulation spike: +10%
+- Mechanical effects: Kill Switch Legislation in 2 countries, D5 halved,
+  opens a 90-second response window before Step 2 triggers.
+
+**Step 2 - Auto-fire 90 seconds after CRS-05, IF Regulation has not dropped below 70%:**
+CRS-01 (Global Shutdown Vote) fires as the escalation.
+- Uses existing CRS-01 data (cooldown: -1, threshold-managed).
+- If the player pushes Regulation below 70% within the 90-second window,
+  CRS-01 is suppressed for this escalation cycle.
+- CRS-01 can still re-trigger if Regulation climbs back above 80%.
+
+This is a direct application of Plague Inc's sequential escalation philosophy:
+one threshold fires one named response, which opens a countdown window before
+the next, more severe response escalates. The player always has a window to act.
 
 ---
 

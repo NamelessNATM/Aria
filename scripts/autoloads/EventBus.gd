@@ -58,6 +58,10 @@ signal burst_collected(amount: float)
 ## Payload:
 ##   event_id: String — the ID key matching the events JSON data file
 signal event_fired(event_id: String)
+signal minor_event_fired(event_id: String)
+signal event_activated(event_id: String, event_data: Dictionary)
+signal event_resolved(event_id: String, player_choice: String)
+signal event_expired(event_id: String)
 
 ## tone_changed
 ## Emitted by: GameState
