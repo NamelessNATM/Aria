@@ -179,6 +179,11 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 	if "A4" in GameState.upgrades_owned and current_infiltration >= 50.0:
 		return
 
+	# TODO Phase 6: when RegulationEngine adds steady-state Government regulation output,
+	# apply the Regulatory Capture guard there:
+	#   if "regulatory_capture" in GameState.active_synergies: return  (skip generation)
+	# GDD §3.5: D4+A4 → Government sector generates 0 Regulation.
+
 	if not _visibility_accum.has(key):
 		_visibility_accum[key] = 0.0
 	if not _visibility_timer.has(key):
@@ -204,7 +209,11 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 
 		var reduced: float = maxf(current_infiltration - reduce_amount, 0.0)
 		GameState.set_sector_infiltration(country_id, sector_id, reduced)
-		GameState.regulation = clampf(GameState.regulation + reg_spike, 0.0, 100.0)
+		# GDD §3.5 Regulatory Capture: if D4+A4 owned, Government generates 0 Regulation.
+		# reg_spike here comes from pushback, not steady-state Government output — apply guard
+		# only when sector_id is "government".
+		if not ("regulatory_capture" in GameState.active_synergies and sector_id == "government"):
+			GameState.regulation = clampf(GameState.regulation + reg_spike, 0.0, 100.0)
 
 		_pushback_cooldowns[key] = _get_pushback_cooldown()
 		_visibility_accum.erase(key)
@@ -216,11 +225,32 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 			effects.append(effect_tag)
 			GameState.set_active_effects(country_id, effects)
 
-		# TODO: Emit EventBus.pushback_triggered(country_id, sector_id, reduce_amount, reg_spike)
-		# Signal not yet declared on EventBus — add in a future step before Phase 7 (EventEngine).
-
-		# TODO: The Panopticon synergy (GDD §3.5, "the_panopticon") requires EventBus.pushback_predicted
-		# to fire 10 seconds BEFORE this point. Implement when synergy UI and prediction timer are built.
+		if "the_panopticon" in GameState.active_synergies:
+			# GDD §3.5: player gets 10-second advance warning before pushback fires.
+			# Store payload in a local dict and fire a one-shot Timer before emitting triggered.
+			EventBus.pushback_predicted.emit(country_id, sector_id, 10.0)
+			var payload := {
+				"country_id": country_id,
+				"sector_id": sector_id,
+				"reduce_amount": reduce_amount,
+				"reg_spike": reg_spike
+			}
+			var delay_timer := Timer.new()
+			delay_timer.one_shot = true
+			delay_timer.wait_time = 10.0
+			add_child(delay_timer)
+			delay_timer.timeout.connect(func():
+				EventBus.pushback_triggered.emit(
+					payload["country_id"],
+					payload["sector_id"],
+					payload["reduce_amount"],
+					payload["reg_spike"]
+				)
+				delay_timer.queue_free()
+			)
+			delay_timer.start()
+		else:
+			EventBus.pushback_triggered.emit(country_id, sector_id, reduce_amount, reg_spike)
 
 
 func _get_pushback_cooldown() -> float:

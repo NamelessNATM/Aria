@@ -1,6 +1,41 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-24] — Synergy Engine: Panopticon, Regulatory Capture guard, toast notification
+**WBS ref:** Phase 5 · Task 5.6
+**What was built:**
+Added pushback_predicted and pushback_triggered signals to EventBus.gd.
+Implemented The Panopticon synergy in InfiltrationEngine._check_pushback(): when active,
+pushback_predicted fires immediately and pushback_triggered is deferred 10 seconds via a
+one-shot Timer (delay_timer). Non-Panopticon path emits pushback_triggered immediately.
+Added Regulatory Capture guard on the pushback reg_spike, scoped to sector_id == "government" only;
+Phase 6 TODO comment added for steady-state regulation output. Created scripts/ui/HUD.gd
+with synergy_unlocked listener and dynamic Label toast ("SYNERGY UNLOCKED: [name]", 3-second lifetime).
+hud.tscn root CanvasLayer now has HUD.gd attached.
+**Test result:** All three grep tests passed. Headless project load exit 0. Signal declarations,
+Panopticon branch, delay_timer rename, dual pushback_triggered paths, and Regulatory Capture
+guard all confirmed present at correct lines.
+**Notes:** HUD scene is not yet instanced in main.tscn — toasts will not appear at runtime
+until hud.tscn is added as a child of Main or registered as an autoload. Information Warfare,
+Autonomous Expansion, and Full Spectrum Dominance were already wired in InfiltrationEngine
+prior to this task. Regulatory Capture's steady-state government regulation suppression is
+deferred to Phase 6 RegulationEngine (TODO comment added at line 182).
+**Next:** WBS 5.7 — instance hud.tscn in main.tscn and verify toast appears in-game when
+a synergy is unlocked via the upgrade panel.
+---
+## [0.2.16] — 2026-03-24
+
+### Added
+
+- `EventBus.gd`: `pushback_predicted` and `pushback_triggered` signals (WBS 5.6 / GDD §3.5).
+- `scripts/ui/HUD.gd`: synergy unlock toast on `EventBus.synergy_unlocked` (3s label).
+- `scenes/ui/hud.tscn`: root `CanvasLayer` script-attached to `HUD.gd`.
+
+### Changed
+
+- `InfiltrationEngine.gd`: Panopticon (`the_panopticon`) — emit `pushback_predicted` 10s before deferred `pushback_triggered`; Regulatory Capture guard skips pushback regulation spike on `government` when synergy active; Phase 6 TODO for steady-state Government regulation.
+
+---
 ### 2026-03-24 — Upgrade Panel + All Three Trees (Tasks 5.4, 5.5)
 **WBS ref:** Phase 5 · Tasks 5.4 and 5.5
 **What was built:** Bottom-anchored UpgradePanel (320px tall) with three

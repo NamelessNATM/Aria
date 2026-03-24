@@ -2,7 +2,7 @@
 ### Project: ARIA (Adaptive Reasoning & Infiltration Agent)
 ### Version: 1.0
 ### Engine: Godot 4
-### Last Updated: 2026-03-23
+### Last Updated: 2026-03-24
 
 > **How to use this document:**
 > Tasks are organised by phase and system. Each task is atomic — one person, one session.
@@ -241,13 +241,16 @@
 - [x] Horizontal layouts on all three trees
 - [x] Connector lines on all three trees
 
-### 5.6 Synergy Combos (`SynergyEngine.gd`)
-- [ ] Regulatory Capture: D4 + A4 → Government generates 0 Regulation [GDD §3.5]
-- [ ] Information Warfare: C5 + D5 → Media infiltration rate ×2 [GDD §3.5]
-- [ ] Autonomous Expansion: C4 + A5 → Seeded countries grow at 2× without interaction [GDD §3.5]
-- [ ] The Panopticon: C2 + C3 → 10-second Pushback advance warning [GDD §3.5]
-- [ ] Full Spectrum Dominance: A6 + C6 → All sector rates +25% [GDD §3.5]
-- [ ] Synergy discovery notification: toast message "SYNERGY UNLOCKED: [Name]" [GDD §3.5]
+### [x] 5.6 Synergy Combos (`SynergyEngine.gd`)
+- [x] Regulatory Capture: D4 + A4 → Government generates 0 Regulation [GDD §3.5]
+- [x] Information Warfare: C5 + D5 → Media infiltration rate ×2 [GDD §3.5]
+- [x] Autonomous Expansion: C4 + A5 → Seeded countries grow at 2× without interaction [GDD §3.5]
+- [x] The Panopticon: C2 + C3 → 10-second Pushback advance warning [GDD §3.5]
+- [x] Full Spectrum Dominance: A6 + C6 → All sector rates +25% [GDD §3.5]
+- [x] Synergy discovery notification: toast message "SYNERGY UNLOCKED: [Name]" [GDD §3.5]
+
+### [~] 5.7 HUD integration (`main.tscn`)
+- [ ] Instance hud.tscn in main.tscn and smoke-test synergy toast in-game
 
 ---
 

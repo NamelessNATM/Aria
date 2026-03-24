@@ -90,3 +90,6 @@ signal game_over(reason: String)
 ## Payload:
 ##   ending_id: String — the ID key matching the endings JSON data file
 signal game_won(ending_id: String)
+
+signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
+signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)
