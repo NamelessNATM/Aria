@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 DataManager="*res://scripts/autoloads/DataManager.gd"
 GameState="*res://scripts/autoloads/GameState.gd"
 InfiltrationEngine="*res://scripts/autoloads/InfiltrationEngine.gd"
+RegulationEngine="*res://scripts/autoloads/RegulationEngine.gd"
 EventManager="*res://scripts/autoloads/EventManager.gd"
 EventBus="*res://scripts/autoloads/EventBus.gd"
 UpgradeEngine="*res://scripts/systems/UpgradeEngine.gd"
@@ -82,9 +83,11 @@ debug_scene_next={
 }
 ui_upgrade_panel={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":85,"key_label":0,"unicode":85,"location":0,"echo":false,"script":null)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":85,"key_label":0,"unicode":85,"location":0,"echo":false,"script":null)
+]
 }
 ui_capabilities_tree={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":67,"location":0,"echo":false,"script":null)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":67,"location":0,"echo":false,"script":null)
+]
 }

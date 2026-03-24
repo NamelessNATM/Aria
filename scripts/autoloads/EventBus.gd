@@ -93,3 +93,11 @@ signal game_won(ending_id: String)
 
 signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)
+
+## regulation_threshold_crossed
+## Emitted by: RegulationEngine
+## Listened to by: MapView, EventEngine, HUD — any system that applies threshold consequences
+## When: Global regulation crosses a tracked threshold for the first time this run
+## Payload:
+##   threshold_pct: float — the threshold that was just crossed (20.0 / 40.0 / 60.0 / 80.0 / 100.0)
+signal regulation_threshold_crossed(threshold_pct: float)

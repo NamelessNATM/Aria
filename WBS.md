@@ -259,15 +259,15 @@
 
 ## PHASE 6 — REGULATION COUNTER
 
-### 6.1 Regulation Engine (`RegulationEngine.gd`)
-- [ ] Implement Source 1 formula: `GI * 0.04` per second [GDD §4.2]
-- [ ] Per-sector regulation weight multipliers applied to GI calculation [GDD §4.2]
-- [ ] Implement Source 2: event spike amounts wired from event system [GDD §4.2]
-- [ ] Implement Source 3: pushback regulation spikes: `3 + (RR * 0.5)` [GDD §4.2]
-- [ ] Passive decay: -0.5%/sec when below 60% if D5 purchased [GDD §3.4]
-- [ ] Threshold tracking: 20%, 40%, 70%, 100%, 115% (D6) [GDD §4.3]
-- [ ] Country status effects triggered by thresholds: Formal Review, Diplomatic Pressure, etc. [GDD §4.3]
-- [ ] Event frequency scaling formula: `1.0 + (regulation / 100) * 1.5` [GDD §4.2]
+### [x] 6.1 Regulation Engine (`RegulationEngine.gd`)
+- [x] Implement Source 1 formula: `GI * 0.04` per second [GDD §4.2]
+- [x] Per-sector regulation weight multipliers applied to GI calculation [GDD §4.2]
+- [x] Implement Source 2: event spike amounts wired from event system [GDD §4.2]
+- [x] Implement Source 3: pushback regulation spikes: `3 + (RR * 0.5)` [GDD §4.2]
+- [x] Passive decay: -0.5%/sec when below 60% if D5 purchased [GDD §3.4]
+- [x] Threshold tracking: 20%, 40%, 60%, 80%, 100%, 115% (D6) [GDD §4.4]
+- [x] Country status effects triggered by thresholds: Formal Review, Diplomatic Pressure, etc. [GDD §4.3]
+- [x] Event frequency scaling formula: `1.0 + (regulation / 100) * 1.5` [GDD §4.2]
 
 ### 6.2 Regulation HUD Display
 - [ ] Regulation bar in main HUD: colour shift green → amber → red → deep red [GDD §4.1]

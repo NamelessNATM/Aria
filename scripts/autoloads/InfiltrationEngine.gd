@@ -209,12 +209,6 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 
 		var reduced: float = maxf(current_infiltration - reduce_amount, 0.0)
 		GameState.set_sector_infiltration(country_id, sector_id, reduced)
-		# GDD §3.5 Regulatory Capture: if D4+A4 owned, Government generates 0 Regulation.
-		# reg_spike here comes from pushback, not steady-state Government output — apply guard
-		# only when sector_id is "government".
-		if not ("regulatory_capture" in GameState.active_synergies and sector_id == "government"):
-			GameState.regulation = clampf(GameState.regulation + reg_spike, 0.0, 100.0)
-
 		_pushback_cooldowns[key] = _get_pushback_cooldown()
 		_visibility_accum.erase(key)
 		_visibility_timer.erase(key)

@@ -1,6 +1,42 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Regulation Engine (Phase 6 · Task 6.1)
+**WBS ref:** Phase 6 · Task 6.1
+**What was built:** New autoload RegulationEngine.gd implementing all three regulation
+sources: Source 1 (weighted GI × 0.04/sec), Source 2 (event spikes via apply_spike()),
+Source 3 (pushback spikes via pushback_triggered signal). D1 rate reduction (15%),
+D4 sector reduction (50% on gov+military), D5 passive decay (−0.5%/sec below 60%),
+D6 lose threshold extension (100% → 115%). Threshold tracking at 20/40/60/80/100%
+with regulation_threshold_crossed signal emission. Regulatory Capture synergy zeroes
+government sector weight in _compute_weighted_gi(). Registered as autoload after
+InfiltrationEngine. Ticked from WorldMap._process(). Double-apply of pushback regulation
+removed from InfiltrationEngine._check_pushback().
+**Test result:** All 5 checks passed. Source 1 ticking confirmed. D5 decay active below
+60% and inactive above confirmed. Pushback spike applied exactly once via signal confirmed.
+Threshold signals fire once each in order confirmed. D6 extends ceiling to 115% and
+removal snaps back to 100% confirmed.
+**Notes:** WBS 6.1 listed 70% as a threshold — corrected to 60% per GDD §4.4. Natural
+sector growth without player interaction is too slow to trigger pushback in testing —
+investigate as part of Phase 16 balance pass. Threshold effect bodies (_apply_threshold_effect)
+are intentional stubs for Phase 7/8.
+**Next:** Phase 6 · Task 6.2 — Regulation HUD display
+---
+
+## [0.2.21] — 2026-03-24
+
+### Added
+
+- `scripts/autoloads/RegulationEngine.gd`: new Phase 6 regulation runtime with `tick(delta)`, Source 1 weighted-infiltration pressure (GDD §4.2), D1/D4/D5/D6 modifiers (GDD §3.4), pushback spike ingestion via `EventBus.pushback_triggered`, threshold tracking (20/40/60/80/100), `regulation_threshold_crossed` emission, and deferred threshold-effect stubs for later phases.
+- `scripts/autoloads/EventBus.gd`: `regulation_threshold_crossed(threshold_pct: float)` signal declaration and payload docs.
+- `project.godot`: `RegulationEngine` autoload registration directly after `InfiltrationEngine`.
+- `scripts/map/WorldMap.gd`: main loop wiring now calls `InfiltrationEngine.tick(delta)` followed immediately by `RegulationEngine.tick(delta)`.
+
+### Changed
+
+- Regulation spikes from pushback are now consumed by `RegulationEngine` through `_on_pushback_triggered(...)` and applied through `apply_spike(amount)`, centralizing regulation clamp and threshold checks.
+
+---
 ## [0.2.20] — 2026-03-24
 
 ### Fixed
@@ -1658,3 +1694,53 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Updated `scenes/ui/capabilities_tree.tscn` root node `CapabilitiesTree` to include explicit `offset_right = 380.0` and `offset_bottom = 520.0` while preserving existing minimum size and script binding.
+
+---
+
+## [0.2.13] — 2026-03-24
+
+**WBS:** D1 regulation rate reduction tuning in RegulationEngine.
+
+### Changed
+
+- Updated `scripts/autoloads/RegulationEngine.gd` constant `D1_RATE_REDUCTION` from `0.20` to `0.15` (20% -> 15%) to reduce the Source 1 obfuscation effect strength.
+
+---
+
+## [0.2.14] — 2026-03-24
+
+**WBS:** Pushback regulation ownership centralized in RegulationEngine signal handler.
+
+### Changed
+
+- Updated `scripts/autoloads/InfiltrationEngine.gd` `_check_pushback()` to remove the direct `GameState.regulation` mutation using `reg_spike`; `reg_spike` is still computed and emitted via `EventBus.pushback_triggered` (immediate and Panopticon-delayed paths) for `RegulationEngine` to apply.
+
+---
+
+## [0.2.15] — 2026-03-24
+
+**WBS:** Remove orphaned regulation guard block from InfiltrationEngine pushback path.
+
+### Changed
+
+- Removed the now-empty Regulatory Capture `if` block from `scripts/autoloads/InfiltrationEngine.gd` `_check_pushback()` after regulation mutation ownership moved to `RegulationEngine`, eliminating dead code while preserving pushback reduction and signal emission flow.
+
+---
+
+## [0.2.16] — 2026-03-24
+
+**WBS:** Temporary in-engine RegulationEngine verification logging pass.
+
+### Changed
+
+- Added temporary debug print instrumentation to `scripts/map/WorldMap.gd` `_process(delta)` and `scripts/autoloads/RegulationEngine.gd` (`_on_pushback_triggered()`, `_check_thresholds()`) to log periodic regulation snapshots, pushback spike reception, and regulation threshold crossings for runtime verification.
+
+---
+
+## [0.2.17] — 2026-03-24
+
+**WBS:** Temporary Check 2 regulation and D5 debug keypress hooks.
+
+### Changed
+
+- Added temporary debug key handling in `scripts/map/WorldMap.gd` `_unhandled_input(event)` for `KEY_I` (set `GameState.regulation` to `45.0`), `KEY_O` (set `GameState.regulation` to `65.0`), and `KEY_P` (force-add `"D5"` to `GameState.upgrades_owned` once, with already-owned log path).

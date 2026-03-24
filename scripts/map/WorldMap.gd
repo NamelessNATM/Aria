@@ -66,6 +66,10 @@ func _ready() -> void:
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
 	GameState.state_reset.connect(_on_state_reset)
 
+func _process(delta: float) -> void:
+	InfiltrationEngine.tick(delta)
+	RegulationEngine.tick(delta)
+
 
 func _clamp_camera_to_playfield() -> void:
 	## Keep the 1920×1080 map rect in view; when zoomed out past the playfield, lock to center.
