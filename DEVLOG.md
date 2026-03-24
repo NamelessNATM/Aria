@@ -1,6 +1,163 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-24] — Countermeasures Panel (Task 8.3)
+**WBS ref:** Phase 8 · Task 8.3
+**What was built:** Full countermeasures panel with 6 data-driven cards,
+hover tooltips, confirmation popup with backfire warning, cooldown bars,
+greyed/disabled state for insufficient CP or active cooldown, exclusive
+event lock, HUD button wiring, and keyboard toggle. Debug prints removed.
+**Test result:** All 12 tests passed — panel open/close, card rendering,
+tooltip show/hide, deploy confirmation, cancel, confirm with cooldown,
+cooldown expiry, insufficient CP state, close button, keyboard toggle.
+**Notes:** Tooltip implemented as custom floating panel (not Godot native
+tooltip_text) due to CanvasLayer rendering limitation. Double _ready() call
+on CountermeasuresPanel is expected — CountrySelect loads WorldMap which
+contains the panel. queue_free() guard in _build_cards() handles this safely.
+BurstNode class_name was missing and added as a fix during this task.
+**Next:** Phase 8 · Task 8.4 (next WBS task after 8.3)
+---
+
+## [0.2.31] — 2026-03-24
+
+**WBS:** Remove temporary debug `print()` statements from countermeasures UI and world map.
+
+### Changed
+
+- Removed debug-only prints from `scripts/ui/CountermeasuresPanel.gd`, `scripts/ui/CountermeasureCard.gd`, and `scripts/map/WorldMap.gd` (no logic changes).
+
+---
+
+## [0.2.30] — 2026-03-24
+
+**WBS:** Countermeasures tooltip UX migration from in-card hover labels to floating panel tooltip.
+
+### Changed
+
+- Added hover guard flag `_hovered` in `scripts/ui/CountermeasureCard.gd` to suppress duplicate `mouse_entered` handling and keep debug hover instrumentation deterministic.
+- Removed hover-time label visibility toggles in `CountermeasureCard.gd`; `EffectLabel` and `AriaLabel` now remain hidden per `setup()` and are only used as tooltip content sources.
+- Added `tooltip_requested(text, global_pos)` and `tooltip_dismissed()` signals in `CountermeasureCard.gd`; hover enter now emits tooltip payload and hover exit emits dismiss.
+- Added root-level `TooltipPanel` + `TooltipLabel` to `scenes/ui/countermeasures_panel.tscn` (`visible = false`, `z_index = 10`, `custom_minimum_size = Vector2(200, 0)`, wrapped label).
+- Wired tooltip flow in `scripts/ui/CountermeasuresPanel.gd` via `_on_card_tooltip_requested()`, `show_tooltip()`, and `hide_tooltip()`, and connected card tooltip signals during `_build_cards()`.
+
+### Notes
+
+- Deploy/confirm/cancel behavior remains unchanged.
+- No changes made to `GameState`, `EventBus`, or `CountermeasureEngine`.
+
+---
+
+---
+## [0.2.29] — 2026-03-24
+
+**WBS:** Debug instrumentation for countermeasures panel/card `_ready()` lifecycle.
+
+### Changed
+
+- Added debug stack print at the top of `_ready()` in `scripts/ui/CountermeasuresPanel.gd`.
+- Added debug node-name print at the top of `_ready()` in `scripts/ui/CountermeasureCard.gd`.
+
+### Notes
+
+- No gameplay or UI logic changes; instrumentation-only update for lifecycle tracing.
+
+---
+
+### 2026-03-24 — Countermeasures panel right-dock + scroll column layout
+**WBS ref:** Phase 8 · Task 8.3 UI layout follow-up
+**What was built:** Adjusted `countermeasures_panel.tscn` root anchors/offsets to right-dock a fixed 380px-wide panel at full height, converted `CardGrid` to a single-column layout (`columns = 1`), and inserted a `ScrollContainer` wrapper around `CardArea` to prevent card clipping on overflow. Updated `CountermeasuresPanel.gd` card/banners node paths to the new `ScrollContainer/CardArea` hierarchy while preserving existing logic and signal behavior.
+**Test result:** Static verification + lint pass on touched UI scene/script files.
+**Notes:** Close button `pressed` remains connected to `close()` in `_ready()`.
+**Next:** In-game smoke pass for long card lists to confirm vertical scrolling and lock banner visibility under exclusive events.
+---
+
+---
+### 2026-03-24 — Countermeasures deploy flow + HUD wiring (Task 8.3)
+**WBS ref:** Phase 8 · Task 8.3
+**What was built:** Completed deploy confirmation flow and panel/HUD wiring for countermeasures. `CountermeasureCard.gd` now emits `deploy_requested(countermeasure_id)` from `DeployButton` and no longer performs direct deploy execution. `CountermeasuresPanel.gd` now builds an inline `ConfirmationPopup`, resolves selected countermeasure payload and dynamic effective cost for preview text, includes data-driven disinformation backfire warning text, and only calls `CountermeasureEngine.use()` on confirm. Added exclusive-event panel lock with `_exclusive_event_ids` tracking, `LockBanner` overlay, and per-card `set_locked()` handling. `world_map.tscn` now instances `countermeasures_panel.tscn`; `hud.tscn` now includes `CountermeasuresButton`; `WorldMap.gd` now wires button press and `ui_countermeasures_panel` input action to open/close the panel.
+**Test result:** Lint checks clean on `CountermeasureCard.gd`, `CountermeasuresPanel.gd`, and `WorldMap.gd`.
+**Notes:** `event_dismissed` connection is guarded with `EventBus.has_signal()` for compatibility with current EventBus declaration.
+**Next:** Task 8.3 runtime smoke test in-game (confirm/cancel flow, exclusive lock with overlapping events, U/toolbar panel toggles).
+---
+
+---
+## [0.2.28] — 2026-03-24
+
+**WBS:** Phase 8 · Task 8.3 deploy confirmation, exclusive lock, and HUD entrypoint wiring.
+
+### Added
+
+- Added `deploy_requested(countermeasure_id)` signal and deploy button emission flow to `scripts/ui/CountermeasureCard.gd`.
+- Added `set_locked(locked)` support to `scripts/ui/CountermeasureCard.gd` for panel-level lock control.
+- Added inline `ConfirmationPopup` subtree and `LockBanner` overlay nodes to `scenes/ui/countermeasures_panel.tscn`.
+- Added `CountermeasuresButton` to `scenes/ui/hud.tscn`.
+- Added `CountermeasuresPanel` scene instance to `scenes/map/world_map.tscn`.
+
+### Changed
+
+- Updated `scripts/ui/CountermeasuresPanel.gd` with deploy request handling, confirmation/cancel callbacks, pending-id state, exclusive-event lock tracking, and card signal wiring.
+- Updated `scripts/map/WorldMap.gd` with exact-path onready references and open/close wiring for both HUD button and `ui_countermeasures_panel` action.
+
+### Notes
+
+- Backfire warning text for `deploy_disinformation` reads `chance_pct` and `regulation_spike_pct` directly from `countermeasures.json` payload.
+- Exclusive lock supports simultaneous active exclusives by maintaining `_exclusive_event_ids` and only unlocking when the array becomes empty.
+
+---
+
+---
+### 2026-03-24 — Countermeasure card visual state logic (Task 8.3 follow-up)
+**WBS ref:** Phase 8 · Task 8.3
+**What was built:** Implemented full `CountermeasureCard.gd` visual/runtime state pass:
+`setup(data)` now persists `_data`, renders name/effect/cost/ARIA text, sets cooldown max, and
+calls `refresh_state()`. Added dedicated state methods for cost display, cooldown display,
+deploy button enabling/disabling, effective-cost calculation (drift + GDD §4.3 thresholds +
+`special_rules` condition handling), and cooldown tick label/bar visibility behavior.
+**Test result:** Static verification + lints clean for touched card/controller scripts.
+**Notes:** No deploy action invocation added; `CountermeasureEngine.use()` wiring remains deferred
+to the next step.
+**Next:** Phase 8 · Task 8.3 follow-up — DeployButton press wiring.
+---
+
+---
+### 2026-03-24 — Countermeasures Panel base structure (Task 8.3)
+**WBS ref:** Phase 8 · Task 8.3
+**What was built:** Replaced `countermeasures_panel.tscn` placeholder with full panel tree
+(`PanelContainer` + header + 2-column `CardGrid`) and `CountermeasuresPanel.gd` controller
+using `open()/close()` show/hide flow. `_ready()` now loads `countermeasures[]` from
+`data/countermeasures.json` through `DataManager`, instantiates one `CountermeasureCard` per
+entry, and wires `EventBus` hooks for cooldown/use/CP updates. Added new
+`countermeasure_card.tscn` and `CountermeasureCard.gd` with setup/refresh/cooldown methods,
+cost/cooldown display, ARIA line selection by tone stage, and deploy button state refresh.
+**Test result:** Static verification + lint pass on touched files.
+**Notes:** Deploy action intentionally not connected yet (deferred to next Task 8.3 step).
+`RegulationDisplay` reads `GameState.regulation_pct` / `regulation_rate` when present and
+falls back to `GameState.regulation` and `0.0`.
+**Next:** Phase 8 · Task 8.3 follow-up — DeployButton integration (`CountermeasureEngine.use`).
+---
+
+---
+## [0.2.27] — 2026-03-24
+
+**WBS:** Phase 8 · Task 8.3 base countermeasures panel and card scaffolding.
+
+### Added
+
+- Added `scenes/ui/countermeasure_card.tscn` with card layout nodes (`CardHeader`, labels, cooldown bar/label, and `DeployButton`) and attached `scripts/ui/CountermeasureCard.gd`.
+- Added `scripts/ui/CountermeasureCard.gd` with typed stub/runtime methods: `setup(data)`, `refresh_state()`, `set_cooldown(remaining)`, and `get_countermeasure_id()`.
+- Added `scripts/ui/CountermeasuresPanel.gd` implementing data load from `countermeasures[]`, runtime card instancing into `CardGrid`, show/hide open/close conventions, and event-driven card state updates.
+
+### Changed
+
+- Replaced `scenes/ui/countermeasures_panel.tscn` root placeholder with full panel node hierarchy (`Header` with title/reg display/close button and `CardGrid` columns=2), root script binding, and `visible = false` startup state.
+
+### Notes
+
+- `DeployButton` press behavior is intentionally not wired in this change-set.
+
+---
+
+---
 ### 2026-03-24 — CountermeasureEngine (Task 8.1)
 **WBS ref:** Phase 8 · Task 8.1
 **What was built:** CountermeasureEngine.gd autoload implementing the full countermeasure
@@ -2106,3 +2263,61 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 - Added `tests/test_news_ticker_7_4.py` as a pure-Python static-analysis test (no Godot runtime dependency), runnable with `python3 tests/test_news_ticker_7_4.py`.
 - Implemented 45 explicit checks across `scenes/ui/hud.tscn` and `scripts/ui/HUD.gd` covering ticker node presence/order, scene property values, ticker constants/signals/functions, `_ready()` wiring, `_process()` scroll logic markers, and guardrails against raw ticker style literals in function bodies.
 - Standardized output format to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason` with final `X/45 checks passed` summary and exit code semantics (`0` only when all checks pass, otherwise `1`).
+
+---
+
+## [0.2.25] — 2026-03-24
+
+**WBS:** Temporary countermeasures panel open-path debug instrumentation.
+
+### Changed
+
+- Added temporary debug `print()` statements in `scripts/map/WorldMap.gd` immediately before countermeasures panel `open` calls for both `CountermeasuresButton.pressed` and `ui_countermeasures_panel` toggle handling, logging press path, panel node reference, and pre-open visibility state.
+- Added temporary debug `print()` statements at the top of `scripts/ui/CountermeasuresPanel.gd` `open()` to confirm method invocation and report `CardGrid` child count at open time.
+
+---
+
+## [0.2.26] — 2026-03-24
+
+**WBS:** Reparent countermeasures panel under HUD and update WorldMap node path binding.
+
+### Changed
+
+- Updated `scenes/map/world_map.tscn` so `CountermeasuresPanel` is instanced as a child of `HUD` (`parent="HUD"`) instead of the `WorldMap` root.
+- Updated `scripts/map/WorldMap.gd` `@onready var _countermeasures_panel` node path from `$CountermeasuresPanel` to `$HUD/CountermeasuresPanel` to match the new scene hierarchy.
+
+---
+
+## [0.2.27] — 2026-03-24
+
+**WBS:** Countermeasure deploy controls changed to compact icon buttons with native tooltips.
+
+### Changed
+
+- Updated `scenes/ui/countermeasure_card.tscn` header layout so `CardHeader` expands/fills, `CostLabel` expands and right-aligns text, and `DeployButton` uses compact icon-button sizing (`Vector2(36, 36)`), no fixed text label, and a default tooltip.
+- Updated `scripts/ui/CountermeasureCard.gd` `setup(data)` to assign per-countermeasure deploy icon glyphs and descriptive tooltip text, and added `_get_deploy_icon(id)` with explicit mappings for six countermeasure IDs plus a fallback icon.
+- Updated `scenes/ui/countermeasures_panel.tscn` confirmation popup controls so `ConfirmButton`/`CancelButton` use icon glyph text (`✔`/`✕`), matching native tooltip text, and compact minimum sizes (`Vector2(36, 36)`).
+
+---
+
+## [0.2.28] — 2026-03-24
+
+**WBS:** Replace deploy tooltip behavior with explicit hover-revealed labels.
+
+### Changed
+
+- Updated `scripts/ui/CountermeasureCard.gd` `_ready()` to connect `_deploy_button.mouse_entered`/`mouse_exited` to new hover handlers for reveal/hide behavior.
+- Removed `_deploy_button.tooltip_text` assignment from `setup(data)` so deploy metadata is no longer presented via native tooltip.
+- Added `_on_button_hover_enter()` and `_on_button_hover_exit()` to toggle `_effect_label.visible` and `_aria_label.visible` on button hover state.
+
+---
+
+## [0.2.29] — 2026-03-24
+
+**WBS:** Add targeted debug traces for countermeasure tooltip flow and hover guard behavior.
+
+### Changed
+
+- Updated `scripts/ui/CountermeasuresPanel.gd` `show_tooltip(text, global_pos)` with temporary debug `print()` statements that log method entry, incoming args, tooltip node references, and panel size after visibility/position update.
+- Updated `scripts/ui/CountermeasureCard.gd` `_ready()` to print current `tooltip_requested` signal connection count for runtime wiring verification.
+- Updated `scripts/ui/CountermeasureCard.gd` `_on_button_hover_enter()` to print `_hovered` state on entry and explicit guard-hit diagnostics while preserving existing guard logic and flow.

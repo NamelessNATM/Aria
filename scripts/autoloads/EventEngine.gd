@@ -106,7 +106,7 @@ func _fire_event(event_data: Dictionary) -> void:
 			EventBus.event_fired.emit(id) # keep legacy signal
 			if CountermeasureEngine.consume_event_suppression():
 				return # suppressed — event does not fire
-			var effect: String = event_data.get("mechanical_effect", "")
+			var effect: String = str(event_data.get("mechanical_effect", "")) if event_data is Dictionary and event_data.get("mechanical_effect") != null else ""
 			if effect != null and effect != "":
 				_apply_mechanical_effect(effect)
 		"MAJOR", "CRISIS":

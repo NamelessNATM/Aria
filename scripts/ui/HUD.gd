@@ -77,9 +77,6 @@ func _process(delta: float) -> void:
 	if delta > 0.0:
 		var current := GameState.regulation
 		var rate := (current - _last_regulation_for_rate) / delta
-		print("[HUD] regulation=%.4f  last=%.4f  diff=%.6f  delta=%.4f  rate=%.4f" % [
-			current, _last_regulation_for_rate, current - _last_regulation_for_rate, delta, rate
-		])
 		if rate >= 0.0:
 			RegulationRateLabel.text = "+%.1f%%/sec" % rate
 		else:

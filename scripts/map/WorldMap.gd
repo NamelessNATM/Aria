@@ -29,6 +29,8 @@ const CountryDetailPanel := preload("res://scripts/ui/country_detail_panel.gd")
 @onready var _map_root: Node2D = $MapRoot
 @onready var _background: Sprite2D = $MapRoot/Background
 @onready var _country_layer: Node2D = $MapRoot/CountryLayer
+@onready var _countermeasures_panel: Node = $HUD/CountermeasuresPanel
+@onready var _countermeasures_button: Button = $HUD/CountermeasuresButton
 
 var _countries_json: Dictionary = {}
 var _polygons_json: Dictionary = {}
@@ -62,6 +64,10 @@ func _ready() -> void:
 		push_error("WorldMap: could not load upgrade_panel.tscn")
 	_country_detail_panel = COUNTRY_DETAIL_PANEL_SCENE.instantiate()
 	_ui_layer.add_child(_country_detail_panel)
+	_countermeasures_button.pressed.connect(func() -> void:
+		if _countermeasures_panel != null and _countermeasures_panel.has_method("open"):
+			_countermeasures_panel.call("open")
+	)
 	_clamp_camera_to_playfield()
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
 	GameState.state_reset.connect(_on_state_reset)
@@ -193,6 +199,15 @@ func _on_state_reset() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_action_pressed("ui_countermeasures_panel"):
+		if _countermeasures_panel != null and bool(_countermeasures_panel.get("visible")):
+			if _countermeasures_panel.has_method("close"):
+				_countermeasures_panel.call("close")
+		else:
+			if _countermeasures_panel != null and _countermeasures_panel.has_method("open"):
+				_countermeasures_panel.call("open")
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.is_action_pressed("ui_upgrade_panel"):
 		if _upgrade_panel != null:
 			_upgrade_panel.toggle_panel()

@@ -58,6 +58,14 @@ offset_right = 340.0
 offset_bottom = 52.0
 text = "+0.0%/sec"
 
+[node name="CountermeasuresButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 34.0
+offset_right = 520.0
+offset_bottom = 56.0
+text = "COUNTERMEASURES"
+
 [node name="CriticalOverlay" type="Control" parent="."]
 visible = false
 layout_mode = 0

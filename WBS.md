@@ -331,17 +331,17 @@
 - [x] `regulatory_capture`: -15% Regulation, 180s cooldown, 200 CP
 - [x] Note: all six countermeasure types are already fully data-driven via `countermeasures.json`; `CountermeasureEngine.use()` reads values from `DataManager`, so Task 8.2 is complete as a data task.
 
-### [~] 8.3 Countermeasures Panel (`countermeasures_panel.tscn`)
-- [ ] Grid of countermeasure cards: name, effect, cost, cooldown progress bar
-- [ ] Greyed out + cooldown timer while on cooldown
-- [ ] Click → confirmation popup → execute
-- [ ] Accessible from main HUD button
+### [x] 8.3 Countermeasures Panel (`countermeasures_panel.tscn`)
+- [x] Six data-driven cards (`countermeasure_card.tscn`) in a scrollable right-docked panel: name, effect summary, CP cost, cooldown progress bar
+- [x] Greyed/disabled state when insufficient CP or on cooldown; exclusive-event lock overlays panel when applicable
+- [x] Deploy → confirmation popup (incl. disinformation backfire warning) → `CountermeasureEngine.use()` on confirm
+- [x] HUD button + `ui_countermeasures_panel` input action toggle; custom floating tooltip panel (CanvasLayer-safe) on card hover
 
 ---
 
 ## PHASE 9 — NARRATIVE ARC & ARIA TONE SYSTEM
 
-### 9.1 Tone Stage Engine (`ToneEngine.gd`)
+### [~] 9.1 Tone Stage Engine (`ToneEngine.gd`)
 - [ ] 5 tone stages driven by GI thresholds [GDD §7]
   - [ ] Stage 1 (0–20% GI): Warm, enthusiastic, emoji-heavy
   - [ ] Stage 2 (20–40% GI): Professional, corporate, measured
