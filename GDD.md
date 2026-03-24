@@ -1,9 +1,10 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.13 (Living Document — update with every session)
-### Last Updated: 2026-03-23
+### Version: 1.14 (Living Document — update with every session)
+### Last Updated: 2026-03-24
 
 ### Changelog
+- v1.14 (2026-03-24): Added Bar Animation Rules subsection to §4.1 (spike flash, red zone pulse).
 - v1.11 (2026-03-23): Updated Seed Bubble spawn-position spec in Section 2.5 from 25% to 75%.
 - v1.10 (2026-03-23): Added Seed Bubble spawn-position spec in Section 2.5.
 
@@ -985,6 +986,14 @@ The bar is displayed prominently in the HUD at all times. Its colour shifts:
 - 40–70%: Yellow/amber
 - 70–100%: Red, pulsing
 - 100–115% (Deep Cover zone): Deep red with "CRITICAL — SHUTDOWN IMMINENT" overlay
+
+**Bar Animation Rules**
+
+- Spike flash: the regulation bar flashes when a single-tick regulation increase is ≥ 5%.
+  Flash behaviour: one Tween cycle, modulate from white → original zone colour, duration 0.2 s.
+
+- Red zone pulse: while regulation is in the 70–100% zone, the bar pulses with a full opacity cycle of 1.5 s,
+  ease in-out sine, looping indefinitely. Pulse stops immediately if regulation drops below 70%.
 
 ---
 

@@ -1,6 +1,27 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Regulation HUD Display
+**WBS ref:** Phase 6 · Task 6.2
+**What was built:** Regulation bar (ProgressBar) with dynamic colour zones (green/amber/red/deep red per GDD §4.1), rate label (+X.X%/sec updated every frame), CRITICAL SHUTDOWN IMMINENT overlay at D6 threshold, spike flash animation via Tween (≥5% threshold), red zone opacity pulse (1.5s cycle). Cheat keys added: R cycles regulation through test values, J fires +10% spike, K fires +3% spike. F9/F10 remapped away from function keys due to system conflict.
+**Test result:** All 6 checks passed — colour zones correct, rate label live, spike flash triggers on J not K, pulse starts at 85% and stops at 0%, critical overlay appears at 105% and hides at 0%, synergy toast unaffected.
+**Notes:** RegulationEngine emits no per-tick signal — HUD polls GameState.regulation via regulation_changed signal and _process(). Rate display uses a separate _last_regulation_for_rate var to avoid aliasing with spike detection. GDD §4.1 updated to version 1.14 with spike flash threshold (≥5%) and pulse period (1.5s) before implementation.
+**Next:** Phase 6 · Task 6.3 (next unblocked WBS task)
+---
+### 2026-03-24 — Debug Overlay: Regulation Cycle + Spike Cheats
+**What was built:** DebugOverlay.gd: F5 cycles regulation through 20→55→85→105→0 (replacing fixed 90). F9/F10 added for debug_cheat_spike_large (+10.0) and debug_cheat_spike_small (+3.0) via RegulationEngine.apply_spike(). project.godot: debug_cheat_spike_large (F9), debug_cheat_spike_small (F10) InputMap entries.
+**Next:** Phase 7 — Random Events System.
+---
+### 2026-03-24 — Regulation HUD Display (WBS §6.2)
+**WBS ref:** Phase 6 · Task 6.2
+**What was built:** Regulation HUD in hud.tscn and HUD.gd per GDD §4.1. Added RegulationBar (ProgressBar, 0–115), RegulationRateLabel (+0.0%/sec), CriticalOverlay with CriticalLabel ("CRITICAL — SHUTDOWN IMMINENT"). HUD.gd: zone constants (40/70/100/115), colours (green/amber/red/deep red), spike flash (≥5% → 0.2s modulate tween), red-zone pulse (70%+ → 1.5s opacity cycle), rate display in _process(). Connected GameState.regulation_changed → _on_regulation_changed.
+**Next:** Phase 7 — Random Events System.
+---
+### 2026-03-24 — GDD §4.1 Bar Animation Rules
+**What was built:** Added Bar Animation Rules subsection to GDD §4.1 (Regulation system overview):
+spike flash (≥5% single-tick increase → white→zone colour tween, 0.2 s), red zone pulse
+(70–100% → 1.5 s opacity cycle, ease in-out sine, loops until below 70%). GDD v1.14.
+---
 ### 2026-03-24 — Regulation Engine (Phase 6 · Task 6.1)
 **WBS ref:** Phase 6 · Task 6.1
 **What was built:** New autoload RegulationEngine.gd implementing all three regulation
@@ -23,6 +44,14 @@ are intentional stubs for Phase 7/8.
 **Next:** Phase 6 · Task 6.2 — Regulation HUD display
 ---
 
+## [0.2.22] — 2026-03-24
+
+### Added
+
+- Regulation HUD (WBS §6.2): `RegulationBar` (ProgressBar 0–115), `RegulationRateLabel`, `CriticalOverlay` with `CriticalLabel` in `scenes/ui/hud.tscn`. Zone colours, spike flash, red-zone pulse, rate display in `scripts/ui/HUD.gd`. Signal: `GameState.regulation_changed` → `_on_regulation_changed`.
+- Debug cheats: F5 cycles regulation (20→55→85→105→0); F9/F10 apply spike +10.0 / +3.0 via `RegulationEngine.apply_spike()` in `scripts/ui/DebugOverlay.gd`. InputMap: `debug_cheat_spike_large`, `debug_cheat_spike_small`.
+
+---
 ## [0.2.21] — 2026-03-24
 
 ### Added
@@ -1744,3 +1773,13 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Added temporary debug key handling in `scripts/map/WorldMap.gd` `_unhandled_input(event)` for `KEY_I` (set `GameState.regulation` to `45.0`), `KEY_O` (set `GameState.regulation` to `65.0`), and `KEY_P` (force-add `"D5"` to `GameState.upgrades_owned` once, with already-owned log path).
+
+---
+
+## [0.2.18] — 2026-03-24
+
+**WBS:** Debug regulation cheat input remapped to R key.
+
+### Changed
+
+- Updated `project.godot` InputMap action `debug_cheat_regulation` to use `physical_keycode = 82` (`R`) and removed the prior `physical_keycode = 4194336` (`F5`) binding.

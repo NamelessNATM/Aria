@@ -269,17 +269,19 @@
 - [x] Country status effects triggered by thresholds: Formal Review, Diplomatic Pressure, etc. [GDD §4.3]
 - [x] Event frequency scaling formula: `1.0 + (regulation / 100) * 1.5` [GDD §4.2]
 
-### 6.2 Regulation HUD Display
-- [ ] Regulation bar in main HUD: colour shift green → amber → red → deep red [GDD §4.1]
-- [ ] "CRITICAL — SHUTDOWN IMMINENT" overlay at 100%+ (D6 zone) [GDD §4.1]
-- [ ] Regulation rate display: `+X.X%/sec` beside bar
-- [ ] Spike animation: bar flashes on sudden increases from events
+### [x] 6.2 Regulation HUD Display
+- [x] Regulation bar in main HUD: colour shift green → amber → red → deep red [GDD §4.1]
+- [x] "CRITICAL — SHUTDOWN IMMINENT" overlay appears in D6 critical zone (105%+ with D6 threshold)
+- [x] Regulation rate display: `+X.X%/sec` beside bar, updated every frame
+- [x] Spike animation: bar flashes on sudden increases (Tween flash at `>= 5%` spike threshold)
+- [x] Red-zone opacity pulse starts at 85% and runs on a 1.5s cycle until regulation drops
+- [x] Debug cheats for QA: R cycle values, J `+10%` spike, K `+3%` spike (F9/F10 remapped)
 
 ---
 
 ## PHASE 7 — RANDOM EVENTS SYSTEM
 
-### 7.1 Event Engine (`EventEngine.gd`)
+### [~] 7.1 Event Engine (`EventEngine.gd`)
 - [ ] Event scheduler: fire events at random intervals scaled by Regulation [GDD §4.2]
 - [ ] Event type selection: weight by trigger conditions (infiltration level, sector progress, etc.)
 - [ ] Distinguish: random events vs. triggered narrative events vs. pushback events

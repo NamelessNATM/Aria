@@ -2,6 +2,8 @@ extends CanvasLayer
 
 const UPDATE_INTERVAL: float = 0.1
 
+const REG_CYCLE_VALUES := [20.0, 55.0, 85.0, 105.0, 0.0]
+
 const DEBUG_SCENES: Array[String] = [
     "res://scenes/main.tscn",
     "res://scenes/screens/main_menu.tscn",
@@ -10,6 +12,7 @@ const DEBUG_SCENES: Array[String] = [
 ]
 
 var _timer: float = 0.0
+var _reg_cycle_index: int = 0
 var _label: Label
 var _bg: ColorRect
 var _debug_scene_index: int = 0
@@ -56,8 +59,17 @@ func _process(delta: float) -> void:
             print("[CHEAT] fire_event not yet implemented — EVT-01 skipped")
 
     if Input.is_action_just_pressed("debug_cheat_regulation"):
-        GameState.regulation = 90.0
-        print("[CHEAT] Regulation set to 90")
+        GameState.regulation = REG_CYCLE_VALUES[_reg_cycle_index]
+        _reg_cycle_index = (_reg_cycle_index + 1) % REG_CYCLE_VALUES.size()
+        print("[CHEAT] Regulation set to " + str(GameState.regulation))
+
+    if Input.is_action_just_pressed("debug_cheat_spike_large"):
+        RegulationEngine.apply_spike(10.0)
+        print("[DEBUG] Spike +10.0 applied")
+
+    if Input.is_action_just_pressed("debug_cheat_spike_small"):
+        RegulationEngine.apply_spike(3.0)
+        print("[DEBUG] Spike +3.0 applied — should NOT flash bar")
 
     if Input.is_action_just_pressed("debug_cheat_infiltration"):
         for cid in GameState.COUNTRY_IDS:
