@@ -1,0 +1,274 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DeceptionTree.gd" id="1_deception_tree"]
+
+[node name="DeceptionTree" type="Control"]
+layout_mode = 0
+offset_bottom = 262.0
+custom_minimum_size = Vector2(760, 262)
+script = ExtResource("1_deception_tree")
+
+[node name="Tier1Row" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 760.0
+offset_bottom = 100.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Node_D1" type="PanelContainer" parent="Tier1Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier1Row/Node_D1"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier1Row/Node_D1/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="Node_D2" type="PanelContainer" parent="Tier1Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier1Row/Node_D2"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier1Row/Node_D2/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="Node_D3" type="PanelContainer" parent="Tier1Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier1Row/Node_D3"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier1Row/Node_D3/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="Tier2Row" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 140.0
+offset_right = 760.0
+offset_bottom = 257.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Node_D4" type="PanelContainer" parent="Tier2Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier2Row/Node_D4"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier2Row/Node_D4/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="Node_D5" type="PanelContainer" parent="Tier2Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier2Row/Node_D5"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier2Row/Node_D5/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="Node_D6" type="PanelContainer" parent="Tier2Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 80)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tier2Row/Node_D6"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="GlyphLabel" type="Label" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 28)
+
+[node name="UpgradeName" type="Label" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="AriaDesc" type="Label" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="EffectSummary" type="Label" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+visible = false
+autowrap_mode = 3
+
+[node name="ActionButton" type="Button" parent="Tier2Row/Node_D6/VBoxContainer"]
+layout_mode = 2
+text = "Purchase"
+
+[node name="TierUnlockFlash" type="Label" parent="."]
+layout_mode = 0
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_right = 110.0
+offset_top = -16.0
+offset_bottom = 16.0
+horizontal_alignment = 1

@@ -1,6 +1,101 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Upgrade Panel + All Three Trees (Tasks 5.4, 5.5)
+**WBS ref:** Phase 5 · Tasks 5.4 and 5.5
+**What was built:** Bottom-anchored UpgradePanel (320px tall) with three
+tabs — ADOPTION, CAPABILITIES, DECEPTION. Adoption tree refactored to
+horizontal HBoxContainer layout with connector lines. Capabilities tree
+refactored to horizontal web layout with layout guard for first-draw
+height explosion. Deception tree built fresh with two horizontal
+HBoxContainer rows — Tier 1 always available, Tier 2 locked until 2×
+Tier 1 purchased, with 1.5s "TIER 2 UNLOCKED" flash. Unicode glyphs on
+all 18 nodes via GLYPH_MAP. Shared UpgradeTooltip shows glyph, name,
+cost, effect, and stage-appropriate ARIA voice on hover. WorldMap
+rewired — U key calls UpgradePanel.toggle_panel(), standalone tree
+toggles removed. Fixed vertical node stretching across all trees by
+removing AriaDesc/EffectSummary text assignment and adding
+size_flags_vertical=4. Fixed Capabilities first-draw stretch via
+VBoxContainer width context and layout guard. Fixed Deception row
+overlap by recalculating Tier2Row offset from actual rendered height.
+Fixed Deception refund by calling _refresh_all_nodes() directly after
+UpgradeEngine.refund() since refund() emits no signal.
+**Test result:** All 11 tests passed. Purchase, refund, tier unlock,
+tooltip hover, tab switching, panel slide animation all confirmed working
+across all three trees.
+**Notes:** UpgradeEngine.refund() emits no signal — refund UI refresh
+must be triggered manually. AriaDesc and EffectSummary nodes remain in
+scene files but receive no text — tooltip owns all detail display.
+PANEL_HEIGHT=320, ContentArea min height=284.
+**Next:** Phase 6 — Regulation Engine
+---
+## [0.2.15] — 2026-03-24
+
+### Removed
+
+- Temporary debug `print()` calls from `AdoptionTree.gd`, `CapabilitiesTree.gd`, `DeceptionTree.gd`, and `UpgradePanel.gd` (including multi-line layout/signal debug blocks that existed only to support those prints).
+
+---
+## [0.2.14] — 2026-03-24
+
+### Added
+
+- `CapabilitiesTree.gd`: `[CAP-SIZE]` debug prints at start of `_draw()` (`Node_C1`, `VBoxContainer`, each child `get_minimum_size()` / `visible`).
+- `DeceptionTree.gd`: `[DEC-REFUND]` prints at start of `_on_refund()` (state + `refund()` result, early `return`); `[DEC-REFRESH]` in `_refresh_node()` after tier flags and when `refund_callable` is connected.
+- `DeceptionTree.gd`: `[DEC-REFUND]` in `_on_refund()` — calling refund, `refund()` return value, `GameState.upgrades_owned` after; `[DEC-SIGNAL]` in `_on_upgrade_purchased()` before `_refresh_all_nodes()`.
+
+### Changed
+
+- `CapabilitiesTree.gd`: `_draw()` layout guard — `call_deferred("queue_redraw")` and return when `Node_C1` is missing or `size.y` > 200 (before `[CAP-SIZE]` prints and connector loop).
+- `CapabilitiesTree.gd`: `_refresh_node()` no longer assigns or hides `AriaDesc` / `EffectSummary` (tooltip-only detail); dropped unused `tone` local that only served those assignments.
+- `DeceptionTree.gd`: `_refresh_node()` same — removed `AriaDesc` / `EffectSummary` text and visibility toggles.
+- `scenes/ui/capabilities_tree.tscn`: `Node_C1`–`Node_C6` `PanelContainer` `size_flags_vertical` `0` → `4` (`SIZE_EXPAND_FILL`).
+
+---
+## [0.2.13] — 2026-03-24
+
+### Changed
+
+- `AdoptionTree.gd`: `_draw()` layout guard (defer redraw until `Node_A1` laid out); connector loop order adjusted; debug prints moved inside loop.
+- `scenes/ui/adoption_tree.tscn`: `ChainContainer` `theme_override_constants/separation` 12 → 24.
+
+### Added
+
+- `DeceptionTree.gd`: `_draw()` guard — defer when `Tier1Row` missing or `size.y` > 150.
+- `DeceptionTree.gd`: `[DEC-SIZE]` debug prints immediately after the layout guard (`Node_D1`, `VBoxContainer`, each child `get_minimum_size()` / `visible`).
+- `UpgradePanel.gd`: `[CAP-RUNTIME]` debug prints when switching to Capabilities tab (index 1).
+
+---
+## [0.2.12] — 2026-03-24
+
+### Added
+
+- Temporary debug `print` statements in `AdoptionTree.gd` (`_draw()` ChainContainer / node positions), `DeceptionTree.gd` (`_draw()` tier rows, `_draw_row_connectors()`, vertical connectors; plus `[DEC-ANCHORS]` Tier1Row/Tier2Row/self/Node_D1 anchors and sizing), and `UpgradePanel.gd` (`_instance_trees()` container and tree sizes; plus `[PANEL-CLIP]` ContentArea children, PanelContainer, self offsets). Remove when layout investigation is done.
+
+---
+## [0.2.11] — 2026-03-24
+
+### Added
+
+- `scenes/ui/upgrade_panel.tscn` and `scripts/ui/UpgradePanel.gd`: bottom-docked tabbed panel (Adoption / Capabilities / Deception) that instances the three tree scenes at runtime; drift badge uses `CPEngine.get_drift_multiplier()`; slide animation via `offset_top`; wired to `EventBus.cp_changed` and `upgrade_purchased`.
+- `scripts/ui/DeceptionTree.gd`: tier row and vertical connector lines via `_draw()` / `_draw_row_connectors()` (`COLOR_CONNECTOR`, `COLOR_CONNECTOR_TIER`); `queue_redraw()` at end of `_refresh_all_nodes()`.
+
+### Changed
+
+- `scripts/map/WorldMap.gd`: single `upgrade_panel.tscn` under UI layer replaces separate adoption/capabilities tree instances; `ui_upgrade_panel` toggles the panel (`ui_capabilities_tree` no longer handled here).
+- Adoption / Capabilities / Deception upgrade trees: `adoption_tree.tscn` node panels `120×90` (was `140×180`); `AdoptionTree.gd` and `CapabilitiesTree.gd` connector colour `COLOR_CONNECTOR` → `Color(0.55, 0.55, 0.55, 1.0)`. `capabilities_tree.tscn` root `760×240` with node offsets spread vertically (60px gap between C2/C3 and C4/C5 pairs); `CapabilitiesTree.gd` `NODE_CENTRES` aligned to new positions. `deception_tree.tscn` `Tier1Row` / `Tier2Row` `theme_override_constants/separation` → 24.
+
+---
+## [0.2.10] — 2026-03-24
+
+**WBS:** Phase 5 · Task 5.3 — Capabilities tree horizontal web layout.
+
+### Changed
+
+- `scenes/ui/capabilities_tree.tscn`: Root canvas `760×200`; six `PanelContainer` nodes on a horizontal web (C1/C6 centred column, C2–C5 in two staggered columns); each node `140×80` with compact `VBoxContainer` (`alignment` centre, `separation` 4): `GlyphLabel`, `UpgradeName`, `CostLabel`, hidden `AriaDesc` / `EffectSummary`, `ActionButton`.
+- `scripts/ui/CapabilitiesTree.gd`: `NODE_CENTRES` updated for new positions; `GLYPH_MAP` + glyph refresh in `_refresh_node()`; paths updated from removed `HBoxContainer` to flat `VBoxContainer` labels; hover tooltip wiring (`_tooltip`, `_connect_hover_signals()`) matching `AdoptionTree.gd`, with `ResourceLoader.exists` guard for `upgrade_tooltip.tscn` until Task 5.5 adds that scene.
+
+---
 ### 2026-03-24 — Capabilities Tree UI (Phase 5 · Task 5.3)
 **WBS ref:** Phase 5 · Task 5.3
 **What was built:** Created scenes/ui/capabilities_tree.tscn and
@@ -1452,6 +1547,17 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 ### Changed
 
 - Extended `scripts/systems/UpgradeEngine.gd` with `can_refund(upgrade_id: String) -> bool` as a pure-read guard that mirrors `refund()` ownership + cascade-safety checks.
+
+---
+
+## [0.2.12] — 2026-03-24
+
+**WBS:** Phase 5 — Adoption tree horizontal layout refactor.
+
+### Changed
+
+- `scenes/ui/adoption_tree.tscn`: `ChainContainer` is now `HBoxContainer` (`layout_mode = 2`, `size_flags_horizontal = 3`, `theme_override_constants/separation = 0`, `alignment = 1`). Nodes `Node_A1`–`Node_A6` use `custom_minimum_size = Vector2(140, 180)` with a vertical `VBoxContainer` (`alignment = 1`, `separation = 4`) containing `GlyphLabel`, `UpgradeName`, `CostLabel`, hidden `AriaDesc` / `EffectSummary`, and `ActionButton`. Removed `Connector_A1A2`–`Connector_A5A6` (connectors drawn in code).
+- `scripts/ui/AdoptionTree.gd`: horizontal connector lines in `_draw()` between adjacent panel centres; `GLYPH_MAP` and `GlyphLabel` text in `_refresh_node()`; updated paths to `VBoxContainer/UpgradeName`, `VBoxContainer/CostLabel`, etc.; `_tooltip` field, `_connect_hover_signals()` on hover, and conditional `ResourceLoader.exists` + tooltip instantiate when `res://scenes/ui/upgrade_tooltip.tscn` is present (avoids load errors until the scene is added).
 
 ---
 

@@ -1,3 +1,94 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/UpgradePanel.gd" id="1_upgrade_panel"]
 
 [node name="UpgradePanel" type="Control"]
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+visible = false
+script = ExtResource("1_upgrade_panel")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 4
+
+[node name="DriftBadge" type="Label" parent="PanelContainer/VBoxContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TabAdoption" type="Button" parent="PanelContainer/VBoxContainer/Header"]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "ADOPTION"
+
+[node name="TabCapabilities" type="Button" parent="PanelContainer/VBoxContainer/Header"]
+layout_mode = 2
+toggle_mode = true
+text = "CAPABILITIES"
+
+[node name="TabDeception" type="Button" parent="PanelContainer/VBoxContainer/Header"]
+layout_mode = 2
+toggle_mode = true
+text = "DECEPTION"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer/Header"]
+layout_mode = 2
+text = "×"
+
+[node name="ContentArea" type="Control" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 284)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AdoptionContainer" type="Control" parent="PanelContainer/VBoxContainer/ContentArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CapabilitiesContainer" type="Control" parent="PanelContainer/VBoxContainer/ContentArea"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeceptionContainer" type="Control" parent="PanelContainer/VBoxContainer/ContentArea"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

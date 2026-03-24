@@ -2,17 +2,46 @@ extends Control
 
 const UPGRADE_IDS: Array[String] = ["A1", "A2", "A3", "A4", "A5", "A6"]
 
+const GLYPH_MAP: Dictionary = {
+	"A1": "🎁", "A2": "🔗", "A3": "📡", "A4": "🔒", "A5": "🌐", "A6": "∞"
+}
+
 const COLOR_LOCKED: Color = Color(0.4, 0.4, 0.4, 1.0)
 const COLOR_AFFORDABLE: Color = Color(1.0, 1.0, 1.0, 1.0)
 const COLOR_PURCHASED: Color = Color(0.6, 1.0, 0.6, 1.0)
-const COLOR_CONNECTOR: Color = Color(0.267, 0.267, 0.267, 1.0) # #444444
+const COLOR_CONNECTOR: Color = Color(0.55, 0.55, 0.55, 1.0)
+
+var _tooltip: Node = null
 
 
 func _ready() -> void:
 	_refresh_all_nodes()
+	_connect_hover_signals()
+	if ResourceLoader.exists("res://scenes/ui/upgrade_tooltip.tscn"):
+		var tooltip_scene = load("res://scenes/ui/upgrade_tooltip.tscn") as PackedScene
+		_tooltip = tooltip_scene.instantiate()
+		add_child(_tooltip)
 	EventBus.upgrade_purchased.connect(_on_upgrade_purchased)
 	EventBus.cp_changed.connect(_on_cp_changed)
 	EventBus.tone_changed.connect(_on_tone_changed)
+
+
+func _connect_hover_signals() -> void:
+	for uid in UPGRADE_IDS:
+		var node = get_node_or_null("ChainContainer/Node_" + uid)
+		if node == null:
+			continue
+		var uid_capture = uid
+		node.mouse_entered.connect(
+			func():
+				if _tooltip:
+					_tooltip.show_for(uid_capture, get_global_mouse_position())
+		)
+		node.mouse_exited.connect(
+			func():
+				if _tooltip:
+					_tooltip.hide_tooltip()
+		)
 
 
 func _refresh_all_nodes() -> void:
@@ -34,7 +63,10 @@ func _refresh_node(upgrade_id: String) -> void:
 
 	# Text population
 	var tone: int = GameState.tone_stage
-	(node.get_node("VBoxContainer/HBoxContainer/UpgradeName") as Label).text = str(upgrade.get("name", ""))
+	(node.get_node("VBoxContainer/UpgradeName") as Label).text = str(upgrade.get("name", ""))
+	var glyph_label = node.get_node_or_null("VBoxContainer/GlyphLabel")
+	if glyph_label:
+		glyph_label.text = GLYPH_MAP.get(upgrade_id, "")
 	(node.get_node("VBoxContainer/AriaDesc") as Label).text = DataManager.get_aria_voice(upgrade_id, tone)
 	(node.get_node("VBoxContainer/EffectSummary") as Label).text = str(upgrade.get("effect", {}).get("description", ""))
 
@@ -44,7 +76,7 @@ func _refresh_node(upgrade_id: String) -> void:
 	var is_affordable: bool = (not is_purchased) and UpgradeEngine.can_afford(upgrade_id)
 
 	# Cost label
-	var cost_label: Label = node.get_node("VBoxContainer/HBoxContainer/CostLabel")
+	var cost_label: Label = node.get_node("VBoxContainer/CostLabel")
 	if is_purchased:
 		cost_label.text = ""
 	else:
@@ -81,19 +113,17 @@ func _refresh_node(upgrade_id: String) -> void:
 
 
 func _draw() -> void:
-	for i in range(1, 6):
-		var connector_name: String = "ChainContainer/Connector_A%dA%d" % [i, i + 1]
-		var connector: Control = get_node_or_null(connector_name)
-		if connector == null:
-			continue
-		# Use position relative to this node, not global_position delta
-		var local_pos: Vector2 = connector.get_rect().position
-		draw_line(
-			local_pos + Vector2(connector.size.x / 2.0, 0.0),
-			local_pos + Vector2(connector.size.x / 2.0, connector.size.y),
-			COLOR_CONNECTOR,
-			2.0
-		)
+	var first: Control = get_node_or_null("ChainContainer/Node_A1")
+	if first == null or first.position.x == 0:
+		call_deferred("queue_redraw")
+		return
+	var chain: Control = get_node("ChainContainer") as Control
+	for i in range(5):
+		var left_node: Control = get_node("ChainContainer/Node_A" + str(i + 1))
+		var right_node: Control = get_node("ChainContainer/Node_A" + str(i + 2))
+		var left_pos: Vector2 = chain.position + left_node.position + Vector2(left_node.size.x, left_node.size.y * 0.5)
+		var right_pos: Vector2 = chain.position + right_node.position + Vector2(0, right_node.size.y * 0.5)
+		draw_line(left_pos, right_pos, COLOR_CONNECTOR, 2.0)
 
 
 func _on_purchase_pressed(upgrade_id: String) -> void:

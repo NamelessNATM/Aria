@@ -11,8 +11,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_adoption_tree")
 
-[node name="ChainContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
+[node name="ChainContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,196 +22,238 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="Node_A1" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A1"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A1/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A1/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A1/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A1/VBoxContainer"]
 layout_mode = 2
 text = "Purchase"
 
-[node name="Connector_A1A2" type="Control" parent="ChainContainer"]
-layout_mode = 2
-custom_minimum_size = Vector2(4, 24)
-
 [node name="Node_A2" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A2"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A2/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A2/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A2/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A2/VBoxContainer"]
 layout_mode = 2
 text = "Purchase"
 
-[node name="Connector_A2A3" type="Control" parent="ChainContainer"]
-layout_mode = 2
-custom_minimum_size = Vector2(4, 24)
-
 [node name="Node_A3" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A3"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A3/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A3/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A3/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A3/VBoxContainer"]
 layout_mode = 2
 text = "Purchase"
 
-[node name="Connector_A3A4" type="Control" parent="ChainContainer"]
-layout_mode = 2
-custom_minimum_size = Vector2(4, 24)
-
 [node name="Node_A4" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A4"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A4/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A4/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A4/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A4/VBoxContainer"]
 layout_mode = 2
 text = "Purchase"
 
-[node name="Connector_A4A5" type="Control" parent="ChainContainer"]
-layout_mode = 2
-custom_minimum_size = Vector2(4, 24)
-
 [node name="Node_A5" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A5"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A5/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A5/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A5/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A5/VBoxContainer"]
 layout_mode = 2
 text = "Purchase"
 
-[node name="Connector_A5A6" type="Control" parent="ChainContainer"]
-layout_mode = 2
-custom_minimum_size = Vector2(4, 24)
-
 [node name="Node_A6" type="PanelContainer" parent="ChainContainer"]
 layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(120, 90)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ChainContainer/Node_A6"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ChainContainer/Node_A6/VBoxContainer"]
+[node name="GlyphLabel" type="Label" parent="ChainContainer/Node_A6/VBoxContainer"]
 layout_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 32)
 
-[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A6/VBoxContainer/HBoxContainer"]
+[node name="UpgradeName" type="Label" parent="ChainContainer/Node_A6/VBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
+horizontal_alignment = 1
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 36)
 
-[node name="CostLabel" type="Label" parent="ChainContainer/Node_A6/VBoxContainer/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="ChainContainer/Node_A6/VBoxContainer"]
 layout_mode = 2
-horizontal_alignment = 2
+horizontal_alignment = 1
 
 [node name="AriaDesc" type="Label" parent="ChainContainer/Node_A6/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="EffectSummary" type="Label" parent="ChainContainer/Node_A6/VBoxContainer"]
 layout_mode = 2
+visible = false
 autowrap_mode = 3
 
 [node name="ActionButton" type="Button" parent="ChainContainer/Node_A6/VBoxContainer"]

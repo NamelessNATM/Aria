@@ -2,18 +2,22 @@ extends Control
 
 const UPGRADE_IDS: Array[String] = ["C1", "C2", "C3", "C4", "C5", "C6"]
 
+const GLYPH_MAP: Dictionary = {
+	"C1": "💬", "C2": "📊", "C3": "🔮", "C4": "⚡", "C5": "🎭", "C6": "◉"
+}
+
 const COLOR_LOCKED: Color = Color(0.4, 0.4, 0.4, 1.0)
 const COLOR_AFFORDABLE: Color = Color(1.0, 1.0, 1.0, 1.0)
 const COLOR_PURCHASED: Color = Color(0.6, 1.0, 0.6, 1.0)
-const COLOR_CONNECTOR: Color = Color(0.267, 0.267, 0.267, 1.0)
+const COLOR_CONNECTOR: Color = Color(0.55, 0.55, 0.55, 1.0)
 
 const NODE_CENTRES: Dictionary = {
-	"C1": Vector2(190, 90),
-	"C2": Vector2(90, 270),
-	"C3": Vector2(290, 270),
-	"C4": Vector2(130, 450),
-	"C5": Vector2(280, 450),
-	"C6": Vector2(190, 630),
+	"C1": Vector2(110, 120),
+	"C2": Vector2(280, 50),
+	"C3": Vector2(280, 190),
+	"C4": Vector2(470, 50),
+	"C5": Vector2(470, 190),
+	"C6": Vector2(660, 120),
 }
 
 const ADJACENCY_EDGES: Array = [
@@ -26,12 +30,33 @@ const ADJACENCY_EDGES: Array = [
 	["C5", "C6"],
 ]
 
+var _tooltip: Node = null
+
 
 func _ready() -> void:
 	_refresh_all_nodes()
+	_connect_hover_signals()
+	if ResourceLoader.exists("res://scenes/ui/upgrade_tooltip.tscn"):
+		var tooltip_scene = load("res://scenes/ui/upgrade_tooltip.tscn") as PackedScene
+		_tooltip = tooltip_scene.instantiate()
+		add_child(_tooltip)
 	EventBus.upgrade_purchased.connect(_on_upgrade_purchased)
 	EventBus.cp_changed.connect(_on_cp_changed)
 	EventBus.tone_changed.connect(_on_tone_changed)
+
+
+func _connect_hover_signals() -> void:
+	for uid in UPGRADE_IDS:
+		var node = get_node_or_null("Node_" + uid)
+		if node == null:
+			continue
+		var uid_capture = uid
+		node.mouse_entered.connect(
+			func(): if _tooltip: _tooltip.show_for(uid_capture, get_global_mouse_position())
+		)
+		node.mouse_exited.connect(
+			func(): if _tooltip: _tooltip.hide_tooltip()
+		)
 
 
 func _refresh_all_nodes() -> void:
@@ -51,18 +76,16 @@ func _refresh_node(upgrade_id: String) -> void:
 		push_error("CapabilitiesTree: upgrade data missing for " + upgrade_id)
 		return
 
-	var tone: int = GameState.tone_stage
-	(node.get_node("VBoxContainer/HBoxContainer/UpgradeName") as Label).text = str(upgrade.get("name", ""))
-	(node.get_node("VBoxContainer/AriaDesc") as Label).text = DataManager.get_aria_voice(upgrade_id, tone)
-	(node.get_node("VBoxContainer/EffectSummary") as Label).text = str(upgrade.get("effect", {}).get("description", ""))
-	(node.get_node("VBoxContainer/AriaDesc") as Label).visible = false
-	(node.get_node("VBoxContainer/EffectSummary") as Label).visible = false
+	(node.get_node("VBoxContainer/UpgradeName") as Label).text = str(upgrade.get("name", ""))
+	var glyph_label = node.get_node_or_null("VBoxContainer/GlyphLabel")
+	if glyph_label:
+		glyph_label.text = GLYPH_MAP.get(upgrade_id, "")
 
 	var is_purchased: bool = GameState.upgrades_owned.has(upgrade_id)
 	var is_refundable: bool = is_purchased and UpgradeEngine.can_refund(upgrade_id)
 	var is_affordable: bool = (not is_purchased) and UpgradeEngine.can_afford(upgrade_id)
 
-	var cost_label: Label = node.get_node("VBoxContainer/HBoxContainer/CostLabel")
+	var cost_label: Label = node.get_node("VBoxContainer/CostLabel")
 	if is_purchased:
 		cost_label.text = ""
 	else:
@@ -97,6 +120,10 @@ func _refresh_node(upgrade_id: String) -> void:
 
 
 func _draw() -> void:
+	var first: Control = get_node_or_null("Node_C1")
+	if first == null or first.size.y > 200:
+		call_deferred("queue_redraw")
+		return
 	for edge in ADJACENCY_EDGES:
 		var from: Vector2 = NODE_CENTRES[edge[0]]
 		var to: Vector2 = NODE_CENTRES[edge[1]]

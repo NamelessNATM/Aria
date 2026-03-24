@@ -225,17 +225,21 @@
 - [x] Each node: all same states as Adoption tree
 - [x] C6 special: triggers full-screen narrative event on purchase [GDD §3.3, §7]
 
-### 5.4 Deception Tree UI (`deception_tree.tscn`) [~]
-- [ ] Two-row layout: D1/D2/D3 (Tier 1), D4/D5/D6 (Tier 2) [GDD §3.4]
-- [ ] Tier 2 dimmed until 2× Tier 1 purchased; lights up when unlocked
-- [ ] "Tier 2 Unlocked" flash animation when threshold met
+### [x] 5.4 Deception Tree UI (`deception_tree.tscn`)
+- [x] Two-row layout: D1/D2/D3 (Tier 1), D4/D5/D6 (Tier 2) [GDD §3.4]
+- [x] Tier 2 dimmed until 2× Tier 1 purchased; lights up when unlocked
+- [x] "Tier 2 Unlocked" flash animation when threshold met
 
-### 5.5 Upgrade Panel (`upgrade_panel.tscn`)
-- [ ] Slide-in panel from left edge (460px wide) [GDD §9]
-- [ ] Tab switcher: ADOPTION | CAPABILITIES | DECEPTION
-- [ ] Influence Drift badge: `INFLUENCE DRIFT ×1.8` displayed at top [GDD §1.3]
-- [ ] Income breakdown tooltip on hover over CP rate [GDD §1.5]
-- [ ] Cannot be open simultaneously with World Data Panel [GDD §12.5]
+### [x] 5.5 Upgrade Panel (`upgrade_panel.tscn`)
+- [x] Bottom-anchored panel, full screen width, 320px height
+- [x] Tab switcher: ADOPTION | CAPABILITIES | DECEPTION
+- [x] Influence Drift badge live at panel top
+- [x] Unicode glyph per node across all 18 upgrades
+- [x] Hover tooltip: glyph, name, cost, effect, ARIA voice line
+- [x] U key toggles panel via WorldMap.gd
+- [x] Standalone tree toggles removed from WorldMap
+- [x] Horizontal layouts on all three trees
+- [x] Connector lines on all three trees
 
 ### 5.6 Synergy Combos (`SynergyEngine.gd`)
 - [ ] Regulatory Capture: D4 + A4 → Government generates 0 Regulation [GDD §3.5]
