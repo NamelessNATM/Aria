@@ -1,6 +1,42 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Event Types: Negative (Regulation Spikes) — Data Layer
+**WBS ref:** Phase 7 · Task 7.2
+**What was built:** Authored countermeasure_options schema in GDD §5.2
+(countermeasure_options array + countermeasure_options_exclusive bool). Added
+countermeasure_options fields to all 10 MAJOR events (EVT-01 through EVT-10)
+and all 5 CRISIS events (CRS-01 through CRS-05) in events.json. Authored 2 new
+GDD events: EVT-09 (Government Investigation, +10% Regulation, CONDITIONAL on
+weighted Government GI > 35% globally — Plague Inc-consistent global metric
+trigger) and EVT-10 (Public Backlash, +7% Regulation, CONDITIONAL on Media >
+70% in any country). CRS-03 defined as empty/exclusive — uses built-in 100 CP
+binary mechanic, no popup countermeasure button. EVT-07 (Military Alert) marked
+exclusive with empty options pending jurisdictional_fog addition in Phase 8.
+GDD bumped to v1.18. Total events: 30 (15 MINOR / 10 MAJOR / 5 CRISIS).
+**Test result:** python3 tests/test_event_engine_7_2a.py → 17/17 passed. All
+countermeasure_options fields present and valid, all referenced IDs resolve in
+countermeasures.json, EVT-09 and EVT-10 correct, GDD version confirmed, JSON
+validation clean.
+**Notes:** Task 7.2 is a pure data-authoring task. EventEngine (7.1) already
+resolves events via "ignore"/"counter" — countermeasure_options is consumed by
+the event popup UI (Phase 7.4) and CountermeasureEngine (Phase 8). No engine
+changes required here. WBS spike ranges were stale vs GDD — GDD values are
+canonical; WBS descriptions updated below. Conditional trigger wiring
+(EVT-02, EVT-04 through EVT-07, EVT-09, EVT-10) requires EventEngine hooks in
+Step C — tracked as separate work before Phase 7.4.
+**Next:** Phase 7 · Task 7.3 — Event Types: Positive (Burst Rewards)
+---
+### 2026-03-24 — Crisis Event Countermeasure Options (events.json)
+**What was built:** Updated `data/events.json` for `CRS-01` through `CRS-05` by adding `countermeasure_options` and `countermeasure_options_exclusive` directly after each `mechanical_effect` field, matching the requested values and exclusivity flags.
+**SemVer:** patch increment — data/schema-alignment update only (no runtime logic changes).
+**Test result:** `python3 -m json.tool data/events.json` passed (valid JSON). `python3 tests/test_event_engine_7_2a.py` returned `16/17` with one pre-existing documentation/version check failure (`GDD.md` first-30-lines version string).
+---
+### 2026-03-24 — GDD §5 Event Countermeasure Schema + New Major Events
+**What was built:** Updated `GDD.md` to v`1.17`: added §5.2 event schema docs for `countermeasure_options` and `countermeasure_options_exclusive`, appended countermeasure fields to `EVT-01`, `EVT-02`, `EVT-03`, and `EVT-07`, and added new MAJOR events `EVT-09` (Government Investigation) and `EVT-10` (Public Backlash) in §5.
+**SemVer:** patch doc increment — GDD version `1.16` -> `1.17`.
+**Next:** Keep `events.json` and runtime handling aligned with these new §5 event fields during upcoming Phase 7.4/Phase 8 implementation.
+---
 ### 2026-03-24 — Event Engine (Phase 7 · Task 7.1)
 **WBS ref:** Phase 7 · Task 7.1
 **What was built:** EventEngine.gd autoload implementing the full random events
@@ -1856,3 +1892,26 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
   - `DataManager.get_all_events()` presence
   - 80% threshold wiring to `CRS-01` and corresponding `events.json` trigger condition
   - required threshold TODO markers and full state reset cleanup paths
+
+---
+
+## [0.2.20] — 2026-03-24
+
+**WBS:** Expand MAJOR events with countermeasure options and add new conditional events.
+
+### Changed
+
+- Updated `data/events.json` MAJOR events `EVT-01` through `EVT-08` to add `countermeasure_options` and `countermeasure_options_exclusive` immediately after `mechanical_effect`, with `EVT-07` set to an empty options list and exclusive mode enabled.
+- Added new MAJOR events `EVT-09` ("Government Investigation") and `EVT-10` ("Public Backlash") between `EVT-08` and the CRISIS section, including full trigger/cooldown/spawn metadata and countermeasure fields.
+
+---
+
+## [0.2.21] — 2026-03-24
+
+**WBS:** Add EventEngine 7.2a static validation script for JSON and GDD consistency.
+
+### Added
+
+- Added `tests/test_event_engine_7_2a.py` as a pure-Python static-analysis + JSON-only test (no Godot runtime dependency) that runs with `python3 tests/test_event_engine_7_2a.py`.
+- Implemented 17 explicit checks covering event counts, EVT-09/EVT-10 field integrity, countermeasure option schema validation by tier, referenced countermeasure ID existence against `data/countermeasures.json`, and required `GDD.md` version/changelog/schema markers.
+- Standardized per-check console output to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason`, plus `X/17 checks passed` summary and process exit code `0` only when all checks pass.

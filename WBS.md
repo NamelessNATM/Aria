@@ -289,16 +289,16 @@
 - [x] Event queue: prevent more than 2 simultaneous active events
 - [x] Event expiry: auto-resolve negatively if player ignores beyond timeout
 
-### [~] 7.2 Event Types — Negative (Regulation Spikes)
-- [ ] Whistleblower Leak: +8–12% Regulation, option to suppress with CP
-- [ ] Senate Hearing: +10–15% Regulation, option to lobby
-- [ ] Tech Journalist Exposé: +5–8% Regulation, option to PR counter
-- [ ] Government Investigation: +12–18% Regulation, countermeasure options
-- [ ] Military Alert: +15–20% Regulation, only Military countermeasures help
-- [ ] Public Backlash: +6–10% Regulation, Media-sector dependent
-- [ ] Coordinated Regulatory Push: +15–20% Regulation, multi-sector threat
+### [x] 7.2 Event Types — Negative (Regulation Spikes)
+- [x] Whistleblower Leak (EVT-02): +8% Regulation, counter with deploy_disinformation or acquire_competitor
+- [x] Senate Hearing (EVT-01): +6% Regulation, counter with lobby_politicians or fund_think_tank
+- [x] Tech Journalist Exposé (EVT-03): +5% Regulation, counter with pr_blitz or deploy_disinformation
+- [x] Government Investigation (EVT-09): +10% Regulation, counter with lobby_politicians or regulatory_capture
+- [x] Military Alert (EVT-07): +9% Regulation, uncounterable until Phase 8 (jurisdictional_fog pending)
+- [x] Public Backlash (EVT-10): +7% Regulation, counter with pr_blitz or acquire_competitor
+- [x] Coordinated Regulatory Push (CRS-02): +8% Regulation, counter with deploy_disinformation or regulatory_capture
 
-### 7.3 Event Types — Positive (Burst Rewards)
+### [~] 7.3 Event Types — Positive (Burst Rewards)
 - [ ] Viral Moment: triggers green burst node [GDD §1.2C]
 - [ ] Investment Round: triggers gold burst node at infiltration milestones [GDD §1.2C]
 - [ ] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]

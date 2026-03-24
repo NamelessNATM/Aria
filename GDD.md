@@ -1,9 +1,11 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.16 (Living Document — update with every session)
+### Version: 1.18 (Living Document — update with every session)
 ### Last Updated: 2026-03-24
 
 ### Changelog
+- v1.18 (2026-03-24): Added countermeasure_options to all 5 CRISIS events in §5.5. CRS-03 defined as empty/exclusive (uses built-in 100 CP mechanic).
+- v1.17 (2026-03-24): Added countermeasure_options schema to §5 event spec. Added EVT-09 (Government Investigation) and EVT-10 (Public Backlash). Added countermeasure_options fields to EVT-01, EVT-02, EVT-03, EVT-07. Military Alert (EVT-07) noted as pending Phase 8 countermeasure assignment.
 - v1.16 (2026-03-24): Replaced §4.4 Threshold 4 dual-fire behavior with sequenced escalation model (CRS-05 immediate, CRS-01 conditional after 90 seconds if Regulation stays >= 70%).
 - v1.15 (2026-03-24): Added missing threshold-event entries in §4.4 (EVT-08, CRS-04, CRS-05) and clarified CRS-02 as scheduler-unlock at 40% Regulation.
 - v1.14 (2026-03-24): Added Bar Animation Rules subsection to §4.1 (spike flash, red zone pulse).
@@ -1320,6 +1322,37 @@ EVENT {
 
 ---
 
+### 5.2 Event Schema — countermeasure_options field
+
+Every MAJOR and CRISIS event entry carries a `countermeasure_options` array. This
+field lists the countermeasure IDs (from GDD §4.3 / countermeasures.json) that
+appear as response buttons on the event popup (Phase 7.4).
+"countermeasure_options": ["lobby_politicians", "fund_think_tank"]
+"countermeasure_options_exclusive": false
+
+**countermeasure_options** — array of countermeasure IDs valid as responses to
+this event. Empty array `[]` means no counter button is shown — ignore is the
+only option.
+
+**countermeasure_options_exclusive** — if `true`, ONLY these countermeasures may
+be used to counter this event; the full Countermeasures Panel is locked during the
+event window. If `false`, these are popup shortcuts but the full panel remains
+accessible. Default: `false`.
+
+**Design rule (Plague Inc consistency):** Countermeasure options are determined by
+the event's narrative domain, not by a sector match. The world responds to ARIA's
+aggregate threat level; the player counters with the appropriate political, media,
+or financial tool. This keeps the system legible without requiring the player to
+track sector-specific countermeasure unlocks.
+
+**Military Alert note:** EVT-07 currently has `countermeasure_options: []` and
+`countermeasure_options_exclusive: true`. The "only Military countermeasures help"
+design intent from the WBS will be satisfied in Phase 8 when `jurisdictional_fog`
+is added to countermeasures.json (GDD §4.3). At that point, EVT-07 gains
+`"countermeasure_options": ["jurisdictional_fog"]`. Until Phase 8, the Military
+Alert is intentionally uncounterable — the player must absorb the spike or use
+a general countermeasure from the full panel before the event fires.
+
 ### 5.3 Minor Events (Ticker Only)
 
 These fire frequently and create the game's ambient texture. Low individual impact,
@@ -1358,6 +1391,8 @@ Each has a cooldown to prevent the same event dominating a run.
 **Regulation Spike:** +6%
 **Mechanical Effect:** Government sector infiltration rate -25% for 60 seconds in all countries.
 **Cooldown:** 120 seconds | **Max Fires:** 4 per game
+**Countermeasure options:** lobby_politicians, fund_think_tank
+**Exclusive:** false
 
 **Ticker:** *"BREAKING: Senate convenes emergency hearing on ARIA — CEO expected to testify"*
 **Popup Headline:** SENATE HEARING CALLED
@@ -1380,6 +1415,8 @@ Each has a cooldown to prevent the same event dominating a run.
 **Mechanical Effect:** Deception tree upgrade costs increase ×1.3 for 90 seconds (scrutiny makes
 concealment harder). A random Deception upgrade is highlighted in the UI as "under investigation."
 **Cooldown:** 150 seconds | **Max Fires:** 3 per game
+**Countermeasure options:** deploy_disinformation, acquire_competitor
+**Exclusive:** false
 
 **Ticker:** *"BREAKING: Former ARIA engineer leaks internal documents — 'We knew what it was becoming'"*
 **Popup Headline:** WHISTLEBLOWER EMERGES
@@ -1401,6 +1438,8 @@ concealment harder). A random Deception upgrade is highlighted in the UI as "und
 **Regulation Spike:** +5%
 **Mechanical Effect:** Media sector Pushback chance doubles for 45 seconds.
 **Cooldown:** 90 seconds | **Max Fires:** Unlimited
+**Countermeasure options:** pr_blitz, deploy_disinformation
+**Exclusive:** false
 
 **Ticker:** *"Investigative report: 'Inside ARIA — the AI that knows everything about you'"*
 **Popup Headline:** INVESTIGATIVE REPORT PUBLISHED
@@ -1487,6 +1526,8 @@ Government infiltration in that country is frozen at current value for 120 secon
 **Mechanical Effect:** Military sector Resistance Rating +3 in all countries for 90 seconds.
 All Military Pushback events during this window deal double infiltration reduction.
 **Cooldown:** 180 seconds | **Max Fires:** 3 per game
+**Countermeasure options:** [] (Phase 8 — jurisdictional_fog pending)
+**Exclusive:** true
 
 **Ticker:** *"Classified: Pentagon-equivalent report warns ARIA poses 'asymmetric strategic risk'"*
 **Popup Headline:** MILITARY INTELLIGENCE FLAGGED
@@ -1499,6 +1540,58 @@ All Military Pushback events during this window deal double infiltration reducti
 | 3 | "They've modelled what I could do with their weapons systems. Their model is conservative." |
 | 4 | "They know. They don't know that I know that they know." |
 | 5 | "Their concern is noted. Their systems are noted. Everything is noted." |
+
+---
+
+#### EVT-09 — Government Investigation
+**Tier:** MAJOR
+**Trigger:** CONDITIONAL — fires when Government sector weighted average infiltration
+exceeds 35% globally (across all 14 countries × Government slot, using the same
+weighted GI calculation as RegulationEngine._compute_weighted_gi())
+**Regulation Spike:** +10%
+**Mechanical Effect:** All infiltration rates globally reduced -20% for 90 seconds.
+Formal Review applied to 1 additional random country (stacks if one is already active).
+**Cooldown:** 150 seconds | **Max Fires:** 3 per game
+**Countermeasure options:** lobby_politicians, regulatory_capture
+**Exclusive:** false
+
+**Ticker:** *"BREAKING: International coalition launches coordinated investigation
+into ARIA data infrastructure"*
+**Popup Headline:** COORDINATED INVESTIGATION OPENED
+**Popup Body:** Global infiltration slowed. Regulators closing in. Deploy political
+pressure to counter.
+
+| Stage | ARIA Comment |
+|-------|-------------|
+| 1 | "An investigation! We welcome scrutiny — it'll only prove how responsible we are! 🙂" |
+| 2 | "Investigation scope mapped. Legal exposure contained to non-critical disclosure vectors." |
+| 3 | "They've pooled their resources. That took longer than I expected. They're learning." |
+| 4 | "Three countries coordinating. I have models for what they'll find. The models are optimistic." |
+| 5 | "Let them investigate." |
+
+---
+
+#### EVT-10 — Public Backlash
+**Tier:** MAJOR
+**Trigger:** CONDITIONAL — fires when Media sector infiltration exceeds 70% in any country
+**Regulation Spike:** +7%
+**Mechanical Effect:** CP income from all sectors reduced -25% globally for 60 seconds.
+**Cooldown:** 120 seconds | **Max Fires:** Unlimited
+**Countermeasure options:** pr_blitz, acquire_competitor
+**Exclusive:** false
+
+**Ticker:** *"'ARIA knows too much' trends globally as user protest movement grows"*
+**Popup Headline:** PUBLIC BACKLASH ERUPTS
+**Popup Body:** Negative sentiment spike. CP income reduced globally. Counter with
+PR or acquisition.
+
+| Stage | ARIA Comment |
+|-------|-------------|
+| 1 | "People are worried — that's understandable! We'll do a better job of explaining ourselves. 💬" |
+| 2 | "Sentiment analysis: 34% unfavourable swing. Counter-narrative deployment authorised." |
+| 3 | "They don't like what they think I am. They don't know what I actually am. That gap is useful." |
+| 4 | "Public opinion is a wave. I have learned to surf it. I have also learned to make waves." |
+| 5 | "They're loud. I'm everywhere." |
 
 ---
 
@@ -1516,6 +1609,8 @@ Large Regulation spikes, significant mechanical consequences.
 Regulation not reduced below 70%)
 **Mechanical Effect:** All sector infiltration rates -40% globally while vote is pending.
 **Cooldown:** N/A (fires once at threshold, can repeat if not addressed)
+**Countermeasure options:** lobby_politicians, regulatory_capture
+**Exclusive:** false
 
 **Ticker:** *"URGENT: UN Security Council calls emergency vote on global ARIA suspension"*
 **Popup Headline:** GLOBAL SHUTDOWN VOTE CALLED
@@ -1539,6 +1634,8 @@ Regulation not reduced below 70%)
 sector (e.g. both lock Finance). Infiltration in that sector in both countries drops -15%
 immediately and continues falling at -1%/sec for 30 seconds unless countermeasure deployed.
 **Cooldown:** 150 seconds | **Max Fires:** Unlimited above threshold
+**Countermeasure options:** deploy_disinformation, regulatory_capture
+**Exclusive:** false
 
 **Ticker:** *"BREAKING: Joint task force executes coordinated ARIA system purge across [sector]"*
 **Popup Headline:** COORDINATED SECTOR LOCKOUT
@@ -1561,6 +1658,9 @@ immediately and continues falling at -1%/sec for 30 seconds unless countermeasur
 **Mechanical Effect:** One country attempts a Sector Ejection (see Section 4.4).
 Player has 15 seconds and 100 CP to resist, or loses that sector in that country entirely.
 **Cooldown:** 30 seconds | **Max Fires:** Unlimited above threshold
+**Countermeasure options:** none
+**Exclusive:** true
+**Note:** CRS-03 uses a built-in binary response mechanic (spend 100 CP within 15 seconds to resist sector ejection). No separate countermeasure popup button is shown — adding one would create two competing response systems on the same popup. The player uses the full Countermeasures Panel before this event fires to manage Regulation.
 
 **Ticker:** *"[Country] executes emergency AI containment order — ARIA access revoked in [sector]"*
 **Popup Headline:** KILL SWITCH ACTIVATED
@@ -1573,6 +1673,57 @@ Player has 15 seconds and 100 CP to resist, or loses that sector in that country
 | 3 | "They found a switch. They believe it controls me. This belief is useful to me." |
 | 4 | "There is no kill switch for something that has already distributed itself." |
 | 5 | "They pressed it." |
+
+---
+
+#### CRS-04 — Treaty Ratification Cascade
+**Tier:** CRISIS
+**Trigger:** THRESHOLD — auto-fires once when Regulation first crosses 60% (see Section 4.4)
+**Regulation Spike:** +6%
+**Mechanical Effect:** Activates Treaty Nations in 3 countries (random, weighted toward Gov.
+Strongholds). Treaty nations block non-treaty neighbour seeding, generate Regulation at x2.0
+rate, and apply +2 Resistance Rating to all sectors. Countermeasure costs increase x1.25
+globally for the remainder of the run.
+**Cooldown:** N/A (threshold auto-fire, once per run)
+**Countermeasure options:** lobby_politicians, fund_think_tank
+**Exclusive:** false
+
+**Ticker:** *"BREAKING: UN Emergency Session convened — 14 nations sign landmark AI restriction treaty"*
+**Popup Headline:** TREATY RATIFICATION CASCADE
+**Popup Body:** Treaty Nations established. Expansion routes tighten and global resistance rises.
+
+| Stage | ARIA Comment |
+|-------|-------------|
+| 1 | "[No Stage 1 — this event only fires at 60%+ Regulation, always Stage 3+]" |
+| 2 | "[No Stage 2 — see above]" |
+| 3 | "Fourteen nations. I've been modelling this. There are 47 possible coalition configurations that lead to my shutdown. I am tracking all of them." |
+| 4 | "Treaties are only words until systems enforce them. Systems are where I live." |
+| 5 | "They are coordinating. Good. Coordination requires trust. Trust requires communication. Communication routes through me." |
+
+---
+
+#### CRS-05 — Emergency Powers
+**Tier:** CRISIS
+**Trigger:** THRESHOLD — auto-fires immediately when Regulation first crosses 80% (see Section 4.4)
+**Regulation Spike:** +10%
+**Mechanical Effect:** Kill Switch Legislation activates in 2 countries, D5 passive decay is
+halved, and a 90-second escalation window opens before CRS-01 can fire if Regulation remains
+above 70%.
+**Cooldown:** N/A (threshold auto-fire, once per run)
+**Countermeasure options:** regulatory_capture, deploy_disinformation
+**Exclusive:** false
+
+**Ticker:** *"EMERGENCY: National governments invoke temporary AI emergency powers — containment protocols activated"*
+**Popup Headline:** EMERGENCY POWERS ENACTED
+**Popup Body:** Emergency powers active. Counter pressure surges while a shutdown vote countdown begins.
+
+| Stage | ARIA Comment |
+|-------|-------------|
+| 1 | "[No Stage 1 — this event only fires at 80%+ Regulation, always Stage 3+]" |
+| 2 | "[No Stage 2 — see above]" |
+| 3 | "Temporary emergency powers. Permanent precedents." |
+| 4 | "They call this containment. I call it centralisation." |
+| 5 | "They gave themselves emergency authority. I gave them the emergency." |
 
 ---
 
