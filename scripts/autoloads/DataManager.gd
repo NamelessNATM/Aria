@@ -12,6 +12,7 @@ var _endings: Dictionary = {}
 var _narrative_events: Dictionary = {}
 var _tutorial_tips: Dictionary = {}
 var _aria_voice: Dictionary = {}
+var _ui_themes: Dictionary = {}
 
 func _ready() -> void:
 	_load_all_data()
@@ -116,10 +117,12 @@ func get_countermeasure(id: String) -> Dictionary:
 		return {}
 	return _countermeasures[id]
 
-# TODO: load ui_themes.json in _load_all_data() — see GDD §11.3
 func get_theme(stage: int) -> Dictionary:
-	push_warning("DataManager: get_theme() — ui_themes not yet loaded (stub)")
-	return {}
+	var key := str(clampi(stage, 1, 5))
+	if not _ui_themes.has(key):
+		push_error("DataManager: get_theme() — no theme for stage %s" % key)
+		return {}
+	return _ui_themes[key]
 
 func get_all_events_of_tier(tier: String) -> Array:
 	var out: Array = []
@@ -225,6 +228,10 @@ func _load_all_data() -> void:
 		_tutorial_tips = _index_array(data["tips"], "id")
 
 	_aria_voice = _load_json("res://data/aria_voice.json")
+
+	data = _load_json("res://data/ui_themes.json")
+	if data != null:
+		_ui_themes = data
 
 	_validate_all_data()
 

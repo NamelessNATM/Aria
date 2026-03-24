@@ -67,6 +67,7 @@ func _ready() -> void:
 	GameState.regulation_changed.connect(_on_regulation_changed)
 	EventBus.minor_event_fired.connect(_on_minor_event_fired)
 	EventBus.event_activated.connect(_on_event_activated_ticker)
+	EventBus.tone_changed.connect(_apply_ticker_stage_style)
 	_rebuild_ticker_text()
 	_apply_ticker_stage_style(GameState.tone_stage)
 	# Initialise scroll position off the right edge

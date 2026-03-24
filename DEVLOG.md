@@ -1,6 +1,27 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-25] — UIThemeManager full implementation (Task 9.5)
+**WBS ref:** Phase 9 · Task 9.5
+**What was built:** Authored data/ui_themes.json with all 5 stage colour dicts sourced from GDD §9.6 (panel_bg, panel_border, primary_text, accent, status_bar_bg, panel_bg_opacity, corner_radius, scanline_opacity). Wired DataManager to load ui_themes.json at startup (_ui_themes dict, get_theme() stub replaced with real clampi/key lookup). Replaced UIThemeManager.gd stub with full implementation: boot snap to current tone_stage, 30-second lerp (LERP_DURATION const, GDD §9.6) driven by tick(delta), update_stage() begins new lerp on EventBus.tone_changed, get_current_colour() returns live-interpolated Color. _theme_to_colour_dict() extracts the five colour keys only — opacity/radius/scanline remain on the data side via DataManager.get_theme(). HUD._ready() now connects tone_changed → _apply_ticker_stage_style() closing the deferred follow-up from Task 7.4. get_current_font() is a stub pending Phase 14.8 font assets.
+**Test result:** Headless boot exit 0, no parse errors. UIThemeManager.get_current_colour("accent") returned correct Color(#4A90D9) at Stage 1 (GDD §9.6 Stage 1 accent confirmed).
+**Notes:** Lerp duration is hardcoded as LERP_DURATION := 30.0 in UIThemeManager.gd and informational in _meta.lerp_duration_seconds in ui_themes.json — keep in sync if value changes. Non-colour theme properties (corner_radius, scanline_opacity, panel_bg_opacity) are not lerped; consumers read them directly from DataManager.get_theme(stage). No UI panels currently call get_current_colour() — that is the next integration pass (Phase 14 or per-panel as each is styled).
+**Next:** Phase 9 · Task 9.6 — ToneEngine.tick() wire-up verification + full Phase 9 close-out, or begin Phase 10 End Condition Engine.
+---
+
+## [0.2.49] — 2026-03-25
+
+**WBS:** Phase 9 · Task 9.5 — UIThemeManager full implementation.
+
+### Changed
+
+- `data/ui_themes.json` — GDD §9.6 theme data for stages 1–5.
+- `scripts/autoloads/DataManager.gd` — load `_ui_themes`; implement `get_theme()`.
+- `scripts/autoloads/UIThemeManager.gd` — lerp, `update_stage`, `tick`, colour accessors.
+- `scripts/ui/HUD.gd` — `EventBus.tone_changed` → `_apply_ticker_stage_style`.
+
+---
+
 ### [2026-03-25] — Pause Menu ARIA Comments (Task 9.4)
 **WBS ref:** Phase 9 · Task 9.4
 **What was built:** pause_menu.tscn (CanvasLayer layer=90, Overlay + Card with TitleLabel, AriaLabel, ResumeButton, QuitButton) and PauseMenu.gd. Escape opens pause from WorldMap._unhandled_input (tree-not-paused guard) and closes via PauseMenu._unhandled_input (PROCESS_MODE_ALWAYS, visible guard). open_pause() calls ToneEngine.get_current_stage(), sets AriaLabel text from DataManager.get_pause_comment(), pauses tree, and forwards stage to StatusBar.show_pause_message() via HUD group lookup. close_pause() unpauses tree and calls StatusBar.clear_pause_message() to resume idle rotation. All 5 stage-appropriate pause lines sourced from data/aria_voice.json "pause" block per GDD §12.6. Save/Load/Settings slots are TODO placeholders only.

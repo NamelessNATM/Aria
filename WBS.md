@@ -374,13 +374,13 @@
 - [x] Stage 5: "Waiting."
 All wired through tone system [GDD §12.6]
 
-### [~] 9.5 UIThemeManager full implementation (`UIThemeManager.gd`)
+### [x] 9.5 UIThemeManager full implementation (`UIThemeManager.gd`)
 
 ---
 
 ## PHASE 10 — WIN / LOSE CONDITIONS & ENDINGS
 
-### 10.1 Win/Lose Engine (`EndConditionEngine.gd`)
+### [~] 10.1 Win/Lose Engine (`EndConditionEngine.gd`)
 - [ ] Win check: all 14 countries × all 6 sectors at 100% infiltration [GDD §8]
 - [ ] Lose check: Regulation reaches 100% (or 115% if D6 owned) [GDD §8]
 - [ ] Lose check: specific country shut-down sequence (if implemented) [GDD §8]
