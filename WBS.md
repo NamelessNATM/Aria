@@ -252,8 +252,8 @@
 ### [x] 5.7 HUD integration (`world_map.tscn`)
 - [x] Instance hud.tscn in world_map.tscn and smoke-test synergy toast in-game
 
-### [ ] 5.8 BurstNodeManager: freed-instance crash (`BurstNodeManager.gd` ~`_on_spawn_timer_timeout`)
-- [ ] Fix crash at spawn timer (freed instance / invalid reference); reproduce via gameplay with burst nodes
+### [x] 5.8 BurstNodeManager: freed-instance crash (`BurstNodeManager.gd` ~`_on_spawn_timer_timeout`)
+- [x] Fix crash at spawn timer (freed instance / invalid reference); reproduce via gameplay with burst nodes
 
 ---
 

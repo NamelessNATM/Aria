@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+## [0.2.20] — 2026-03-24
+
+### Fixed
+
+- `scripts/autoloads/BurstNodeManager.gd` (WBS 5.8): spawn-timer crash from freed burst nodes in `_active_nodes`. Prune loop no longer assigns array slots to `Node` (typed coercion on invalid references). Added `_prune_active_nodes()`, `is_instance_valid` guards on country picks, burst parent, and signal handlers; `_spawn_burst_node()` returns `bool` so `_on_spawn_timer_timeout` does not double-schedule when spawn is skipped. Removed redundant `one_shot = false` before `one_shot = true` on the spawn timer.
+
+**Test result:** Godot headless `--quit-after 2` project load exit 0.
+
+---
 ### [2026-03-24] — HUD integration into world_map.tscn
 **WBS ref:** Phase 5 · Task 5.7
 **What was built:** Moved hud.tscn instance from main.tscn into world_map.tscn as first child of WorldMap. HUD._ready() now runs in the gameplay scene and connects to EventBus.synergy_unlocked correctly.

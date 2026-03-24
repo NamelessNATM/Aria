@@ -11,7 +11,6 @@ var _spawn_timer: Timer
 
 func _ready() -> void:
 	_spawn_timer = Timer.new()
-	_spawn_timer.one_shot = false
 	_spawn_timer.one_shot = true
 	if not _spawn_timer.timeout.is_connected(_on_spawn_timer_timeout):
 		_spawn_timer.timeout.connect(_on_spawn_timer_timeout)
@@ -45,36 +44,46 @@ func _schedule_next_spawn() -> void:
 	_spawn_timer.start()
 
 
-func _on_spawn_timer_timeout() -> void:
+func _prune_active_nodes() -> void:
 	for i in range(_active_nodes.size() - 1, -1, -1):
-		var node: Node = _active_nodes[i]
+		var node = _active_nodes[i]
 		if not is_instance_valid(node):
 			_active_nodes.remove_at(i)
+
+
+func _on_spawn_timer_timeout() -> void:
+	_prune_active_nodes()
 
 	if _active_nodes.size() >= MAX_NODES:
 		_schedule_next_spawn()
 		return
 
-	_spawn_burst_node()
+	if not _spawn_burst_node():
+		return
 	_schedule_next_spawn()
 
 
-func _spawn_burst_node() -> void:
+func _spawn_burst_node() -> bool:
 	var chosen_type := randi() % 5
 	var spawn_position := _pick_spawn_position()
 	if spawn_position == Vector2.ZERO:
 		_schedule_next_spawn()
-		return
+		return false
 	var instance: Node2D = BURST_NODE_SCENE.instantiate()
 	instance.burst_type = chosen_type
 	instance.global_position = spawn_position
 
 	var parent := _resolve_burst_parent()
+	if not is_instance_valid(parent):
+		instance.queue_free()
+		_schedule_next_spawn()
+		return false
 	parent.add_child(instance)
 
 	instance.burst_node_clicked.connect(_on_burst_node_clicked.bind(instance))
 	instance.burst_node_expired.connect(_on_burst_node_expired.bind(instance))
 	_active_nodes.append(instance)
+	return true
 
 
 func _pick_spawn_position() -> Vector2:
@@ -92,7 +101,7 @@ func _pick_spawn_position() -> Vector2:
 	var infiltrated_countries: Array = []
 
 	for child in country_layer.get_children():
-		if child is not CountryNode:
+		if not is_instance_valid(child) or child is not CountryNode:
 			continue
 		var country_node := child as CountryNode
 		all_countries.append(country_node)
@@ -112,7 +121,7 @@ func _pick_spawn_position() -> Vector2:
 	elif not all_countries.is_empty():
 		source = all_countries[randi() % all_countries.size()]
 
-	if source == null:
+	if source == null or not is_instance_valid(source):
 		return Vector2.ZERO
 	var spawn_position := source.get_centroid() + Vector2(
 		randf_range(-60.0, 60.0),
@@ -122,12 +131,14 @@ func _pick_spawn_position() -> Vector2:
 
 
 func _on_burst_node_clicked(amount: float, burst_type: int, instance: Node) -> void:
-	_active_nodes.erase(instance)
+	if is_instance_valid(instance):
+		_active_nodes.erase(instance)
 	# CP reward is emitted by BurstNode through EventBus.burst_collected.
 
 
 func _on_burst_node_expired(instance: Node) -> void:
-	_active_nodes.erase(instance)
+	if is_instance_valid(instance):
+		_active_nodes.erase(instance)
 
 
 func _find_world_map_node() -> Node:
