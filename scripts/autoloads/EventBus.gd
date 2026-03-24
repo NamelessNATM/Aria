@@ -118,3 +118,20 @@ signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: 
 ## Payload:
 ##   threshold_pct: float — the threshold that was just crossed (20.0 / 40.0 / 60.0 / 80.0 / 100.0)
 signal regulation_threshold_crossed(threshold_pct: float)
+
+## narrative_event_dismissed
+## Emitted by: NarrativeEvent
+## Listened to by: ToneEngine (_on_narrative_event_effect for C6 on_dismiss handling)
+## When: The player clicks the dismiss button on a narrative cutscene overlay
+## Payload:
+##   event_id: String — the id of the event that was dismissed
+signal narrative_event_dismissed(event_id: String)
+
+## narrative_event_effect_requested
+## Emitted by: NarrativeEvent (only when event_data contains an "on_dismiss" key)
+## Listened to by: ToneEngine — triggers C6 stage-boost for 60 seconds
+## When: Dismiss is pressed on an event that has an on_dismiss effect block
+## Payload:
+##   event_id: String
+##   effect: Dictionary — the on_dismiss block verbatim from narrative_events.json
+signal narrative_event_effect_requested(event_id: String, effect: Dictionary)

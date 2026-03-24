@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/map/WorldMap.gd" id="1_worldmap"]
 [ext_resource type="Texture2D" uid="uid://brw23lcpw8w8a" path="res://assets/map/world_map_layers.svg" id="2_bg"]
 [ext_resource type="Script" path="res://scripts/debug/SeedBubbleTest.gd" id="3_seedbubbletest"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/countermeasures_panel.tscn" id="5_countermeasures_panel"]
+[ext_resource type="PackedScene" path="res://scenes/overlays/narrative_event.tscn" id="6_narrative"]
 
 [node name="WorldMap" type="Node2D"]
 script = ExtResource("1_worldmap")
@@ -12,6 +13,8 @@ script = ExtResource("1_worldmap")
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 
 [node name="CountermeasuresPanel" parent="HUD" instance=ExtResource("5_countermeasures_panel")]
+
+[node name="NarrativeEvent" parent="." instance=ExtResource("6_narrative")]
 
 [node name="SeedBubbleTest" type="Node" parent="."]
 script = ExtResource("3_seedbubbletest")

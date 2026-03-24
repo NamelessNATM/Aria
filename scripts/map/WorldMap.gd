@@ -251,3 +251,4 @@ func _zoom_camera(factor: float) -> void:
 	z = clampf(z, ZOOM_MIN, ZOOM_MAX)
 	_camera.zoom = Vector2(z, z)
 	_clamp_camera_to_playfield()
+

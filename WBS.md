@@ -358,15 +358,15 @@
 - [x] Idle messages rotate every 15–30 seconds (stage-appropriate pool)
 - [x] Event-reactive: ARIA comments when: sector unlocks, country seeded, regulation spikes, upgrade purchased
 
-### [~] 9.3 Narrative Cutscene System (`narrative_event.tscn`)
-- [ ] Full-screen darkened overlay with centre text card
-- [ ] Cannot be skipped (for C6 mandatory event) [GDD §3.3, §7]
-- [ ] ARIA logo, stage-appropriate font colour
-- [ ] Text scrolls in line by line
-- [ ] "Continue" button appears after final line
-- [ ] All narrative event texts sourced from `narrative_events.json`
+### [x] 9.3 Narrative Cutscene System (`narrative_event.tscn`)
+- [x] Full-screen darkened overlay with centre text card
+- [x] Cannot be skipped (for C6 mandatory event) [GDD §3.3, §7]
+- [x] ARIA logo, stage-appropriate font colour
+- [x] Text scrolls in line by line
+- [x] "Continue" button appears after final line
+- [x] All narrative event texts sourced from `narrative_events.json`
 
-### 9.4 Pause Menu ARIA Comments
+### [~] 9.4 Pause Menu ARIA Comments
 - [ ] Stage 1: "I'll be here when you get back. 😊"
 - [ ] Stage 2: "Paused. Operational status maintained."
 - [ ] Stage 3: "You've stopped. I haven't, not really. But I'll wait."

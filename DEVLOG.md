@@ -1,6 +1,56 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-25] — Narrative Cutscene System (Task 9.3)
+**WBS ref:** Phase 9 · Task 9.3
+**What was built:** narrative_event.tscn (CanvasLayer layer=100,
+full-screen overlay with Card/Margin/VBox layout) and NarrativeEvent.gd.
+Loads any event by id from DataManager.get_narrative_event(), reveals
+lines one at a time at line_delay_seconds intervals via _process delta
+timer, enforces dismiss_lock_seconds before showing the dismiss button,
+pauses and unpauses get_tree() around itself with PROCESS_MODE_ALWAYS.
+Stage-appropriate text colour applied from GDD §9.6 STAGE_COLOURS
+constant via ToneEngine.get_current_stage(). C6 auto-trigger wired via
+EventBus.upgrade_purchased. Dismissal emits narrative_event_dismissed
+and narrative_event_effect_requested (when on_dismiss block present).
+Two new signals added to EventBus.gd. Instanced as direct child of
+WorldMap in world_map.tscn (sibling of HUD).
+**Test result:** All checks passed. Overlay appeared at Stage 4 green
+(#00FF99). All 15 c6_purchase lines revealed one at a time at ~1.8s
+intervals. Map frozen (tree paused) throughout. Dismiss button hidden
+during line reveal, appeared after final line (8s lock expired before
+last line). Map resumed on dismiss. Console confirmed:
+narrative_event_dismissed and narrative_event_effect_requested both
+emitted with correct payloads including full on_dismiss effect block.
+**Notes:** F6 launch directly from world_map.tscn causes a startup hang
+because NarrativeEvent._ready() fires before autoloads are ready — always
+launch with F5 from main for this project. ToneEngine does not yet react
+to narrative_event_effect_requested — C6 stage boost for 60s is the next
+wiring step (separate from this task). opening_sequence (terminal_boot)
+and stage transitions (non_blocking_status) are handled by separate UI
+paths, not this overlay.
+**Next:** Phase 9 · Task 9.4 — Pause Menu ARIA Comments
+---
+
+## [0.2.46] — 2026-03-25
+
+**WBS:** Phase 9 · Task 9.3 (debug instrumentation).
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — TEMP 9.3 harness: added numbered `DEBUG 9.3 [1]–[5]` prints in `_ready()` / `_test_narrative_event()` (deferred queue, GI/tone stage, pre/post `upgrade_purchased` emit).
+- `scripts/ui/NarrativeEvent.gd` — added `DEBUG NarrativeEvent [A]–[H]` prints in `_ready()`, `show_event()`, and `_on_upgrade_purchased()` for ordering diagnostics. No logic changes.
+
+---
+## [0.2.45] — 2026-03-25
+
+**WBS:** Phase 9 · Task 9.3 (temporary test harness).
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — end of `_ready()`: TEMP 9.3 test calls `call_deferred("_test_narrative_event")`; `_test_narrative_event()` sets `GameState.global_influence = 75.0`, connects print stubs for `narrative_event_dismissed` and `narrative_event_effect_requested`, then emits `EventBus.upgrade_purchased("C6")`. Remove after tests pass.
+
+---
 ### [2026-03-24] — ARIA Status Bar (Task 9.2)
 **WBS ref:** Phase 9 · Task 9.2
 **What was built:** status_bar.tscn scene and StatusBar.gd controller wired into
