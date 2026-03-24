@@ -86,6 +86,60 @@ func _spawn_burst_node() -> bool:
 	return true
 
 
+func spawn_forced_node(burst_type: int, sector_hint: String = "") -> void:
+	_prune_active_nodes()
+	if _active_nodes.size() >= MAX_NODES:
+		return
+
+	var spawn_position := Vector2.ZERO
+
+	if sector_hint != "":
+		var scene := get_tree().current_scene
+		if scene != null:
+			var country_layer := scene.get_node_or_null("WorldMap/MapRoot/CountryLayer")
+			if country_layer == null and scene.name == "WorldMap":
+				country_layer = scene.get_node_or_null("MapRoot/CountryLayer")
+			if country_layer != null:
+				var candidates: Array = []
+				for child in country_layer.get_children():
+					if not is_instance_valid(child):
+						continue
+					if not child is CountryNode:
+						continue
+					var cn := child as CountryNode
+					if not GameState.infiltration_map.has(cn.country_id):
+						continue
+					var country_state = GameState.infiltration_map[cn.country_id]
+					var infiltration: Dictionary = country_state.infiltration
+					if infiltration.has(sector_hint) and float(infiltration[sector_hint]) > 0.0:
+						candidates.append(cn)
+				if not candidates.is_empty():
+					var picked := candidates[randi() % candidates.size()] as CountryNode
+					spawn_position = picked.get_centroid() + Vector2(
+						randf_range(-60.0, 60.0),
+						randf_range(-60.0, 60.0)
+					)
+
+	if spawn_position == Vector2.ZERO:
+		spawn_position = _pick_spawn_position()
+	if spawn_position == Vector2.ZERO:
+		return
+
+	var instance: Node2D = BURST_NODE_SCENE.instantiate()
+	instance.burst_type = burst_type
+	instance.global_position = spawn_position
+
+	var parent := _resolve_burst_parent()
+	if not is_instance_valid(parent):
+		instance.queue_free()
+		return
+
+	parent.add_child(instance)
+	instance.burst_node_clicked.connect(_on_burst_node_clicked.bind(instance))
+	instance.burst_node_expired.connect(_on_burst_node_expired.bind(instance))
+	_active_nodes.append(instance)
+
+
 func _pick_spawn_position() -> Vector2:
 	var scene := get_tree().current_scene
 	if scene == null:

@@ -1,6 +1,38 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Event Types: Positive Burst Rewards (Task 7.3)
+**WBS ref:** Phase 7 · Task 7.3
+**What was built:** Added `spawn_forced_node(burst_type, sector_hint)` to
+BurstNodeManager — a public event-driven spawn path that respects MAX_NODES,
+attempts sector-proximate positioning via `sector_hint`, and falls back to
+`_pick_spawn_position()`. Added `_apply_mechanical_effect(effect_str)` to
+EventEngine — parses MINOR event `mechanical_effect` strings for "green burst"
+(spawns VIRAL_MOMENT near Media sector) and "gold burst" (spawns INVESTMENT_ROUND).
+Wired both into `_fire_event()` MINOR branch (after signal emits) and added red
+burst (WHISTLEBLOWER_SILENCED) spawn to `resolve_event()` counter branch per GDD §1.2C.
+**Test result:** Steps 2–5 passed (static analysis: substring matching, enum
+ordering, resolve_event branch structure, _fire_event emit ordering). Step 1
+(headless binary) skipped — exit 127 is a PATH environment issue in Cursor shell,
+not a code error.
+**Notes:** CP burst effects (M04 "+5 CP burst", M08 "+10 CP burst") are present in
+events.json but intentionally unhandled — they need a dedicated CPEngine hook in a
+later pass. MAJOR/CRISIS mechanical_effect strings (infiltration penalties, cost
+multipliers, etc.) are also unhandled — Phase 8 enforcement. The regular
+BurstNodeManager spawn timer is unaffected by forced spawns.
+**Next:** Phase 7 · Task 7.4 — Event UI (event_popup.tscn)
+---
+## [0.2.22] — 2026-03-24
+
+**WBS:** Phase 7 · Task 7.3 positive burst reward wiring in `EventEngine` and `BurstNodeManager`.
+
+### Changed
+
+- Added `spawn_forced_node(burst_type: int, sector_hint: String = "")` to `scripts/autoloads/BurstNodeManager.gd` for event-driven burst spawning with optional best-effort sector-biased placement, node-cap pruning, and existing parent/signal safety patterns.
+- Added `_apply_mechanical_effect(effect_str: String)` to `scripts/autoloads/EventEngine.gd` and wired `MINOR` event `mechanical_effect` handling for `"green burst"` -> `BurstNode.BurstType.VIRAL_MOMENT` (`"media"` hint) and `"gold burst"` -> `BurstNode.BurstType.INVESTMENT_ROUND`.
+- Updated `resolve_event()` `"counter"` branch in `scripts/autoloads/EventEngine.gd` to spawn `BurstNode.BurstType.WHISTLEBLOWER_SILENCED` on successful counter-resolution per GDD §1.2C.
+
+---
 ### 2026-03-24 — Event Types: Negative (Regulation Spikes) — Data Layer
 **WBS ref:** Phase 7 · Task 7.2
 **What was built:** Authored countermeasure_options schema in GDD §5.2

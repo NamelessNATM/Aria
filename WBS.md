@@ -298,12 +298,12 @@
 - [x] Public Backlash (EVT-10): +7% Regulation, counter with pr_blitz or acquire_competitor
 - [x] Coordinated Regulatory Push (CRS-02): +8% Regulation, counter with deploy_disinformation or regulatory_capture
 
-### [~] 7.3 Event Types — Positive (Burst Rewards)
-- [ ] Viral Moment: triggers green burst node [GDD §1.2C]
-- [ ] Investment Round: triggers gold burst node at infiltration milestones [GDD §1.2C]
-- [ ] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]
+### [x] 7.3 Event Types — Positive (Burst Rewards)
+- [x] Viral Moment: triggers green burst node [GDD §1.2C]
+- [x] Investment Round: triggers gold burst node at infiltration milestones [GDD §1.2C]
+- [x] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]
 
-### 7.4 Event UI (`event_popup.tscn`)
+### [~] 7.4 Event UI (`event_popup.tscn`)
 - [ ] Centre-screen modal popup with dark panel, glowing border
 - [ ] Event title, flavour text, ARIA's stage-appropriate comment
 - [ ] 2–3 response option buttons with CP cost labels and outcome previews

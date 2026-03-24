@@ -80,6 +80,18 @@ func _weighted_random(candidates: Array) -> Dictionary:
 
 	return candidates[-1]
 
+func _apply_mechanical_effect(effect_str: String) -> void:
+	var lower := effect_str.to_lower()
+	if "green burst" in lower:
+		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.VIRAL_MOMENT, "media")
+	elif "gold burst" in lower:
+		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.INVESTMENT_ROUND, "")
+
+	# NOTE: red burst is NOT triggered by mechanical_effect text.
+	# It is triggered exclusively by player counter-resolution (see resolve_event).
+	# CP burst effects ("+5 CP burst", "+10 CP burst") are out of scope for 7.3 —
+	# they are handled in a later pass. This method silently ignores them.
+
 func _fire_event(event_data: Dictionary) -> void:
 	var id: String = event_data.get("id", "")
 	var tier: String = event_data.get("tier", "MINOR")
@@ -92,6 +104,9 @@ func _fire_event(event_data: Dictionary) -> void:
 		"MINOR":
 			EventBus.minor_event_fired.emit(id)
 			EventBus.event_fired.emit(id) # keep legacy signal
+			var effect: String = event_data.get("mechanical_effect", "")
+			if effect != null and effect != "":
+				_apply_mechanical_effect(effect)
 		"MAJOR", "CRISIS":
 			if _active_events.size() >= MAX_ACTIVE_EVENTS:
 				return # queue full — silently drop
@@ -123,7 +138,8 @@ func resolve_event(event_id: String, player_choice: String) -> void:
 			# Countermeasure cost deduction is CountermeasureEngine's responsibility (Phase 8)
 			# EventEngine only decides: spike applies or not
 			# For now: no spike on counter. Phase 8 will hook in here if partial reduction needed.
-			pass
+			# Surviving a threat triggers a Whistleblower Silenced red burst node — GDD §1.2C
+			BurstNodeManager.spawn_forced_node(BurstNode.BurstType.WHISTLEBLOWER_SILENCED, "")
 
 	_active_events.erase(event_id)
 	EventBus.event_resolved.emit(event_id, player_choice)
