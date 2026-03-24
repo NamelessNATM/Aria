@@ -10,6 +10,7 @@ signal run_time_changed(value: float)
 signal regulation_peak_changed(value: float)
 signal deception_score_changed(value: float)
 signal countermeasures_used_changed(value: int)
+signal sector_lockouts_changed(lockouts: Dictionary)
 signal c6_purchased_changed(value: bool)
 signal difficulty_changed(value: int)
 signal starting_country_changed(value: String)
@@ -120,6 +121,9 @@ var infiltration_map: Dictionary = {}
 var upgrades_owned: Array[String] = []
 var active_synergies: Array[String] = []
 var countermeasure_cooldowns: Dictionary = {}
+var sector_lockouts: Dictionary = {}
+# {country_id: Array[String]} — sectors permanently locked by CRS-03 failure.
+# Set via lock_sector(). Never cleared mid-run. GDD §8.8b / §11.4
 
 func reset_state() -> void:
 	cp = 0.0
@@ -144,6 +148,7 @@ func reset_state() -> void:
 	upgrades_owned = []
 	active_synergies = []
 	countermeasure_cooldowns = {}
+	sector_lockouts = {}
 	state_reset.emit()
 
 func get_sector_infiltration(country_id: String, sector_id: String) -> float:
@@ -198,6 +203,23 @@ func remove_synergy(synergy_id: String) -> void:
 	active_synergies.erase(synergy_id)
 	active_synergies_changed.emit(active_synergies)
 
+## Permanently locks a sector in a country. Called by CRS-03 failure resolution.
+## Emits sector_permanently_locked (EventBus) and sector_lockouts_changed.
+## GDD §8.8b
+func lock_sector(country_id: String, sector_id: String) -> void:
+	if not sector_lockouts.has(country_id):
+		sector_lockouts[country_id] = []
+	if sector_id not in sector_lockouts[country_id]:
+		sector_lockouts[country_id].append(sector_id)
+		sector_lockouts_changed.emit(sector_lockouts)
+		EventBus.sector_permanently_locked.emit(country_id, sector_id)
+
+## Returns true if this sector has been permanently locked out. GDD §8.8b
+func is_sector_locked_out(country_id: String, sector_id: String) -> bool:
+	if not sector_lockouts.has(country_id):
+		return false
+	return sector_id in sector_lockouts[country_id]
+
 func serialise() -> Dictionary:
 	return {
 		"cp": cp,
@@ -217,6 +239,7 @@ func serialise() -> Dictionary:
 		"upgrades_owned": upgrades_owned,
 		"active_synergies": active_synergies,
 		"countermeasure_cooldowns": countermeasure_cooldowns.duplicate(),
+		"sector_lockouts": sector_lockouts.duplicate(),
 	}
 
 func _serialise_infiltration_map() -> Dictionary:
@@ -262,6 +285,7 @@ func deserialise(data: Dictionary) -> void:
 	upgrades_owned = data.get("upgrades_owned", [])
 	active_synergies = data.get("active_synergies", [])
 	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
+	sector_lockouts = data.get("sector_lockouts", {})
 
 func _ready() -> void:
 	reset_state()

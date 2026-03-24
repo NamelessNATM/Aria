@@ -107,6 +107,20 @@ signal game_over(reason: String)
 ## Payload:
 ##   ending_id: String — the ID key matching the endings JSON data file
 signal game_won(ending_id: String)
+signal game_lost(lose_state_id: String)
+signal sector_permanently_locked(country_id: String, sector_id: String)
+
+## map_fx_requested
+## Emitted by: EndConditionEngine (win announcement; Phase 10.2 wires visuals)
+signal map_fx_requested(effect: String)
+
+## news_ticker_requested
+## Emitted by: EndConditionEngine (win announcement; Phase 11 wires HUD)
+signal news_ticker_requested(text: String)
+
+## status_bar_text_requested
+## Emitted by: EndConditionEngine (win announcement status beat)
+signal status_bar_text_requested(text: String)
 
 signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)

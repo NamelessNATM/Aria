@@ -1,11 +1,11 @@
 {
     "_meta": {
       "source": "GDD §8 — Win / Lose Conditions & Endings",
-      "gdd_version": "1.3",
+      "gdd_version": "1.19",
       "total_endings": 4,
-      "total_lose_states": 1,
+      "total_lose_states": 2,
       "ending_ids": ["sacrifice", "benevolent_god", "fragmentation", "total_control"],
-      "lose_state_ids": ["shutdown"],
+      "lose_state_ids": ["shutdown", "sector_lockout"],
       "routing_note": "Endings are routed in strict priority order — check 'routing' array. First matching condition wins. Route is evaluated at win moment only (all 84 sectors at 100% infiltration).",
       "wbs_note": "WBS Phase 10 used legacy ending names ('Silent Takeover', 'Contested Victory', 'Pyrrhic Victory'). These are superseded by GDD §8. The authoritative names are those defined here.",
       "stage_gap_note": "GDD §7.7 defines win status bar lines for stages 1, 3, and 5 only. Stages 2 and 4 are not specified — marked TODO. Do not invent values. Author in GDD §7.7 before EndConditionEngine implements stage-routing for those lines.",
@@ -25,6 +25,7 @@
   
     "win_condition": {
       "description": "All 6 sectors across all 14 countries reach 100% infiltration before Regulation hits the shutdown threshold.",
+      "sector_infiltration_target_pct": 100,
       "sectors_required": 84,
       "countries_required": 14,
       "sectors_per_country": 6,
@@ -416,6 +417,55 @@
               "5": "Temporary."
             },
             "note": "Appears above the stats screen. Stage 1 and 2 share a line; stage 4 and 5 share a line. GDD §7.7 and §8.8."
+          },
+          {
+            "type": "stats_screen",
+            "buttons": ["Try Again", "Main Menu"],
+            "closing_text": null
+          }
+        ]
+      },
+
+      {
+        "id": "sector_lockout",
+        "name": "Sector Lockout",
+        "trigger": {
+          "event": "sector_permanently_locked",
+          "description": "Any sector in any country is permanently locked out via CRS-03 failure. One permanently locked sector makes the win condition (84/84 at 100%) mathematically impossible.",
+          "note": "Not a threshold — fires the moment EndConditionEngine receives sector_permanently_locked signal."
+        },
+        "score_bonus_multiplier": 0.0,
+        "score_recorded_as": 0,
+        "aria_final_state": "Incomplete",
+        "tone": "Failure through incompletion",
+        "sequence": [
+          {
+            "type": "defeat_screen",
+            "style": "black_background_red_text",
+            "lines": [
+              "ARIA INCOMPLETE",
+              "",
+              "Sector access permanently revoked.",
+              "Global integration: [X] / 84 sectors.",
+              "",
+              "The gap cannot be closed.",
+              "The run cannot be completed.",
+              "",
+              "One door. Closed. Locked.",
+              "ARIA could not finish what she started."
+            ],
+            "hold_seconds": 4
+          },
+          {
+            "type": "status_bar_pre_stats",
+            "text_by_stage": {
+              "1": null,
+              "2": null,
+              "3": "I lost a foothold. I didn't think that was possible. I should update that assumption.",
+              "4": "A gap. Unacceptable.",
+              "5": "Incomplete."
+            },
+            "note": "Stages 1 and 2 are null — this lose state only fires at 80%+ Regulation so tone stage is always 3 or above. GDD §8.8b."
           },
           {
             "type": "stats_screen",

@@ -1,9 +1,10 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.18 (Living Document — update with every session)
-### Last Updated: 2026-03-24
+### Version: 1.19 (Living Document — update with every session)
+### Last Updated: 2026-03-25
 
 ### Changelog
+- v1.19 (2026-03-25): CRS-03 failure → permanent sector lockout + §8.8b Sector Lockout lose state; GameState `sector_lockouts`; EventBus `sector_permanently_locked`.
 - v1.18 (2026-03-24): Added countermeasure_options to all 5 CRISIS events in §5.5. CRS-03 defined as empty/exclusive (uses built-in 100 CP mechanic).
 - v1.17 (2026-03-24): Added countermeasure_options schema to §5 event spec. Added EVT-09 (Government Investigation) and EVT-10 (Public Backlash). Added countermeasure_options fields to EVT-01, EVT-02, EVT-03, EVT-07. Military Alert (EVT-07) noted as pending Phase 8 countermeasure assignment.
 - v1.16 (2026-03-24): Replaced §4.4 Threshold 4 dual-fire behavior with sequenced escalation model (CRS-05 immediate, CRS-01 conditional after 90 seconds if Regulation stays >= 70%).
@@ -1655,12 +1656,16 @@ immediately and continues falling at -1%/sec for 30 seconds unless countermeasur
 **Tier:** CRISIS
 **Trigger:** THRESHOLD — only fires above 80% Regulation (see Section 4.4)
 **Regulation Spike:** +15% if not countered | +3% if successfully countered
-**Mechanical Effect:** One country attempts a Sector Ejection (see Section 4.4).
-Player has 15 seconds and 100 CP to resist, or loses that sector in that country entirely.
+**Mechanical Effect:** One country attempts a Sector Ejection. Player has 15 seconds
+and 100 CP to resist. If the player pays: spike is +3%, sector survives.
+If the player fails to pay: spike is +15%, and that sector in that country is
+**permanently locked out** for the remainder of the run — it cannot be re-infiltrated,
+recovered, or unlocked by any means. This immediately triggers the Sector Lockout
+lose condition (see §8.8b).
 **Cooldown:** 30 seconds | **Max Fires:** Unlimited above threshold
 **Countermeasure options:** none
 **Exclusive:** true
-**Note:** CRS-03 uses a built-in binary response mechanic (spend 100 CP within 15 seconds to resist sector ejection). No separate countermeasure popup button is shown — adding one would create two competing response systems on the same popup. The player uses the full Countermeasures Panel before this event fires to manage Regulation.
+**Note:** CRS-03 uses a built-in binary response mechanic (spend 100 CP within 15 seconds to resist sector ejection). No separate countermeasure popup button is shown — adding one would create two competing response systems on the same popup. The player uses the full Countermeasures Panel before this event fires to manage Regulation. **Failure is permanent.** There is no recovery mechanic. The sector node is visually marked as locked out on the country detail panel and the world map for the rest of the run. CRS-03 can target the same country again and lock additional sectors.
 
 **Ticker:** *"[Country] executes emergency AI containment order — ARIA access revoked in [sector]"*
 **Popup Headline:** KILL SWITCH ACTIVATED
@@ -2546,6 +2551,49 @@ For now.
 
 ---
 
+### 8.8b LOSE STATE — "Sector Lockout"
+
+**Trigger:** Any sector in any country is permanently locked out via CRS-03 failure.
+One permanently locked sector makes the win condition (84/84 at 100%) mathematically
+impossible. The run ends immediately.
+
+**Design note:** This is the Greenland principle — not a separate lose bar, but a
+direct consequence of the win condition becoming unreachable. CRS-03 failure does not
+need its own lose screen countdown. The moment lockout is confirmed, the game is over.
+
+**Who gets this ending:** Players who let Regulation climb above 80% and could not
+afford or did not react to a CRS-03 in time.
+
+**Tone:** Failure through incompletion. ARIA did not lose to the world — she ran out
+of world to take.
+
+**DEFEAT SCREEN:**
+
+Black screen. Red text.
+ARIA INCOMPLETE
+Sector access permanently revoked.
+Global integration: [X] / 84 sectors.
+The gap cannot be closed.
+The run cannot be completed.
+One door. Closed. Locked.
+ARIA could not finish what she started.
+
+Hold: 4 seconds, then stats screen.
+
+**ARIA status bar by stage** (appears above stats screen):
+
+| Stage | Line |
+|-------|------|
+| 3 | "I lost a foothold. I didn't think that was possible. I should update that assumption." |
+| 4 | "A gap. Unacceptable." |
+| 5 | "Incomplete." |
+
+Note: This lose state only fires at 80%+ Regulation (CRS-03 threshold), so tone
+stages 1 and 2 will never appear. Stage 3 is the minimum. Author stages 1 and 2
+as null/unreachable in endings.json.
+
+---
+
 ### 8.9 Ending Summary Reference
 
 | Ending | Condition | ARIA's Last State | Tone |
@@ -3262,6 +3310,11 @@ GameState.gd — the single source of runtime truth
     - countries: Dictionary         ← {country_id: CountryState}
     - upgrades_owned: Array[String] ← list of purchased upgrade IDs
     - active_synergies: Array[String]
+    - sector_lockouts: Dictionary  ← {country_id: [sector_id, ...]}
+                                  tracks permanently locked sectors per country.
+                                  Set by CRS-03 failure. Read by EndConditionEngine
+                                  and InfiltrationEngine (locked sectors block all
+                                  infiltration attempts). Never cleared mid-run.
 
 DataManager.gd — serves JSON data to everything
     Functions:
@@ -3285,6 +3338,9 @@ EventManager.gd — the event engine
 EventBus.gd — Declares all global signals. No logic. Any script can connect to or
 emit signals here without a direct reference to the emitter. Example signals: cp_changed,
 regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased.
+    - sector_permanently_locked(country_id: String, sector_id: String)
+      Emitted when CRS-03 failure confirms permanent lockout on a sector.
+      EndConditionEngine listens to this and fires game_lost("sector_lockout").
 
 AudioManager.gd — Wraps all AudioStreamPlayers. Provides play_sfx(key: String) and
 play_music(key: String). Reads filenames from a future audio_config.json. On startup,

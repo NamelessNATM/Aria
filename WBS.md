@@ -380,19 +380,21 @@ All wired through tone system [GDD §12.6]
 
 ## PHASE 10 — WIN / LOSE CONDITIONS & ENDINGS
 
-### [~] 10.1 Win/Lose Engine (`EndConditionEngine.gd`)
-- [ ] Win check: all 14 countries × all 6 sectors at 100% infiltration [GDD §8]
-- [ ] Lose check: Regulation reaches 100% (or 115% if D6 owned) [GDD §8]
-- [ ] Lose check: specific country shut-down sequence (if implemented) [GDD §8]
-- [ ] Trigger appropriate ending on condition met
+### [x] 10.1 Win/Lose Engine (`EndConditionEngine.gd`)
+Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
+- [x] Win check: all 14 countries × all 6 sectors at 100% infiltration [GDD §8]
+- [x] Lose check: Regulation reaches 100% (or 115% if D6 owned) [GDD §8]
+- [x] Lose check: permanent sector lockout via CRS-03 failure triggers game over
+      (win condition becomes unreachable) [GDD §8.8b]
+- [x] Trigger appropriate ending on condition met
 
-### 10.2 Endings
+### [~] 10.2 Endings
 - [ ] "Total Control" ending: win routed when Regulation peaked ≥ 75% at any point (priority 1) [GDD §8]
 - [ ] "The Fragmentation" ending: win routed when C6 purchased and Deception CP spent ≥ 120 (priority 2) [GDD §8]
 - [ ] "The Sacrifice" ending: win routed when Deception CP ≤ 40 and countermeasures used ≤ 5 (priority 3) [GDD §8]
 - [ ] "The Benevolent God" ending: default win route when no higher-priority ending matches (priority 4) [GDD §8]
 - [ ] "Regulation Shutdown" lose ending: Regulation hit threshold [GDD §8]
-- [ ] "Country Purged" lose ending (if applicable) [GDD §8]
+- [N/A — not defined in GDD §8 or endings.json] "Country Purged" lose ending (if applicable) [GDD §8]
 - [ ] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]
 - [ ] Score calculation: base from speed + infiltration % + regulation managed + upgrades used
 

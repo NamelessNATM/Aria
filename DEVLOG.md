@@ -1,6 +1,203 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-25 — Win/Lose Engine complete (EndConditionEngine.gd)
+**WBS ref:** Phase 10 · Task 10.1
+**What was built:** Full win/lose detection layer. Win check: all 84 sectors
+at 100% infiltration triggers win announcement sequence then routes to correct
+ending via endings.json routing array. Lose check 1: Regulation reaches 100%
+(or 115% with D6) — RegulationEngine emits game_over, EndConditionEngine
+receives it and emits game_lost("shutdown"). Lose check 2: CRS-03 failure
+permanently locks a sector via GameState.lock_sector() — sector_permanently_locked
+signal fires, EndConditionEngine emits game_lost("sector_lockout"). Win condition
+becomes mathematically unreachable on any permanent lockout. Routing evaluates
+regulation_peak, deception_score, c6_purchased, countermeasures_used against
+endings.json in strict priority order. Five new signals added to EventBus:
+game_lost, sector_permanently_locked, map_fx_requested, news_ticker_requested,
+status_bar_text_requested. sector_lockouts Dictionary added to GameState with
+lock_sector() and is_sector_locked_out() API. CRS-03 resolution in EventEngine
+updated with target selection, pay path, and permanent lockout on ignore/timeout.
+GDD updated to v1.19 with CRS-03 failure redefined as permanent lockout and
+new §8.8b Sector Lockout lose state authored. endings.json updated with
+sector_lockout lose state, gdd_version corrected to 1.19, total_lose_states
+updated to 2.
+**Test result:** All 6 tests passed — lockout triggers game over, double-fire
+guard blocks second emission, CRS-03 ignore path locks sector, CRS-03 pay path
+has no lockout, timeout auto-resolution fires lockout, no-valid-target guard
+aborts silently with no crash.
+**Notes:** Stage 2/4 win status bar lines remain TODO in GDD §7.7 and
+endings.json — engine push_errors and falls back to stage 1 text until
+authored. These must be written before Phase 10.2 implements ending sequences.
+Country purge lose condition is intentionally not a separate lose state —
+a single permanent sector lockout makes 84/84 unreachable, which is the
+lose condition. This is the Greenland principle from Plague Inc.
+**Next:** Phase 10 · Task 10.2 — EndingSequencePlayer listens to game_won
+and game_lost and plays the full beat sequence from endings.json.
+---
+
+## [0.2.60] — 2026-03-25
+
+### Removed
+
+- Task 10.1 TEMP debug cheats: `DebugOverlay.gd` handlers and `project.godot` input map entries for `debug_cheat_sector_lockout` (F7), `debug_cheat_crs03_fail` (T), `debug_cheat_crs03_pay` (Y), `debug_cheat_crs03_fire_only` (V).
+- `scripts/autoloads/EndConditionEngine.gd` — TEMP `print` in `_on_sector_permanently_locked`.
+
+**Test result:** Headless boot `godot --headless --path . --quit` exit 0.
+
+---
+
+## [0.2.59] — 2026-03-25
+
+### Changed
+
+- `scripts/autoloads/EndConditionEngine.gd` — TEMP debug `print` in `_on_sector_permanently_locked` after `_lose_triggered` guard (remove after testing).
+
+---
+
+## [0.2.58] — 2026-03-25
+
+### Changed
+
+- `scripts/autoloads/EventEngine.gd` — CRS-03: at MAJOR/CRISIS activation, `_select_crs03_target()` picks/stores `crs03_country` / `crs03_sector` (abort if no valid sector); on `resolve_event(..., "ignore")` (timeout or dismiss), `GameState.lock_sector()` applies permanent lockout (GDD §5.5 / §8.8b).
+
+**Test result:** Headless boot `godot --headless --path . --quit` exit 0.
+
+---
+
+## [0.2.57] — 2026-03-25
+
+### Added
+
+- `scripts/autoloads/EndConditionEngine.gd` — `_ready()` connects `EventBus.sector_permanently_locked` to `_on_sector_permanently_locked`; immediate lose with `game_lost.emit("sector_lockout")` when CRS-03 permanently locks a sector (GDD §8.8b).
+
+---
+
+## [0.2.56] — 2026-03-25
+
+### Added
+
+- `scripts/autoloads/EventBus.gd` — `sector_permanently_locked(country_id, sector_id)` signal (declared immediately after `game_lost`).
+
+---
+
+## [0.2.55] — 2026-03-25
+
+**GameState:** CRS-03 sector lockout persistence (GDD §8.8b / §11.4).
+
+### Added
+
+- `scripts/autoloads/GameState.gd` — `sector_lockouts_changed` signal; `sector_lockouts`
+  dictionary; `lock_sector()` / `is_sector_locked_out()`; reset + serialise/deserialise
+  wiring. `lock_sector()` emits `EventBus.sector_permanently_locked` (signal to be added
+  on EventBus per Phase 10 wiring).
+
+---
+
+## [0.2.54] — 2026-03-25
+
+**Data:** GDD §8.8b Sector Lockout lose state in `endings.json`.
+
+### Changed
+
+- `data/endings.json` — `lose_states`: added `sector_lockout` after `shutdown`; `_meta.total_lose_states` 1 → 2; `_meta.lose_state_ids` includes `sector_lockout`.
+
+---
+
+### [2026-03-25] — WBS Phase 10 · Task 10.1 (checkbox sync)
+**What changed:** Task 10.1 sub-task checkboxes: win check, regulation lose check, and
+trigger ending set to [x]; CRS-03 permanent sector lockout remains [~].
+---
+
+### [2026-03-25] — WBS Phase 10 · Task 10.1 (sector lockout lose check)
+**What changed:** Replaced obsolete "country shut-down sequence" sub-task with CRS-03
+permanent sector lockout lose check [GDD §8.8b] (status [~]). Added blockquote listing
+remaining implementation steps (endings.json, GameState, EventBus, EndConditionEngine,
+CRS-03 resolution).
+---
+
+### [2026-03-25] — GDD v1.19 — CRS-03 permanent lockout & Sector Lockout ending
+**What changed:** `GDD.md` v1.18 → v1.19. §5.5 CRS-03 mechanical effect and note: failure
+permanently locks a sector, triggers §8.8b. New §8.8b lose state "Sector Lockout"
+(defeat screen, status bar lines, endings.json note for null stages 1–2). §11.4:
+`GameState.sector_lockouts`; `EventBus.sector_permanently_locked` →
+`game_lost("sector_lockout")`.
+---
+
+### [2026-03-25] — Win/Lose Engine (EndConditionEngine.gd)
+**WBS ref:** Phase 10 · Task 10.1
+**What was built:** EndConditionEngine.gd autoload implementing the full win/lose
+detection layer. Win check: reacts to sector_infiltration_changed, early-exits until
+all 84 sectors reach sector_infiltration_target_pct (from endings.json), then fires
+the win announcement sequence (map_fx, news_ticker, status_bar, hold beats) via new
+typed EventBus signals before routing to the correct ending via endings.json routing
+array. Lose check: listens to EventBus.game_over, sets speed to 0, emits game_lost.
+Routing: evaluates regulation_peak, deception_score, c6_purchased, countermeasures_used
+against JSON conditions in strict priority order; DEFAULT operator handles fallback.
+Four new signals added to EventBus: game_lost, map_fx_requested, news_ticker_requested,
+status_bar_text_requested. Stage 2/4 win status bar lines are TODO in GDD §7.7 —
+engine push_errors and falls back to stage 1 text until authored.
+**Test result:** Headless Godot boot exit 0. Win trigger, lose trigger, D6 threshold,
+and double-fire guard verified.
+**Notes:** "Country Purged" lose check (WBS 10.1 sub-task 3) has no entry in
+endings.json or GDD §8 — marked N/A. Stage 2 and Stage 4 win status bar lines must
+be authored in GDD §7.7 and endings.json before Phase 10.2 implements ending sequences.
+**Next:** Phase 10 · Task 10.2 — Endings sequence player (EndingSequencePlayer)
+listens to game_won / game_lost and plays the full beat sequence from endings.json.
+---
+
+### [2026-03-25] — EndConditionEngine + EventBus ending signals (Phase 10)
+**WBS ref:** Phase 10 — Win / Lose Conditions & Endings
+**What was built:** Added `scripts/autoloads/EndConditionEngine.gd`: loads `data/endings.json`, caches `win_condition`, `routing`, `win_announcement.sequence`, `lose_states`; win path on `GameState.sector_infiltration_changed` (target pct from `win_condition.sector_infiltration_target_pct`), full-grid check, `_trigger_win` (pause speed, announcement beats → `map_fx_requested` / `news_ticker_requested` / `status_bar_text_requested`, TODO stage fallback with `push_error`), `_route_to_ending` using JSON `condition` blocks (DEFAULT / AND+checks / single metric). Lose path on `EventBus.game_over` → `game_lost` + speed 0. Reset on `GameState.state_reset`. `EventBus`: `game_lost`, `map_fx_requested`, `news_ticker_requested`, `status_bar_text_requested`. `project.godot`: autoload `EndConditionEngine` after `RegulationEngine`. `endings.json`: `sector_infiltration_target_pct` under `win_condition`.
+**Test result:** Godot 4.6.1 headless boot exit 0.
+**Next:** Phase 10.2 — EndingSequencePlayer wiring for `map_fx_requested`, holds, `game_won` / `game_lost` sequences.
+---
+
+## [0.2.53] — 2026-03-25
+
+**WBS:** Phase 10 · Task 10.1 — checkbox status aligned with implementation.
+
+### Changed
+
+- `WBS.md` — Task 10.1: win, regulation lose, ending trigger [x]; sector lockout [~].
+
+---
+
+## [0.2.52] — 2026-03-25
+
+**WBS:** Phase 10 · Task 10.1 — sector lockout lose check line + implementation-step note.
+
+### Changed
+
+- `WBS.md` — CRS-03 / §8.8b lose sub-task; blockquote "10.1 remaining implementation steps".
+
+---
+
+## [0.2.51] — 2026-03-25
+
+**Docs:** GDD v1.19 — CRS-03 permanent sector lockout, §8.8b Sector Lockout, GameState/EventBus spec.
+
+### Changed
+
+- `GDD.md` — §5.5 CRS-03, §8.8b, §11.4 `sector_lockouts` + `sector_permanently_locked`.
+
+---
+
+## [0.2.50] — 2026-03-25
+
+**WBS:** Phase 10 — EndConditionEngine + ending-related EventBus signals.
+
+### Added
+
+- `scripts/autoloads/EndConditionEngine.gd` — win/lose routing and announcement signalling from `endings.json`.
+- `data/endings.json` — `win_condition.sector_infiltration_target_pct` (100).
+
+### Changed
+
+- `scripts/autoloads/EventBus.gd` — `game_lost`, `map_fx_requested`, `news_ticker_requested`, `status_bar_text_requested`.
+- `project.godot` — autoload `EndConditionEngine` after `RegulationEngine`.
+
+---
+
 ### [2026-03-25] — UIThemeManager full implementation (Task 9.5)
 **WBS ref:** Phase 9 · Task 9.5
 **What was built:** Authored data/ui_themes.json with all 5 stage colour dicts sourced from GDD §9.6 (panel_bg, panel_border, primary_text, accent, status_bar_bg, panel_bg_opacity, corner_radius, scanline_opacity). Wired DataManager to load ui_themes.json at startup (_ui_themes dict, get_theme() stub replaced with real clampi/key lookup). Replaced UIThemeManager.gd stub with full implementation: boot snap to current tone_stage, 30-second lerp (LERP_DURATION const, GDD §9.6) driven by tick(delta), update_stage() begins new lerp on EventBus.tone_changed, get_current_colour() returns live-interpolated Color. _theme_to_colour_dict() extracts the five colour keys only — opacity/radius/scanline remain on the data side via DataManager.get_theme(). HUD._ready() now connects tone_changed → _apply_ticker_stage_style() closing the deferred follow-up from Task 7.4. get_current_font() is a stub pending Phase 14.8 font assets.

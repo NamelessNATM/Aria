@@ -112,9 +112,41 @@ func _fire_event(event_data: Dictionary) -> void:
 		"MAJOR", "CRISIS":
 			if _active_events.size() >= MAX_ACTIVE_EVENTS:
 				return # queue full — silently drop
-			_active_events[id] = {"data": event_data, "elapsed": 0.0}
+			var entry: Dictionary = {"data": event_data, "elapsed": 0.0}
+
+			# CRS-03: select and store target country + sector at fire time - GDD §5.5
+			if id == "CRS-03":
+				var target: Dictionary = _select_crs03_target()
+				if target.is_empty():
+					# No valid target — cannot fire CRS-03, abort silently
+					return
+				entry["crs03_country"] = target["country_id"]
+				entry["crs03_sector"] = target["sector_id"]
+
+			_active_events[id] = entry
 			EventBus.event_activated.emit(id, event_data)
 			EventBus.event_fired.emit(id)
+
+## Selects a random valid target for CRS-03 — a sector that is infiltrated
+## (> 0%), unlocked, and not already permanently locked out. GDD §5.5 / §8.8b
+## Returns {"country_id": String, "sector_id": String} or empty dict if none found.
+func _select_crs03_target() -> Dictionary:
+	var candidates: Array = []
+
+	for country_id in GameState.COUNTRY_IDS:
+		for sector_id in GameState.SECTOR_IDS:
+			if not GameState.is_sector_unlocked(country_id, sector_id):
+				continue
+			if GameState.get_sector_infiltration(country_id, sector_id) <= 0.0:
+				continue
+			if GameState.is_sector_locked_out(country_id, sector_id):
+				continue
+			candidates.append({"country_id": country_id, "sector_id": sector_id})
+
+	if candidates.is_empty():
+		return {}
+
+	return candidates[randi() % candidates.size()]
 
 func fire_threshold_event(event_id: String) -> void:
 	var event_data: Dictionary = DataManager.get_event(event_id)
@@ -142,6 +174,17 @@ func resolve_event(event_id: String, player_choice: String) -> void:
 			# For now: no spike on counter. Phase 8 will hook in here if partial reduction needed.
 			# Surviving a threat triggers a Whistleblower Silenced red burst node — GDD §1.2C
 			BurstNodeManager.spawn_forced_node(BurstNode.BurstType.WHISTLEBLOWER_SILENCED, "")
+
+	# CRS-03 permanent lockout on failure - GDD §5.5 / §8.8b
+	# "ignore" covers both manual dismiss and timeout auto-resolution.
+	# "pay" = player paid 100 CP in time — no lockout, spike already reduced.
+	if event_id == "CRS-03":
+		if player_choice == "ignore":
+			var stored_country: String = _active_events[event_id].get("crs03_country", "")
+			var stored_sector: String = _active_events[event_id].get("crs03_sector", "")
+			if stored_country != "" and stored_sector != "":
+				GameState.lock_sector(stored_country, stored_sector)
+		# "pay": no lockout. CountermeasuresEngine (Phase 8) handles CP deduction.
 
 	_active_events.erase(event_id)
 	EventBus.event_resolved.emit(event_id, player_choice)
