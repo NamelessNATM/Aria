@@ -304,10 +304,10 @@
 - [x] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]
 
 ### [~] 7.4 Event UI (`event_popup.tscn`)
-- [ ] Centre-screen modal popup with dark panel, glowing border
-- [ ] Event title, flavour text, ARIA's stage-appropriate comment
-- [ ] 2–3 response option buttons with CP cost labels and outcome previews
-- [ ] Timer bar showing time before auto-resolution
+- [x] Centre-screen modal popup with dark panel, glowing border
+- [x] Event title, flavour text, ARIA's stage-appropriate comment
+- [x] 2–3 response option buttons with CP cost labels and outcome previews
+- [x] Timer bar showing time before auto-resolution
 - [ ] News ticker entry added for each event (bottom of screen) [GDD §9]
 
 ---

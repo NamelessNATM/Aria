@@ -1,3 +1,68 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/EventPopup.gd" id="1_event_popup"]
 
 [node name="EventPopup" type="Control"]
+anchors_preset = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_right = 190.0
+grow_horizontal = 2
+custom_minimum_size = Vector2(380, 0)
+mouse_filter = 1
+script = ExtResource("1_event_popup")
+
+[node name="Card" type="PanelContainer" parent="."]
+anchors_preset = 0
+size_flags_horizontal = 3
+
+[node name="TierBar" type="ColorRect" parent="Card"]
+custom_minimum_size = Vector2(3, 0)
+size_flags_vertical = 3
+color = Color(1, 0.6, 0, 1)
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+
+[node name="HeaderRow" type="HBoxContainer" parent="Card/VBox"]
+
+[node name="TierDot" type="ColorRect" parent="Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(10, 10)
+color = Color(1, 0.6, 0, 1)
+
+[node name="HeadlineLabel" type="Label" parent="Card/VBox/HeaderRow"]
+size_flags_horizontal = 3
+
+[node name="Divider" type="HSeparator" parent="Card/VBox"]
+
+[node name="BodyLabel" type="Label" parent="Card/VBox"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="AriaComment" type="Label" parent="Card/VBox"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="Card/VBox"]
+size_flags_horizontal = 3
+
+[node name="CounterButton1" type="Button" parent="Card/VBox/ButtonRow"]
+visible = false
+size_flags_horizontal = 3
+
+[node name="CounterButton2" type="Button" parent="Card/VBox/ButtonRow"]
+visible = false
+size_flags_horizontal = 3
+
+[node name="TimerBar" type="ProgressBar" parent="Card/VBox"]
+custom_minimum_size = Vector2(0, 4)
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+value = 1.0
+show_percentage = false
+fill_mode = 0
+
+[node name="IgnoreButton" type="Button" parent="Card"]
+size_flags_horizontal = 3
+text = "IGNORE"

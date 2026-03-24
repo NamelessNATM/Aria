@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var RegulationBar: ProgressBar = $RegulationBar
 @onready var RegulationRateLabel: Label = $RegulationRateLabel
 @onready var CriticalOverlay: Control = $CriticalOverlay
+@onready var _event_popup_manager: EventPopupManager = $EventPopupManager
 
 # Constants from GDD §4.1
 const ZONE_GREEN_MAX   := 40.0

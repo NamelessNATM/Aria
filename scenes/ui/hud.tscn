@@ -1,9 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/EventPopupManager.gd" id="2_event_popup_manager"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
+
+[node name="EventPopupManager" type="Node" parent="."]
+script = ExtResource("2_event_popup_manager")
 
 [node name="RegulationBar" type="ProgressBar" parent="."]
 layout_mode = 0

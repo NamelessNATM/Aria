@@ -1,6 +1,43 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — Event UI: event_popup.tscn (Task 7.4 A–C)
+**WBS ref:** Phase 7 · Task 7.4
+**What was built:** Full event popup scene (event_popup.tscn) and controller
+(EventPopup.gd) with tier-colour accent, stage-indexed ARIA comment, 0–2 countermeasure
+shortcut buttons sourced from DataManager, auto-dismiss timer bar, and _dismissed race guard.
+EventPopupManager.gd added as child of HUD CanvasLayer — listens to event_activated and
+event_expired, stacks up to 3 popups centre-top below ticker reserved area, reflows on dismiss.
+Test script (test_event_popup_7_4.py) written; CHECK 20 scope corrected from initialise()-only
+to full-file search after confirming DataManager.get_countermeasure() is correctly delegated
+to _build_counter_buttons().
+**Test result:** 41/41 static analysis checks passed (test_event_popup_7_4.py).
+**Notes:** NewsTicker node does not exist in hud.tscn — final WBS 7.4 bullet (ticker entry
+per event) is intentionally deferred. UIThemeManager stage-colour harmonisation for popup
+chrome is a follow-up. Phase 8 countermeasure CP deduction pending (popup resolves via
+EventEngine only; spending belongs to CountermeasureEngine).
+**Next:** Phase 7 · Task 7.4 remaining bullet — NewsTicker node in hud.tscn [GDD §9.3]
+---
+### 2026-03-24 — Event UI Popup + Manager Wiring (Task 7.4 A-C)
+**WBS ref:** Phase 7 · Task 7.4
+**What was built:** Replaced `scenes/ui/event_popup.tscn` root-only placeholder with full popup card tree (`EventPopup` -> `Card` -> tier/header/body/ARIA/buttons/timer + `IgnoreButton`) and attached `scripts/ui/EventPopup.gd`. Added `scripts/ui/EventPopup.gd` controller with tier accent colours, MAJOR/CRISIS timeout constants, stage-indexed ARIA comment sourcing from `event_data.aria_comments`, countermeasure button population from `DataManager.get_countermeasure()`, timer auto-dismiss, click/ignore/counter resolution wiring, and `_dismissed` guard against double-resolution. Added `scripts/ui/EventPopupManager.gd` and attached it to new `EventPopupManager` child node in `scenes/ui/hud.tscn` to listen to `EventBus.event_activated` / `event_expired`, gate MINOR popup suppression, cap visible popups at 3, and stack/reflow popups centre-top under ticker reserved space.
+**Test result:** Static integration pass complete (scene/script wiring verified by path references and signal hookups). Runtime visual validation still pending in editor play-mode.
+**Notes:** `DataManager.gd`, `EventEngine.gd`, and `EventBus.gd` intentionally unchanged per constraints. News ticker node is still not present in `hud.tscn`; WBS 7.4 ticker bullet remains follow-up work for later task. Stage-theme colour harmonisation via UIThemeManager for popup card surfaces is also follow-up.
+**Next:** Phase 7 · Task 7.4 follow-up (ticker node + UIThemeManager popup theme pass), then Phase 8 CP deduction integration.
+---
+## [0.2.23] — 2026-03-24
+
+**WBS:** Phase 7 · Task 7.4 A-C event popup scene/controller/manager implementation and HUD attachment.
+
+### Changed
+
+- Replaced `scenes/ui/event_popup.tscn` with the full popup node hierarchy and required node properties; attached `res://scripts/ui/EventPopup.gd`.
+- Added `scripts/ui/EventPopup.gd` implementing popup initialisation, tier colour/timeouts, ARIA comments, countermeasure shortcuts, auto-dismiss timer, and event resolution interactions.
+- Added `scripts/ui/EventPopupManager.gd` implementing event-driven popup spawning, stack management, expiry force-dismiss, and viewport-centred reflow.
+- Updated `scenes/ui/hud.tscn` with `EventPopupManager` child node (script attached) under `HUD` `CanvasLayer`.
+- Updated `scripts/ui/HUD.gd` with typed reference to the manager node for explicit scene-script wiring.
+
+---
 ### 2026-03-24 — Event Types: Positive Burst Rewards (Task 7.3)
 **WBS ref:** Phase 7 · Task 7.3
 **What was built:** Added `spawn_forced_node(burst_type, sector_hint)` to
@@ -1947,3 +1984,15 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 - Added `tests/test_event_engine_7_2a.py` as a pure-Python static-analysis + JSON-only test (no Godot runtime dependency) that runs with `python3 tests/test_event_engine_7_2a.py`.
 - Implemented 17 explicit checks covering event counts, EVT-09/EVT-10 field integrity, countermeasure option schema validation by tier, referenced countermeasure ID existence against `data/countermeasures.json`, and required `GDD.md` version/changelog/schema markers.
 - Standardized per-check console output to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason`, plus `X/17 checks passed` summary and process exit code `0` only when all checks pass.
+
+---
+
+## [0.2.22] — 2026-03-24
+
+**WBS:** Event popup static validation coverage for task 7.4.
+
+### Added
+
+- Added `tests/test_event_popup_7_4.py` as a pure-Python static-analysis test (no Godot runtime dependency) runnable with `python3 tests/test_event_popup_7_4.py`.
+- Implemented 41 explicit checks across `scenes/ui/event_popup.tscn`, `scripts/ui/EventPopup.gd`, `scripts/ui/EventPopupManager.gd`, `scenes/ui/hud.tscn`, and `scripts/ui/HUD.gd`, including node/type presence, script attachments, constants/signals/functions, guard logic, and wiring expectations.
+- Standardized per-check output to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason`, plus final `X/41 checks passed` summary and exit behavior (`0` only when all checks pass; otherwise `1`).
