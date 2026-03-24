@@ -1,6 +1,52 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-24] — HUD integration into world_map.tscn
+**WBS ref:** Phase 5 · Task 5.7
+**What was built:** Moved hud.tscn instance from main.tscn into world_map.tscn as first child of WorldMap. HUD._ready() now runs in the gameplay scene and connects to EventBus.synergy_unlocked correctly.
+**Test result:** Synergy toast appeared on screen displaying "SYNERGY UNLOCKED: Test Synergy" and dismissed. Toast confirmed working in-game.
+**Notes:** Unrelated crash in BurstNodeManager.gd:50 (_on_spawn_timer_timeout, freed instance) observed during test. Deferred to a separate task — not caused by HUD changes.
+**Next:** Investigate and fix BurstNodeManager freed-instance crash.
+
+---
+## [0.2.19] — 2026-03-24
+
+### Changed
+
+- `scenes/map/world_map.tscn`: `HUD` (`hud.tscn`) instanced as first child of `WorldMap` (before `SeedBubbleTest`).
+- `scenes/main.tscn`: removed `HUD` child and `hud.tscn` ext_resource; root `Main` has no scene children (script only).
+- `scripts/map/WorldMap.gd`: temporary `EventBus.synergy_unlocked.emit("debug_id", "Test Synergy")` at end of `_ready()` (remove after smoke test).
+
+---
+### [2026-03-24] — WorldMap.gd: temporary synergy toast smoke test
+**WBS ref:** Phase 5 · HUD / synergy UX verification
+**What changed:** End of `WorldMap._ready()` emits the same synergy toast smoke test as `main.gd` used when HUD lived under Main; remove after toast is confirmed on the map scene.
+
+---
+### [2026-03-24] — main.gd: temporary synergy toast smoke test
+**WBS ref:** Phase 5 · HUD / synergy UX verification
+**What changed:** `scripts/main.gd` `_ready()` emits `EventBus.synergy_unlocked("debug_id", "Test Synergy")` after the deferred country-select scene change (temporary; remove after toast is confirmed).
+---
+### [2026-03-24] — main.tscn: HUD instanced under Main
+**WBS ref:** Phase 5 · Task 5.7 (HUD wiring)
+**What was built:** `scenes/main.tscn` now instances `res://scenes/ui/hud.tscn` as the first (and only) child of `Main`, node name `HUD`. `main.gd` unchanged; HUD connects to `EventBus` in its own `_ready()`.
+**Test result:** Godot headless project load exit 0.
+**Notes:** Child `_ready()` runs before parent `_ready()` in Godot, so `HUD._ready()` completes before `Main._ready()` defers `change_scene_to_file` to country select.
+---
+## [0.2.18] — 2026-03-24
+
+### Changed
+
+- `scripts/main.gd`: temporary `EventBus.synergy_unlocked` emit for synergy toast smoke test (remove after verification).
+
+---
+## [0.2.17] — 2026-03-24
+
+### Added
+
+- `scenes/main.tscn`: `HUD` (`hud.tscn`) instanced as first child of `Main`.
+
+---
 ### [2026-03-24] — Synergy Engine: Panopticon, Regulatory Capture guard, toast notification
 **WBS ref:** Phase 5 · Task 5.6
 **What was built:**

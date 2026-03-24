@@ -249,8 +249,11 @@
 - [x] Full Spectrum Dominance: A6 + C6 → All sector rates +25% [GDD §3.5]
 - [x] Synergy discovery notification: toast message "SYNERGY UNLOCKED: [Name]" [GDD §3.5]
 
-### [~] 5.7 HUD integration (`main.tscn`)
-- [ ] Instance hud.tscn in main.tscn and smoke-test synergy toast in-game
+### [x] 5.7 HUD integration (`world_map.tscn`)
+- [x] Instance hud.tscn in world_map.tscn and smoke-test synergy toast in-game
+
+### [ ] 5.8 BurstNodeManager: freed-instance crash (`BurstNodeManager.gd` ~`_on_spawn_timer_timeout`)
+- [ ] Fix crash at spawn timer (freed instance / invalid reference); reproduce via gameplay with burst nodes
 
 ---
 
