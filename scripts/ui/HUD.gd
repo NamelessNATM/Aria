@@ -50,6 +50,7 @@ const TICKER_DIVIDERS: Array = [
 @onready var _ticker_label: Label = $NewsTicker/TickerLabel
 @onready var _ticker_bg: ColorRect = $NewsTicker/TickerBackground
 @onready var _ticker_border: ColorRect = $NewsTicker/TickerBorder
+@onready var _status_bar: Control = $StatusBar
 
 var _prev_regulation       : float = 0.0
 var _last_regulation_for_rate : float = 0.0
@@ -211,3 +212,6 @@ func _on_event_activated_ticker(event_id: String, event_data: Dictionary) -> voi
 	var ticker_text: String = event_data.get("ticker_text", "")
 	if not ticker_text.is_empty():
 		_enqueue_ticker(ticker_text)
+
+func show_aria_final(type: String) -> void:
+	_status_bar.show_final_message(type)

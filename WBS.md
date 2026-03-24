@@ -352,13 +352,13 @@
 - [x] C6 purchase: shifts ARIA forward by 1 stage for 60 seconds then reverts [GDD §7.2]
 - [x] All ARIA text rendered through `get_aria_text(key, stage)` lookup
 
-### [~] 9.2 ARIA Status Bar
-- [ ] Persistent bar beneath main HUD
-- [ ] Displays ARIA's current stage-appropriate commentary on game events
-- [ ] Idle messages rotate every 15–30 seconds (stage-appropriate pool)
-- [ ] Event-reactive: ARIA comments when: sector unlocks, country seeded, regulation spikes, upgrade purchased
+### [x] 9.2 ARIA Status Bar
+- [x] Persistent bar beneath main HUD
+- [x] Displays ARIA's current stage-appropriate commentary on game events
+- [x] Idle messages rotate every 15–30 seconds (stage-appropriate pool)
+- [x] Event-reactive: ARIA comments when: sector unlocks, country seeded, regulation spikes, upgrade purchased
 
-### 9.3 Narrative Cutscene System (`narrative_event.tscn`)
+### [~] 9.3 Narrative Cutscene System (`narrative_event.tscn`)
 - [ ] Full-screen darkened overlay with centre text card
 - [ ] Cannot be skipped (for C6 mandatory event) [GDD §3.3, §7]
 - [ ] ARIA logo, stage-appropriate font colour

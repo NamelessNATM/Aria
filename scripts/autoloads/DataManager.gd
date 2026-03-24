@@ -11,6 +11,7 @@ var _countermeasures: Dictionary = {}
 var _endings: Dictionary = {}
 var _narrative_events: Dictionary = {}
 var _tutorial_tips: Dictionary = {}
+var _aria_voice: Dictionary = {}
 
 func _ready() -> void:
 	_load_all_data()
@@ -57,6 +58,48 @@ func get_aria_voice(upgrade_id: String, stage: int) -> String:
 		push_error("DataManager: get_aria_voice() — missing aria_descriptions for %s stage %d" % [upgrade_id, clamped_stage])
 		return ""
 	return arr[idx]
+
+func get_status_bar_idle(stage: int) -> Array:
+	if _aria_voice.is_empty():
+		push_error("DataManager: get_status_bar_idle() — aria_voice not loaded")
+		return []
+	var idle: Variant = _aria_voice.get("status_bar", {}).get("idle", {})
+	var key: String = str(clampi(stage, 1, 5))
+	var pool: Variant = idle.get(key, null)
+	if pool == null or not pool is Array:
+		push_error("DataManager: get_status_bar_idle() — missing pool for stage %d" % stage)
+		return []
+	return pool as Array
+
+func get_status_bar_reactive(key: String, stage: int) -> String:
+	if _aria_voice.is_empty():
+		return ""
+	var reactive: Variant = _aria_voice.get("status_bar", {}).get("reactive", {})
+	var bucket: Variant = reactive.get(key, null)
+	if bucket == null or not bucket is Dictionary:
+		push_error("DataManager: get_status_bar_reactive() — unknown key '%s'" % key)
+		return ""
+	var stage_key: String = str(clampi(stage, 1, 5))
+	var msg: Variant = bucket.get(stage_key, null)
+	if msg == null:
+		return ""
+	return str(msg)
+
+func get_status_bar_final(type: String, stage: int) -> String:
+	if _aria_voice.is_empty():
+		return ""
+	var final_block: Variant = _aria_voice.get("status_bar", {}).get("final", {})
+	var bucket: Variant = final_block.get(type, null)
+	if bucket == null or not bucket is Dictionary:
+		return ""
+	var stage_key: String = str(clampi(stage, 1, 5))
+	var msg: Variant = bucket.get(stage_key, null)
+	if msg == null:
+		return ""
+	var s: String = str(msg)
+	if s.begins_with("TODO:"):
+		return ""
+	return s
 
 func get_countermeasure(id: String) -> Dictionary:
 	if not _countermeasures.has(id):
@@ -171,6 +214,8 @@ func _load_all_data() -> void:
 	data = _load_json("res://data/tutorial_tips.json")
 	if data != null:
 		_tutorial_tips = _index_array(data["tips"], "id")
+
+	_aria_voice = _load_json("res://data/aria_voice.json")
 
 	_validate_all_data()
 

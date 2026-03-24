@@ -1,6 +1,105 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-24] — ARIA Status Bar (Task 9.2)
+**WBS ref:** Phase 9 · Task 9.2
+**What was built:** status_bar.tscn scene and StatusBar.gd controller wired into
+HUD. Idle message rotation every 15–30 seconds from stage-appropriate pools in
+aria_voice.json (20 messages per stages 1–4, 5 for stage 5). Reactive interrupts
+on upgrade_purchased, regulation_threshold_crossed, infiltration_changed (country
+seed), and global_influence_changed. Stage 4/5 blinking █ cursor at 0.5s interval.
+GI label live-updates on right side. Final message pin via show_final_message() for
+win/lose transitions. Three new DataManager accessors (get_status_bar_idle,
+get_status_bar_reactive, get_status_bar_final) backed by newly loaded
+aria_voice.json (_aria_voice dict, loaded in _load_all_data()). Safe GameState
+property access via .get("countries") guard to handle pre-map-load timing.
+**Test result:** All 5 tests passed. Message visible on map load. Idle rotation
+confirmed within 30s window. Reactive message fired on upgrade purchase and
+returned to idle after 8s. Regulation threshold reactive message fired on crossing
+20%. Stage 4 blinking cursor appeared on GI=75, absent at Stage 1.
+**Notes:** aria_voice.json final lines for stages 2 and 4 (win and lose) are marked
+TODO — not yet authored in GDD §7.7. Fill before Phase 10 EndConditionEngine
+implementation. Pre-existing sector_chain / country_type mismatch (Tech Hub,
+Gov. Stronghold etc.) present in headless log — predates this task, not caused by
+9.2 changes, logged as known issue. TEMP cheat key G (debug_cheat_gi_stage4) added
+for test verification — remove before ship.
+**Next:** Phase 9 · Task 9.3 — Narrative Cutscene System
+---
+
+## [0.2.44] — 2026-03-24
+
+**WBS:** Debug / Task 9.2 test scaffolding.
+
+### Added
+
+- `project.godot` — input action `debug_cheat_gi_stage4` (physical key G).
+- `scripts/ui/DebugOverlay.gd` — temporary cheat sets `GameState.global_influence` to 75.0 (commented for removal after Task 9.2 verification).
+
+---
+## [0.2.43] — 2026-03-24
+
+**WBS:** Phase 9 · Status Bar.
+
+### Changed
+
+- `scripts/ui/StatusBar.gd` — `_get_top_sector()` and `_get_top_country()` use `GameState.get("countries")` with null/empty dictionary guard; iterate `(countries as Dictionary)` instead of `GameState.countries`.
+
+---
+## [0.2.42] — 2026-03-24
+
+**WBS:** Phase 9 · Status Bar.
+
+### Changed
+
+- `scripts/ui/StatusBar.gd` — `_get_top_sector()` and `_get_top_country()` return `"—"` when `GameState.countries` is empty (guard before averaging).
+
+---
+## [0.2.41] — 2026-03-24
+
+**WBS:** Phase 9 · HUD embeds Status Bar.
+
+### Added
+
+- `scenes/ui/hud.tscn` — `ExtResource` for `status_bar.tscn`; direct child `StatusBar` instance (`load_steps` 3→4).
+- `scripts/ui/HUD.gd` — `@onready _status_bar`; `show_aria_final(type)` forwards to `StatusBar.show_final_message`.
+
+---
+## [0.2.40] — 2026-03-24
+
+**WBS:** Phase 9 · DataManager status bar voice.
+
+### Added
+
+- `scripts/autoloads/DataManager.gd` — `_aria_voice` from `data/aria_voice.json`; `get_status_bar_idle()`, `get_status_bar_reactive()`, `get_status_bar_final()`.
+
+---
+## [0.2.39] — 2026-03-24
+
+**WBS:** Phase 9 · ARIA Status Bar script.
+
+### Added
+
+- `scripts/ui/StatusBar.gd` — idle/reactive status bar logic (DataManager-backed text, GI label, cursor blink stage 4+, EventBus / GameState hooks).
+
+---
+## [0.2.38] — 2026-03-24
+
+**WBS:** Phase 9 · ARIA Status Bar scene.
+
+### Changed
+
+- `scenes/ui/status_bar.tscn` — replaced empty root with full layout: `StatusBar` (Control, `StatusBar.gd`), `Background` (ColorRect), `AriaIcon`, `MessageLabel`, `CursorBlink` (hidden), `GILabel`.
+
+---
+## [0.2.37] — 2026-03-24
+
+**WBS:** Phase 9 · ARIA voice / status bar data.
+
+### Changed
+
+- `data/aria_voice.json` — replaced empty placeholder with full `status_bar` tree: idle pools (stages 1–5), reactive lines (`sector_unlocked`, `country_seeded`, `regulation_spike`, `upgrade_purchased`), and `final` win/lose per stage. Dynamic tags `{GI}`, `{REG}`, `{TOP_SECTOR}`, `{TOP_COUNTRY}`, `{CP}` per GDD §7.3; win/lose stages 2 and 4 left as GDD §7.7 TODO strings.
+
+---
 ### [2026-03-24] — ToneEngine: tone_stage_changed transition signal
 **WBS ref:** Phase 9 · Task 9.1
 **What was built:** Added EventBus.tone_stage_changed(from_stage: int, to_stage: int)

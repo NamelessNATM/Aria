@@ -71,6 +71,11 @@ func _process(delta: float) -> void:
         RegulationEngine.apply_spike(3.0)
         print("[DEBUG] Spike +3.0 applied — should NOT flash bar")
 
+    ## TEMP — remove after Task 9.2 test verified
+    if Input.is_action_just_pressed("debug_cheat_gi_stage4"):
+        GameState.global_influence = 75.0
+        print("[DEBUG] GI forced to 75.0 — Stage 4 active")
+
     if Input.is_action_just_pressed("debug_cheat_infiltration"):
         for cid in GameState.COUNTRY_IDS:
             for sid in GameState.SECTOR_IDS:
