@@ -1,6 +1,72 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-24] — ToneEngine: tone_stage_changed transition signal
+**WBS ref:** Phase 9 · Task 9.1
+**What was built:** Added EventBus.tone_stage_changed(from_stage: int, to_stage: int)
+signal. ToneEngine._evaluate_stage() now captures the outgoing stage before assignment
+and emits both tone_changed (new_stage only, for simple listeners) and tone_stage_changed
+(from + to, for NarrativeEventSystem transition text lookup). Resolves the
+eventbus_signal reference in narrative_events.json stage_transition_* entries.
+UIThemeManager.update_stage() crossfade wiring already present — full implementation
+deferred to Phase 9.6.
+**Test result:** headless exit 0. tone_stage_changed fired — from: 1 to: 2. Signal
+confirmed emitting correct from/to payload on GI-driven stage transition.
+**Notes:** tone_stage_changed on EventBus carries from+to and is distinct from
+tone_stage_changed on GameState (setter signal, carries new value only).
+NarrativeEventSystem (Phase 9.3) will connect to the EventBus version.
+**Next:** Phase 9 · Task 9.2 — ARIA Status Bar.
+---
+### [2026-03-24] — ToneEngine: stage derivation, C6 boost, get_aria_text gateway
+**WBS ref:** Phase 9 · Task 9.1
+**What was built:** ToneEngine.gd autoload. Derives tone stage 1–5 from
+GameState.global_influence using GDD §7.2 thresholds (20 / 40 / 70 / 90). On
+stage change: writes GameState.tone_stage, emits EventBus.tone_changed, calls
+UIThemeManager.update_stage(). C6 boost shifts stage forward by 1 for 60 seconds
+then reverts (GDD §7.2 C6 Reconciliation note). get_aria_text() provides a unified
+namespaced gateway for upgrade:, event:, and countermeasure: keys.
+DataManager.get_countermeasure() added (duplicate removed). Registered in
+project.godot after UIThemeManager. Wired into WorldMap._process().
+**Test result:** headless parse check exit 0. Stage derivation: GI=25→stage 2,
+GI=72→stage 4, GI=0→stage 1. C6 boost: GI=25 with boost active→stage 3. All four
+assertions matched expected output.
+**Notes:** WBS C6 description ("forces Stage 4 override") was stale — GDD §7.2
+revised this to a 60-second +1 stage boost. WBS stage thresholds corrected from
+60/80 to 70/90 to match GDD §7.2. UIThemeManager.update_stage() is currently a
+stub — will be implemented in Phase 9.6.
+**Next:** Phase 9 · Task 9.1 — stage transition event on EventBus (crossfade
+trigger); then 9.2 ARIA Status Bar.
+---
+## [0.2.36] — 2026-03-24
+
+**WBS:** World map cleanup.
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — removed TEMP DEBUG from `_ready()` (`EventBus.tone_stage_changed` print hook and test `GameState.global_influence = 25.0`).
+
+---
+
+## [0.2.35] — 2026-03-24
+
+**WBS:** (temporary) Tone stage debug hook.
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — end of `_ready()`: connect `EventBus.tone_stage_changed` with a print callback; set `GameState.global_influence = 25.0` for testing. Marked TEMP DEBUG — remove after test.
+
+---
+
+## [0.2.34] — 2026-03-24
+
+**WBS:** Tone system — wire `ToneEngine.tick()` in world map frame loop.
+
+### Changed
+
+- `scripts/map/WorldMap.gd` — call `ToneEngine.tick(delta)` immediately after `EventEngine.tick(delta)` in `_process()`.
+
+---
+
 ### [2026-03-24] — Countermeasures Panel (Task 8.3)
 **WBS ref:** Phase 8 · Task 8.3
 **What was built:** Full countermeasures panel with 6 data-driven cards,
@@ -16,6 +82,30 @@ on CountermeasuresPanel is expected — CountrySelect loads WorldMap which
 contains the panel. queue_free() guard in _build_cards() handles this safely.
 BurstNode class_name was missing and added as a fix during this task.
 **Next:** Phase 8 · Task 8.4 (next WBS task after 8.3)
+---
+
+## [0.2.33] — 2026-03-24
+
+**WBS:** Tone system — register ToneEngine autoload.
+
+### Changed
+
+- `project.godot` — added `ToneEngine="*res://scripts/autoloads/ToneEngine.gd"` in `[autoload]` immediately after `UIThemeManager`.
+
+---
+
+## [0.2.32] — 2026-03-24
+
+**WBS:** Tone system groundwork — DataManager countermeasure accessor + ToneEngine autoload script.
+
+### Added
+
+- `scripts/autoloads/ToneEngine.gd` — GDD §7.2 tone stage from GI, C6 boost timer, `get_aria_text()` routing via DataManager, `EventBus.tone_changed` + `UIThemeManager.update_stage()` on stage change. Frame `tick()` intended for `WorldMap._process()` (not wired in this change).
+
+### Changed
+
+- `DataManager.get_countermeasure()` placed immediately after `get_aria_voice()`; removed the duplicate definition that followed `get_sector_chains_meta()` so the script defines the getter once.
+
 ---
 
 ## [0.2.31] — 2026-03-24

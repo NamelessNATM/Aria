@@ -74,6 +74,16 @@ signal countermeasure_backfired(id: String)
 ##   new_stage: int — the updated tone index (0 = neutral, ascending = more extreme)
 signal tone_changed(new_stage: int)
 
+## tone_stage_changed
+## Emitted by: ToneEngine
+## Listened to by: NarrativeEventSystem, HUD, any system that needs both the
+##   previous and incoming stage (e.g. to look up transition text in narrative_events.json)
+## When: ToneEngine._evaluate_stage() produces a stage change
+## Payload:
+##   from_stage: int — the stage that is ending
+##   to_stage:   int — the stage that is beginning
+signal tone_stage_changed(from_stage: int, to_stage: int)
+
 ## stage_advanced
 ## Emitted by: GameState
 ## Listened to by: EventSystem, HUD, any system gated on game stage

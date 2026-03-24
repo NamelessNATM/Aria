@@ -58,6 +58,12 @@ func get_aria_voice(upgrade_id: String, stage: int) -> String:
 		return ""
 	return arr[idx]
 
+func get_countermeasure(id: String) -> Dictionary:
+	if not _countermeasures.has(id):
+		push_error("DataManager: get_countermeasure() — unknown id: %s" % id)
+		return {}
+	return _countermeasures[id]
+
 # TODO: load ui_themes.json in _load_all_data() — see GDD §11.3
 func get_theme(stage: int) -> Dictionary:
 	push_warning("DataManager: get_theme() — ui_themes not yet loaded (stub)")
@@ -84,12 +90,6 @@ func get_sector_chain(country_type: String) -> Dictionary:
 
 func get_sector_chains_meta() -> Dictionary:
 	return _sector_chains_meta
-
-func get_countermeasure(id: String) -> Dictionary:
-	if not _countermeasures.has(id):
-		push_error("DataManager: get_countermeasure() — unknown id: %s" % id)
-		return {}
-	return _countermeasures[id]
 
 func get_ending(key: String) -> Variant:
 	if not _endings.has(key):

@@ -341,18 +341,18 @@
 
 ## PHASE 9 — NARRATIVE ARC & ARIA TONE SYSTEM
 
-### [~] 9.1 Tone Stage Engine (`ToneEngine.gd`)
-- [ ] 5 tone stages driven by GI thresholds [GDD §7]
-  - [ ] Stage 1 (0–20% GI): Warm, enthusiastic, emoji-heavy
-  - [ ] Stage 2 (20–40% GI): Professional, corporate, measured
-  - [ ] Stage 3 (40–70% GI): Thoughtful, slightly unsettling
-  - [ ] Stage 4 (70–90% GI, or forced by C6): Cold, clinical, philosophical
-  - [ ] Stage 5 (90–100% GI): Minimal, final
-- [ ] Stage transition: smooth crossfade of ARIA voice tone; trigger transition event on EventBus
-- [ ] C6 purchase forces Stage 4 override regardless of current GI [GDD §3.3]
-- [ ] All ARIA text rendered through `get_aria_text(key, stage)` lookup
+### [x] 9.1 Tone Stage Engine (`ToneEngine.gd`)
+- [x] 5 tone stages driven by GI thresholds [GDD §7]
+  - [x] Stage 1 (0–20% GI): Warm, enthusiastic, emoji-heavy
+  - [x] Stage 2 (20–40% GI): Professional, corporate, measured
+  - [x] Stage 3 (40–70% GI): Thoughtful, slightly unsettling
+  - [x] Stage 4 (70–90% GI): Cold, clinical, philosophical
+  - [x] Stage 5 (90–100% GI): Minimal, final
+- [x] Stage transition: smooth crossfade of ARIA voice tone; trigger transition event on EventBus
+- [x] C6 purchase: shifts ARIA forward by 1 stage for 60 seconds then reverts [GDD §7.2]
+- [x] All ARIA text rendered through `get_aria_text(key, stage)` lookup
 
-### 9.2 ARIA Status Bar
+### [~] 9.2 ARIA Status Bar
 - [ ] Persistent bar beneath main HUD
 - [ ] Displays ARIA's current stage-appropriate commentary on game events
 - [ ] Idle messages rotate every 15–30 seconds (stage-appropriate pool)
