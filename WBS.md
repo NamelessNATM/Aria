@@ -303,18 +303,20 @@
 - [x] Investment Round: triggers gold burst node at infiltration milestones [GDD §1.2C]
 - [x] Whistleblower Silenced: triggers red burst node after surviving a threat [GDD §1.2C]
 
-### [~] 7.4 Event UI (`event_popup.tscn`)
+### [x] 7.4 Event UI (`event_popup.tscn`)
 - [x] Centre-screen modal popup with dark panel, glowing border
 - [x] Event title, flavour text, ARIA's stage-appropriate comment
 - [x] 2–3 response option buttons with CP cost labels and outcome previews
 - [x] Timer bar showing time before auto-resolution
-- [ ] News ticker entry added for each event (bottom of screen) [GDD §9]
+- [x] News ticker node added to HUD (top edge, full width, 28px) — scrolling headlines;
+      MAJOR/CRISIS event headlines feed in on event_activated; MINOR events feed in on
+      minor_event_fired [GDD §9.3]
 
 ---
 
 ## PHASE 8 — COUNTERMEASURES
 
-### 8.1 Countermeasure Engine (`CountermeasureEngine.gd`)
+### [~] 8.1 Countermeasure Engine (`CountermeasureEngine.gd`)
 - [ ] Track cooldowns per countermeasure in GameState
 - [ ] `use(countermeasure_id)` — deduct CP, apply effect, start cooldown
 - [ ] Effects: direct Regulation reduction, event suppression, sector defense boost

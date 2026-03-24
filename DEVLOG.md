@@ -1,6 +1,38 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-24 — News Ticker: HUD top-edge scrolling ticker (Task 7.4 final bullet)
+**WBS ref:** Phase 7 · Task 7.4
+**What was built:** NewsTicker subtree added to hud.tscn as first child of HUD CanvasLayer
+(NewsTicker → TickerBackground, TickerLabel, TickerBorder). Full-width, 28px height, 1px
+bottom border, MOUSE_FILTER_IGNORE. RegulationBar and RegulationRateLabel offset_top shifted
+from 20px to 36px to clear the ticker zone. HUD.gd extended with 5 stage-aware constants
+(TICKER_FONT_COLOURS, TICKER_BG_OPACITIES, TICKER_DIVIDERS, TICKER_SCROLL_SPEED,
+TICKER_HEIGHT), 3 @onready refs, 3 private state vars, ticker scroll block in _process(),
+and 5 new methods: _enqueue_ticker, _rebuild_ticker_text, _apply_ticker_stage_style,
+_on_minor_event_fired, _on_event_activated_ticker. MINOR events feed via minor_event_fired;
+MAJOR/CRISIS feed simultaneously with popup via event_activated.
+**Test result:** 45/45 static analysis checks passed (test_news_ticker_7_4.py).
+**Notes:** Live stage-colour updates during a run still need tone_changed wiring to call
+_apply_ticker_stage_style() when ARIA's tone stage advances mid-game. Deferred to Phase 9
+(ToneEngine / UIThemeManager integration pass).
+**Next:** Phase 8 · Task 8.1 — CountermeasureEngine.gd
+---
+
+---
+## [0.2.24] — 2026-03-24
+
+**WBS:** Phase 7 · Task 7.4 remaining bullet — NewsTicker node in HUD (GDD §9.3).
+
+### Changed
+
+- Updated `scenes/ui/hud.tscn` with a new top-edge `NewsTicker` subtree as the first `HUD` child: `TickerBackground`, `TickerLabel`, and `TickerBorder` configured to a 28px full-width bar.
+- Updated `scenes/ui/hud.tscn` regulation HUD placement to avoid ticker overlap: `RegulationBar` and `RegulationRateLabel` moved from `offset_top=20.0/offset_bottom=36.0` to `offset_top=36.0/offset_bottom=52.0`.
+- Extended `scripts/ui/HUD.gd` with ticker constants, stage-indexed style arrays (font colours/background opacities/dividers), `@onready` ticker node references, ticker queue/scroll state, `_ready()` signal hookups for `minor_event_fired` and `event_activated`, frame scroll logic in `_process(delta)`, and dedicated ticker handlers/methods for enqueue/rebuild/stage styling.
+
+**Notes:** Stage colour refresh is currently applied on `_ready()` via `GameState.tone_stage`; live mid-run style updates still require explicit `UIThemeManager`/tone-change signal wiring as a follow-up.
+
+---
 ### 2026-03-24 — Event UI: event_popup.tscn (Task 7.4 A–C)
 **WBS ref:** Phase 7 · Task 7.4
 **What was built:** Full event popup scene (event_popup.tscn) and controller
@@ -1996,3 +2028,25 @@ Colours also included per GDD §2.8 for future use by the infiltration renderer.
 - Added `tests/test_event_popup_7_4.py` as a pure-Python static-analysis test (no Godot runtime dependency) runnable with `python3 tests/test_event_popup_7_4.py`.
 - Implemented 41 explicit checks across `scenes/ui/event_popup.tscn`, `scripts/ui/EventPopup.gd`, `scripts/ui/EventPopupManager.gd`, `scenes/ui/hud.tscn`, and `scripts/ui/HUD.gd`, including node/type presence, script attachments, constants/signals/functions, guard logic, and wiring expectations.
 - Standardized per-check output to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason`, plus final `X/41 checks passed` summary and exit behavior (`0` only when all checks pass; otherwise `1`).
+
+---
+
+## [0.2.23] — 2026-03-24
+
+**WBS:** Correct Task 7.4 news ticker bullet to align with GDD §9.3.
+
+### Changed
+
+- Updated `WBS.md` under `### [~] 7.4 Event UI (\`event_popup.tscn\`)`, replacing the old bottom-of-screen ticker item with the exact GDD §9.3 wording for a HUD top-edge ticker node (full width, 28px), scrolling headlines, and event feed signal mapping (`event_activated` for MAJOR/CRISIS, `minor_event_fired` for MINOR).
+
+---
+
+## [0.2.24] — 2026-03-24
+
+**WBS:** Add static validation coverage for Task 7.4 NewsTicker HUD integration.
+
+### Added
+
+- Added `tests/test_news_ticker_7_4.py` as a pure-Python static-analysis test (no Godot runtime dependency), runnable with `python3 tests/test_news_ticker_7_4.py`.
+- Implemented 45 explicit checks across `scenes/ui/hud.tscn` and `scripts/ui/HUD.gd` covering ticker node presence/order, scene property values, ticker constants/signals/functions, `_ready()` wiring, `_process()` scroll logic markers, and guardrails against raw ticker style literals in function bodies.
+- Standardized output format to `CHECK N — PASS (...)` / `CHECK N — FAIL (...): reason` with final `X/45 checks passed` summary and exit code semantics (`0` only when all checks pass, otherwise `1`).

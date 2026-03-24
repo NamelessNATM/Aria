@@ -20,15 +20,57 @@ const COLOR_AMBER      := Color("ffab00")
 const COLOR_RED        := Color("d50000")
 const COLOR_DEEP_RED   := Color("7f0000")
 
+const TICKER_SCROLL_SPEED: float = 80.0     # px/sec
+const TICKER_HEIGHT: int = 28                # GDD §9.3
+const TICKER_FONT_SIZE: int = 12             # GDD §9.3
+const TICKER_BG_COLOUR: Color = Color(0, 0, 0, 0.8)
+
+const TICKER_FONT_COLOURS: Array = [
+	Color("#CCDDFF"),  # Stage 1
+	Color("#CCDDFF"),  # Stage 2
+	Color("#AACCCC"),  # Stage 3
+	Color("#00FF88"),  # Stage 4
+	Color("#00FF88"),  # Stage 5
+]
+const TICKER_BG_OPACITIES: Array = [
+	0.70,  # Stage 1
+	0.70,  # Stage 2
+	0.80,  # Stage 3
+	0.90,  # Stage 4
+	0.90,  # Stage 5
+]
+const TICKER_DIVIDERS: Array = [
+	"◆",  # Stage 1
+	"◆",  # Stage 2
+	"▸",  # Stage 3
+	"█",  # Stage 4
+	"█",  # Stage 5
+]
+
+@onready var _ticker_label: Label = $NewsTicker/TickerLabel
+@onready var _ticker_bg: ColorRect = $NewsTicker/TickerBackground
+@onready var _ticker_border: ColorRect = $NewsTicker/TickerBorder
+
 var _prev_regulation       : float = 0.0
 var _last_regulation_for_rate : float = 0.0
 var _pulse_tween           : Tween = null
 var _is_pulsing            : bool  = false
 var _flash_tween           : Tween = null
+var _ticker_queue: Array[String] = []      # pending headlines not yet in scroll text
+var _ticker_scroll_x: float = 0.0          # current x position of TickerLabel
+var _ticker_full_text: String = ""         # current assembled scroll string
 
 func _ready() -> void:
 	EventBus.synergy_unlocked.connect(_on_synergy_unlocked)
 	GameState.regulation_changed.connect(_on_regulation_changed)
+	EventBus.minor_event_fired.connect(_on_minor_event_fired)
+	EventBus.event_activated.connect(_on_event_activated_ticker)
+	_rebuild_ticker_text()
+	_apply_ticker_stage_style(GameState.tone_stage)
+	# Initialise scroll position off the right edge
+	var viewport_width: float = get_viewport().get_visible_rect().size.x
+	_ticker_scroll_x = viewport_width
+	_ticker_label.position.x = _ticker_scroll_x
 	_update_regulation_bar(GameState.regulation)
 
 func _process(delta: float) -> void:
@@ -42,6 +84,18 @@ func _process(delta: float) -> void:
 			RegulationRateLabel.text = "+%.1f%%/sec" % rate
 		else:
 			RegulationRateLabel.text = "%.1f%%/sec" % rate
+
+	# Ticker scroll — GDD §9.3
+	_ticker_scroll_x -= TICKER_SCROLL_SPEED * delta
+	var label_width: float = _ticker_label.get_minimum_size().x
+	var viewport_width: float = get_viewport().get_visible_rect().size.x
+	# When the label has fully scrolled off the left edge, reset to right
+	if _ticker_scroll_x + label_width < 0.0:
+		# Flush any queued headlines into the text before reset
+		if not _ticker_queue.is_empty():
+			_rebuild_ticker_text()
+		_ticker_scroll_x = viewport_width
+	_ticker_label.position.x = _ticker_scroll_x
 	_last_regulation_for_rate = GameState.regulation
 
 func _on_regulation_changed(new_value: float) -> void:
@@ -115,3 +169,48 @@ func _show_synergy_toast(synergy_name: String) -> void:
 	label.add_child(t)
 	t.timeout.connect(func(): label.queue_free())
 	t.start()
+
+## Enqueue a headline string into the ticker.
+## Called by event signal handlers.
+func _enqueue_ticker(headline: String) -> void:
+	_ticker_queue.append(headline)
+	# If ticker text is empty (first entry), rebuild immediately
+	if _ticker_full_text.is_empty():
+		_rebuild_ticker_text()
+
+## Rebuild the full ticker scroll string from the queue.
+## Joins all queued entries with the stage-appropriate divider.
+func _rebuild_ticker_text() -> void:
+	if _ticker_queue.is_empty():
+		return
+	var stage_index: int = clampi(GameState.tone_stage - 1, 0, 4)
+	var divider: String = "  %s  " % TICKER_DIVIDERS[stage_index]
+	_ticker_full_text = divider.join(_ticker_queue)
+	_ticker_label.text = _ticker_full_text
+	# Do not clear the queue — headlines persist until the run ends
+
+## Apply stage-appropriate colours to ticker elements. GDD §9.3.
+func _apply_ticker_stage_style(stage: int) -> void:
+	var idx: int = clampi(stage - 1, 0, 4)
+	_ticker_label.add_theme_color_override("font_color", TICKER_FONT_COLOURS[idx])
+	_ticker_label.add_theme_font_size_override("font_size", TICKER_FONT_SIZE)
+	var bg: Color = TICKER_BG_COLOUR
+	bg.a = TICKER_BG_OPACITIES[idx]
+	_ticker_bg.color = bg
+	_ticker_border.color = TICKER_FONT_COLOURS[idx]
+
+## Receives MINOR event signal — feeds ticker_text into scroll queue.
+func _on_minor_event_fired(event_id: String) -> void:
+	var event_data: Dictionary = DataManager.get_event(event_id)
+	if event_data.is_empty():
+		return
+	var ticker_text: String = event_data.get("ticker_text", "")
+	if not ticker_text.is_empty():
+		_enqueue_ticker(ticker_text)
+
+## Receives MAJOR/CRISIS event_activated — feeds ticker_text simultaneously with popup.
+## GDD §9.3: major/crisis headlines appear in ticker at the same time as their popup card.
+func _on_event_activated_ticker(event_id: String, event_data: Dictionary) -> void:
+	var ticker_text: String = event_data.get("ticker_text", "")
+	if not ticker_text.is_empty():
+		_enqueue_ticker(ticker_text)
