@@ -1,76 +1,226 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://b411bgnid2mlx"]
 
-[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_hud"]
-[ext_resource type="Script" path="res://scripts/ui/EventPopupManager.gd" id="2_event_popup_manager"]
+[ext_resource type="Script" uid="uid://btu7otxxabooh" path="res://scripts/ui/HUD.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://b4o67swxpd4ts" path="res://scripts/ui/EventPopupManager.gd" id="2_event_popup_manager"]
 [ext_resource type="PackedScene" path="res://scenes/ui/status_bar.tscn" id="3_status_bar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause_menu"]
+[ext_resource type="Texture2D" uid="uid://mm0ebmtbgcl8" path="res://assets/icons/cpu_icon.png" id="5_cpu_icon"]
 
-[node name="HUD" type="CanvasLayer" groups=["hud"]]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.78, 0.88, 0.3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.78, 0.88, 0.18)
+shadow_size = 12
+
+[sub_resource type="Shader" id="Shader_1"]
+code = "shader_type canvas_item;
+
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+uniform float blur_amount : hint_range(0.0, 10.0) = 2.5;
+uniform vec4 tint_color : source_color = vec4(0.04, 0.06, 0.10, 0.72);
+
+void fragment() {
+    vec2 uv = SCREEN_UV;
+    vec4 blur = vec4(0.0);
+    float total = 0.0;
+    float step = blur_amount / 1000.0;
+    for (int x = -2; x <= 2; x++) {
+        for (int y = -2; y <= 2; y++) {
+            blur += texture(SCREEN_TEXTURE, uv + vec2(float(x), float(y)) * step);
+            total += 1.0;
+        }
+    }
+    blur /= total;
+    COLOR = mix(blur, tint_color, tint_color.a);
+    COLOR.a = 1.0;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = SubResource("Shader_1")
+shader_parameter/blur_amount = 2.5
+shader_parameter/tint_color = Color(0.04, 0.06, 0.1, 0.72)
+
+[sub_resource type="Shader" id="Shader_2"]
+code = "shader_type canvas_item;
+
+uniform vec4 icon_color : source_color = vec4(0.0, 0.78, 1.0, 1.0);
+
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    float alpha = max(tex.a, 1.0 - (tex.r + tex.g + tex.b) / 3.0);
+    COLOR = vec4(icon_color.rgb, alpha * icon_color.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0, 0.78, 1, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_2"]
+variation_embolden = 0.4
+
+[sub_resource type="FontVariation" id="FontVariation_1"]
+variation_embolden = 0.8
+
+[sub_resource type="LabelSettings" id="LabelSettings_1"]
+font = SubResource("FontVariation_1")
+font_size = 28
+font_color = Color(0.6, 0.95, 1, 1)
+shadow_size = 8
+shadow_color = Color(0, 0.85, 1, 0.4)
+shadow_offset = Vector2(0, 0)
+
+[node name="HUD" type="CanvasLayer" unique_id=38741900 groups=["hud"]]
 script = ExtResource("1_hud")
 
-[node name="NewsTicker" type="Control" parent="."]
-layout_mode = 0
-anchor_left = 0.0
+[node name="NewsTicker" type="Control" parent="." unique_id=2100200068]
+layout_mode = 3
+anchors_preset = 10
 anchor_right = 1.0
-offset_top = 0.0
 offset_bottom = 28.0
 mouse_filter = 2
 
-[node name="TickerBackground" type="ColorRect" parent="NewsTicker"]
+[node name="TickerBackground" type="ColorRect" parent="NewsTicker" unique_id=1908518664]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 0.8)
 
-[node name="TickerLabel" type="Label" parent="NewsTicker"]
+[node name="TickerLabel" type="Label" parent="NewsTicker" unique_id=596000736]
 layout_mode = 0
 offset_bottom = 28.0
 vertical_alignment = 1
-clip_text = false
 
-[node name="TickerBorder" type="ColorRect" parent="NewsTicker"]
+[node name="TickerBorder" type="ColorRect" parent="NewsTicker" unique_id=519976956]
 layout_mode = 1
-anchor_left = 0.0
-anchor_right = 1.0
+anchors_preset = 12
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -1.0
-offset_bottom = 0.0
 color = Color(0, 0.8, 0.533333, 1)
 
-[node name="EventPopupManager" type="Node" parent="."]
+[node name="CPPanel" type="PanelContainer" parent="." unique_id=605525521]
+custom_minimum_size = Vector2(200, 0)
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 16.0
+offset_bottom = 16.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="CPBlurRect" type="ColorRect" parent="CPPanel" unique_id=1377997132]
+material = SubResource("ShaderMaterial_1")
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CPPanelMargin" type="MarginContainer" parent="CPPanel" unique_id=204919047]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="CPRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin" unique_id=1155202566]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CPIcon" type="TextureRect" parent="CPPanel/CPPanelMargin/CPRow" unique_id=1801279071]
+material = SubResource("ShaderMaterial_2")
+layout_mode = 2
+texture = ExtResource("5_cpu_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="CPInnerCol" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow" unique_id=1641102281]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="CPHeaderLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol" unique_id=1226017032]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 0.72)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 9
+text = "COMPUTE POWER  //  CP"
+
+[node name="CPValueRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol" unique_id=291978007]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="CPTotalLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1171560262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
+text = "0"
+label_settings = SubResource("LabelSettings_1")
+vertical_alignment = 2
+
+[node name="CPRatePad" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1781721268]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="CPRateLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "+0.0/s"
+vertical_alignment = 2
+
+[node name="CpuIcon" type="Sprite2D" parent="CPPanel/CPPanelMargin/CPRow" unique_id=1616936498]
+position = Vector2(31.75, 26.999992)
+scale = Vector2(2.270833, 2.1666665)
+texture = ExtResource("5_cpu_icon")
+
+[node name="EventPopupManager" type="Node" parent="." unique_id=1848642791]
 script = ExtResource("2_event_popup_manager")
 
-[node name="RegulationBar" type="ProgressBar" parent="."]
-layout_mode = 0
+[node name="RegulationBar" type="ProgressBar" parent="." unique_id=1382308444]
 offset_left = 20.0
 offset_top = 36.0
 offset_right = 220.0
 offset_bottom = 52.0
-min_value = 0.0
 max_value = 115.0
-value = 0.0
 show_percentage = false
 
-[node name="RegulationRateLabel" type="Label" parent="."]
-layout_mode = 0
+[node name="RegulationRateLabel" type="Label" parent="." unique_id=209616042]
 offset_left = 230.0
 offset_top = 36.0
 offset_right = 340.0
 offset_bottom = 52.0
 text = "+0.0%/sec"
 
-[node name="CountermeasuresButton" type="Button" parent="."]
-layout_mode = 0
+[node name="CountermeasuresButton" type="Button" parent="." unique_id=1612398145]
 offset_left = 350.0
 offset_top = 34.0
 offset_right = 520.0
 offset_bottom = 56.0
 text = "COUNTERMEASURES"
 
-[node name="CriticalOverlay" type="Control" parent="."]
+[node name="CriticalOverlay" type="Control" parent="." unique_id=1820124832]
 visible = false
-layout_mode = 0
+layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -80,7 +230,7 @@ offset_right = 200.0
 offset_bottom = 130.0
 grow_horizontal = 2
 
-[node name="CriticalLabel" type="Label" parent="CriticalOverlay"]
+[node name="CriticalLabel" type="Label" parent="CriticalOverlay" unique_id=1888586052]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,11 +247,10 @@ text = "CRITICAL — SHUTDOWN IMMINENT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatusBar" parent="." instance=ExtResource("3_status_bar")]
-layout_mode = 0
-anchor_left = 0.0
-anchor_right = 1.0
+[node name="StatusBar" parent="." unique_id=982780146 instance=ExtResource("3_status_bar")]
+layout_mode = 3
+anchors_preset = 10
 offset_top = 600.0
 offset_bottom = 636.0
 
-[node name="PauseMenu" parent="." instance=ExtResource("4_pause_menu")]
+[node name="PauseMenu" parent="." unique_id=1104355640 instance=ExtResource("4_pause_menu")]

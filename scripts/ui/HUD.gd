@@ -6,6 +6,9 @@ extends CanvasLayer
 @onready var CriticalOverlay: Control = $CriticalOverlay
 @onready var _event_popup_manager: EventPopupManager = $EventPopupManager
 
+@onready var _cp_total_label: Label = $CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPTotalLabel
+@onready var _cp_rate_label: Label = $CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateLabel
+
 # Constants from GDD §4.1
 const ZONE_GREEN_MAX   := 40.0
 const ZONE_AMBER_MAX   := 70.0
@@ -68,6 +71,13 @@ func _ready() -> void:
 	EventBus.minor_event_fired.connect(_on_minor_event_fired)
 	EventBus.event_activated.connect(_on_event_activated_ticker)
 	EventBus.tone_changed.connect(_apply_ticker_stage_style)
+
+	GameState.cp_changed.connect(_on_cp_changed)
+	GameState.cp_per_sec_changed.connect(_on_cp_per_sec_changed)
+
+	_on_cp_changed(GameState.cp)
+	_on_cp_per_sec_changed(GameState.cp_per_sec)
+
 	_rebuild_ticker_text()
 	_apply_ticker_stage_style(GameState.tone_stage)
 	# Initialise scroll position off the right edge
@@ -223,3 +233,20 @@ func show_aria_pause(stage: int) -> void:
 
 func clear_aria_pause() -> void:
 	_status_bar.clear_pause_message()
+
+func _on_cp_changed(new_value: float) -> void:
+	_cp_total_label.text = "%s" % comma_format(floori(new_value))
+
+func _on_cp_per_sec_changed(new_value: float) -> void:
+	_cp_rate_label.text = "+%.1f/s" % new_value
+
+func comma_format(n: int) -> String:
+	var s := str(n)
+	var result := ""
+	var count := 0
+	for i in range(s.length() - 1, -1, -1):
+		if count > 0 and count % 3 == 0:
+			result = "," + result
+		result = s[i] + result
+		count += 1
+	return result
