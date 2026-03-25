@@ -110,3 +110,15 @@ This project follows Semantic Versioning.
 ## [0.0.19] - 2026-03-25
 ### Added
 - **CP `/s` hover tooltip** (parity with **`wireframe.jsx`**): dashed cyan underline + help cursor on the rate, `w-64`-style panel (`CPGenTooltip`) with **CP GENERATION** header (Activity icon), **Base Infiltration**, **SECTOR BONUSES** (per-sector rows with node counts and rates), **Total Base Income**, **Time Multiplier**, **Actual Yield**. Implemented in **`scenes/ui/hud.tscn`** + **`scripts/ui/HUD.gd`**; sector data from **`CPEngine.get_income_breakdown()`**; dashed line via **`scripts/ui/CPRateUnderline.gd`**. **`CPPanel`** uses **`clip_contents = false`** so the tooltip can extend below the card.
+
+## [0.0.20] - 2026-03-25
+### Changed
+- **`wireframe.jsx` upgrade sheet**: Rebuilt **`scenes/ui/upgrade_panel.tscn`** + **`scripts/ui/UpgradePanel.gd`** — bottom margin **`5.5rem`** (**88px**), height **`min(75vh, 700px)`**, **`0.5s`** **`TRANS_CUBIC`** / **`EASE_OUT`** slide from collapsed (**`offset_top = offset_bottom = -88`** = zero height) to open; **`max-w-5xl`**-style centered chrome (**1024px** min width cap), rounded **top** panel, **cyan** top border + upward shadow, radial **ellipse-at-top** tree backdrop, tab order **CAPABILITIES → ADOPTION → DECEPTION** (default **Capabilities**), **×** close; removed the old header drift badge.
+- **`scenes/ui/hud.tscn`**: **`BottomDashboard`** **`z_index = 10`** so the status strip + **`h-20`** bar stay above the upgrade sheet; upgrade instance uses panel **`z_index = 1`** so the sheet sits above the map / default HUD (`0`) but below the bottom bar.
+- **Tree connectors** (**`CapabilitiesTree.gd`**, **`AdoptionTree.gd`**, **`DeceptionTree.gd`**): **`#0891b2`** solid **3px** edges when the **source** node is **owned** or **hovered** (preview); otherwise **`#334155`** **6+6** dashed segments (wireframe SVG). Deception **tier** verticals use a slightly dimmer dashed colour when inactive.
+
+## [0.0.21] - 2026-03-25
+### Changed
+- Upgrade tree node visuals are now rendered in wireframe style from script (`AdoptionTree.gd`, `CapabilitiesTree.gd`, `DeceptionTree.gd`): each node uses a dark rounded card with state-based variants (**purchased cyan glow**, **available slate**, **locked dim**), replacing the old plain/glyph look.
+- Added icon-first node layout for all trees: runtime `UpgradeIcon` `TextureRect` per node (mapped by upgrade id to wireframe-equivalent icon paths), and a `CostRow` that shows `cpu_icon.png` next to the CP cost value with state-aware tinting.
+- Kept behavior fallback-safe: when an icon resource is missing, nodes automatically use `activity.svg` so the UI stays functional until missing icon assets are added.
