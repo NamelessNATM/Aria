@@ -398,11 +398,11 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]
 - [x] Score calculation: base from speed + infiltration % + regulation managed + upgrades used
 
-### [~] 10.3 Ending Screen (`ending_screen.tscn`)
-- [ ] Full-screen dark panel
-- [ ] ARIA's final message in stage-appropriate tone
-- [ ] Final stats display: run time, score, countries controlled, Regulation peak
-- [ ] Buttons: "Play Again" → Country Select, "Main Menu"
+### [x] 10.3 Ending Screen (`ending_screen.tscn`)
+- [x] Full-screen dark panel
+- [x] ARIA's final message in stage-appropriate tone
+- [x] Final stats display: run time, score, countries controlled, Regulation peak
+- [x] Buttons: "Play Again" → Country Select, "Main Menu"
 
 ---
 

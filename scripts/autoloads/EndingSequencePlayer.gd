@@ -10,6 +10,7 @@ var _endings: Array = []
 var _lose_states: Array = []
 var _score_bonuses: Dictionary = {}
 var _current_ending_id: String = ""
+var _pending_aria_line: String = ""
 
 # -- Lifecycle -----------------------------------------------------------------
 
@@ -101,6 +102,7 @@ func _calculate_rating(score: int, difficulty: int) -> int:
 # -- Sequence playback ---------------------------------------------------------
 
 func _play_sequence(sequence: Array) -> void:
+	_pending_aria_line = ""
 	for beat_raw: Variant in sequence:
 		if not beat_raw is Dictionary:
 			continue
@@ -121,6 +123,7 @@ func _play_sequence(sequence: Array) -> void:
 				var text_pre: String = _resolve_stage_text(beat)
 				if not text_pre.is_empty():
 					EventBus.status_bar_text_requested.emit(text_pre)
+				_pending_aria_line = text_pre
 			"defeat_screen":
 				EventBus.ending_defeat_screen_requested.emit(beat)
 				await EventBus.ending_beat_acknowledged
@@ -183,7 +186,7 @@ func _resolve_stage_text(beat: Dictionary) -> String:
 
 
 func _build_stats_payload(score: int, rating: int, beat: Dictionary) -> Dictionary:
-	return {
+	var payload := {
 		"score": score,
 		"rating": rating,
 		"run_seconds": GameState.run_time,
@@ -196,7 +199,10 @@ func _build_stats_payload(score: int, rating: int, beat: Dictionary) -> Dictiona
 		"ending_id": _current_ending_id,
 		"closing_text": beat.get("closing_text", null),
 		"buttons": beat.get("buttons", ["Main Menu"]),
+		"aria_final_line": _pending_aria_line,
+		"countries_controlled": _count_countries_controlled(),
 	}
+	return payload
 
 
 func _count_completed_sectors() -> int:
@@ -206,6 +212,19 @@ func _count_completed_sectors() -> int:
 			if GameState.get_sector_infiltration(cid, sid) >= 100.0:
 				count += 1
 	return count
+
+
+func _count_countries_controlled() -> int:
+	var n: int = 0
+	for cid: String in GameState.COUNTRY_IDS:
+		var all_full: bool = true
+		for sid: String in GameState.SECTOR_IDS:
+			if GameState.get_sector_infiltration(cid, sid) != 100.0:
+				all_full = false
+				break
+		if all_full:
+			n += 1
+	return n
 
 
 # -- Handlers ------------------------------------------------------------------

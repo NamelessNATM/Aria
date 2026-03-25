@@ -1,6 +1,33 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-25] — Ending Screen (Task 10.3)
+**WBS ref:** Phase 10 · Task 10.3
+**What was built:** StatsScreen upgraded to full ending screen spec. Added
+full-rect near-black backdrop (Color 0.04, 0.04, 0.06). Added ARIA final line
+display above stats block — sourced from _pending_aria_line in
+EndingSequencePlayer, passed through payload as aria_final_line key; muted
+green label (size 15, color 0.6/0.85/0.7), smart word wrap, 520px min width,
+8px spacer above. Added countries_controlled stat row (n / 14) after Sectors
+row. Added "Play Again" button routing to country_select.tscn. Updated all
+five stats_screen beats in endings.json from "Try Again" to "Play Again".
+Added _count_countries_controlled() helper to EndingSequencePlayer.
+Two known design notes recorded: (1) win endings have no status_bar_pre_stats
+beat so aria_final_line is intentionally empty on win paths — requires GDD
+authoring of stage-appropriate win lines before that can be populated;
+(2) total_control ending has no stats_screen beat by design (sequence ends
+on title_card per GDD §8.8).
+**Test result:** 4/5 tests passed (Test 5 — Play Again navigation —
+deferred: country_select.tscn not yet a full scene). Test 2: sacrifice win
+path — countries 14, score 34667, correct buttons, aria_final_line empty
+(expected). Test 3+4: regulation lose path — aria_final_line populated with
+correct stage 3 shutdown line, score 0, rating 0, buttons correct.
+**Notes:** Temp debug hooks (P, Q, O keys + print statements) to be removed
+in cleanup step. "Play Again" → country_select.tscn will throw scene-not-found
+until Phase 11 builds that screen.
+**Next:** Remove 10.3 temp debug hooks, then Phase 11 — UI/HUD systems.
+---
+
 ### [2026-03-25] — Endings Sequence Player (Task 10.2)
 **WBS ref:** Phase 10 · Task 10.2
 **What was built:** EndingSequencePlayer autoload — beat sequencer for all 4 win
@@ -31,6 +58,26 @@ tested — routing logic is shared with Task 10.1 EndConditionEngine which was f
 verified. Fragmentation ending not directly tested — same routing logic.
 **Next:** Phase 11 — cinematic beat visuals (terminal, ascii_images, title_card,
 news_ticker_sequence, fade_to_black) or next unblocked WBS task.
+---
+
+## [0.2.69] — 2026-03-25
+
+### Added
+
+- **Task 10.3 — Ending stats screen:** Payload keys `aria_final_line`, `countries_controlled`; `_count_countries_controlled()` in `EndingSequencePlayer.gd`. Stats backdrop, ARIA line, Countries stat row, `Play Again` → `country_select.tscn`. `endings.json` `stats_screen` buttons renamed to Play Again (all beats that use `stats_screen`).
+
+**Test result:** `godot --headless --path . --quit-after 1` exit 0 (smoke).
+
+---
+
+## [0.2.70] — 2026-03-25
+
+### Removed
+
+- **Task 10.3 temp debug:** Input actions `debug_cheat_win_sacrifice`, `debug_cheat_lose_regulation`, `debug_cheat_print_payload`; matching `_process()` blocks in `DebugOverlay.gd`; five `print` lines in `StatsScreen._populate()`; one `print` in `EndingSequencePlayer._build_stats_payload()`.
+
+**Test result:** `godot --headless --path . --quit-after 1` exit 0.
+
 ---
 
 ## [0.2.68] — 2026-03-25

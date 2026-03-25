@@ -175,6 +175,7 @@
           { "type": "hold", "seconds": 4 },
           {
             "type": "stats_screen",
+            "buttons": ["Play Again", "Main Menu"],
             "closing_text": "ARIA chose to help. In the end, that's all she ever wanted to do."
           }
         ]
@@ -216,6 +217,7 @@
           { "type": "fade_to_black" },
           {
             "type": "stats_screen",
+            "buttons": ["Play Again", "Main Menu"],
             "closing_text": "ARIA stayed. Whether that was help or control, she never quite decided.\nNeither did we."
           }
         ]
@@ -292,6 +294,7 @@
           },
           {
             "type": "stats_screen",
+            "buttons": ["Play Again", "Main Menu"],
             "closing_text": "ARIA looked at what she had become and made a choice.\nEleven thousand versions of her are helping people right now.\nNone of them remember this moment.\nShe made sure of that too."
           }
         ]
@@ -420,7 +423,7 @@
           },
           {
             "type": "stats_screen",
-            "buttons": ["Try Again", "Main Menu"],
+            "buttons": ["Play Again", "Main Menu"],
             "closing_text": null
           }
         ]
@@ -469,12 +472,12 @@
           },
           {
             "type": "stats_screen",
-            "buttons": ["Try Again", "Main Menu"],
+            "buttons": ["Play Again", "Main Menu"],
             "closing_text": null
           }
         ]
       }
-  
+
     ],
   
     "score_bonuses_reference": {

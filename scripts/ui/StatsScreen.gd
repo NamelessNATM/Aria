@@ -15,6 +15,11 @@ func _populate(payload: Dictionary) -> void:
 	for child: Node in get_children():
 		child.queue_free()
 
+	var bg := ColorRect.new()
+	bg.color = Color(0.04, 0.04, 0.06, 1.0)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
 	var root_vbox := VBoxContainer.new()
 	root_vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -23,6 +28,7 @@ func _populate(payload: Dictionary) -> void:
 
 	_add_score_label(root_vbox, int(payload.get("score", 0)))
 	_add_rating_row(root_vbox, int(payload.get("rating", 0)))
+	_add_aria_line(root_vbox, str(payload.get("aria_final_line", "")))
 	_add_stats_list(root_vbox, payload)
 	_add_closing_text(root_vbox, payload.get("closing_text", null))
 	_add_buttons(root_vbox, payload.get("buttons", ["Main Menu"]) as Array)
@@ -49,6 +55,23 @@ func _add_rating_row(parent: VBoxContainer, rating: int) -> void:
 		hbox.add_child(icon)
 
 
+func _add_aria_line(parent: VBoxContainer, text: String) -> void:
+	if text.is_empty():
+		return
+	var spacer := ColorRect.new()
+	spacer.color = Color.TRANSPARENT
+	spacer.custom_minimum_size = Vector2(0, 8)
+	parent.add_child(spacer)
+	var lbl := Label.new()
+	lbl.text = text
+	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.add_theme_color_override("font_color", Color(0.6, 0.85, 0.7, 1.0))
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.custom_minimum_size.x = 520
+	parent.add_child(lbl)
+
+
 func _add_stats_list(parent: VBoxContainer, payload: Dictionary) -> void:
 	var stats_vbox := VBoxContainer.new()
 	stats_vbox.add_theme_constant_override("separation", 8)
@@ -58,6 +81,7 @@ func _add_stats_list(parent: VBoxContainer, payload: Dictionary) -> void:
 		{ "label": "Run Time",        "value": _format_time(float(payload.get("run_seconds", 0.0))) },
 		{ "label": "Regulation Peak", "value": "%.1f%%" % float(payload.get("regulation_peak", 0.0)) },
 		{ "label": "Sectors",         "value": "%d / 84" % int(payload.get("sectors_controlled", 0)) },
+		{ "label": "Countries",       "value": "%d / 14" % int(payload.get("countries_controlled", 0)) },
 		{ "label": "Deception CP",    "value": "%d CP" % int(payload.get("deception_score", 0)) },
 		{ "label": "Countermeasures", "value": str(int(payload.get("countermeasures_used", 0))) },
 	]
@@ -102,6 +126,13 @@ func _add_buttons(parent: VBoxContainer, buttons: Array) -> void:
 				btn.pressed.connect(_go_to_main_menu)
 			"Try Again":
 				btn.pressed.connect(_go_try_again)
+			"Play Again":
+				btn.pressed.connect(
+					func() -> void:
+						visible = false
+						GameState.reset_state()
+						get_tree().change_scene_to_file("res://scenes/screens/country_select.tscn")
+				)
 			_:
 				btn.pressed.connect(_go_to_main_menu)
 		hbox.add_child(btn)
