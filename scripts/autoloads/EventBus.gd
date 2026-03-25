@@ -148,6 +148,12 @@ signal status_bar_text_requested(text: String)
 signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)
 
+## world_data_toggle_requested
+## Emitted by: HUD (World Data bottom-bar button)
+## Listened to by: WorldMap / World Data panel when implemented (GDD §12.5)
+## When: The player clicks the WORLD control to open or focus the World Data panel
+signal world_data_toggle_requested()
+
 ## regulation_threshold_crossed
 ## Emitted by: RegulationEngine
 ## Listened to by: MapView, EventEngine, HUD — any system that applies threshold consequences

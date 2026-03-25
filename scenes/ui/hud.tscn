@@ -5,6 +5,53 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/status_bar.tscn" id="3_status_bar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause_menu"]
 [ext_resource type="Texture2D" uid="uid://mm0ebmtbgcl8" path="res://assets/icons/cpu_icon.png" id="5_cpu_icon"]
+[ext_resource type="Texture2D" uid="uid://dgi6caf266bj" path="res://assets/icons/pause.png" id="6_pause_icon"]
+[ext_resource type="Texture2D" uid="uid://ccwypklv3jbt0" path="res://assets/icons/play.png" id="7_play_icon"]
+[ext_resource type="Texture2D" uid="uid://b8nb6pmg216gc" path="res://assets/icons/fast-forward.png" id="8_ff_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="9_upgrade_panel"]
+[ext_resource type="Texture2D" uid="uid://b8wbx7kauvu21" path="res://assets/icons/activity.svg" id="10_activity_icon"]
+[ext_resource type="Texture2D" uid="uid://bjihrjexpo2ws" path="res://assets/icons/shield.svg" id="11_shield_icon"]
+[ext_resource type="Texture2D" uid="uid://dmu7fcc83vhhl" path="res://assets/icons/globe.svg" id="12_globe_icon"]
+[ext_resource type="Script" path="res://scripts/ui/CPRateUnderline.gd" id="13_cp_rate_underline"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CPGenTooltip"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.06, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.78, 0.88, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.71, 0.83, 0.2)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.04, 0.06, 0.1, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="FontVariation" id="FontVariation_2"]
+variation_embolden = 0.4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 content_margin_left = 0.0
@@ -60,8 +107,7 @@ uniform vec4 icon_color : source_color = vec4(0.0, 0.78, 1.0, 1.0);
 
 void fragment() {
     vec4 tex = texture(TEXTURE, UV);
-    float alpha = max(tex.a, 1.0 - (tex.r + tex.g + tex.b) / 3.0);
-    COLOR = vec4(icon_color.rgb, alpha * icon_color.a);
+    COLOR = vec4(icon_color.rgb, tex.a * icon_color.a);
 }
 "
 
@@ -69,57 +115,386 @@ void fragment() {
 shader = SubResource("Shader_2")
 shader_parameter/icon_color = Color(0, 0.78, 1, 1)
 
-[sub_resource type="FontVariation" id="FontVariation_2"]
-variation_embolden = 0.4
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_TooltipActivity"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0, 0.78, 1, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_1"]
 variation_embolden = 0.8
 
 [sub_resource type="LabelSettings" id="LabelSettings_1"]
 font = SubResource("FontVariation_1")
-font_size = 28
+font_size = 24
 font_color = Color(0.6, 0.95, 1, 1)
 shadow_size = 8
 shadow_color = Color(0, 0.85, 1, 0.4)
 shadow_offset = Vector2(0, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.04, 0.06, 0.1, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.06, 0.09, 0.16, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.78, 0.88, 0.35)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.35, 0.25, 0.06, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.7, 0.2, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_BlurStatusStrip"]
+shader = SubResource("Shader_1")
+shader_parameter/blur_amount = 2.2
+shader_parameter/tint_color = Color(0.031, 0.184, 0.243, 0.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_BlurMainBottomBar"]
+shader = SubResource("Shader_1")
+shader_parameter/blur_amount = 4.0
+shader_parameter/tint_color = Color(0.05, 0.075, 0.13, 0.78)
+
+[sub_resource type="Gradient" id="Gradient_UpgradeBg"]
+colors = PackedColorArray(0.118, 0.161, 0.231, 1, 0.059, 0.09, 0.15, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_UpgradeBg"]
+gradient = SubResource("Gradient_UpgradeBg")
+width = 8
+height = 256
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_UpgradeNormal"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = SubResource("GradientTexture2D_UpgradeBg")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_UpgradeBtn_Pressed"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.16, 0.2, 1)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.024, 0.714, 0.831, 0.7)
+shadow_color = Color(0, 0.85, 1, 0.1)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_UpgradeBtn_Hover"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.22, 0.28, 1)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.165, 0.85, 0.95, 0.65)
+shadow_color = Color(0, 0.85, 1, 0.1)
+shadow_size = 20
+
+[sub_resource type="Gradient" id="Gradient_UpgradeHoverSpot"]
+colors = PackedColorArray(0, 0.85, 1, 0.7, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_UpgradeHoverSpot"]
+gradient = SubResource("Gradient_UpgradeHoverSpot")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Shader" id="Shader_3"]
+code = "shader_type canvas_item;
+
+uniform vec4 icon_color : source_color = vec4(0.024, 0.714, 0.831, 1.0);
+
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float a = tex.a * icon_color.a;
+	vec3 base = tex.rgb * icon_color.rgb;
+	vec3 glow = vec3(0.0, 0.85, 1.0) * 0.42 * a;
+	COLOR = vec4(min(base + glow, vec3(2.0)), a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_UpgradeActivity"]
+shader = SubResource("Shader_3")
+shader_parameter/icon_color = Color(0.024, 0.714, 0.831, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_UpgradeCaption"]
+variation_embolden = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_UpgradeCaption"]
+font = SubResource("FontVariation_UpgradeCaption")
+font_size = 11
+font_color = Color(0.024, 0.714, 0.831, 1)
+shadow_size = 5
+shadow_color = Color(0, 0.85, 1, 0.5)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CmNormal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CmHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.15, 0.22, 0.31, 1)
+border_width_left = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_CmShield"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldNormal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_right = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.15, 0.22, 0.31, 1)
+border_width_right = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_WorldGlobe"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_CmCaption"]
+variation_embolden = 0.85
+
 [node name="HUD" type="CanvasLayer" unique_id=38741900 groups=["hud"]]
 script = ExtResource("1_hud")
 
-[node name="NewsTicker" type="Control" parent="." unique_id=2100200068]
-layout_mode = 3
+[node name="TopCenterIntelPanel" type="PanelContainer" parent="." unique_id=2100200068]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 28.0
-mouse_filter = 2
+offset_left = 280.0
+offset_top = 16.0
+offset_right = -280.0
+offset_bottom = 92.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_2")
 
-[node name="TickerBackground" type="ColorRect" parent="NewsTicker" unique_id=1908518664]
+[node name="IntelMargin" type="MarginContainer" parent="TopCenterIntelPanel" unique_id=1908518664]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="IntelCol" type="VBoxContainer" parent="TopCenterIntelPanel/IntelMargin" unique_id=596000736]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RegulationSection" type="VBoxContainer" parent="TopCenterIntelPanel/IntelMargin/IntelCol" unique_id=519976956]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RegulationHeaderRow" type="HBoxContainer" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection" unique_id=396539723]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RegulationTitleRow" type="HBoxContainer" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationHeaderRow" unique_id=1208611418]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RegulationIcon" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationHeaderRow/RegulationTitleRow" unique_id=958120588]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 11
+text = "!"
+vertical_alignment = 2
+
+[node name="RegulationTitleLabel" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationHeaderRow/RegulationTitleRow" unique_id=2001659174]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 0.85)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 10
+text = "GLOBAL REGULATION THREAT"
+vertical_alignment = 2
+
+[node name="RegulationValueLabel" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationHeaderRow" unique_id=255805916]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 0.9)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 11
+text = "0.0%"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="RegulationMeter" type="Control" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection" unique_id=1382308444]
+clip_contents = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MeterBG" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter" unique_id=350746730]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.8)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 1)
 
-[node name="TickerLabel" type="Label" parent="NewsTicker" unique_id=596000736]
+[node name="MeterFill" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter" unique_id=1767019033]
 layout_mode = 0
-offset_bottom = 28.0
-vertical_alignment = 1
+offset_bottom = 6.0
+color = Color(0.9, 0.2, 0.2, 1)
 
-[node name="TickerBorder" type="ColorRect" parent="NewsTicker" unique_id=519976956]
+[node name="MeterTicks" type="Control" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter" unique_id=677671041]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -1.0
-color = Color(0, 0.8, 0.533333, 1)
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tick25" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter/MeterTicks" unique_id=274859296]
+layout_mode = 0
+anchor_left = 0.25
+anchor_right = 0.25
+offset_right = 1.0
+offset_bottom = 6.0
+color = Color(1, 1, 1, 0.08)
+
+[node name="Tick50" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter/MeterTicks" unique_id=979106154]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_right = 1.0
+offset_bottom = 6.0
+color = Color(1, 1, 1, 0.08)
+
+[node name="Tick75" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol/RegulationSection/RegulationMeter/MeterTicks" unique_id=216541982]
+layout_mode = 0
+anchor_left = 0.75
+anchor_right = 0.75
+offset_right = 1.0
+offset_bottom = 6.0
+color = Color(1, 1, 1, 0.08)
+
+[node name="IntelDivider" type="ColorRect" parent="TopCenterIntelPanel/IntelMargin/IntelCol" unique_id=198230533]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.35, 0.42, 0.55, 0.35)
+
+[node name="TickerSection" type="HBoxContainer" parent="TopCenterIntelPanel/IntelMargin/IntelCol" unique_id=1569318071]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TickerIcon" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/TickerSection" unique_id=483736352]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.6, 0.7, 0.9)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 11
+text = ">"
+vertical_alignment = 2
+
+[node name="TickerViewport" type="Control" parent="TopCenterIntelPanel/IntelMargin/IntelCol/TickerSection" unique_id=1058334107]
+clip_contents = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TickerLine" type="HBoxContainer" parent="TopCenterIntelPanel/IntelMargin/IntelCol/TickerSection/TickerViewport" unique_id=1746038554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TickerPrompt" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/TickerSection/TickerViewport/TickerLine" unique_id=742243599]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = ">"
+vertical_alignment = 2
+
+[node name="TickerHeadline" type="Label" parent="TopCenterIntelPanel/IntelMargin/IntelCol/TickerSection/TickerViewport/TickerLine" unique_id=1787013907]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "..."
+vertical_alignment = 2
 
 [node name="CPPanel" type="PanelContainer" parent="." unique_id=605525521]
-custom_minimum_size = Vector2(200, 0)
+clip_contents = false
 offset_left = 16.0
-offset_top = 44.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_top = 16.0
+offset_right = 296.0
+offset_bottom = 92.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_1")
@@ -143,6 +518,7 @@ alignment = 1
 
 [node name="CPIcon" type="TextureRect" parent="CPPanel/CPPanelMargin/CPRow" unique_id=1801279071]
 material = SubResource("ShaderMaterial_2")
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("5_cpu_icon")
 expand_mode = 3
@@ -160,7 +536,7 @@ theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = SubResource("FontVariation_2")
 theme_override_font_sizes/font_size = 9
-text = "COMPUTE POWER  //  CP"
+text = "COMPUTE POWER (CP)"
 
 [node name="CPValueRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol" unique_id=291978007]
 layout_mode = 2
@@ -181,42 +557,360 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="CPRateLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
+[node name="CPRateHover" type="Control" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
+layout_mode = 2
+mouse_default_cursor_shape = 14
+mouse_filter = 0
+
+[node name="CPRateStack" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover" unique_id=728710161]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CPRateLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPRateStack" unique_id=728710162]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.78, 0.88, 0.85)
-theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 14
 text = "+0.0/s"
 vertical_alignment = 2
 
-[node name="CpuIcon" type="Sprite2D" parent="CPPanel/CPPanelMargin/CPRow" unique_id=1616936498]
-position = Vector2(31.75, 26.999992)
-scale = Vector2(2.270833, 2.1666665)
-texture = ExtResource("5_cpu_icon")
+[node name="CPRateUnderline" type="Control" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPRateStack" unique_id=728710163]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("13_cp_rate_underline")
+
+[node name="CPGenTooltip" type="PanelContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover" unique_id=728710164]
+visible = false
+z_index = 128
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_CPGenTooltip")
+
+[node name="TooltipMargin" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip" unique_id=728710165]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="TooltipVBox" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin" unique_id=728710166]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TooltipHeaderRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710167]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TooltipActivityIcon" type="TextureRect" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipHeaderRow" unique_id=728710168]
+material = SubResource("ShaderMaterial_TooltipActivity")
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_activity_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TooltipHeaderLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipHeaderRow" unique_id=728710169]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 10
+text = "CP GENERATION"
+
+[node name="TooltipSepHeader" type="ColorRect" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710170]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0, 0.47, 0.55, 0.35)
+
+[node name="TooltipBaseRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710171]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TooltipBaseLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipBaseRow" unique_id=728710172]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "Base Infiltration:"
+
+[node name="TooltipBaseValue" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipBaseRow" unique_id=728710173]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.65, 0.72, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "+0.0/s"
+horizontal_alignment = 2
+
+[node name="TooltipSectorTitle" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710174]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 10
+text = "SECTOR BONUSES"
+
+[node name="SectorIndent" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710175]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="SectorStripe" type="PanelContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/SectorIndent" unique_id=728710176]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_CmNormal")
+
+[node name="CPSectorRows" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/SectorIndent/SectorStripe" unique_id=728710177]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TooltipSepMid" type="ColorRect" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710178]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.25, 0.3, 0.38, 0.5)
+
+[node name="TooltipTotalRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710179]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TooltipTotalLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipTotalRow" unique_id=728710180]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "Total Base Income:"
+
+[node name="TooltipTotalValue" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipTotalRow" unique_id=728710181]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "+0.0/s"
+horizontal_alignment = 2
+
+[node name="TooltipMultRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710182]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TooltipMultLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipMultRow" unique_id=728710183]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "Time Multiplier:"
+
+[node name="TooltipMultValue" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipMultRow" unique_id=728710184]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.78, 0.88, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 12
+text = "x1.0"
+horizontal_alignment = 2
+
+[node name="TooltipSepBottom" type="ColorRect" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710185]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.25, 0.3, 0.38, 0.5)
+
+[node name="TooltipActualRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox" unique_id=728710186]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TooltipActualLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipActualRow" unique_id=728710187]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.92, 0.96, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 13
+text = "Actual Yield:"
+
+[node name="TooltipActualValue" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPGenTooltip/TooltipMargin/TooltipVBox/TooltipActualRow" unique_id=728710188]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
+theme_override_fonts/font = SubResource("FontVariation_2")
+theme_override_font_sizes/font_size = 13
+text = "+0.0/s"
+horizontal_alignment = 2
+
+[node name="SpeedControls" type="HBoxContainer" parent="." unique_id=1930274090]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -288.0
+offset_top = 20.0
+offset_right = -16.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SpeedPanel" type="PanelContainer" parent="SpeedControls" unique_id=1403775537]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="SpeedMargin" type="MarginContainer" parent="SpeedControls/SpeedPanel" unique_id=1882501313]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="SpeedButtons" type="HBoxContainer" parent="SpeedControls/SpeedPanel/SpeedMargin" unique_id=382182279]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PauseButton" type="Button" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons" unique_id=1492023475]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4")
+flat = true
+
+[node name="PauseIconCenter" type="CenterContainer" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/PauseButton" unique_id=2100333005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseIcon" type="TextureRect" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/PauseButton/PauseIconCenter" unique_id=2100333006]
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_pause_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Speed1Button" type="Button" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons" unique_id=831940267]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4")
+flat = true
+
+[node name="PlayIconCenter" type="CenterContainer" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed1Button" unique_id=2100333007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayIcon" type="TextureRect" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed1Button/PlayIconCenter" unique_id=2100333008]
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_play_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Speed2Button" type="Button" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons" unique_id=1284905915]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4")
+flat = true
+
+[node name="FastIconCenter" type="CenterContainer" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed2Button" unique_id=2100333009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FastIcon" type="TextureRect" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed2Button/FastIconCenter" unique_id=2100333010]
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_ff_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Speed3Button" type="Button" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons" unique_id=931562587]
+custom_minimum_size = Vector2(48, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4")
+flat = true
+
+[node name="Center" type="CenterContainer" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button" unique_id=2100333001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DoubleFF" type="HBoxContainer" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button/Center" unique_id=2100333002]
+layout_mode = 2
+theme_override_constants/separation = -6
+alignment = 1
+
+[node name="FF1" type="TextureRect" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button/Center/DoubleFF" unique_id=2100333003]
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_ff_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="FF2" type="TextureRect" parent="SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button/Center/DoubleFF" unique_id=2100333004]
+modulate = Color(1, 1, 1, 0.7)
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_ff_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SettingsButton" type="Button" parent="SpeedControls" unique_id=797525689]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3")
+text = "⚙"
 
 [node name="EventPopupManager" type="Node" parent="." unique_id=1848642791]
 script = ExtResource("2_event_popup_manager")
 
-[node name="RegulationBar" type="ProgressBar" parent="." unique_id=1382308444]
-offset_left = 20.0
-offset_top = 36.0
-offset_right = 220.0
-offset_bottom = 52.0
-max_value = 115.0
-show_percentage = false
-
-[node name="RegulationRateLabel" type="Label" parent="." unique_id=209616042]
-offset_left = 230.0
-offset_top = 36.0
-offset_right = 340.0
-offset_bottom = 52.0
-text = "+0.0%/sec"
-
-[node name="CountermeasuresButton" type="Button" parent="." unique_id=1612398145]
-offset_left = 350.0
-offset_top = 34.0
-offset_right = 520.0
-offset_bottom = 56.0
-text = "COUNTERMEASURES"
+[node name="TickerTimer" type="Timer" parent="." unique_id=209616042]
+wait_time = 5.0
 
 [node name="CriticalOverlay" type="Control" parent="." unique_id=1820124832]
 visible = false
@@ -247,10 +941,322 @@ text = "CRITICAL — SHUTDOWN IMMINENT"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatusBar" parent="." unique_id=982780146 instance=ExtResource("3_status_bar")]
+[node name="BottomDashboard" type="Control" parent="." unique_id=2100334050]
 layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -116.0
+mouse_filter = 2
+
+[node name="BottomDashboardCol" type="VBoxContainer" parent="BottomDashboard" unique_id=2100334051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="StatusStrip" type="Control" parent="BottomDashboard/BottomDashboardCol" unique_id=2100334052]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StatusStripBlur" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/StatusStrip" unique_id=2100334060]
+material = SubResource("ShaderMaterial_BlurStatusStrip")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StatusStripTopBorder" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/StatusStrip" unique_id=2100334062]
+layout_mode = 1
 anchors_preset = 10
-offset_top = 600.0
-offset_bottom = 636.0
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.082, 0.365, 0.439, 0.5)
+
+[node name="StatusBarMargin" type="MarginContainer" parent="BottomDashboard/BottomDashboardCol/StatusStrip" unique_id=2100334063]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="StatusBar" parent="BottomDashboard/BottomDashboardCol/StatusStrip/StatusBarMargin" unique_id=982780146 instance=ExtResource("3_status_bar")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MainBottomBar" type="Control" parent="BottomDashboard/BottomDashboardCol" unique_id=2100334053]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="MainBottomBarBlur" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar" unique_id=2100334061]
+material = SubResource("ShaderMaterial_BlurMainBottomBar")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainBottomBarTopBorder" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar" unique_id=2100334064]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.2, 0.255, 0.33, 0.5)
+
+[node name="BottomBarRow" type="HBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar" unique_id=2100334054]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="BottomBarLeft" type="Control" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow" unique_id=2100334055]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LeftBarAlign" type="HBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft" unique_id=2100334073]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 0
+
+[node name="WorldButton" type="Button" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign" unique_id=2100334074]
+clip_contents = false
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_WorldNormal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_WorldHover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_WorldHover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_WorldNormal")
+flat = true
+
+[node name="WorldBtnLayout" type="CenterContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton" unique_id=2100334075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorldBtnContent" type="VBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout" unique_id=2100334076]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="GlobeIcon" type="TextureRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout/WorldBtnContent" unique_id=2100334077]
+material = SubResource("ShaderMaterial_WorldGlobe")
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_globe_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="WorldCaption" type="Label" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout/WorldBtnContent" unique_id=2100334078]
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_constants/letter_spacing = 4
+theme_override_fonts/font = SubResource("FontVariation_CmCaption")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
+text = "WORLD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomBarCenter" type="CenterContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow" unique_id=2100334001]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="UpgradesButton" type="Button" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter" unique_id=2100334002]
+clip_contents = true
+custom_minimum_size = Vector2(288, 80)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_UpgradeNormal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_UpgradeBtn_Pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_UpgradeBtn_Hover")
+theme_override_styles/focus = SubResource("StyleBoxTexture_UpgradeNormal")
+toggle_mode = true
+flat = true
+
+[node name="HoverGlow" type="TextureRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton" unique_id=2100334072]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_UpgradeHoverSpot")
+expand_mode = 4
+
+[node name="UpgradeBorderLeft" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton" unique_id=2100334070]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0.024, 0.714, 0.831, 0.3)
+
+[node name="UpgradeBorderRight" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton" unique_id=2100334071]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+color = Color(0.024, 0.714, 0.831, 0.3)
+
+[node name="UpgradeBtnLayout" type="CenterContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton" unique_id=2100334010]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UpgradeBtnContent" type="VBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton/UpgradeBtnLayout" unique_id=2100334011]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ActivityIcon" type="TextureRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton/UpgradeBtnLayout/UpgradeBtnContent" unique_id=2100334012]
+material = SubResource("ShaderMaterial_UpgradeActivity")
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_activity_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="UpgradeCaption" type="Label" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarCenter/UpgradesButton/UpgradeBtnLayout/UpgradeBtnContent" unique_id=2100334013]
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+text = "UPGRADES"
+label_settings = SubResource("LabelSettings_UpgradeCaption")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomBarRight" type="Control" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow" unique_id=2100334056]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RightBarAlign" type="HBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight" unique_id=2100334057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="CountermeasuresButton" type="Button" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign" unique_id=2100334058]
+clip_contents = false
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_CmNormal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_CmHover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_CmHover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_CmNormal")
+flat = true
+
+[node name="CmBtnLayout" type="CenterContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton" unique_id=2100334059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CmBtnContent" type="VBoxContainer" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton/CmBtnLayout" unique_id=2100334065]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="ShieldIcon" type="TextureRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton/CmBtnLayout/CmBtnContent" unique_id=2100334066]
+material = SubResource("ShaderMaterial_CmShield")
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_shield_icon")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="CmCaption" type="Label" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton/CmBtnLayout/CmBtnContent" unique_id=2100334067]
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = SubResource("FontVariation_CmCaption")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
+text = "COUNTERMEASURES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CmAlertBadge" type="ColorRect" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton" unique_id=2100334068]
+z_index = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -40.0
+offset_top = 8.0
+offset_right = -32.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.94, 0.27, 0.27, 1)
+
+[node name="UpgradePanel" parent="." unique_id=2100334003 instance=ExtResource("9_upgrade_panel")]
+layout_mode = 3
+anchors_preset = 12
 
 [node name="PauseMenu" parent="." unique_id=1104355640 instance=ExtResource("4_pause_menu")]

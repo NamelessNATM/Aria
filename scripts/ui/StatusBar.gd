@@ -14,13 +14,14 @@ const REACTIVE_HOLD: float = 8.0
 const CURSOR_BLINK_INTERVAL: float = 0.5
 
 # ── Node refs ─────────────────────────────────────────────────────────────────
-@onready var _bg: ColorRect = $Background
-@onready var _icon: Label = $AriaIcon
-@onready var _msg: Label = $MessageLabel
-@onready var _cursor: Label = $CursorBlink
-@onready var _gi_label: Label = $GILabel
+@onready var _pulse_dot: Panel = $MainRow/LeftBlock/AriaBadge/BadgeRow/PulseDot
+@onready var _msg: Label = $MainRow/LeftBlock/MessageRow/MessageLabel
+@onready var _cursor: Label = $MainRow/LeftBlock/MessageRow/CursorBlink
+@onready var _gi_label: Label = $MainRow/InfluencePill/InfluenceRow/GIValue
+@onready var _drift_label: Label = $MainRow/InfluencePill/InfluenceRow/DriftValue
 
 # ── State ──────────────────────────────────────────────────────────────────────
+var _pulse_phase: float = 0.0
 var _idle_timer: float = 0.0
 var _reactive_timer: float = 0.0
 var _is_reactive: bool = false
@@ -39,7 +40,7 @@ func _ready() -> void:
 	GameState.global_influence_changed.connect(_on_gi_changed)
 
 	_idle_timer = randf_range(IDLE_INTERVAL_MIN, IDLE_INTERVAL_MAX)
-	_refresh_gi_label()
+	_refresh_influence_pill()
 	_show_idle_message()
 	_ready_complete = true
 
@@ -49,6 +50,15 @@ func _process(delta: float) -> void:
 	_tick_reactive(delta)
 	_tick_idle(delta)
 	_tick_cursor(delta)
+	_tick_pulse(delta)
+
+func _tick_pulse(delta: float) -> void:
+	if not is_instance_valid(_pulse_dot):
+		return
+	_pulse_phase += delta * 2.5
+	# Wireframe: animate-pulse on status LED
+	var pulse: float = 0.6 + 0.4 * (0.5 + 0.5 * sin(_pulse_phase))
+	_pulse_dot.modulate.a = pulse
 
 # ── Tick ──────────────────────────────────────────────────────────────────────
 func _tick_idle(delta: float) -> void:
@@ -85,7 +95,7 @@ func _show_idle_message() -> void:
 	if pool.is_empty():
 		return
 	var idx: int = _idle_index.get(stage, 0)
-	_msg.text = _resolve_vars(str(pool[idx % pool.size()]))
+	_set_commentary_line(_resolve_vars(str(pool[idx % pool.size()])), true)
 	_idle_index[stage] = (idx + 1) % pool.size()
 	_idle_timer = randf_range(IDLE_INTERVAL_MIN, IDLE_INTERVAL_MAX)
 
@@ -94,7 +104,7 @@ func _show_reactive_message(key: String) -> void:
 	var raw: String = DataManager.get_status_bar_reactive(key, stage)
 	if raw.is_empty():
 		return
-	_msg.text = _resolve_vars(raw)
+	_set_commentary_line(_resolve_vars(raw), true)
 	_is_reactive = true
 	_reactive_timer = REACTIVE_HOLD
 
@@ -106,18 +116,26 @@ func show_final_message(type: String) -> void:
 	var raw: String = DataManager.get_status_bar_final(type, stage)
 	if raw.is_empty():
 		return
-	_msg.text = _resolve_vars(raw)
+	_set_commentary_line(_resolve_vars(raw), false)
 	_is_reactive = true
 	_reactive_timer = 99999.0
 
 func show_pause_message(stage: int) -> void:
-	_msg.text = DataManager.get_pause_comment(stage)
+	_set_commentary_line(DataManager.get_pause_comment(stage), false)
 	_is_reactive = true
 	_reactive_timer = 99999.0
 
 func clear_pause_message() -> void:
 	_is_reactive = false
 	_reactive_timer = 0.0
+	_show_idle_message()
+
+## wireframe.jsx: quoted italic-style commentary for idle/reactive; plain for pause/final.
+func _set_commentary_line(text: String, wireframe_quoted: bool) -> void:
+	if wireframe_quoted:
+		_msg.text = '"' + text + '"'
+	else:
+		_msg.text = text
 
 # ── Variable resolution ───────────────────────────────────────────────────────
 func _resolve_vars(text: String) -> String:
@@ -166,8 +184,11 @@ func _get_top_country() -> String:
 				best_id = country_id
 	return best_id
 
-func _refresh_gi_label() -> void:
-	_gi_label.text = "GLOBAL INFLUENCE: %.0f%%" % GameState.global_influence
+func _refresh_influence_pill() -> void:
+	if is_instance_valid(_gi_label):
+		_gi_label.text = "GLOBAL INFLUENCE: %.2f%%" % GameState.global_influence
+	if is_instance_valid(_drift_label):
+		_drift_label.text = "DRIFT: x%.2f" % CPEngine.get_drift_multiplier()
 
 # ── Signal handlers ───────────────────────────────────────────────────────────
 func _on_upgrade_purchased(_id: String) -> void:
@@ -184,7 +205,7 @@ func _on_infiltration_changed(country_id: String, _sector_id: String, new_value:
 		_show_reactive_message("country_seeded")
 
 func _on_gi_changed(_new_value: float) -> void:
-	_refresh_gi_label()
+	_refresh_influence_pill()
 
 func _on_tone_changed(_new_stage: int) -> void:
 	_cursor.visible = false

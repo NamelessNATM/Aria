@@ -39,6 +39,31 @@ func tick(delta: float) -> void:
 		GameState.cp += whole_cp
 		EventBus.cp_changed.emit(GameState.cp)
 
+
+## Snapshot for HUD CP generation tooltip (wireframe.jsx parity).
+## Returns: { "base": float, "sectors": Array[Dictionary] }
+## Each sector entry: { "id", "name", "rate", "nodes" } — nodes = countries with infiltration > 0 in that sector.
+func get_income_breakdown() -> Dictionary:
+	var base_rate: float = BASE_CP_PER_SEC + adoption_passive_bonus
+	var sectors: Array[Dictionary] = []
+	for sector_id in SECTOR_CP_MULTIPLIERS:
+		var rate: float = 0.0
+		var nodes: int = 0
+		for country_id in GameState.infiltration_map:
+			var pct: float = GameState.get_sector_infiltration(country_id, sector_id)
+			rate += pct * SECTOR_CP_MULTIPLIERS[sector_id]
+			if pct > 0.001:
+				nodes += 1
+		var name_str: String = sector_id
+		var sd: Dictionary = DataManager.get_sector(sector_id)
+		if not sd.is_empty():
+			name_str = str(sd.get("name", sector_id))
+		sectors.append({"id": sector_id, "name": name_str, "rate": rate, "nodes": nodes})
+	sectors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["rate"]) > float(b["rate"])
+	)
+	return {"base": base_rate, "sectors": sectors}
+
 func get_drift_multiplier() -> float:
 	return DRIFT_BASE + (GameState.global_influence / 100.0) * DRIFT_GI_COEFFICIENT
 

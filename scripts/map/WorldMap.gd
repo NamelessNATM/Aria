@@ -30,7 +30,7 @@ const CountryDetailPanel := preload("res://scripts/ui/country_detail_panel.gd")
 @onready var _background: Sprite2D = $MapRoot/Background
 @onready var _country_layer: Node2D = $MapRoot/CountryLayer
 @onready var _countermeasures_panel: Node = $HUD/CountermeasuresPanel
-@onready var _countermeasures_button: Button = $HUD/CountermeasuresButton
+@onready var _countermeasures_button: Button = $HUD/BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton
 
 var _countries_json: Dictionary = {}
 var _polygons_json: Dictionary = {}

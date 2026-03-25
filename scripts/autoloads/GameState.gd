@@ -72,7 +72,8 @@ var global_influence: float = 0.0:
 
 var game_speed: float = 1.0:
 	set(value):
-		game_speed = value
+		game_speed = clampf(value, 0.1, 10.0)
+		Engine.time_scale = game_speed
 		game_speed_changed.emit(value)
 
 var tone_stage: int = 1:

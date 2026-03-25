@@ -33,6 +33,8 @@ func open_pause() -> void:
 func close_pause() -> void:
 	visible = false
 	get_tree().paused = false
+	# Ensure world time scale matches the chosen simulation speed after unpausing.
+	Engine.time_scale = GameState.game_speed
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud and hud.has_method("clear_aria_pause"):
 		hud.clear_aria_pause()

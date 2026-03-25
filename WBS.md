@@ -409,24 +409,24 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 ## PHASE 11 — UI / HUD SYSTEMS
 
 ### 11.1 Main HUD (`main_hud.tscn`)
-- [ ] Top-left: CP total + `/sec` rate, live update [GDD §1.5]
-- [ ] Regulation bar (full width or prominent) + rate display [GDD §4.1]
-- [ ] Global Influence % display [GDD §1.3]
-- [ ] Influence Drift multiplier badge [GDD §1.3]
-- [ ] Speed Controls: ×1 / ×2 / ×3 + Pause [GDD §12]
-- [ ] Upgrade panel toggle button (left side) [GDD §9]
-- [ ] Countermeasures button (bottom or side)
-- [ ] World Data panel button (bottom-right: `[ WORLD ]`) [GDD §12.5]
-- [ ] ARIA status bar (bottom, full width) [GDD §9]
-- [ ] News ticker (scrolling text at bottom or top) [GDD §9]
-- [ ] Pause button (`[ ‖ ]`) [GDD §12.6]
+- [x] Top-left: CP total + `/sec` rate, live update [GDD §1.5]
+- [x] Regulation bar (full width or prominent) + rate display [GDD §4.1]
+- [x] Global Influence % display [GDD §1.3]
+- [x] Influence Drift multiplier badge [GDD §1.3]
+- [x] Speed Controls: ×1 / ×2 / ×3 + Pause [GDD §12]
+- [x] Upgrade panel toggle button (left side) [GDD §9]
+- [x] Countermeasures button (bottom or side)
+- [x] World Data panel button (`[ WORLD ]`, bottom bar left column — `wireframe.jsx`) [GDD §12.5]
+- [x] ARIA status bar (bottom, full width) [GDD §9]
+- [x] News ticker (scrolling text at bottom or top) [GDD §9]
+- [x] Pause button (`[ ‖ ]`) [GDD §12.6]
 
-### 11.2 CP Income Breakdown Tooltip
-- [ ] Hover over `/sec` rate → tooltip panel appears [GDD §1.5]
-  - Base income line
-  - Per-sector bonus lines (all 6 sectors × 14 countries summed per sector type)
-  - Total line
-- [ ] Updates live while tooltip is visible
+### [x] 11.2 CP Income Breakdown Tooltip
+- [x] Hover over `/sec` rate → tooltip panel appears [GDD §1.5]
+  - [x] Base income line
+  - [x] Per-sector bonus lines (all 6 sectors × 14 countries summed per sector type)
+  - [x] Total line
+- [x] Updates live while tooltip is visible
 
 ### 11.3 Country Detail Panel (`country_detail_panel.tscn`) [GDD §9.4]
 - [ ] Slides in from right on country click (or bottom — match GDD §9)
