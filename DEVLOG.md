@@ -1,6 +1,136 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-25] — Endings Sequence Player (Task 10.2)
+**WBS ref:** Phase 10 · Task 10.2
+**What was built:** EndingSequencePlayer autoload — beat sequencer for all 4 win
+endings and 2 lose states. Listens to EventBus.game_won / game_lost, loads sequence
+from endings.json, steps through beats in order using async/await for hold and
+defeat_screen beats. Score calculator (GDD §12.2): base 10000 × speed × regulation ×
+difficulty × ending_bonus multipliers, all values sourced from GDD. Circuit board
+rating (1–3) per difficulty thresholds (GDD §12.2). DefeatScreen autoload (CanvasLayer)
+renders defeat_screen beats — black background, red text lines, timed hold, emits
+ending_beat_acknowledged. StatsScreen autoload (CanvasLayer) renders stats_screen beats — score, rating icons, run stats, closing text, Try Again / Main Menu navigation.
+8 new EventBus signals added for ending beat types. DefeatScreen and StatsScreen
+registered as autoloads (bare .gd, no .tscn wrapper) — class_name removed from both
+to resolve Godot 4 autoload/class_name conflict. Cinematic beats (terminal, ascii_images,
+title_card, news_ticker_sequence, fade_to_black) emit signals and push_warning —
+deferred to Phase 11+.
+**Test result:** All 5 tests passed.
+  Test 1: Headless boot exit 0.
+  Test 2: Sacrifice win path — score 26000, rating 3, correct beat sequence.
+  Test 3: Regulation shutdown lose path — DefeatScreen 12 lines, 4s hold,
+          StatsScreen score 0 rating 0.
+  Test 4: Score formula spot check — 26000 exact match GDD §12.2.
+  Test 5: Sector lockout lose path — DefeatScreen 10 lines, StatsScreen score 0.
+**Notes:** class_name removed from DefeatScreen and StatsScreen — Godot 4 raises
+parse error when autoload name matches class_name. Win announcement hold beat in
+EndConditionEngine._trigger_win() remains a synchronous pass — deferred to Phase 11
+polish (no await in that loop). Benevolent God and Total Control endings not directly
+tested — routing logic is shared with Task 10.1 EndConditionEngine which was fully
+verified. Fragmentation ending not directly tested — same routing logic.
+**Next:** Phase 11 — cinematic beat visuals (terminal, ascii_images, title_card,
+news_ticker_sequence, fade_to_black) or next unblocked WBS task.
+---
+
+## [0.2.68] — 2026-03-25
+
+### Changed
+
+- **DefeatScreen / StatsScreen as autoloads:** `scripts/ui/DefeatScreen.gd` and `scripts/ui/StatsScreen.gd` now extend `CanvasLayer`, register in `project.godot` immediately after `EndingSequencePlayer`. Live instances receive `EventBus` ending signals without loading stub scenes during gameplay. Defeat path no longer connects `ending_stats_screen_requested` (StatsScreen listens directly). Stats nav buttons set `visible = false` before `change_scene_to_file`.
+- **Scene stubs:** `scenes/screens/defeat_screen.tscn` and `stats_screen.tscn` — script removed from root `Control` (F7 DebugOverlay scene cycle keeps bare stubs).
+- **Note:** `class_name DefeatScreen` / `StatsScreen` omitted on these scripts because Godot 4 treats that as shadowing the autoload singleton (parse error).
+
+**Test result:** `godot --headless --path . --quit` exit 0.
+
+---
+
+## [0.2.67] — 2026-03-25
+
+### Added
+
+- **TEMP (remove after Task 10.2 test):** `EndingSequencePlayer.gd`, `DefeatScreen.gd`, `StatsScreen.gd` — `print` debug lines at game won/lost, sequence beats, hold/defeat/stats beats, `_calculate_score`, and defeat/stats UI handlers (tagged `## TEMP — remove after 10.2 test`).
+
+**Test result:** `godot --headless --path . --quit` exit 0.
+
+---
+
+### 2026-03-25 — DefeatScreen UI (ending beat)
+**WBS ref:** Phase 10 · Task 10.2 (UI)
+**What was built:** `scripts/ui/DefeatScreen.gd` (`class_name DefeatScreen`): listens for
+`EventBus.ending_defeat_screen_requested` / `ending_stats_screen_requested`, builds
+full-rect backdrop and centered labels from `beat_data["lines"]` (empty strings → 12px
+spacer), holds then emits `ending_beat_acknowledged`; stats path uses
+`change_scene_to_file("res://scenes/screens/stats_screen.tscn")`. Script attached to
+root `Control` in `scenes/screens/defeat_screen.tscn`.
+**Test result:** `godot --headless --path . --quit-after 1` exit 0.
+---
+
+### 2026-03-25 — EndingSequencePlayer autoload (beat sequencer)
+**WBS ref:** Phase 10 · Task 10.2 (partial)
+**What was built:** `EndingSequencePlayer.gd` autoload loads `data/endings.json`
+(`endings`, `lose_states`, `score_bonuses_reference`), listens to
+`EventBus.game_won` / `EventBus.game_lost` and `GameState.state_reset`, and
+plays each beat in order (map_fx, hold, status bars, ticker, defeat/stats
+screens, Phase 11+ placeholder beats). Score and star rating follow GDD §12.2
+(base 10000, speed/regulation/difficulty/ending multipliers; per-difficulty
+thresholds for ratings 3–0). Registered in `project.godot` after
+`EndConditionEngine`. EventBus signals for ending UI are referenced here and
+declared in the following integration step.
+**Test result:** Pending full EventBus signal declarations + UI wiring.
+---
+
+## [0.2.66] — 2026-03-25
+
+### Added
+
+- **TEMP (remove after Task 10.2 test):** `project.godot` — input actions `debug_cheat_sacrifice_state` (P), `debug_cheat_regulation_lose` (Q), `debug_cheat_sector_lockout` (L).
+- **TEMP:** `scripts/ui/DebugOverlay.gd` — `_process()` handlers for Task 10.2 tests 2, 3, and 5 (sacrifice routing state, regulation shutdown, sector lockout).
+
+**Test result:** `godot --headless --path . --quit` exit 0.
+
+---
+
+## [0.2.65] — 2026-03-25
+
+### Changed
+
+- `project.godot` — `[autoload]`: `EndingSequencePlayer="*res://scripts/autoloads/EndingSequencePlayer.gd"` placed immediately after `EndConditionEngine` (bare `.gd` autoload, same pattern as `RegulationEngine` / `EndConditionEngine`).
+
+---
+
+## [0.2.64] — 2026-03-25
+
+### Added
+
+- `scripts/ui/StatsScreen.gd` — ending stats UI from `EventBus.ending_stats_screen_requested` payload; runtime VBox layout; `scenes/screens/stats_screen.tscn` root script.
+
+---
+
+## [0.2.63] — 2026-03-25
+
+### Added
+
+- `scripts/ui/DefeatScreen.gd` — defeat ending UI from `beat_data` lines + hold; `scenes/screens/defeat_screen.tscn` root script.
+
+---
+
+## [0.2.62] — 2026-03-25
+
+### Added
+
+- `scripts/autoloads/EventBus.gd` — eight ending-sequence signals after `game_lost` (`ending_defeat_screen_requested`, `ending_beat_acknowledged`, `ending_stats_screen_requested`, `ending_title_card_requested`, `ending_terminal_requested`, `ending_news_ticker_sequence_requested`, `ending_ascii_images_requested`, `ending_fade_to_black_requested`) for `EndingSequencePlayer` / defeat and stats UI.
+
+---
+
+## [0.2.61] — 2026-03-25
+
+### Added
+
+- `scripts/autoloads/EndingSequencePlayer.gd` — ending/lose sequence player; GDD §12.2 score/rating; `project.godot` autoload entry.
+
+---
+
 ### 2026-03-25 — Win/Lose Engine complete (EndConditionEngine.gd)
 **WBS ref:** Phase 10 · Task 10.1
 **What was built:** Full win/lose detection layer. Win check: all 84 sectors

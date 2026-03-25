@@ -108,6 +108,29 @@ signal game_over(reason: String)
 ##   ending_id: String — the ID key matching the endings JSON data file
 signal game_won(ending_id: String)
 signal game_lost(lose_state_id: String)
+
+## Ending sequence beats — emitted by EndingSequencePlayer
+## Listeners: DefeatScreen (defeat_screen beat), StatsScreen (stats_screen beat),
+##            future cinematic beat handlers (Phase 11+)
+
+signal ending_defeat_screen_requested(beat_data: Dictionary)
+## beat_data keys: lines (Array), hold_seconds (float), style (String)
+
+signal ending_beat_acknowledged()
+## Emitted by DefeatScreen after hold_seconds elapses.
+## EndingSequencePlayer awaits this to continue the sequence past defeat_screen beats.
+
+signal ending_stats_screen_requested(payload: Dictionary)
+## payload keys: score, rating, run_seconds, regulation_peak, sectors_controlled,
+##               deception_score, countermeasures_used, starting_country,
+##               difficulty, ending_id, closing_text, buttons
+
+signal ending_title_card_requested(beat_data: Dictionary)
+signal ending_terminal_requested(beat_data: Dictionary)
+signal ending_news_ticker_sequence_requested(beat_data: Dictionary)
+signal ending_ascii_images_requested(beat_data: Dictionary)
+signal ending_fade_to_black_requested()
+
 signal sector_permanently_locked(country_id: String, sector_id: String)
 
 ## map_fx_requested

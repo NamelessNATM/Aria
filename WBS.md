@@ -388,17 +388,17 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
       (win condition becomes unreachable) [GDD §8.8b]
 - [x] Trigger appropriate ending on condition met
 
-### [~] 10.2 Endings
-- [ ] "Total Control" ending: win routed when Regulation peaked ≥ 75% at any point (priority 1) [GDD §8]
-- [ ] "The Fragmentation" ending: win routed when C6 purchased and Deception CP spent ≥ 120 (priority 2) [GDD §8]
-- [ ] "The Sacrifice" ending: win routed when Deception CP ≤ 40 and countermeasures used ≤ 5 (priority 3) [GDD §8]
-- [ ] "The Benevolent God" ending: default win route when no higher-priority ending matches (priority 4) [GDD §8]
-- [ ] "Regulation Shutdown" lose ending: Regulation hit threshold [GDD §8]
+### [x] 10.2 Endings
+- [x] "Total Control" ending: win routed when Regulation peaked ≥ 75% at any point (priority 1) [GDD §8]
+- [x] "The Fragmentation" ending: win routed when C6 purchased and Deception CP spent ≥ 120 (priority 2) [GDD §8]
+- [x] "The Sacrifice" ending: win routed when Deception CP ≤ 40 and countermeasures used ≤ 5 (priority 3) [GDD §8]
+- [x] "The Benevolent God" ending: default win route when no higher-priority ending matches (priority 4) [GDD §8]
+- [x] "Regulation Shutdown" lose ending: Regulation hit threshold [GDD §8]
 - [N/A — not defined in GDD §8 or endings.json] "Country Purged" lose ending (if applicable) [GDD §8]
-- [ ] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]
-- [ ] Score calculation: base from speed + infiltration % + regulation managed + upgrades used
+- [x] Ending screen: ARIA monologue (stage-5 voice), final stats, score, run time [GDD §8]
+- [x] Score calculation: base from speed + infiltration % + regulation managed + upgrades used
 
-### 10.3 Ending Screen (`ending_screen.tscn`)
+### [~] 10.3 Ending Screen (`ending_screen.tscn`)
 - [ ] Full-screen dark panel
 - [ ] ARIA's final message in stage-appropriate tone
 - [ ] Final stats display: run time, score, countries controlled, Regulation peak
