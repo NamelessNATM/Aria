@@ -74,6 +74,58 @@ func _ready() -> void:
 	_music_slider.value_changed.connect(_on_music_slider_changed)
 	_sfx_slider.value_changed.connect(_on_sfx_slider_changed)
 	_populate_save_slots()
+	SaveManager.save_completed.connect(_on_save_completed)
+	SaveManager.load_completed.connect(_on_load_completed)
+
+
+func _on_save_completed(slot_label: String, success: bool) -> void:
+	if success:
+		_show_toast("Saved: " + slot_label)
+	else:
+		_show_toast("Save failed!")
+
+
+func _on_load_completed(slot_label: String, success: bool) -> void:
+	if success:
+		_show_toast("Loaded: " + slot_label)
+	else:
+		_show_toast("Load failed!")
+
+
+func _show_toast(message: String) -> void:
+	var header_top := get_node_or_null("Root/Center/PauseCard/CardVBox/Header/HeaderMargin/HeaderInner/HeaderTop")
+	if header_top == null:
+		return
+
+	var card_vbox := get_node_or_null("Root/Center/PauseCard/CardVBox") as VBoxContainer
+	if card_vbox == null:
+		return
+
+	# Insert the toast just below the header section.
+	var header := get_node_or_null("Root/Center/PauseCard/CardVBox/Header")
+	var header_index := card_vbox.get_children().find(header) if header != null else -1
+
+	var toast_label := Label.new()
+	toast_label.text = message
+	toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Godot provides alignment values as global constants like
+	# `HORIZONTAL_ALIGNMENT_CENTER` (not `HorizontalAlignment.CENTER`).
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.add_theme_font_size_override(&"font_size", 12)
+
+	var c := toast_label.modulate
+	c.a = 0.0
+	toast_label.modulate = c
+
+	card_vbox.add_child(toast_label)
+	if header_index >= 0:
+		card_vbox.move_child(toast_label, header_index + 1)
+
+	var tween := create_tween()
+	tween.tween_property(toast_label, "modulate:a", 1.0, 0.2)
+	tween.tween_interval(1.3)
+	tween.tween_property(toast_label, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(func(): toast_label.queue_free())
 
 
 func _notification(what: int) -> void:
@@ -419,7 +471,7 @@ func _apply_slot_panel_style(panel: PanelContainer, style: StyleBoxFlat) -> void
 	panel.add_theme_stylebox_override(&"panel", style)
 
 
-func _on_slot_panel_clicked(slot_id: String, event: InputEvent) -> void:
+func _on_slot_panel_clicked(event: InputEvent, slot_id: String) -> void:
 	print("[DEBUG] _on_slot_panel_clicked fired — id: ", slot_id)
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton

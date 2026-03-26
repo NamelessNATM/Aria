@@ -47,7 +47,7 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	_poly_node = Polygon2D.new()
 	_poly_node.polygon = packed
 	# GDD §9.5 — untouched state fill colour; hex matches WorldMap.gd `COLOR_UNTOUCHED_FILL`
-	_poly_node.color = Color("#1A2030")
+	_poly_node.color = Color(1.0, 0.0, 0.0, 0.5)
 	add_child(_poly_node)
 	_flash_overlay = Polygon2D.new()
 	_flash_overlay.polygon = packed
@@ -145,6 +145,10 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 	# TODO Phase 14.8 — wire Inter-Regular.ttf once font assets are imported
 	add_child(label)
 
+	set_process_unhandled_input(false)
+
+
+func enable_input() -> void:
 	set_process_unhandled_input(true)
 
 
@@ -379,15 +383,13 @@ func _sync_status_effects(effects: Array) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is not InputEventMouseButton:
-		return
-	var mb := event as InputEventMouseButton
-	if mb.button_index != MOUSE_BUTTON_LEFT or not mb.pressed:
-		return
-	var local_pos := to_local(get_global_mouse_position())
-	if Geometry2D.is_point_in_polygon(local_pos, _polygon):
-		country_clicked.emit(country_id)
-		get_viewport().set_input_as_handled()
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var local_pos := get_local_mouse_position()
+		print("[HIT] id=", country_id, " local=", local_pos, 
+			" viewport_mouse=", get_viewport().get_mouse_position(),
+			" global_mouse=", get_global_mouse_position())
+		if Geometry2D.is_point_in_polygon(local_pos, _polygon):
+			country_clicked.emit(country_id)
 
 
 # Lightweight particle that travels outward and fades — no GPUParticles2D dependency.

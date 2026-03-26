@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-26] — Fix country click detection coordinate space mismatch
+**WBS ref:** Phase 9 · WorldMap country interaction
+**What was built:** Replaced incorrect mouse position calculation in CountryNode._unhandled_input(). The ternary using get_viewport().get_mouse_position() returned raw unscaled window pixels, causing polygon hit tests to fail at non-1080p resolutions. Root cause: MainMenu now applies video settings on boot, scaling the viewport. Fix: replaced entire local_pos calculation with get_local_mouse_position() which automatically handles viewport scale, camera offset, and node transform.
+**Test result:** Headless boot smoke passed (`godot --headless --path . --quit-after 1`, main_menu.tscn loaded). Manual non-1080p click/hover verification still pending.
+**Notes:** Canvas transform offset of ~(105, 112) on bad runs was a red herring symptom of the same root cause. get_local_mouse_position() resolves both issues in one call.
+**Next:** Regenerate country_polygons.json from SVG source to fix residual coverage gaps, then continue WBS 12.1 save engine tasks.
+---
+
+---
 ### [2026-03-25] — Ending Screen (Task 10.3)
 **WBS ref:** Phase 10 · Task 10.3
 **What was built:** StatsScreen upgraded to full ending screen spec. Added

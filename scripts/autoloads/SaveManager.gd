@@ -3,6 +3,9 @@ extends Node
 ## Autoload may parse before `class_name` is registered; preload guarantees resolution.
 const SaveEngine := preload("res://scripts/autoloads/SaveEngine.gd")
 
+signal save_completed(slot_label: String, success: bool)
+signal load_completed(slot_label: String, success: bool)
+
 
 func _ready() -> void:
 	var timer := Timer.new()
@@ -15,19 +18,23 @@ func _ready() -> void:
 
 
 func save_game(slot: int) -> void:
-	SaveEngine.save(slot)
+	var success := SaveEngine.save(slot)
+	save_completed.emit("Slot %d" % (slot + 1), success)
 
 
 func load_game(slot: int) -> void:
-	SaveEngine.load(slot)
+	var success := SaveEngine.load(slot)
+	load_completed.emit("Slot %d" % (slot + 1), success)
 
 
 func quick_save() -> void:
-	SaveEngine.quick_save()
+	var success := SaveEngine.quick_save()
+	save_completed.emit("Quick Save", success)
 
 
 func quick_load() -> void:
-	SaveEngine.quick_load()
+	var success := SaveEngine.quick_load()
+	load_completed.emit("Quick Load", success)
 
 
 func save_exists(slot: int) -> bool:

@@ -102,7 +102,7 @@ func get_chain_for_country(country_id: String) -> Array:
 		push_warning("InfiltrationEngine: get_chain_for_country() — missing country type for country_id: %s" % country_id)
 		return []
 
-	var chain_data: Dictionary = DataManager.get_sector_chain(country_type)
+	var chain_data: Dictionary = DataManager.get_sector_chain(get_sector_chain_key(country_type))
 	if chain_data.is_empty() or not chain_data.has("chain"):
 		push_warning("InfiltrationEngine: get_chain_for_country() — chain not found for country_type: %s" % country_type)
 		return []

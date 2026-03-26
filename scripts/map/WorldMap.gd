@@ -169,6 +169,13 @@ func _build_country_nodes() -> void:
 		cn.initialise(country_id, packed, display_name)
 		cn.country_clicked.connect(_on_country_clicked)
 		_country_nodes[country_id] = cn
+	get_tree().process_frame.connect(_enable_country_input, CONNECT_ONE_SHOT)
+
+
+func _enable_country_input() -> void:
+	for child in _country_layer.get_children():
+		if child.has_method("enable_input"):
+			child.enable_input()
 
 
 func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> PackedVector2Array:
@@ -208,11 +215,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		if get_tree().paused:
 			pass  # PauseMenu handles its own close while paused
 		else:
-			var pm := get_node("HUD/PauseMenu")
-			pm.open_pause()
+			var pm := get_node_or_null("HUD/PauseMenu")
+			if pm == null:
+				var hud := get_tree().get_first_node_in_group("hud")
+				if hud != null:
+					pm = hud.get_node_or_null("PauseMenu")
+			if pm != null and pm.has_method("open_pause"):
+				pm.call("open_pause")
 			get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.is_action_pressed("ui_countermeasures_panel"):
+	if InputMap.has_action("ui_countermeasures_panel") and event.is_action_pressed("ui_countermeasures_panel"):
 		if _countermeasures_panel != null and bool(_countermeasures_panel.get("visible")):
 			if _countermeasures_panel.has_method("close"):
 				_countermeasures_panel.call("close")

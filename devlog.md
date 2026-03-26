@@ -5,6 +5,9 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — Improve CountryNode debug bounding box print
+**What was changed:** `scripts/map/CountryNode.gd` debug `print` now logs polygon vertex count plus computed local-space bounding box (`bb_min`/`bb_max`) alongside the existing point-in-polygon hit test.
+
 ### Thursday Mar 26, 2026 — Fix country node initialisation and sector chain key mismatch
 **WBS ref:** §2.2 Map Scene (`world_map.tscn` country node build via `WorldMap._build_country_nodes`) + §4.2 Country Type Sector Chains (sector unlock order via `sector_chains.json` / `DataManager.get_sector_chain()`)
 **What was built:**
@@ -26,6 +29,27 @@ throughout. The gameplay WorldMap was the broken instance.
 sector_chains.json and countries.json remain unchanged — 
 normalisation handled in code.
 **Next:** §11.8 Tutorial Tooltip System — implement 12 anchored tooltip triggers + card UI.
+
+### Thursday Mar 26, 2026 — Fix get_chain_for_country sector chain key mismatch
+**WBS ref:** §4.2 Country Type Sector Chains (`get_chain_for_country()` -> `DataManager.get_sector_chain()`)
+**What was changed:** `InfiltrationEngine.gd` `get_chain_for_country()` now passes a normalized key: `DataManager.get_sector_chain(get_sector_chain_key(country_type))`.
+**Notes:** `get_sector_chain_key()` was not modified.
+
+### Thursday Mar 26, 2026 — Add save/load completion signals
+**What was changed:** `SaveManager.gd` now emits `save_completed(slot_label, success)` and `load_completed(slot_label, success)` using the boolean return values from `SaveEngine.save/load/quick_save/quick_load`.
+**Notes:** Autosave timer setup and `_on_autosave_tick()` wiring were not touched.
+
+### Thursday Mar 26, 2026 — Add pause menu save/load toasts
+**What was changed:** `PauseMenu.gd` now listens to `SaveManager.save_completed` / `SaveManager.load_completed` and shows a temporary toast `Label` (fade in/out) for per-slot success/failure feedback.
+**Notes:** Slot population logic and `_on_slot_pressed` routing were not modified.
+
+### Thursday Mar 26, 2026 — Fix pause menu slot click argument order
+**What was changed:** `PauseMenu.gd` reordered `_on_slot_panel_clicked` parameters to `(event: InputEvent, slot_id: String)` to match `gui_input` signal argument order when using `.bind(slot_id)`.
+**Notes:** Handler body logic was unchanged; only the parameter positions were swapped.
+
+### Thursday Mar 26, 2026 — Fix pause menu toast alignment enum
+**What was changed:** `PauseMenu.gd` uses the correct Godot global constant `HORIZONTAL_ALIGNMENT_CENTER` for toast label centering (fixes static type/lint error).
+**Test result:** No remaining linter errors in `PauseMenu.gd`.
 
 ## [0.0.49] - 2026-03-26
 ### Added
@@ -50,6 +74,29 @@ normalisation handled in code.
 ### Fixed
 - **`WorldMap.gd`** — corrected the inverted `_countries_json` guard condition in `_ready()` so country nodes build only when `countries` exists.
 - **`InfiltrationEngine.gd`** — normalise `country_type` display strings to snake_case sector-chain keys before calling `DataManager.get_sector_chain()`.
+
+## [0.0.54] - 2026-03-26
+### Fixed
+- **`PauseMenu.gd`** — use `HORIZONTAL_ALIGNMENT_CENTER` (Godot global constant) for toast label centering to avoid enum member mismatch.
+
+## [0.0.55] - 2026-03-26
+### Fixed
+- **`WorldMap.gd`** — guard `ui_countermeasures_panel` input checks with `InputMap.has_action()` to prevent runtime errors when the action is missing (e.g. in older project settings).
+- **`WorldMap.gd`** — make pause menu lookup resilient by using `get_node_or_null()` and falling back to the `hud` group before calling `open_pause()`, avoiding null-instance crashes when `HUD/PauseMenu` isn’t present in the current scene tree.
+- **`project.godot`** — add missing `ui_countermeasures_panel` action (default key: `M`) so the world-map hotkey toggle works out of the box.
+
+## [0.0.55] - 2026-03-26
+### Added
+- **`CountryNode.gd`** — temporary `print` diagnostics around the polygon hit-test (`Geometry2D.is_point_in_polygon`) to log mouse-local coordinates per country click attempt.
+
+## [0.0.56] - 2026-03-26
+### Changed
+- **`WorldMap.gd`** — defer country click-input enablement until the next frame after `_build_country_nodes()` completes by connecting `process_frame` one-shot to `_enable_country_input()`, then enabling input on each built country node.
+- **`CountryNode.gd`** — `initialise()` now starts with unhandled input disabled; new `enable_input()` method explicitly turns unhandled input processing on.
+
+## [0.0.57] - 2026-03-26
+### Fixed
+- **`CountryNode.gd`** — use `get_local_mouse_position()` for left-click hit-testing to keep coordinates consistent with the 1080p polygon arrays when the camera is disabled.
 
 ## [0.0.48] - 2026-03-26
 ### Fixed
