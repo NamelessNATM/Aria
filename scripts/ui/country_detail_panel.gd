@@ -49,7 +49,8 @@ const _COUNTRY_TYPE_TO_KEY := {
 @onready var _tab_overview: Button = $RootPanel/OuterVBox/TabMargin/TabRow/TabOverview
 @onready var _tab_countermeasures: Button = $RootPanel/OuterVBox/TabMargin/TabRow/TabCountermeasures
 @onready var _scroll_overview: ScrollContainer = $RootPanel/OuterVBox/ScrollOverview
-@onready var _scroll_countermeasures: ScrollContainer = $RootPanel/OuterVBox/ScrollCountermeasures
+@onready var _countermeasures_block: Control = $RootPanel/OuterVBox/CountermeasuresBlock
+@onready var _scroll_countermeasures: ScrollContainer = $RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures
 @onready var _infil_pct: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilHeaderRow/InfilPct
 @onready var _infil_bar: Control = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar
 @onready var _infil_fill: ColorRect = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar/InfilBarFill
@@ -62,8 +63,8 @@ const _COUNTRY_TYPE_TO_KEY := {
 @onready var _footer_deploy: Button = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterDeploy
 @onready var _footer_full: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterFull
 @onready var _footer_progress: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterProgress
-@onready var _card_grid: GridContainer = $RootPanel/OuterVBox/ScrollCountermeasures/CardArea/CountermeasureMargin/CountermeasureVBox/CardGrid
-@onready var _lock_banner: Label = $RootPanel/OuterVBox/ScrollCountermeasures/CardArea/LockBanner
+@onready var _card_grid: GridContainer = $RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures/CountermeasureMargin/CountermeasureVBox/CardGrid
+@onready var _lock_banner: Label = $RootPanel/OuterVBox/CountermeasuresBlock/LockBanner
 @onready var _confirmation_popup: PanelContainer = $ConfirmationPopup
 @onready var _popup_text: Label = $ConfirmationPopup/VBoxContainer/PopupText
 @onready var _confirm_button: Button = $ConfirmationPopup/VBoxContainer/ButtonRow/ConfirmButton
@@ -646,7 +647,7 @@ func _on_footer_deploy_pressed() -> void:
 func _set_tab(index: int) -> void:
 	var show_overview := index == 0
 	_scroll_overview.visible = show_overview
-	_scroll_countermeasures.visible = not show_overview
+	_countermeasures_block.visible = not show_overview
 	_tab_overview.disabled = show_overview
 	_tab_countermeasures.disabled = not show_overview
 	var idle_c := COLOR_TAB_TEXT_IDLE

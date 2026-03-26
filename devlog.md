@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — Countermeasures tab: centered controls + working vertical scroll
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scenes/ui/country_detail_panel.tscn` — wrapped the countermeasures scroll area in `CountermeasuresBlock` (so `LockBanner` can overlay without breaking `ScrollContainer`’s single scroll child), removed the old `CardArea` + full-rect `CardGrid` that forced content to fill the viewport (which prevented scrolling). Scroll content now uses `size_flags_vertical = 0` shrink-to-fit so tall card lists scroll; `vertical_scroll_mode` auto; `follow_focus = false`. Tab row uses `HBoxContainer` alignment center and tab buttons no longer expand to equal width so the pair reads centered. Intro text is `horizontal_alignment` center. `scripts/ui/country_detail_panel.gd` toggles `_countermeasures_block.visible` for the countermeasures tab and updates node paths. `scenes/ui/countermeasure_card.tscn` — `MainColumn` alignment center, `DeployButton` fixed width (200px), centered text (`alignment` center), horizontal `size_flags` shrink-center.
+**Test result:** Godot 4.6 headless boot OK (`--quit-after 1`).
+
 ### Friday Mar 27, 2026 — Wireframe tab + deploy CTA styling for countermeasures
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/ui/country_detail_panel.gd` matches `wireframe.jsx` country tabs: **OVERVIEW** uses cyan bottom border and cyan-300 text when active; **COUNTERMEASURES** uses amber border and amber-300 text when active; inactive tab uses slate-500 text. Tab buttons use 10px font and 16px row spacing (`gap-4` parity). `scripts/ui/CountermeasureCard.gd` and `scenes/ui/countermeasure_card.tscn`: replaced the icon-only deploy control with a full-width **DEPLOY** button styled like the wireframe footer CTA (`bg-cyan-900` / hover `cyan-800`, letter-spacing, soft cyan shadow); card body is a single column with the CTA below the title row.

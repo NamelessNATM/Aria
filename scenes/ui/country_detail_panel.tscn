@@ -219,17 +219,16 @@ theme_override_constants/margin_bottom = 8
 [node name="TabRow" type="HBoxContainer" parent="RootPanel/OuterVBox/TabMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
+alignment = 1
 
 [node name="TabOverview" type="Button" parent="RootPanel/OuterVBox/TabMargin/TabRow"]
 layout_mode = 2
-size_flags_horizontal = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "OVERVIEW"
 
 [node name="TabCountermeasures" type="Button" parent="RootPanel/OuterVBox/TabMargin/TabRow"]
 layout_mode = 2
-size_flags_horizontal = 3
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "COUNTERMEASURES"
@@ -436,60 +435,67 @@ color = Color(0.12, 0.16, 0.22, 1)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ScrollCountermeasures" type="ScrollContainer" parent="RootPanel/OuterVBox"]
+[node name="CountermeasuresBlock" type="Control" parent="RootPanel/OuterVBox"]
 visible = false
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
+clip_contents = true
+
+[node name="ScrollCountermeasures" type="ScrollContainer" parent="RootPanel/OuterVBox/CountermeasuresBlock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 0
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = false
 
-[node name="CardArea" type="Control" parent="RootPanel/OuterVBox/ScrollCountermeasures"]
+[node name="CountermeasureMargin" type="MarginContainer" parent="RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="CountermeasureMargin" type="MarginContainer" parent="RootPanel/OuterVBox/ScrollCountermeasures/CardArea"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_vertical = 0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="CountermeasureVBox" type="VBoxContainer" parent="RootPanel/OuterVBox/ScrollCountermeasures/CardArea/CountermeasureMargin"]
+[node name="CountermeasureVBox" type="VBoxContainer" parent="RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures/CountermeasureMargin"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_vertical = 0
 theme_override_constants/separation = 12
 
-[node name="IntroLabel" type="Label" parent="RootPanel/OuterVBox/ScrollCountermeasures/CardArea/CountermeasureMargin/CountermeasureVBox"]
+[node name="IntroLabel" type="Label" parent="RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures/CountermeasureMargin/CountermeasureVBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.7, 0.74, 0.8, 1)
 theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
 autowrap_mode = 3
 text = "Active and pending defensive protocols enacted by this country's regulatory bodies."
 
-[node name="CardGrid" type="GridContainer" parent="RootPanel/OuterVBox/ScrollCountermeasures/CardArea/CountermeasureMargin/CountermeasureVBox"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CardGrid" type="GridContainer" parent="RootPanel/OuterVBox/CountermeasuresBlock/ScrollCountermeasures/CountermeasureMargin/CountermeasureVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
 columns = 1
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 
-[node name="LockBanner" type="Label" parent="RootPanel/OuterVBox/ScrollCountermeasures/CardArea"]
+[node name="LockBanner" type="Label" parent="RootPanel/OuterVBox/CountermeasuresBlock"]
 visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 text = "PANEL LOCKED — respond to active event first"
 horizontal_alignment = 1
 vertical_alignment = 1
