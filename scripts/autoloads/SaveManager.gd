@@ -14,3 +14,13 @@ func quick_load() -> void:
 
 func save_exists(slot: int) -> bool:
 	return false
+
+
+## True when the UI should offer **Continue** (wireframe default: visible). Persistence still stubbed.
+func has_continue_available() -> bool:
+	return true
+
+
+## Restore last run into GameState. Returns false if nothing to load (caller may start a fresh run).
+func try_continue_run() -> bool:
+	return false

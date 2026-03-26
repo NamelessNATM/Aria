@@ -22,7 +22,6 @@ const ZOOM_MAX := 3.0
 const PATH_POLYGONS := "res://data/country_polygons.json"
 const PATH_COUNTRIES := "res://data/countries.json"
 const COUNTRY_NODE_SCENE := preload("res://scenes/map/country_node.tscn")
-const COUNTRY_DETAIL_PANEL_SCENE := preload("res://scenes/ui/country_detail_panel.tscn")
 const CountryDetailPanel := preload("res://scripts/ui/country_detail_panel.gd")
 
 @onready var _camera: Camera2D = $Camera2D
@@ -37,7 +36,8 @@ var _polygons_json: Dictionary = {}
 var _country_nodes: Dictionary = {} # country_id (String) → CountryNode
 var _ui_layer: CanvasLayer = null
 var _upgrade_panel: Node = null
-var _country_detail_panel: CountryDetailPanel = null
+@onready var _country_detail_panel: CountryDetailPanel = $HUD/CountryDetailLayer/CountryDetailPanel
+@onready var _world_data_panel: Control = $HUD/WorldDataLayer/WorldDataPanel
 
 var _panning: bool = false
 
@@ -62,8 +62,6 @@ func _ready() -> void:
 		_ui_layer.add_child(_upgrade_panel)
 	else:
 		push_error("WorldMap: could not load upgrade_panel.tscn")
-	_country_detail_panel = COUNTRY_DETAIL_PANEL_SCENE.instantiate()
-	_ui_layer.add_child(_country_detail_panel)
 	_countermeasures_button.pressed.connect(func() -> void:
 		if _countermeasures_panel != null and _countermeasures_panel.has_method("open"):
 			_countermeasures_panel.call("open")
@@ -186,6 +184,7 @@ func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> Pa
 
 
 func _on_country_clicked(country_id: String) -> void:
+	EventBus.close_world_data_requested.emit()
 	if _country_detail_panel != null:
 		_country_detail_panel.open(country_id)
 	country_selected.emit(country_id)
@@ -234,13 +233,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if mb.pressed:
-			if mb.button_index == MOUSE_BUTTON_LEFT and _country_detail_panel != null and _country_detail_panel.visible:
-				var panel_rect: Rect2 = _country_detail_panel.get_global_rect()
+			if mb.button_index == MOUSE_BUTTON_LEFT:
 				var click_pos: Vector2 = mb.global_position
-				if not panel_rect.has_point(click_pos):
-					_country_detail_panel.close()
-					get_viewport().set_input_as_handled()
-					return
+				if _country_detail_panel != null and _country_detail_panel.visible:
+					var panel_rect: Rect2 = _country_detail_panel.get_global_rect()
+					if not panel_rect.has_point(click_pos):
+						_country_detail_panel.close()
+						get_viewport().set_input_as_handled()
+						return
+				elif _world_data_panel != null and _world_data_panel.is_open():
+					var wrect: Rect2 = _world_data_panel.get_global_rect()
+					if not wrect.has_point(click_pos):
+						_world_data_panel.close()
+						get_viewport().set_input_as_handled()
+						return
 			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_zoom_camera(1.1)
 				get_viewport().set_input_as_handled()

@@ -149,10 +149,15 @@ signal pushback_predicted(country_id: String, sector_id: String, seconds_remaini
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)
 
 ## world_data_toggle_requested
-## Emitted by: HUD (World Data bottom-bar button)
-## Listened to by: WorldMap / World Data panel when implemented (GDD §12.5)
+## Emitted by: HUD (World Data bottom-bar button) — optional; HUD now toggles `WorldDataPanel` directly.
+## Listened to by: legacy hooks / analytics (GDD §12.5)
 ## When: The player clicks the WORLD control to open or focus the World Data panel
 signal world_data_toggle_requested()
+
+## close_world_data_requested
+## Emitted by: WorldMap (before opening country detail), or other flows that must dismiss the panel.
+## Listened to by: `WorldDataPanel` — closes if open (wireframe exclusivity with country detail).
+signal close_world_data_requested()
 
 ## regulation_threshold_crossed
 ## Emitted by: RegulationEngine
@@ -178,3 +183,10 @@ signal narrative_event_dismissed(event_id: String)
 ##   event_id: String
 ##   effect: Dictionary — the on_dismiss block verbatim from narrative_events.json
 signal narrative_event_effect_requested(event_id: String, effect: Dictionary)
+
+## Emitted by: `UserSettings` / pause menu **Apply** when **Show influence drift** changes.
+## Listened to by: `StatusBar` — toggles drift readout visibility (wireframe **GAMEPLAY**).
+signal show_influence_drift_changed(visible: bool)
+
+## Emitted by: pause menu **Reset tutorial tips** (no persistence layer yet).
+signal tutorial_tips_reset_requested()

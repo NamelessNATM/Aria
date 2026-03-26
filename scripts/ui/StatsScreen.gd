@@ -147,4 +147,4 @@ func _go_to_main_menu() -> void:
 func _go_try_again() -> void:
 	visible = false
 	GameState.reset_state()
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/screens/main_menu.tscn")

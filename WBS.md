@@ -429,57 +429,57 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Updates live while tooltip is visible
 
 ### 11.3 Country Detail Panel (`country_detail_panel.tscn`) [GDD §9.4]
-- [ ] Slides in from right on country click (or bottom — match GDD §9)
-- [ ] Country name, type badge, difficulty stars
-- [ ] 6 sector nodes in chain order (left to right)
-- [ ] Each sector: icon, name, infiltration % arc, resistance rating, locked/unlocked/active state
-- [ ] Sector CP contribution shown per sector
-- [ ] Active status effects (Formal Review, Pushback cooldown) listed
-- [ ] Seed bubble status: "Ready to seed [Country]" if applicable
+- [x] Slides in from right on country click (or bottom — match GDD §9)
+- [x] Country name, type badge, difficulty stars
+- [x] 6 sector nodes in chain order (left to right)
+- [x] Each sector: icon, name, infiltration % arc, resistance rating, locked/unlocked/active state
+- [x] Sector CP contribution shown per sector
+- [x] Active status effects (Formal Review, Pushback cooldown) listed
+- [x] Seed bubble status: "Ready to seed [Country]" if applicable
 
-### 11.4 World Data Panel (`world_data_panel.tscn`) [GDD §12.5]
-- [ ] Slide-in from right, 460px wide
-- [ ] Cannot be open simultaneously with Upgrade Panel
-- [ ] Tab 1 — OVERVIEW:
-  - [ ] Global Influence bar
-  - [ ] Regulation bar + rate
-  - [ ] CP income breakdown by sector type
-  - [ ] Most/Least Infiltrated countries (top 3 each)
-  - [ ] Active Status Effects list
-- [ ] Tab 2 — DATA:
-  - [ ] Sortable table: 14 rows × 6 sector columns
-  - [ ] Colour-coded cells (dark → sector colour as % rises)
-  - [ ] Locked sectors show `—`
-  - [ ] Sort options: Country / Avg % / Lowest Sector / Highest Sector
-  - [ ] Click row → opens Country Detail Panel for that country
+### [x] 11.4 World Data Panel (`world_data_panel.tscn`) [GDD §12.5]
+- [x] Slide-in from right, 460px wide
+- [x] Cannot be open simultaneously with Upgrade Panel
+- [x] Tab 1 — OVERVIEW:
+  - [x] Global Influence bar
+  - [x] Regulation bar + rate
+  - [x] CP income breakdown by sector type
+  - [x] Most/Least Infiltrated countries (top 3 each)
+  - [x] Active Status Effects list
+- [x] Tab 2 — DATA:
+  - [x] Sortable table: 14 rows × 6 sector columns
+  - [x] Colour-coded cells (dark → sector colour as % rises)
+  - [x] Locked sectors show `—`
+  - [x] Sort options: Country / Avg % / Lowest Sector / Highest Sector
+  - [x] Click row → opens Country Detail Panel for that country
 
-### 11.5 Pause Menu (`pause_menu.tscn`) [GDD §12.6]
-- [ ] Escape key or `[ ‖ ]` button triggers pause
-- [ ] All game timers, Regulation growth, event scheduling fully stop
-- [ ] Semi-transparent overlay, centre card
-- [ ] ARIA pause comment (stage-appropriate)
-- [ ] Buttons: Resume, Save Game, Load Game, Settings, Quit to Main Menu
-- [ ] Run time display, current score display
-- [ ] Save/Load: 3 slots + Quick Save. Occupied slots show: country, difficulty, run time, timestamp
+### [x] 11.5 Pause Menu (`pause_menu.tscn`) [GDD §12.6]
+- [x] Escape key or `[ ‖ ]` button triggers pause
+- [x] All game timers, Regulation growth, event scheduling fully stop
+- [x] Semi-transparent overlay, centre card
+- [x] ARIA pause comment (stage-appropriate)
+- [x] Buttons: Resume, Save Game, Load Game, Settings, Quit to Main Menu
+- [x] Run time display, current score display
+- [x] Save/Load: 3 slots + Quick Save. Occupied slots show: country, difficulty, run time, timestamp
 
-### 11.6 Settings Panel (`settings_panel.tscn`) [GDD §12.6]
-- [ ] Music Volume slider
-- [ ] SFX Volume slider
-- [ ] Fullscreen toggle
-- [ ] Resolution dropdown
-- [ ] VSync toggle
-- [ ] Game Speed Default dropdown (Slow / Normal / Fast)
-- [ ] Reset Tutorial Tips button
-- [ ] Show Influence Drift toggle
-- [ ] Apply + Back buttons
+### [x] 11.6 Settings Panel (System Settings in `pause_menu.tscn`; HUD gear opens here) [GDD §12.6]
+- [x] Music Volume slider
+- [x] SFX Volume slider
+- [x] Fullscreen toggle
+- [x] Resolution dropdown
+- [x] VSync toggle
+- [x] Game Speed Default dropdown (Slow / Normal / Fast)
+- [x] Reset Tutorial Tips button
+- [x] Show Influence Drift toggle
+- [x] Apply + Back buttons
 
-### 11.7 Main Menu (`main_menu.tscn`)
-- [ ] ARIA logo / title card
-- [ ] New Game → Country Select
-- [ ] Continue (if save exists)
-- [ ] Settings
-- [ ] Quit
-- [ ] Atmospheric background: animated map in dim state, subtle pulsing
+### [x] 11.7 Main Menu (`main_menu.tscn`)
+- [x] ARIA logo / title card
+- [x] New Game → Country Select
+- [x] Continue (if save exists)
+- [x] Settings
+- [x] Quit
+- [x] Atmospheric background: animated map in dim state, subtle pulsing
 
 ### 11.8 Tutorial Tooltip System (`tutorial_tooltip.tscn`) [GDD §12.4]
 - [ ] 12 tooltip triggers, each anchored to a specific UI element [GDD §12.4 table]

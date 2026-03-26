@@ -1,69 +1,140 @@
 extends Control
 
-const PANEL_WIDTH := 420.0
-const SLIDE_DURATION := 0.15
+## Wireframe-style country detail panel (`wireframe.jsx`): left slide-out, NODE DETAILS header,
+## infiltration bar, population / regulation stat cards, sector vulnerability rows, footer CTA.
+
+const PANEL_WIDTH := 320.0
+const INSET_TOP := 112.0
+const INSET_BOTTOM := 112.0
+const SLIDE_DURATION := 0.3
+const KERNEL_SEED_COST := 15.0
+
 const PATH_COUNTRIES := "res://data/countries.json"
 const PATH_SECTORS := "res://data/sectors.json"
-const PATH_SECTOR_CHAINS := "res://data/sector_chains.json"
-const SECTOR_NODE_SCENE := preload("res://scenes/ui/sector_node.tscn")
-const DISPLAY_SECTOR_ORDER: Array[String] = [
-	"government",
-	"military",
-	"finance",
-	"healthcare",
-	"tech",
-	"media",
-]
 
-@onready var _panel_container: PanelContainer = $PanelContainer
-@onready var _margin_container: MarginContainer = $PanelContainer/MarginContainer
-@onready var _vbox: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer
-@onready var _close_button: Button = $PanelContainer/MarginContainer/VBoxContainer/Header/CloseButton
-@onready var _country_name: Label = $PanelContainer/MarginContainer/VBoxContainer/Header/CountryName
-@onready var _country_type: Label = $PanelContainer/MarginContainer/VBoxContainer/Header/CountryType
-@onready var _connections_label: Label = $PanelContainer/MarginContainer/VBoxContainer/ConnectionsLabel
-@onready var _sector_list: HBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/SectorList
-@onready var _unlock_chain: Label = $PanelContainer/MarginContainer/VBoxContainer/UnlockChain
-@onready var _status_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StatusLabel
-@onready var _regulation_label: Label = $PanelContainer/MarginContainer/VBoxContainer/RegulationLabel
-@onready var _seeding_label: Label = $PanelContainer/MarginContainer/VBoxContainer/SeedingLabel
+const COLOR_CYAN_FILL := Color(0.024, 0.714, 0.831, 1)
+const COLOR_PURPLE_FILL := Color(0.6, 0.35, 0.95, 1)
+const COLOR_STATUS_PURPLE := Color(0.7, 0.55, 0.98, 1)
+const COLOR_STAR_ON := Color(0.98, 0.82, 0.35, 1)
+const COLOR_STAR_OFF := Color(0.22, 0.28, 0.36, 0.55)
+const COLOR_FORMAL_REVIEW := Color(0.961, 0.651, 0.137, 1) ## GDD §4.4 / CountryNode
+const COLOR_PUSHBACK := Color(0.906, 0.298, 0.235, 1) ## WorldMap pushback accent
+
+## Maps `countries.json` display `type` strings to keys used in `sectors.json` / `sector_chains.json`.
+const _COUNTRY_TYPE_TO_KEY := {
+	"Tech Hub": "tech_hub",
+	"Financial Hub": "financial_hub",
+	"Military State": "military_state",
+	"Media Capital": "media_capital",
+	"Healthcare Leader": "healthcare_leader",
+	"Gov. Stronghold": "gov_stronghold",
+}
+
+@onready var _root_panel: PanelContainer = $RootPanel
+@onready var _country_title: Label = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/CountryTitle
+@onready var _difficulty_block: VBoxContainer = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/DifficultyBlock
+@onready var _difficulty_rating_label: Label = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/DifficultyBlock/DifficultyCard/DifficultyInner/DifficultyRow/DifficultyRatingLabel
+@onready var _star_hbox: HBoxContainer = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/DifficultyBlock/DifficultyCard/DifficultyInner/DifficultyRow/StarHBox
+@onready var _status_value: Label = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/StatusLine/StatusValue
+@onready var _close_button: Button = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/CloseButton
+@onready var _infil_pct: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilHeaderRow/InfilPct
+@onready var _infil_bar: Control = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilBar
+@onready var _infil_fill: ColorRect = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilBar/InfilBarFill
+@onready var _seed_bubble_section: Control = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SeedBubbleSection
+@onready var _seed_bubble_label: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SeedBubbleSection/SeedBubbleLabel
+@onready var _pop_value: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/StatsGrid/PopCard/PopVBox/PopValue
+@onready var _reg_value: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/StatsGrid/RegCard/RegVBox/RegValue
+@onready var _active_status_rows: VBoxContainer = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/ActiveStatusSection/ActiveStatusRows
+@onready var _sector_rows: VBoxContainer = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SectorSection/SectorRows
+@onready var _footer_deploy: Button = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterDeploy
+@onready var _footer_full: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterFull
+@onready var _footer_progress: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterProgress
 
 var _tween: Tween = null
 var _countries_data: Dictionary = {}
-var _sectors_data: Dictionary = {}
-var _sector_chains_data: Dictionary = {}
 var _country_by_id: Dictionary = {}
-var _country_name_by_id: Dictionary = {}
 var _sector_by_id: Dictionary = {}
-var _chain_by_country_type: Dictionary = {}
+var _open_country_id: String = ""
+
+var _sb_deploy_normal: StyleBoxFlat
+var _sb_deploy_hover: StyleBoxFlat
+var _star_labels: Array[Label] = []
 
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(PANEL_WIDTH, 0)
+	for c in _star_hbox.get_children():
+		if c is Label:
+			_star_labels.append(c as Label)
 	_load_static_data()
 	_close_button.pressed.connect(close)
-	position = Vector2(-PANEL_WIDTH, 0)
+	_footer_deploy.pressed.connect(_on_footer_deploy_pressed)
+	_init_footer_button_styles()
+	_apply_footer_button_styles()
+	position = Vector2(-PANEL_WIDTH, INSET_TOP)
 	visible = false
+	GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
+	GameState.sector_unlocked_changed.connect(_on_sector_unlock_state_changed)
+	GameState.sector_lockouts_changed.connect(_on_sector_lockouts_changed)
+	GameState.cp_changed.connect(_on_cp_changed_for_footer)
+	GameState.active_effects_changed.connect(_on_active_effects_changed)
+	if not SeedBubbleManager.active_seed_bubbles_changed.is_connected(_on_seed_bubbles_changed):
+		SeedBubbleManager.active_seed_bubbles_changed.connect(_on_seed_bubbles_changed)
+	set_process(false)
 	call_deferred("_apply_layout")
 
 
+func _on_sector_infiltration_changed(country_id: String, _sector_id: String, _value: float) -> void:
+	if visible and country_id == _open_country_id:
+		_populate(country_id)
+
+
+func _on_sector_unlock_state_changed(country_id: String, _sector_id: String, _value: bool) -> void:
+	if visible and country_id == _open_country_id:
+		_populate(country_id)
+
+
+func _on_sector_lockouts_changed(_lockouts: Dictionary) -> void:
+	if visible and not _open_country_id.is_empty():
+		_populate(_open_country_id)
+
+
+func _on_cp_changed_for_footer(_v: float) -> void:
+	if not visible or _open_country_id.is_empty():
+		return
+	_set_footer_mode(_average_infiltration(_open_country_id))
+
+
+func _on_active_effects_changed(country_id: String, _effects: Array) -> void:
+	if visible and country_id == _open_country_id:
+		_rebuild_active_status_rows(country_id)
+		_sync_active_status_process()
+
+
+func _on_seed_bubbles_changed() -> void:
+	if visible and not _open_country_id.is_empty():
+		_update_seed_bubble_section(_open_country_id)
+
+
 func open(country_id: String) -> void:
+	_open_country_id = country_id
 	_kill_tween_if_running()
-	# TODO Step 2: populate country data from JSON + game state using country_id.
 	_populate(country_id)
 	visible = true
 	_apply_layout()
 	_tween = create_tween()
 	_tween.set_ease(Tween.EASE_OUT)
-	_tween.set_trans(Tween.TRANS_SINE)
+	_tween.set_trans(Tween.TRANS_CUBIC)
 	_tween.tween_property(self, "position:x", 0.0, SLIDE_DURATION)
 
 
 func close() -> void:
+	set_process(false)
+	_open_country_id = ""
 	_kill_tween_if_running()
 	_tween = create_tween()
 	_tween.set_trans(Tween.TRANS_CUBIC)
-	_tween.set_ease(Tween.EASE_OUT)
+	_tween.set_ease(Tween.EASE_IN)
 	_tween.tween_property(self, "position:x", -PANEL_WIDTH, SLIDE_DURATION)
 	await _tween.finished
 	visible = false
@@ -77,192 +148,498 @@ func _kill_tween_if_running() -> void:
 
 func _populate(country_id: String) -> void:
 	if not _country_by_id.has(country_id):
-		_country_name.text = country_id
-		_country_type.text = "Unknown"
-		_connections_label.text = "Connected to: —"
-		_unlock_chain.text = "Unlock chain: —"
-		_status_label.text = "STATUS: Unknown"
-		_regulation_label.text = "Regulation contribution: TODO (country_regulation_contribution_level)"
-		_seeding_label.text = "Seeding available: TODO (seeding_available_text)"
+		_country_title.text = country_id
+		if is_instance_valid(_difficulty_block):
+			_difficulty_block.visible = false
+		_status_value.text = "Unknown"
+		_status_value.add_theme_color_override(&"font_color", Color(0.133, 0.827, 0.933, 1))
+		_infil_pct.text = "0%"
+		_infil_fill.size = Vector2(0, _infil_fill.size.y)
+		_infil_fill.color = COLOR_CYAN_FILL
+		_pop_value.text = "—"
+		_reg_value.text = "0%"
 		_clear_sector_rows()
+		_clear_active_status_rows()
+		_set_seed_bubble_section_visible(false)
+		_set_footer_mode(0.0)
+		set_process(false)
 		return
 
 	var country: Dictionary = _country_by_id[country_id]
-	var type_label := str(country.get("type", ""))
-	var stars := "⭐".repeat(int(country.get("difficulty_value", 0)))
-	_country_name.text = str(country.get("name", country_id))
-	_country_type.text = "%s %s" % [type_label, stars]
+	_country_title.text = str(country.get("name", country_id))
+	_apply_difficulty_rating(country)
 
-	var connected_names: Array[String] = []
-	for conn_v: Variant in country.get("connections", []):
-		if conn_v is Dictionary:
-			var conn: Dictionary = conn_v
-			var conn_id := str(conn.get("country_id", ""))
-			if _country_name_by_id.has(conn_id):
-				connected_names.append(str(_country_name_by_id[conn_id]))
-	if connected_names.is_empty():
-		_connections_label.text = "Connected to: —"
+	var avg_inf := _average_infiltration(country_id)
+	_infil_pct.text = "%d%%" % int(round(avg_inf))
+	var bar_w := maxf(0.0, _infil_bar.size.x * clampf(avg_inf / 100.0, 0.0, 1.0))
+	_infil_fill.size = Vector2(bar_w, _infil_fill.size.y)
+	if avg_inf >= 99.5:
+		_infil_fill.color = COLOR_PURPLE_FILL
 	else:
-		_connections_label.text = "Connected to: %s" % ", ".join(connected_names)
+		_infil_fill.color = COLOR_CYAN_FILL
 
-	var country_type_key := _country_type_to_key(type_label)
-	_unlock_chain.text = "Unlock chain: %s" % _build_unlock_chain(country_type_key)
-	_clear_sector_rows()
-	await get_tree().process_frame
+	var status := _status_for_avg(avg_inf)
+	_status_value.text = status.label
+	_status_value.add_theme_color_override(&"font_color", status.color)
 
-	for sector_id in DISPLAY_SECTOR_ORDER:
-		var infiltration_pct := GameState.get_sector_infiltration(country_id, sector_id)
-		var unlocked := GameState.is_sector_unlocked(country_id, sector_id)
-		var rr := _resistance_rating(sector_id, country_type_key)
-		var node := SECTOR_NODE_SCENE.instantiate()
-		_sector_list.add_child(node)
-		node.setup(sector_id, country_id, infiltration_pct, unlocked, rr)
-
-	var active_effects: Array = GameState.get_active_effects(country_id)
-	var status_text := _status_text_from_effects(active_effects)
-	# TODO Step 2 runtime: status_timer_seconds should come from EventManager/RegulationSystem.
-	var status_timer_seconds: Variant = null
-	if status_timer_seconds == null:
-		_status_label.text = "STATUS: %s" % status_text
+	var pop: Variant = country.get("population_label", "")
+	if str(pop).is_empty():
+		_pop_value.text = "—"
 	else:
-		_status_label.text = "STATUS: %s (%ss)" % [status_text, str(status_timer_seconds)]
+		_pop_value.text = str(pop)
 
-	# TODO Step 2 runtime: country_regulation_contribution_level expected from RegulationSystem (e.g. LOW/MED/HIGH).
-	var country_regulation_contribution_level: String = "TODO (country_regulation_contribution_level)"
-	_regulation_label.text = "Regulation contribution: %s" % country_regulation_contribution_level
+	var reg_pct := _country_regulation_pressure(country_id)
+	_reg_value.text = "%d%%" % int(round(reg_pct))
 
-	# TODO Step 2 runtime: seeding_available_text expected from InfiltrationSystem neighbour-seeding evaluation.
-	var seeding_available_text: String = "TODO (seeding_available_text)"
-	_seeding_label.text = "Seeding available: %s" % seeding_available_text
+	_rebuild_sector_rows(country_id)
+	_rebuild_active_status_rows(country_id)
+	_sync_active_status_process()
+	_update_seed_bubble_section(country_id)
+	_set_footer_mode(avg_inf)
+	call_deferred("_sync_infil_bar")
+
+
+func _apply_difficulty_rating(country: Dictionary) -> void:
+	if not is_instance_valid(_difficulty_block) or not is_instance_valid(_difficulty_rating_label):
+		return
+	_difficulty_block.visible = true
+	var dv := clampi(int(country.get("difficulty_value", 1)), 0, 4)
+	var dl: String = str(country.get("difficulty_label", "")).strip_edges()
+	if dl.is_empty():
+		dl = "—"
+	_difficulty_rating_label.text = dl
+	for i in range(min(4, _star_labels.size())):
+		var on: bool = i < dv
+		_star_labels[i].add_theme_color_override(&"font_color", COLOR_STAR_ON if on else COLOR_STAR_OFF)
+
+
+func _status_for_avg(avg: float) -> Dictionary:
+	if avg >= 99.5:
+		return { "label": "Controlled", "color": COLOR_STATUS_PURPLE }
+	if avg <= 0.5:
+		return { "label": "Stable", "color": Color(0.133, 0.827, 0.933, 1) }
+	if avg >= 75.0:
+		return { "label": "Compromised", "color": Color(0.133, 0.827, 0.933, 1) }
+	if avg >= 25.0:
+		return { "label": "Infiltrating", "color": Color(0.133, 0.827, 0.933, 1) }
+	return { "label": "Emerging", "color": Color(0.133, 0.827, 0.933, 1) }
+
+
+func _average_infiltration(country_id: String) -> float:
+	var sum := 0.0
+	for sector_id in GameState.SECTOR_IDS:
+		sum += GameState.get_sector_infiltration(country_id, sector_id)
+	return sum / float(GameState.SECTOR_IDS.size())
+
+
+func _country_regulation_pressure(country_id: String) -> float:
+	var weighted_sum := 0.0
+	var max_w := 0.0
+	for sector_id in GameState.SECTOR_IDS:
+		var inf: float = GameState.get_sector_infiltration(country_id, sector_id)
+		var w: float = float(RegulationEngine.SECTOR_WEIGHTS.get(sector_id, 1.0))
+		weighted_sum += (inf / 100.0) * w
+		max_w += w
+	if max_w <= 0.0:
+		return 0.0
+	return clampf(weighted_sum / max_w * 100.0, 0.0, 100.0)
 
 
 func _clear_sector_rows() -> void:
-	for child in _sector_list.get_children():
-		child.queue_free()
+	for c in _sector_rows.get_children():
+		c.queue_free()
+
+
+func _clear_active_status_rows() -> void:
+	for c in _active_status_rows.get_children():
+		c.queue_free()
+
+
+func _rebuild_active_status_rows(country_id: String) -> void:
+	_clear_active_status_rows()
+	var has_fr := false
+	for e in GameState.get_active_effects(country_id):
+		if str(e) == "formal_review":
+			has_fr = true
+			break
+	var cooldowns: Dictionary = InfiltrationEngine.get_pushback_cooldowns_for_country(country_id)
+	if not has_fr and cooldowns.is_empty():
+		var empty := Label.new()
+		empty.text = "None"
+		empty.add_theme_font_size_override(&"font_size", 11)
+		empty.add_theme_color_override(&"font_color", Color(0.45, 0.52, 0.62, 1))
+		empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_active_status_rows.add_child(empty)
+		return
+	if has_fr:
+		_active_status_rows.add_child(
+			_make_active_status_row(
+				"Formal Review",
+				"Active",
+				COLOR_FORMAL_REVIEW,
+				COLOR_FORMAL_REVIEW,
+			)
+		)
+	var country: Dictionary = _country_by_id.get(country_id, {})
+	var type_key := _country_type_key(country)
+	var ordered: Array[String] = []
+	var seen: Dictionary = {}
+	for sid in _sector_order_for_panel(country_id, type_key):
+		if cooldowns.has(sid):
+			ordered.append(sid)
+			seen[sid] = true
+	for k in cooldowns.keys():
+		var ks := str(k)
+		if not seen.get(ks, false):
+			ordered.append(ks)
+			seen[ks] = true
+	for sector_id in ordered:
+		var rem: float = float(cooldowns.get(sector_id, 0.0))
+		if rem <= 0.0:
+			continue
+		var sname := _sector_display_name(sector_id)
+		_active_status_rows.add_child(
+			_make_active_status_row(
+				"Pushback — %s" % sname,
+				_format_pushback_countdown(rem),
+				COLOR_PUSHBACK,
+				Color(0.133, 0.827, 0.933, 1),
+			)
+		)
+
+
+func _make_active_status_row(
+	title: String,
+	right_text: String,
+	dot_color: Color,
+	right_color: Color,
+) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var dot := Panel.new()
+	dot.custom_minimum_size = Vector2(8, 8)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb_dot := StyleBoxFlat.new()
+	sb_dot.bg_color = dot_color
+	sb_dot.set_corner_radius_all(2)
+	dot.add_theme_stylebox_override(&"panel", sb_dot)
+	var title_l := Label.new()
+	title_l.text = title
+	title_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_l.add_theme_font_size_override(&"font_size", 11)
+	title_l.add_theme_color_override(&"font_color", Color(0.8, 0.85, 0.95, 1))
+	title_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var right_l := Label.new()
+	right_l.text = right_text
+	right_l.add_theme_font_size_override(&"font_size", 11)
+	right_l.add_theme_color_override(&"font_color", right_color)
+	right_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(dot)
+	row.add_child(title_l)
+	row.add_child(right_l)
+	return row
+
+
+func _format_pushback_countdown(seconds: float) -> String:
+	var s := maxf(0.0, seconds)
+	if s >= 60.0:
+		var m := int(s / 60.0)
+		var sec := int(floor(s - m * 60.0))
+		return "%d:%02d" % [m, sec]
+	return "%ds" % maxi(0, int(ceil(s - 0.001)))
+
+
+func _update_seed_bubble_section(country_id: String) -> void:
+	var targets: Array[String] = SeedBubbleManager.get_seed_targets_for_source(country_id)
+	if targets.is_empty():
+		_set_seed_bubble_section_visible(false)
+		return
+	var parts: Array[String] = []
+	for tid in targets:
+		parts.append(_display_country_name(tid))
+	_seed_bubble_label.text = "Ready to seed %s" % ", ".join(parts)
+	_set_seed_bubble_section_visible(true)
+
+
+func _set_seed_bubble_section_visible(on: bool) -> void:
+	if is_instance_valid(_seed_bubble_section):
+		_seed_bubble_section.visible = on
+
+
+func _display_country_name(country_id: String) -> String:
+	if _country_by_id.has(country_id):
+		return str((_country_by_id[country_id] as Dictionary).get("name", country_id))
+	return country_id
+
+
+func _sync_active_status_process() -> void:
+	if _open_country_id.is_empty() or not visible:
+		set_process(false)
+		return
+	set_process(not InfiltrationEngine.get_pushback_cooldowns_for_country(_open_country_id).is_empty())
+
+
+func _process(_delta: float) -> void:
+	if not visible or _open_country_id.is_empty():
+		set_process(false)
+		return
+	_rebuild_active_status_rows(_open_country_id)
+
+
+func _rebuild_sector_rows(country_id: String) -> void:
+	_clear_sector_rows()
+	var country: Dictionary = _country_by_id.get(country_id, {})
+	var type_key := _country_type_key(country)
+	for sector_id in _sector_order_for_panel(country_id, type_key):
+		var name := _sector_display_name(sector_id)
+		var vuln: float = GameState.get_sector_infiltration(country_id, sector_id)
+		var rr := _resistance_rating_for_type(sector_id, type_key)
+		_sector_rows.add_child(_make_sector_row(country_id, sector_id, name, vuln, rr))
+
+
+func _country_type_key(country: Dictionary) -> String:
+	var raw := str(country.get("type", "")).strip_edges()
+	if raw.is_empty():
+		return "tech_hub"
+	if _COUNTRY_TYPE_TO_KEY.has(raw):
+		return _COUNTRY_TYPE_TO_KEY[raw]
+	return raw.replace(".", "").replace(" ", "_").to_lower()
+
+
+func _sector_order_for_panel(_country_id: String, type_key: String) -> Array[String]:
+	var chain_data: Dictionary = DataManager.get_sector_chain(type_key)
+	if chain_data.is_empty() or not chain_data.has("chain"):
+		return GameState.SECTOR_IDS.duplicate()
+	var chain_steps: Array = chain_data.get("chain", []).duplicate()
+	chain_steps.sort_custom(Callable(self, "_sort_sector_chain_steps"))
+	var out: Array[String] = []
+	for step_v in chain_steps:
+		if step_v is not Dictionary:
+			continue
+		var step: Dictionary = step_v
+		var sid := str(step.get("sector_id", ""))
+		if sid != "":
+			out.append(sid)
+	return out if out.size() > 0 else GameState.SECTOR_IDS.duplicate()
+
+
+func _sort_sector_chain_steps(a: Variant, b: Variant) -> bool:
+	if a is not Dictionary or b is not Dictionary:
+		return false
+	return int((a as Dictionary).get("order", 0)) < int((b as Dictionary).get("order", 0))
+
+
+func _sector_accent_color(sector_id: String) -> Color:
+	if not _sector_by_id.has(sector_id):
+		return COLOR_CYAN_FILL
+	var hex := str((_sector_by_id[sector_id] as Dictionary).get("colour", "#00FFFF")).strip_edges()
+	return Color(hex)
+
+
+func _resistance_rating_for_type(sector_id: String, country_type_key: String) -> int:
+	var sector_data: Dictionary = DataManager.get_sector(sector_id)
+	if sector_data.is_empty():
+		return 5
+	var ratings: Dictionary = sector_data.get("resistance_ratings", {})
+	var v: float = float(ratings.get(country_type_key, 5.0))
+	return clampi(int(round(v)), 1, 10)
+
+
+func _make_sector_row(
+	country_id: String,
+	sector_id: String,
+	sector_name: String,
+	vulnerability_pct: float,
+	resistance_rating: int,
+) -> Control:
+	var unlocked := GameState.is_sector_unlocked(country_id, sector_id)
+	var locked_out := GameState.is_sector_locked_out(country_id, sector_id)
+	var accent := _sector_accent_color(sector_id)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var icon := Panel.new()
+	icon.custom_minimum_size = Vector2(12, 12)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb_icon := StyleBoxFlat.new()
+	sb_icon.bg_color = accent
+	sb_icon.set_corner_radius_all(2)
+	icon.add_theme_stylebox_override(&"panel", sb_icon)
+
+	var name_v := VBoxContainer.new()
+	name_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_v.add_theme_constant_override(&"separation", 2)
+
+	var nl := Label.new()
+	nl.text = sector_name
+	nl.add_theme_font_size_override(&"font_size", 11)
+	nl.add_theme_color_override(&"font_color", Color(0.65, 0.71, 0.78, 1))
+	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var res_row := HBoxContainer.new()
+	res_row.add_theme_constant_override(&"separation", 6)
+	res_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var res_cap := Label.new()
+	res_cap.text = "RESISTANCE"
+	res_cap.add_theme_font_size_override(&"font_size", 9)
+	res_cap.add_theme_color_override(&"font_color", Color(0.45, 0.52, 0.62, 1))
+	res_cap.add_theme_constant_override(&"letter_spacing", 1)
+	res_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var res_val := Label.new()
+	res_val.text = "%d/10" % resistance_rating
+	res_val.add_theme_font_size_override(&"font_size", 11)
+	res_val.add_theme_color_override(&"font_color", Color(0.8, 0.85, 0.95, 1))
+	res_val.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	res_row.add_child(res_cap)
+	res_row.add_child(res_val)
+
+	var cp_rate: float = CPEngine.get_sector_stream_b_rate_for_country(country_id, sector_id)
+	var cp_row := HBoxContainer.new()
+	cp_row.add_theme_constant_override(&"separation", 6)
+	cp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cp_cap := Label.new()
+	cp_cap.text = "CP INCOME"
+	cp_cap.add_theme_font_size_override(&"font_size", 9)
+	cp_cap.add_theme_color_override(&"font_color", Color(0.45, 0.52, 0.62, 1))
+	cp_cap.add_theme_constant_override(&"letter_spacing", 1)
+	cp_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cp_val := Label.new()
+	cp_val.text = "%+.2f/s" % cp_rate
+	cp_val.add_theme_font_size_override(&"font_size", 11)
+	cp_val.add_theme_color_override(&"font_color", Color(0.133, 0.827, 0.933, 1))
+	cp_val.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cp_row.add_child(cp_cap)
+	cp_row.add_child(cp_val)
+
+	name_v.add_child(nl)
+	name_v.add_child(res_row)
+	name_v.add_child(cp_row)
+
+	var pl := Label.new()
+	pl.text = "%d%%" % int(round(vulnerability_pct))
+	pl.custom_minimum_size.x = 36.0
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	pl.add_theme_font_size_override(&"font_size", 10)
+	pl.add_theme_color_override(&"font_color", Color(0.133, 0.827, 0.933, 1))
+	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var pb := ProgressBar.new()
+	pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pb.custom_minimum_size = Vector2(0, 8)
+	pb.value = vulnerability_pct
+	pb.max_value = 100.0
+	pb.show_percentage = false
+	pb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb_bg := StyleBoxFlat.new()
+	sb_bg.bg_color = Color(0.02, 0.03, 0.06, 1)
+	sb_bg.set_corner_radius_all(4)
+	var sb_fill := StyleBoxFlat.new()
+	sb_fill.bg_color = accent if unlocked and not locked_out else Color(0.22, 0.26, 0.32, 1)
+	sb_fill.set_corner_radius_all(4)
+	pb.add_theme_stylebox_override(&"background", sb_bg)
+	pb.add_theme_stylebox_override(&"fill", sb_fill)
+
+	row.add_child(icon)
+	row.add_child(name_v)
+	row.add_child(pl)
+	row.add_child(pb)
+
+	if not unlocked or locked_out:
+		row.modulate = Color(0.7, 0.72, 0.76, 0.72)
+	return row
+
+
+func _set_footer_mode(avg_inf: float) -> void:
+	_footer_deploy.visible = false
+	_footer_full.visible = false
+	_footer_progress.visible = false
+
+	if avg_inf >= 99.5:
+		_footer_full.visible = true
+	elif avg_inf <= 0.5:
+		_footer_deploy.visible = true
+		var can_afford := GameState.cp >= KERNEL_SEED_COST
+		_footer_deploy.disabled = not can_afford
+	else:
+		_footer_progress.visible = true
+
+
+func _on_footer_deploy_pressed() -> void:
+	if _open_country_id.is_empty():
+		return
+	if GameState.cp < KERNEL_SEED_COST:
+		return
+	push_warning("CountryDetailPanel: kernel seed deploy not wired to InfiltrationEngine yet (country=%s)" % _open_country_id)
+
+
+func _apply_layout() -> void:
+	var h: float = get_viewport().get_visible_rect().size.y - INSET_TOP - INSET_BOTTOM
+	size = Vector2(PANEL_WIDTH, h)
+	position.y = INSET_TOP
+	if position.x > -PANEL_WIDTH * 0.5:
+		position.x = 0.0
+	_root_panel.custom_minimum_size = Vector2(PANEL_WIDTH, h)
+	call_deferred("_sync_infil_bar")
+
+
+func _sync_infil_bar() -> void:
+	if not is_instance_valid(_infil_bar) or _open_country_id.is_empty():
+		return
+	var avg := _average_infiltration(_open_country_id)
+	var bar_w := maxf(0.0, _infil_bar.size.x * clampf(avg / 100.0, 0.0, 1.0))
+	_infil_fill.size = Vector2(bar_w, maxf(2.0, _infil_fill.size.y))
 
 
 func _load_static_data() -> void:
 	_countries_data = _load_json(PATH_COUNTRIES)
-	_sectors_data = _load_json(PATH_SECTORS)
-	_sector_chains_data = _load_json(PATH_SECTOR_CHAINS)
-
-	for country_v: Variant in _countries_data.get("countries", []):
-		if country_v is Dictionary:
-			var country: Dictionary = country_v
-			var cid := str(country.get("id", ""))
-			if cid != "":
-				_country_by_id[cid] = country
-				_country_name_by_id[cid] = str(country.get("name", cid))
-
-	for sector_v: Variant in _sectors_data.get("sectors", []):
-		if sector_v is Dictionary:
-			var sector: Dictionary = sector_v
-			var sid := str(sector.get("id", ""))
+	for c: Variant in _countries_data.get("countries", []):
+		if c is Dictionary:
+			var d: Dictionary = c
+			var id := str(d.get("id", ""))
+			if id != "":
+				_country_by_id[id] = d
+	var sectors_doc: Dictionary = _load_json(PATH_SECTORS)
+	for s: Variant in sectors_doc.get("sectors", []):
+		if s is Dictionary:
+			var d: Dictionary = s
+			var sid := str(d.get("id", ""))
 			if sid != "":
-				_sector_by_id[sid] = sector
-
-	for chain_v: Variant in _sector_chains_data.get("sector_chains", []):
-		if chain_v is Dictionary:
-			var chain_entry: Dictionary = chain_v
-			var ctype := str(chain_entry.get("country_type", ""))
-			if ctype != "":
-				_chain_by_country_type[ctype] = chain_entry
+				_sector_by_id[sid] = d
 
 
 func _load_json(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null:
-		push_error("CountryDetailPanel: failed to open %s — %s" % [path, FileAccess.get_open_error()])
+		push_error("CountryDetailPanel: failed to open %s" % path)
 		return {}
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	if parsed == null or parsed is not Dictionary:
-		push_error("CountryDetailPanel: invalid JSON at %s" % path)
 		return {}
 	return parsed as Dictionary
 
 
-func _country_type_to_key(type_label: String) -> String:
-	return (
-		type_label
-		.to_lower()
-		.replace(".", "")
-		.replace(" ", "_")
-	)
-
-
-func _title_case_sector_id(sector_id: String) -> String:
-	if sector_id.is_empty():
-		return ""
-	return sector_id.substr(0, 1).to_upper() + sector_id.substr(1)
-
-
 func _sector_display_name(sector_id: String) -> String:
 	if _sector_by_id.has(sector_id):
-		return str((_sector_by_id[sector_id] as Dictionary).get("name", _title_case_sector_id(sector_id)))
-	return _title_case_sector_id(sector_id)
+		return str((_sector_by_id[sector_id] as Dictionary).get("name", sector_id))
+	return sector_id.capitalize()
 
 
-func _resistance_rating(sector_id: String, country_type_key: String) -> int:
-	if not _sector_by_id.has(sector_id):
-		return 0
-	var sector: Dictionary = _sector_by_id[sector_id]
-	var ratings: Dictionary = sector.get("resistance_ratings", {})
-	return int(ratings.get(country_type_key, 0))
+func _init_footer_button_styles() -> void:
+	_sb_deploy_normal = StyleBoxFlat.new()
+	_sb_deploy_normal.bg_color = Color(0.04, 0.16, 0.2, 1.0)
+	_sb_deploy_normal.set_border_width_all(0)
+	_sb_deploy_normal.set_corner_radius_all(6)
+	_sb_deploy_normal.shadow_color = Color(0.024, 0.714, 0.831, 0.25)
+	_sb_deploy_normal.shadow_size = 12
+
+	_sb_deploy_hover = _sb_deploy_normal.duplicate() as StyleBoxFlat
+	_sb_deploy_hover.bg_color = Color(0.05, 0.22, 0.28, 1.0)
 
 
-func _build_unlock_chain(country_type_key: String) -> String:
-	if not _chain_by_country_type.has(country_type_key):
-		return "—"
-	var chain_entry: Dictionary = _chain_by_country_type[country_type_key]
-	var pieces: Array[String] = []
-	for node_v: Variant in chain_entry.get("chain", []):
-		if node_v is Dictionary:
-			var node: Dictionary = node_v
-			var sector_id := str(node.get("sector_id", ""))
-			if sector_id != "":
-				pieces.append(_sector_short_code(sector_id))
-	return " → ".join(pieces) if not pieces.is_empty() else "—"
-
-
-func _sector_short_code(sector_id: String) -> String:
-	match sector_id:
-		"government":
-			return "GOV"
-		"military":
-			return "MIL"
-		"finance":
-			return "FIN"
-		"healthcare":
-			return "HLT"
-		"tech":
-			return "TECH"
-		"media":
-			return "MED"
-		_:
-			return sector_id.to_upper()
-
-
-func _status_text_from_effects(active_effects: Array) -> String:
-	if active_effects.is_empty():
-		return "No active effects"
-	var labels: Array[String] = []
-	for e in active_effects:
-		var raw := str(e)
-		var words := raw.split("_")
-		for i in range(words.size()):
-			var w: String = words[i]
-			if w.length() > 0:
-				words[i] = w.substr(0, 1).to_upper() + w.substr(1)
-		labels.append(" ".join(words))
-	return ", ".join(labels)
-
-
-func _apply_layout() -> void:
-	var h := get_viewport().get_visible_rect().size.y
-	size = Vector2(PANEL_WIDTH, h)
-	_panel_container.custom_minimum_size = Vector2(PANEL_WIDTH, h)
-	_margin_container.custom_minimum_size = Vector2(PANEL_WIDTH, h)
-	_vbox.size.x = PANEL_WIDTH - 24
-	_vbox.queue_sort()
-	await get_tree().process_frame
-	_panel_container.size = Vector2(PANEL_WIDTH, get_viewport().get_visible_rect().size.y)
+func _apply_footer_button_styles() -> void:
+	_footer_deploy.add_theme_stylebox_override(&"normal", _sb_deploy_normal)
+	_footer_deploy.add_theme_stylebox_override(&"hover", _sb_deploy_hover)
+	_footer_deploy.add_theme_stylebox_override(&"pressed", _sb_deploy_hover)

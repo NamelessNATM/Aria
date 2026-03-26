@@ -17,6 +17,9 @@ var _threshold_target_country_id: String = ""
 var _country_positions_cache: Dictionary = {}
 var _country_positions_ready: bool = false
 
+## Emitted when a bubble is spawned, removed, or pruned (UI can refresh "Ready to seed …" copy).
+signal active_seed_bubbles_changed()
+
 
 func _ready() -> void:
 	if not GameState.sector_infiltration_changed.is_connected(_on_sector_infiltration_changed):
@@ -32,6 +35,26 @@ func get_spawn_threshold() -> float:
 	if _is_nexus_bonus_threshold_active(_threshold_source_country_id, _threshold_target_country_id):
 		return 30.0
 	return BASE_THRESHOLD
+
+
+## Unique target country ids that have an active seed bubble originating from `country_id` (map orb).
+func get_seed_targets_for_source(country_id: String) -> Array[String]:
+	_prune_inactive_bubbles()
+	var out: Array[String] = []
+	var seen: Dictionary = {}
+	for bubble_v in _active_bubbles:
+		var bubble: Dictionary = bubble_v
+		if str(bubble.get("source_country_id", "")) != country_id:
+			continue
+		var t := str(bubble.get("target_country_id", ""))
+		if t.is_empty() or seen.has(t):
+			continue
+		var node: Node = bubble.get("node", null)
+		if not is_instance_valid(node):
+			continue
+		seen[t] = true
+		out.append(t)
+	return out
 
 
 func _on_sector_infiltration_changed(country_id: String, sector_id: String, value: float) -> void:
@@ -75,6 +98,7 @@ func _spawn_bubble(source_country_id: String, source_sector_id: String, target_c
 		"target_country_id": target_country_id,
 		"node": instance,
 	})
+	active_seed_bubbles_changed.emit()
 
 
 func _on_bubble_clicked(source_country_id: String, source_sector_id: String, target_country_id: String) -> void:
@@ -92,6 +116,7 @@ func _remove_active_bubble(source_country_id: String, source_sector_id: String, 
 		and bubble.get("source_sector_id", "") == source_sector_id \
 		and bubble.get("target_country_id", "") == target_country_id:
 			_active_bubbles.remove_at(i)
+			active_seed_bubbles_changed.emit()
 			return
 
 
@@ -108,11 +133,14 @@ func _has_active_bubble(source_country_id: String, source_sector_id: String, tar
 
 
 func _prune_inactive_bubbles() -> void:
+	var before := _active_bubbles.size()
 	for i in range(_active_bubbles.size() - 1, -1, -1):
 		var bubble: Dictionary = _active_bubbles[i]
 		var node: Node = bubble.get("node", null)
 		if not is_instance_valid(node):
 			_active_bubbles.remove_at(i)
+	if _active_bubbles.size() != before:
+		active_seed_bubbles_changed.emit()
 
 
 func _get_adjacent_country_ids(country_id: String) -> Array[String]:

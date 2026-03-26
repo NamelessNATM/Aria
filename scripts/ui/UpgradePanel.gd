@@ -114,6 +114,26 @@ func _set_active_tab(index: int) -> void:
 	_apply_tab_visual()
 
 
+func is_panel_open() -> bool:
+	return _is_open
+
+
+func close_if_open() -> void:
+	if not _is_open:
+		return
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = create_tween()
+	_tween.set_ease(Tween.EASE_OUT)
+	_tween.set_trans(Tween.TRANS_CUBIC)
+	_tween.tween_property(self, "offset_top", -BOTTOM_MARGIN_PX, OPEN_DURATION_SEC)
+	_tween.tween_callback(func() -> void:
+		_is_open = false
+		hide()
+		visible = false
+	)
+
+
 func toggle_panel() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()

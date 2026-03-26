@@ -18,6 +18,8 @@ const CURSOR_BLINK_INTERVAL: float = 0.5
 @onready var _msg: Label = $MainRow/LeftBlock/MessageRow/MessageLabel
 @onready var _cursor: Label = $MainRow/LeftBlock/MessageRow/CursorBlink
 @onready var _gi_label: Label = $MainRow/InfluencePill/InfluenceRow/GIValue
+@onready var _influence_divider: ColorRect = $MainRow/InfluencePill/InfluenceRow/Divider
+@onready var _drift_icon: TextureRect = $MainRow/InfluencePill/InfluenceRow/DriftIcon
 @onready var _drift_label: Label = $MainRow/InfluencePill/InfluenceRow/DriftValue
 
 # ── State ──────────────────────────────────────────────────────────────────────
@@ -37,10 +39,12 @@ func _ready() -> void:
 	EventBus.regulation_threshold_crossed.connect(_on_regulation_threshold)
 	EventBus.infiltration_changed.connect(_on_infiltration_changed)
 	EventBus.tone_changed.connect(_on_tone_changed)
+	EventBus.show_influence_drift_changed.connect(_on_show_influence_drift_changed)
 	GameState.global_influence_changed.connect(_on_gi_changed)
 
 	_idle_timer = randf_range(IDLE_INTERVAL_MIN, IDLE_INTERVAL_MAX)
 	_refresh_influence_pill()
+	_apply_drift_visibility(UserSettings.show_influence_drift)
 	_show_idle_message()
 	_ready_complete = true
 
@@ -189,6 +193,19 @@ func _refresh_influence_pill() -> void:
 		_gi_label.text = "GLOBAL INFLUENCE: %.2f%%" % GameState.global_influence
 	if is_instance_valid(_drift_label):
 		_drift_label.text = "DRIFT: x%.2f" % CPEngine.get_drift_multiplier()
+
+
+func _on_show_influence_drift_changed(visible_drift: bool) -> void:
+	_apply_drift_visibility(visible_drift)
+
+
+func _apply_drift_visibility(visible_drift: bool) -> void:
+	if is_instance_valid(_influence_divider):
+		_influence_divider.visible = visible_drift
+	if is_instance_valid(_drift_icon):
+		_drift_icon.visible = visible_drift
+	if is_instance_valid(_drift_label):
+		_drift_label.visible = visible_drift
 
 # ── Signal handlers ───────────────────────────────────────────────────────────
 func _on_upgrade_purchased(_id: String) -> void:

@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var _event_popup_manager: EventPopupManager = $EventPopupManager
 
 @onready var _cp_panel: Control = $CPPanel
+@onready var _top_intel: PanelContainer = $TopCenterIntelPanel
 @onready var _cp_total_label: Label = $CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPTotalLabel
 @onready var _cp_rate_hover: Control = $CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover
 @onready var _cp_rate_label: Label = $CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPRateStack/CPRateLabel
@@ -27,7 +28,8 @@ extends CanvasLayer
 @onready var _fast_icon: TextureRect = $SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed2Button/FastIconCenter/FastIcon
 @onready var _speed3_ff1: TextureRect = $SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button/Center/DoubleFF/FF1
 @onready var _speed3_ff2: TextureRect = $SpeedControls/SpeedPanel/SpeedMargin/SpeedButtons/Speed3Button/Center/DoubleFF/FF2
-@onready var _settings_button: Button = $SpeedControls/SettingsButton
+@onready var _settings_button: Button = $SpeedControls/SettingsGearPanel/SettingsGearMargin/SettingsButton
+@onready var _settings_icon: TextureRect = $SpeedControls/SettingsGearPanel/SettingsGearMargin/SettingsButton/SettingsIconCenter/SettingsIcon
 
 # wireframe.jsx speed buttons — Tailwind slate / cyan / amber
 const COLOR_SLATE_400 := Color(0.58, 0.64, 0.72, 1.0)
@@ -104,6 +106,11 @@ const TICKER_DIVIDERS: Array = [
 @onready var _world_button: Button = $BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton
 @onready var _world_icon: TextureRect = $BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout/WorldBtnContent/GlobeIcon
 @onready var _world_caption: Label = $BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout/WorldBtnContent/WorldCaption
+@onready var _world_data_panel: Control = $WorldDataLayer/WorldDataPanel
+@onready var _country_detail_panel: Control = $CountryDetailLayer/CountryDetailPanel
+
+var _sb_world_normal: StyleBoxFlat
+var _sb_world_hover: StyleBoxFlat
 
 var _prev_regulation       : float = 0.0
 var _last_regulation_for_rate : float = 0.0
@@ -117,6 +124,12 @@ var _upgrade_hover_tween: Tween = null
 
 const UPGRADE_HOVER_GLOW_SEC: float = 0.25
 const CP_TOOLTIP_FADE_SEC: float = 0.12
+## CP card is top-left; TopCenterIntelPanel must start to its right (scene used fixed 280px — too wide CP overlapped).
+const CP_PANEL_PAD := Vector2(16, 12)
+const CP_PANEL_MIN_W := 200.0
+## Max width keeps CP right edge ≤ ~280px from screen left (16 + 264), clear of the center column default gutter.
+const CP_PANEL_MAX_W := 264.0
+const CP_PANEL_INTEL_GAP := 8.0
 
 var _cp_tooltip_tween: Tween = null
 var _cp_tooltip_visible: bool = false
@@ -135,6 +148,8 @@ func _ready() -> void:
 	_init_speed_button_styles()
 	_last_tree_paused = get_tree().paused
 	_unique_speed_icon_materials()
+	if is_instance_valid(_settings_icon) and _settings_icon.material != null:
+		_settings_icon.material = _settings_icon.material.duplicate()
 	if is_instance_valid(_cm_icon) and _cm_icon.material != null:
 		_cm_icon.material = _cm_icon.material.duplicate()
 	if is_instance_valid(_world_icon) and _world_icon.material != null:
@@ -156,6 +171,10 @@ func _ready() -> void:
 		_world_button.pressed.connect(_on_world_pressed)
 		_world_button.mouse_entered.connect(_on_world_hover.bind(true))
 		_world_button.mouse_exited.connect(_on_world_hover.bind(false))
+		_sb_world_normal = _world_button.get_theme_stylebox(&"normal") as StyleBoxFlat
+		_sb_world_hover = _world_button.get_theme_stylebox(&"hover") as StyleBoxFlat
+	if is_instance_valid(_world_data_panel):
+		_world_data_panel.open_state_changed.connect(_on_world_data_open_state_changed)
 
 	_on_cp_changed(GameState.cp)
 	_on_cp_per_sec_changed(GameState.cp_per_sec)
@@ -168,6 +187,7 @@ func _ready() -> void:
 		_cp_gen_tooltip.modulate.a = 1.0
 	_refresh_speed_buttons_visual()
 	_refresh_upgrades_button_visual()
+	_refresh_world_button_visual(false)
 
 	_apply_ticker_stage_style(GameState.tone_stage)
 	_update_regulation_bar(GameState.regulation)
@@ -177,12 +197,29 @@ func _ready() -> void:
 		_show_ticker_item(_ticker_index, false)
 	_ticker_timer.start()
 
+	if not get_viewport().size_changed.is_connected(_on_viewport_size_changed):
+		get_viewport().size_changed.connect(_on_viewport_size_changed)
+
+
+func _on_viewport_size_changed() -> void:
+	_refresh_cp_panel_size()
+
+
 func _on_upgrades_pressed() -> void:
 	if not is_instance_valid(_upgrade_panel):
 		return
+	var was_open: bool = false
+	if _upgrade_panel.has_method("is_panel_open"):
+		was_open = bool(_upgrade_panel.call("is_panel_open"))
 	if _upgrade_panel.has_method("toggle_panel"):
 		_upgrade_panel.call("toggle_panel")
 	_refresh_upgrades_button_visual()
+	## Wireframe: opening upgrades closes World Data and country detail.
+	if not was_open and _upgrade_panel.has_method("is_panel_open") and bool(_upgrade_panel.call("is_panel_open")):
+		if is_instance_valid(_world_data_panel):
+			_world_data_panel.close_if_open()
+		if is_instance_valid(_country_detail_panel) and _country_detail_panel.has_method("close"):
+			_country_detail_panel.call("close")
 
 func _on_countermeasures_hover(is_hover: bool) -> void:
 	if not is_instance_valid(_cm_icon) or not is_instance_valid(_cm_caption):
@@ -195,13 +232,41 @@ func _on_countermeasures_hover(is_hover: bool) -> void:
 func _on_world_hover(is_hover: bool) -> void:
 	if not is_instance_valid(_world_icon) or not is_instance_valid(_world_caption):
 		return
+	if is_instance_valid(_world_data_panel) and _world_data_panel.is_open():
+		_refresh_world_button_visual(true)
+		return
 	var ic: Color = COLOR_WORLD_BLUE_ICON if is_hover else COLOR_WORLD_SLATE_ICON
 	var cc: Color = COLOR_WORLD_BLUE_CAPTION if is_hover else COLOR_WORLD_SLATE_CAPTION
 	_set_icon_shader_tint(_world_icon, ic)
 	_world_caption.add_theme_color_override(&"font_color", cc)
 
 func _on_world_pressed() -> void:
+	if is_instance_valid(_world_data_panel):
+		_world_data_panel.toggle()
 	EventBus.world_data_toggle_requested.emit()
+
+func _on_world_data_open_state_changed(is_open: bool) -> void:
+	_refresh_world_button_visual(is_open)
+
+
+func _refresh_world_button_visual(is_open: bool) -> void:
+	if not is_instance_valid(_world_button) or not is_instance_valid(_world_icon) or not is_instance_valid(_world_caption):
+		return
+	if is_open:
+		_set_icon_shader_tint(_world_icon, COLOR_WORLD_BLUE_ICON)
+		_world_caption.add_theme_color_override(&"font_color", COLOR_WORLD_BLUE_CAPTION)
+		if _sb_world_hover != null:
+			for st: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
+				_world_button.add_theme_stylebox_override(st, _sb_world_hover)
+	else:
+		_set_icon_shader_tint(_world_icon, COLOR_WORLD_SLATE_ICON)
+		_world_caption.add_theme_color_override(&"font_color", COLOR_WORLD_SLATE_CAPTION)
+		if _sb_world_normal != null:
+			_world_button.add_theme_stylebox_override(&"normal", _sb_world_normal)
+		if _sb_world_hover != null:
+			_world_button.add_theme_stylebox_override(&"hover", _sb_world_hover)
+			_world_button.add_theme_stylebox_override(&"pressed", _sb_world_hover)
+			_world_button.add_theme_stylebox_override(&"focus", _sb_world_normal)
 
 func _on_upgrades_mouse_hover(is_hovering: bool) -> void:
 	if not is_instance_valid(_upgrades_hover_glow):
@@ -397,13 +462,24 @@ func _on_cp_per_sec_changed(new_value: float) -> void:
 func _refresh_cp_panel_size() -> void:
 	if not is_instance_valid(_cp_panel):
 		return
+	# Defer one frame so Label/LabelSettings and HBox min sizes are final; then add slack for glow.
+	call_deferred("_sync_cp_panel_rect")
+
+
+func _sync_cp_panel_rect() -> void:
+	if not is_instance_valid(_cp_panel):
+		return
 	_cp_panel.queue_sort()
 	_cp_panel.reset_size()
-	var min_size := _cp_panel.get_combined_minimum_size()
+	var min_size: Vector2 = _cp_panel.get_combined_minimum_size()
+	# get_combined_minimum_size() under-counts Label + LabelSettings glow slightly; pad stays modest to avoid covering the intel strip.
+	min_size += CP_PANEL_PAD
+	min_size.x = clampf(min_size.x, CP_PANEL_MIN_W, CP_PANEL_MAX_W)
 	# CPPanel is top-left anchored; offsets are absolute edges.
-	# Make the right/bottom edges hug the content, just like the wireframe's shrink-wrapped div.
 	_cp_panel.offset_right = _cp_panel.offset_left + min_size.x
 	_cp_panel.offset_bottom = _cp_panel.offset_top + min_size.y
+	if is_instance_valid(_top_intel):
+		_top_intel.offset_left = _cp_panel.offset_right + CP_PANEL_INTEL_GAP
 
 func comma_format(n: int) -> String:
 	var s := str(n)
@@ -429,7 +505,7 @@ func _on_pause_pressed() -> void:
 
 func _on_settings_pressed() -> void:
 	if is_instance_valid(_pause_menu) and _pause_menu.has_method("open_pause"):
-		_pause_menu.call("open_pause")
+		_pause_menu.open_pause(true)
 
 func _set_game_speed(speed: float) -> void:
 	if is_instance_valid(_pause_menu) and get_tree().paused and _pause_menu.has_method("close_pause"):
@@ -589,5 +665,4 @@ func _refresh_speed_buttons_visual() -> void:
 	_set_icon_shader_tint(_pause_icon, COLOR_AMBER_400 if paused else COLOR_SLATE_400)
 	_set_icon_shader_tint(_play_icon, COLOR_CYAN_400 if (not paused and s == 1) else COLOR_SLATE_400)
 	_set_icon_shader_tint(_fast_icon, COLOR_CYAN_400 if (not paused and s == 2) else COLOR_SLATE_400)
-	# Settings icon (wireframe: text-slate-300)
-	_settings_button.add_theme_color_override(&"font_color", Color(0.78, 0.86, 0.96, 1.0))
+	_set_icon_shader_tint(_settings_icon, Color(0.78, 0.86, 0.96, 1.0))

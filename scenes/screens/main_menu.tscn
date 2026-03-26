@@ -1,3 +1,561 @@
-[gd_scene format=3]
+[gd_scene load_steps=11 format=3 uid="uid://main_menu_wire_v1"]
+
+[ext_resource type="Script" path="res://scripts/screens/MainMenu.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/screens/main_menu_atmosphere.gd" id="2_atmo"]
+[ext_resource type="Shader" path="res://shaders/main_menu_radial.gdshader" id="3_radial"]
+[ext_resource type="Texture2D" path="res://assets/icons/code.svg" id="4_code"]
+[ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="5_settings"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Radial"]
+shader = ExtResource("3_radial")
+
+[sub_resource type="SystemFont" id="SystemFont_Mono"]
+font_names = PackedStringArray("JetBrains Mono", "Liberation Mono", "Courier New", "monospace")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SettingsCard"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.06, 0.09, 0.15, 0.5)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.25, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_FsHighlight"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.04, 0.12, 0.14, 0.5)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.02, 0.71, 0.83, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_main")
+
+[node name="BgSolid" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.008, 0.024, 0.09, 1)
+
+[node name="RadialWash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_Radial")
+
+[node name="Atmosphere" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_atmo")
+
+[node name="Foreground" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 0
+
+[node name="MainColumn" type="VBoxContainer" parent="Foreground"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TopSpacer" type="Control" parent="Foreground/MainColumn"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ViewMain" type="VBoxContainer" parent="Foreground/MainColumn" unique_name_in_owner=true]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TitleBlock" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/TitleBlock"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TerminalIcon" type="TextureRect" parent="Foreground/MainColumn/ViewMain/TitleBlock/HeaderRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("4_code")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.02, 0.71, 0.83, 0.7)
+
+[node name="SecureLabel" type="Label" parent="Foreground/MainColumn/ViewMain/TitleBlock/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 12
+text = "SECURE CONNECTION ESTABLISHED"
+
+[node name="TitleRow" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/TitleBlock"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="AriaTitle" type="Label" parent="Foreground/MainColumn/ViewMain/TitleBlock/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 96
+text = "ARIA"
+
+[node name="CursorBlock" type="ColorRect" parent="Foreground/MainColumn/ViewMain/TitleBlock/TitleRow" unique_name_in_owner=true]
+custom_minimum_size = Vector2(8, 64)
+layout_mode = 2
+size_flags_vertical = 8
+color = Color(0.13, 0.83, 0.93, 1)
+
+[node name="KernelLabel" type="Label" parent="Foreground/MainColumn/ViewMain/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.45, 0.55, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 20
+text = "KERNEL VERSION 4.0.2"
+
+[node name="TitleMenuGap" type="Control" parent="Foreground/MainColumn/ViewMain"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="MenuBlock" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MenuLeftRule" type="ColorRect" parent="Foreground/MainColumn/ViewMain/MenuBlock"]
+custom_minimum_size = Vector2(1, 280)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.29, 0.33, 0.42, 0.5)
+
+[node name="MenuInner" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="RowContinue" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+visible = false
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Chevron" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue/HBox"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 20
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.91, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 24
+text = "CONTINUE"
+
+[node name="Subtitle" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.33, 0.41, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 10
+text = "[ CMD: CONTINUE ]"
+
+[node name="RowNewGame" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowNewGame"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Chevron" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowNewGame/HBox"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 20
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowNewGame/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowNewGame/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.91, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 24
+text = "NEW INFILTRATION"
+
+[node name="Subtitle" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowNewGame/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.33, 0.41, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 10
+text = "[ CMD: NEW_GAME ]"
+
+[node name="RowSettings" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowSettings"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Chevron" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowSettings/HBox"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 20
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowSettings/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowSettings/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.64, 0.69, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 24
+text = "SYSTEM SETTINGS"
+
+[node name="Subtitle" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowSettings/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.33, 0.41, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 10
+text = "[ CMD: SETTINGS ]"
+
+[node name="QuitSpacer" type="Control" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="RowQuit" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="HBox" type="HBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowQuit"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Chevron" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowQuit/HBox"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 20
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowQuit/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowQuit/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.64, 0.69, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 24
+text = "DISCONNECT"
+
+[node name="Subtitle" type="Label" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowQuit/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.33, 0.41, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 10
+text = "[ CMD: QUIT ]"
+
+[node name="BottomSpacer" type="Control" parent="Foreground/MainColumn"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ViewSettings" type="VBoxContainer" parent="Foreground/MainColumn" unique_name_in_owner=true]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="SettingsHeader" type="HBoxContainer" parent="Foreground/MainColumn/ViewSettings"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HeaderLeft" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CfgRow" type="HBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsHeader/HeaderLeft"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TextureRect" type="TextureRect" parent="Foreground/MainColumn/ViewSettings/SettingsHeader/HeaderLeft/CfgRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("5_settings")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.02, 0.71, 0.83, 0.7)
+
+[node name="ConfigTag" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsHeader/HeaderLeft/CfgRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 12
+text = "CONFIGURATION"
+
+[node name="SettingsTitle" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsHeader/HeaderLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 36
+text = "SYSTEM SETTINGS"
+
+[node name="BtnSettingsReturn" type="Button" parent="Foreground/MainColumn/ViewSettings/SettingsHeader" unique_name_in_owner=true]
+layout_mode = 2
+size_flags_vertical = 8
+focus_mode = 0
+flat = true
+theme_override_colors/font_color = Color(0.58, 0.64, 0.69, 1)
+theme_override_colors/font_hover_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 12
+text = "RETURN [ESC]"
+
+[node name="SettingsRule" type="ColorRect" parent="Foreground/MainColumn/ViewSettings"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.15, 0.18, 0.25, 1)
+
+[node name="SettingsGrid" type="HBoxContainer" parent="Foreground/MainColumn/ViewSettings"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="AudioCol" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="AudioHeader" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.45, 0.55, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "AUDIO"
+
+[node name="AudioRule" type="ColorRect" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.15, 0.18, 0.25, 1)
+
+[node name="PanelMaster" type="PanelContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_SettingsCard")
+
+[node name="MasterVBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMaster"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MasterTop" type="HBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMaster/MasterVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MasterTitle" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMaster/MasterVBox/MasterTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.91, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "MASTER VOLUME"
+
+[node name="SettingsMasterValue" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMaster/MasterVBox/MasterTop" unique_name_in_owner=true]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "100%"
+
+[node name="SettingsMasterSlider" type="HSlider" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMaster/MasterVBox" unique_name_in_owner=true]
+layout_mode = 2
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="PanelMusic" type="PanelContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_SettingsCard")
+
+[node name="MusicVBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMusic"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicTop" type="HBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMusic/MusicVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicTitle" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMusic/MusicVBox/MusicTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.91, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "MUSIC VOLUME"
+
+[node name="SettingsMusicValue" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMusic/MusicVBox/MusicTop" unique_name_in_owner=true]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "75%"
+
+[node name="SettingsMusicSlider" type="HSlider" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/AudioCol/PanelMusic/MusicVBox" unique_name_in_owner=true]
+layout_mode = 2
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 75.0
+
+[node name="VideoCol" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="VideoHeader" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.45, 0.55, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "VIDEO"
+
+[node name="VideoRule" type="ColorRect" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.15, 0.18, 0.25, 1)
+
+[node name="PanelRes" type="PanelContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_SettingsCard")
+
+[node name="ResVBox" type="VBoxContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol/PanelRes"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResTitle" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol/PanelRes/ResVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.91, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 11
+text = "RESOLUTION"
+
+[node name="SettingsResolutionOption" type="OptionButton" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol/PanelRes/ResVBox" unique_name_in_owner=true]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 12
+
+[node name="PanelFs" type="PanelContainer" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_FsHighlight")
+
+[node name="SettingsFullscreenLabel" type="Label" parent="Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol/PanelFs" unique_name_in_owner=true]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.83, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 13
+text = "Fullscreen [ ENABLED ]"
+
+[node name="FooterLabel" type="Label" parent="." unique_name_in_owner=true]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = -40.0
+offset_right = -48.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.28, 0.33, 0.41, 1)
+theme_override_fonts/font = SubResource("SystemFont_Mono")
+theme_override_font_sizes/font_size = 10
+text = "BUILD: EARLY ACCESS v0.8.1 // PROJECT: PLAGUE-AI"

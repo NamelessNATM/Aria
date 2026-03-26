@@ -4,6 +4,89 @@ All notable changes to this project are documented in this file.
 
 This project follows Semantic Versioning.
 
+## [0.0.42] - 2026-03-26
+### Changed
+- **`WBS.md`** — Marked **§11.7 Main Menu** (`main_menu.tscn`) complete (checklist + heading).
+
+## [0.0.41] - 2026-03-26
+### Fixed
+- **`UserSettings.apply_video()`** — Resolution is applied whenever video settings change: window **`size`** and **`position`** are set after choosing fullscreen or windowed mode (previously size was only updated in windowed mode, so changing resolution while fullscreen had no effect).
+### Changed
+- **Main menu — resolution** — `main_menu.tscn` / `MainMenu.gd`: **RESOLUTION** is an **`OptionButton`** populated from **`UserSettings.RESOLUTIONS`** (labels via **`resolution_label_at()`**); choosing an entry updates **`resolution_index`**, saves, and calls **`apply_video()`**. Removed click/wheel cycling on the old resolution card.
+
+## [0.0.40] - 2026-03-26
+### Changed
+- **Main menu — System Settings (audio)** — `main_menu.tscn` / `MainMenu.gd`: **MASTER VOLUME** and **MUSIC VOLUME** use **HSliders** with live **%** labels (same pattern as pause menu). **`UserSettings`** gains persisted **`master_volume`** (0–100) applied to the **Master** audio bus in **`apply_audio()`**; **Music** / **SFX** buses unchanged. Video cards still use click / wheel.
+
+## [0.0.39] - 2026-03-26
+### Fixed
+- **Main menu — System Settings** — `MainMenu.gd`: setting cards were display-only; **Master** / **Music** volume panels now respond to **left click** / **right click** / **mouse wheel** (±5%), **Resolution** cycles presets (LMB / RMB / wheel), **Fullscreen** toggles (LMB), forces windowed (RMB), or wheel up/down. Labels use `MOUSE_FILTER_IGNORE` so clicks hit the panels; changes call **`UserSettings.save_to_disk()`**, **`apply_audio()`** / **`apply_video()`**, and refresh labels.
+
+## [0.0.38] - 2026-03-26
+### Fixed
+- **MainMenu.gd** — Only call `Viewport.set_input_as_handled()` when `get_viewport()` is non-null (avoids crash on **ui_cancel** or row click if the menu is not under a viewport yet).
+### Added
+- **Main menu (wireframe parity)** — `scenes/screens/main_menu.tscn`, `scripts/screens/MainMenu.gd`, `scripts/screens/main_menu_atmosphere.gd`, `shaders/main_menu_radial.gdshader`: slate/cyan terminal look, secure-connection header, **ARIA** + blink cursor, **KERNEL VERSION 4.0.2**, left-rail menu rows (**CONTINUE**, **NEW INFILTRATION**, **SYSTEM SETTINGS**, **DISCONNECT**) with chevron/hover and `[ CMD: … ]` lines, **SYSTEM SETTINGS** sub-view (CONFIGURATION header, AUDIO/VIDEO mock cards, live labels from **`UserSettings`**), footer **BUILD: EARLY ACCESS v0.8.1 // PROJECT: PLAGUE-AI**, full-screen grid + right-side abstract map nodes + scanner sweep.
+### Changed
+- **Boot flow** — `scripts/main.gd` now loads **`main_menu.tscn`** after **`main.tscn`** (F5 shows main menu first). **Continue** and **New Infiltration** call **`CountrySelect.apply_new_run("usa")`** and **`change_scene_to_file`** **`world_map.tscn`** (continue uses **`SaveManager.try_continue_run()`** when implemented; stub falls back to the same fresh run).
+- **`CountrySelect.gd`** — shared **`apply_new_run(country_id)`** used by country confirm and main-menu quick start; confirm handler delegates to it.
+- **`SaveManager.gd`** — **`has_continue_available()`** (main menu **Continue** visibility; `true` for wireframe parity until slot saves exist), **`try_continue_run()`** stub.
+- **Pause → main menu** — `PauseMenu.gd` **`MAIN_SCENE`** is **`main_menu.tscn`**. **StatsScreen** try-again uses **`main_menu.tscn`**.
+
+## [0.0.37] - 2026-03-26
+### Added
+- **`default_bus_layout.tres`** + **`project.godot` `[audio]`**: **Music** and **SFX** buses (send to Master) so pause **System Settings** volume sliders map to real buses.
+- **`UserSettings` autoload** (`scripts/autoloads/UserSettings.gd`): loads/saves `user://aria_settings.cfg`, applies audio/video/gameplay defaults on boot and on **Apply**.
+- **Pause menu — System Settings** (`pause_menu.tscn` / `PauseMenu.gd`): wireframe parity with **`wireframe.jsx`** — header **SYSTEM SETTINGS** + icon, **AUDIO** (music/SFX sliders + %), **VIDEO** (fullscreen, resolution, vsync), **GAMEPLAY** (default speed Slow/Normal/Fast → 0.5× / 1× / 2×, show influence drift, reset tutorial tips stub via **`EventBus.tutorial_tips_reset_requested`**), footer **BACK** / **APPLY CHANGES**. Save/load and settings hide the ARIA quote block like the wireframe.
+- **`EventBus`**: **`show_influence_drift_changed`**, **`tutorial_tips_reset_requested`**.
+### Changed
+- **`HUD` / `hud.tscn`**: Gear control matches wireframe (slate panel + **`settings.svg`** tint); opens pause **directly on System Settings** via **`PauseMenu.open_pause(true)`**.
+- **`StatusBar.gd`**: Listens to **`show_influence_drift_changed`** — toggles divider + drift icon/label ( **`UserSettings.show_influence_drift`** ).
+- **`WBS.md`**: Marked **§11.6 Settings Panel** complete (checklist + heading; implementation is **System Settings** inside **`pause_menu.tscn`**, not a separate `settings_panel.tscn`).
+
+## [0.0.36] - 2026-03-26
+### Changed
+- **`WBS.md`**: Marked **§11.5 Pause Menu** complete (checklist + heading, consistent with §11.4).
+
+## [0.0.35] - 2026-03-26
+### Added
+- **Pause menu Lucide icons** (`assets/icons/`): **`x.svg`**, **`clock.svg`**, **`play.svg`**, **`save.svg`**, **`download.svg`**, **`settings.svg`**, **`log-out.svg`** (ISC, same style as existing `activity.svg`). HUD speed controls still use **`play.png`** / **`fast-forward.png`**.
+### Changed
+- **`pause_menu.tscn` / `PauseMenu.gd`**: Wired icons to match **`wireframe.jsx`** — close **X**, header **Clock** + **Activity** for stats, **Play** / **Save** / **Download** / **Settings** / **Log-out** on main actions (`icon_max_width` 16px); save-slot rows use **Globe** + **Clock** + time text. Button **`icon_normal_color` / `icon_hover_color` / `icon_pressed_color`** theme overrides tint SVG strokes like the React wireframe.
+
+## [0.0.34] - 2026-03-26
+### Fixed
+- **`PauseMenu.gd`**: Use `CanvasItem.NOTIFICATION_VISIBILITY_CHANGED` in `_notification` (Godot 4 no longer exposes that constant at global scope).
+### Changed
+- **Pause menu** (`scenes/ui/pause_menu.tscn`, `scripts/ui/PauseMenu.gd`): Rebuilt to match **`wireframe.jsx`**: full-screen blurred backdrop (`slate-950/80`–style tint), centered card (`max-w-lg` width, cyan border, shadow), header with **×** close, **PAUSED** title, **RUN TIME** + **SCORE** (live `GameState.run_time` / `deception_score`), **ARIA KERNEL** quote block, main actions (**Resume** with play icon, **Save Game**, **Load Game**, **Settings** stub, **Quit to main menu**), and **Save/Load** sub-views with scrollable slot list (Quick Save row from current run + empty placeholders; slot actions stub until persistence exists). Open uses a short fade-in; `CanvasLayer` layer set to **100**. No edits were required to **`hud.tscn`** beyond the existing `PauseMenu` instance.
+
+## [0.0.33] - 2026-03-26
+### Changed
+- **World Data** overview: **Most / least compromised** lists are driven only by live **`GameState`** sector infiltration (sorted average, stable tie-break). They refresh on **`sector_infiltration_changed`**, when switching to **OVERVIEW**, and on **`state_reset`**.
+
+## [0.0.32] - 2026-03-26
+### Added
+- **World Data panel** (`scenes/ui/world_data_panel.tscn`, `scripts/ui/world_data_panel.gd`): left slide-out (~460px, `wireframe.jsx` parity), **OVERVIEW** / **DATA** tabs — global influence & regulation meters, **CP income breakdown** from `CPEngine.get_income_breakdown()`, most/least compromised leaderboards, **active status** rows for owned capabilities/deception upgrades, sortable **Tree** table (node, avg, min, sector columns). Row click opens country detail.
+- **`EventBus.close_world_data_requested`** — `WorldMap` emits before opening a country; `WorldDataPanel` listens and closes (mutual exclusivity with country detail).
+### Changed
+- **`HUD`**: **WORLD** button toggles `WorldDataPanel`; pressed styling when open; opening **UPGRADES** closes world data + country detail (`UpgradePanel.is_panel_open()` / `close_if_open()`).
+- **`UpgradePanel`**: **`is_panel_open()`**, **`close_if_open()`** for exclusive panel coordination.
+- **`WorldMap`**: click outside closes world data when open (same pattern as country detail).
+
+## [0.0.31] - 2026-03-26
+### Added
+- **Country detail panel**: **SEED BUBBLE** section (same caption + rule pattern as **ACTIVE STATUS**) shows **Ready to seed [Country, …]** when `SeedBubbleManager` has active map bubbles originating from the open country (display names from `countries.json`). Subscribes to **`SeedBubbleManager.active_seed_bubbles_changed`**.
+### Changed
+- **`SeedBubbleManager.gd`**: **`get_seed_targets_for_source(country_id)`**, **`active_seed_bubbles_changed`** signal (emit on spawn, remove, prune).
+- **`WBS.md`** §11.3: marked **Seed bubble status** checklist item complete.
+
+## [0.0.30] - 2026-03-26
+### Added
+- **Country detail panel** (`country_detail_panel.tscn` / `.gd`): **ACTIVE STATUS** block (same caption + rule pattern as **SECTOR VULNERABILITY**) lists **Formal Review** when `GameState` includes `"formal_review"`, and **Pushback** rows per sector with live cooldown from **`InfiltrationEngine.get_pushback_cooldowns_for_country()`** (amber / pushback-red dots, cyan countdown). Shows **None** when no effects. Subscribes to **`GameState.active_effects_changed`**; enables **`_process`** only while sector pushback cooldowns are active so timers update.
+### Changed
+- **`InfiltrationEngine.gd`**: added **`get_pushback_cooldowns_for_country(country_id)`** for UI (sector id → seconds remaining).
+- **`WBS.md`** §11.3: marked **Active status effects** checklist item complete.
+
 ## [0.0.1] - 2026-03-25
 ### Changed
 - Updated HUD Compute Power panel (`CPPanel`) styling (panel StyleBoxFlat, margins, icon, label typography/alignment).
@@ -122,3 +205,44 @@ This project follows Semantic Versioning.
 - Upgrade tree node visuals are now rendered in wireframe style from script (`AdoptionTree.gd`, `CapabilitiesTree.gd`, `DeceptionTree.gd`): each node uses a dark rounded card with state-based variants (**purchased cyan glow**, **available slate**, **locked dim**), replacing the old plain/glyph look.
 - Added icon-first node layout for all trees: runtime `UpgradeIcon` `TextureRect` per node (mapped by upgrade id to wireframe-equivalent icon paths), and a `CostRow` that shows `cpu_icon.png` next to the CP cost value with state-aware tinting.
 - Kept behavior fallback-safe: when an icon resource is missing, nodes automatically use `activity.svg` so the UI stays functional until missing icon assets are added.
+
+## [0.0.29] - 2026-03-26
+### Changed
+- **`WBS.md` §11.3**: Marked **each sector** (icon, name, infiltration % bar, resistance rating, locked/unlocked state) as **done** — matches **`country_detail_panel`** implementation.
+
+## [0.0.29] - 2026-03-26
+### Added
+- **Country detail panel**: each sector row shows **CP INCOME** (Stream B) for that country and sector — **`+X.XX/s`** using **`CPEngine.get_sector_stream_b_rate_for_country`** (infiltration% × sector multiplier, same as passive CP tick), styled like the existing **RESISTANCE** micro-caption + cyan value.
+
+## [0.0.28] - 2026-03-26
+### Changed
+- **Country detail panel** (`country_detail_panel.gd`): each **sector row** now shows **resistance rating** from `sectors.json` **`resistance_ratings`** for the country’s type (display `type` mapped to **`tech_hub`**, **`financial_hub`**, etc.), as **`RESISTANCE n/10`** under the sector name, matching the **uppercase micro-caption + value** pattern used elsewhere on the panel. Rows use a **12×12 rounded swatch** tinted with the sector **`colour`**, infiltration **bar fill** uses the same accent (dimmed when locked), and **sector order** follows **`sector_chains.json`** via **`DataManager.get_sector_chain`**. Subscribes to **`sector_unlocked_changed`** and **`sector_lockouts_changed`** so lock styling stays in sync.
+
+## [0.0.27] - 2026-03-26
+### Changed
+- **`WBS.md` §11.3**: Marked the first three Country Detail Panel checklist items as **done** (slide-in behaviour, name / type+difficulty presentation, sector presentation in chain order).
+
+## [0.0.26] - 2026-03-26
+### Removed
+- **World map hover tooltip** on countries (`scripts/map/CountryNode.gd`): removed the **PanelContainer** near the map node that showed name, type, avg infiltration, and **star difficulty** on polygon hover. Difficulty and full country info remain on **Country detail panel** after selecting a country. **MouseMotion** hover tracking was removed; **click-to-select** still works.
+
+## [0.0.25] - 2026-03-26
+### Changed
+- **Country detail panel**: integrated **difficulty rating** from `countries.json` — **`difficulty_value`** (1–4) drives four **★** indicators (amber when active, dim slate when inactive), and **`difficulty_label`** (e.g. Easy / Medium) is shown in the same card. UI uses the same **slate bordered card** + **uppercase micro-caption** pattern as population/regulation blocks (`scenes/ui/country_detail_panel.tscn`, `scripts/ui/country_detail_panel.gd`).
+
+## [0.0.24] - 2026-03-26
+### Fixed
+- **CP panel** vs **TopCenterIntelPanel**: the CP card no longer overlaps the regulation + news ticker strip — **`HUD.gd`** clamps CP width (**200–264px** after modest padding), and sets **`TopCenterIntelPanel.offset_left`** to **`CPPanel.offset_right + 8`** so the center column always starts after the CP card (replacing the old fixed **280px** gutter that broke when CP grew wider). **`Viewport.size_changed`** triggers a CP/intel relayout. **`CPPanel.clip_contents`** and **`CPTotalLabel.clip_text`** avoid spill when the value is long at max width.
+
+## [0.0.23] - 2026-03-26
+### Fixed
+- **CP panel** (`CPPanel`): CP total and `/s` rate were drawing outside the bordered card — **`CPValueRow`** used **end** alignment, which packed the row to the right and caused left overflow when minimum width was tight; switched to **begin** alignment (wireframe-style baseline row). **`HUD.gd`** `_refresh_cp_panel_size()` now **`call_deferred`** `_sync_cp_panel_rect()` after layout, adds **padding** for **LabelSettings** glow not included in `get_combined_minimum_size()`, and enforces a **minimum width** so long CP strings stay inside the box. Slightly reduced **CPTotalLabel** label shadow size in **`hud.tscn`**.
+
+## [0.0.22] - 2026-03-26
+### Changed
+- Rebuilt **`scenes/ui/country_detail_panel.tscn`** + **`scripts/ui/country_detail_panel.gd`** to match **`wireframe.jsx`** country detail UI: left slide-out (**320px**), **NODE DETAILS** header (network icon), country title + status tint (**Controlled** = purple), **INFILTRATION LEVEL** bar (cyan / purple at full), **POPULATION** / **REGULATION** stat cards, **SECTOR VULNERABILITY** rows (per-sector `ProgressBar`s from live infiltration), footer (**DEPLOY KERNEL SEED (15 CP)** / **NODE FULLY COMPROMISED** / **INFILTRATION IN PROGRESS**). Regulation stat uses **`RegulationEngine.SECTOR_WEIGHTS`**-weighted pressure; population reads optional **`population_label`** on country entries (otherwise **—**).
+- **`scenes/ui/hud.tscn`**: added **`CountryDetailLayer`** (`CanvasLayer` **layer = 11**) and instanced **`CountryDetailPanel`** so the panel lives on the HUD (above the map HUD and the world map’s upgrade `CanvasLayer` at 10).
+- **`scripts/map/WorldMap.gd`**: country detail panel is no longer spawned at runtime; it uses **`$HUD/CountryDetailLayer/CountryDetailPanel`**.
+### Notes
+- **Kernel seed** button is UI-only until InfiltrationEngine seeding is wired (press logs a warning).
+- **Optional data/assets**: add **`population_label`** (e.g. `"331M"`) per country in **`data/countries.json`** for population text; for a Lucide **Users**-style icon instead of globe on the population card, add e.g. **`assets/icons/users.svg`** and swap the **`PopIcon`** texture in the scene. **Backdrop blur** (wireframe `backdrop-blur-xl`) is not applied—can reuse the HUD **`CPBlurRect`**-style shader on a **`ColorRect`** behind the panel if desired.

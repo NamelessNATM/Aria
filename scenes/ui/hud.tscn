@@ -12,7 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://b8wbx7kauvu21" path="res://assets/icons/activity.svg" id="10_activity_icon"]
 [ext_resource type="Texture2D" uid="uid://bjihrjexpo2ws" path="res://assets/icons/shield.svg" id="11_shield_icon"]
 [ext_resource type="Texture2D" uid="uid://dmu7fcc83vhhl" path="res://assets/icons/globe.svg" id="12_globe_icon"]
+[ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="16_settings_icon"]
 [ext_resource type="Script" path="res://scripts/ui/CPRateUnderline.gd" id="13_cp_rate_underline"]
+[ext_resource type="PackedScene" uid="uid://country_detail_panel_wire" path="res://scenes/ui/country_detail_panel.tscn" id="14_country_detail_panel"]
+[ext_resource type="PackedScene" uid="uid://world_data_panel_v1" path="res://scenes/ui/world_data_panel.tscn" id="15_world_data_panel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CPGenTooltip"]
 content_margin_left = 12.0
@@ -126,8 +129,8 @@ variation_embolden = 0.8
 font = SubResource("FontVariation_1")
 font_size = 24
 font_color = Color(0.6, 0.95, 1, 1)
-shadow_size = 8
-shadow_color = Color(0, 0.85, 1, 0.4)
+shadow_size = 4
+shadow_color = Color(0, 0.85, 1, 0.35)
 shadow_offset = Vector2(0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
@@ -490,7 +493,7 @@ text = "..."
 vertical_alignment = 2
 
 [node name="CPPanel" type="PanelContainer" parent="." unique_id=605525521]
-clip_contents = false
+clip_contents = true
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 296.0
@@ -541,9 +544,10 @@ text = "COMPUTE POWER (CP)"
 [node name="CPValueRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol" unique_id=291978007]
 layout_mode = 2
 theme_override_constants/separation = 6
-alignment = 2
+alignment = 0
 
 [node name="CPTotalLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1171560262]
+clip_text = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
 text = "0"
@@ -894,17 +898,45 @@ texture = ExtResource("8_ff_icon")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="SettingsButton" type="Button" parent="SpeedControls" unique_id=797525689]
-custom_minimum_size = Vector2(44, 44)
+[node name="SettingsGearPanel" type="PanelContainer" parent="SpeedControls" unique_id=797525688]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3")
+
+[node name="SettingsGearMargin" type="MarginContainer" parent="SpeedControls/SettingsGearPanel" unique_id=797525687]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="SettingsButton" type="Button" parent="SpeedControls/SettingsGearPanel/SettingsGearMargin" unique_id=797525689]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_3")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3")
-theme_override_styles/focus = SubResource("StyleBoxFlat_3")
-text = "⚙"
+theme_override_styles/normal = SubResource("StyleBoxFlat_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4")
+flat = true
+
+[node name="SettingsIconCenter" type="CenterContainer" parent="SpeedControls/SettingsGearPanel/SettingsGearMargin/SettingsButton" unique_id=797525686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SettingsIcon" type="TextureRect" parent="SpeedControls/SettingsGearPanel/SettingsGearMargin/SettingsButton/SettingsIconCenter" unique_id=797525685]
+material = SubResource("ShaderMaterial_3")
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16_settings_icon")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="EventPopupManager" type="Node" parent="." unique_id=1848642791]
 script = ExtResource("2_event_popup_manager")
@@ -1259,5 +1291,15 @@ color = Color(0.94, 0.27, 0.27, 1)
 [node name="UpgradePanel" parent="." unique_id=2100334003 instance=ExtResource("9_upgrade_panel")]
 layout_mode = 3
 anchors_preset = 12
+
+[node name="WorldDataLayer" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="WorldDataPanel" parent="WorldDataLayer" instance=ExtResource("15_world_data_panel")]
+
+[node name="CountryDetailLayer" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="CountryDetailPanel" parent="CountryDetailLayer" instance=ExtResource("14_country_detail_panel")]
 
 [node name="PauseMenu" parent="." unique_id=1104355640 instance=ExtResource("4_pause_menu")]

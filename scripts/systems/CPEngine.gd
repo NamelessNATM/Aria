@@ -43,6 +43,13 @@ func tick(delta: float) -> void:
 ## Snapshot for HUD CP generation tooltip (wireframe.jsx parity).
 ## Returns: { "base": float, "sectors": Array[Dictionary] }
 ## Each sector entry: { "id", "name", "rate", "nodes" } — nodes = countries with infiltration > 0 in that sector.
+## Stream B CP/sec from this country’s sector only (GDD §1.2B: infiltration% × sector multiplier).
+func get_sector_stream_b_rate_for_country(country_id: String, sector_id: String) -> float:
+	var pct: float = GameState.get_sector_infiltration(country_id, sector_id)
+	var m: float = float(SECTOR_CP_MULTIPLIERS.get(sector_id, 0.0))
+	return pct * m
+
+
 func get_income_breakdown() -> Dictionary:
 	var base_rate: float = BASE_CP_PER_SEC + adoption_passive_bonus
 	var sectors: Array[Dictionary] = []

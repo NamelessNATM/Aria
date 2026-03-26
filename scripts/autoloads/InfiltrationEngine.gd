@@ -352,3 +352,16 @@ func _remove_pushback_effect_tag(country_id: String, key: String) -> void:
 	if effect_tag in effects:
 		effects.erase(effect_tag)
 		GameState.set_active_effects(country_id, effects)
+
+
+## Remaining pushback cooldown seconds per sector for UI (e.g. country detail panel).
+func get_pushback_cooldowns_for_country(country_id: String) -> Dictionary:
+	var out: Dictionary = {}
+	var prefix: String = country_id + ":"
+	for key_v in _pushback_cooldowns.keys():
+		var key: String = str(key_v)
+		if not key.begins_with(prefix):
+			continue
+		var sector_id: String = key.substr(prefix.length())
+		out[sector_id] = float(_pushback_cooldowns.get(key, 0.0))
+	return out

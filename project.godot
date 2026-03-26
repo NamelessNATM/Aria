@@ -35,9 +35,14 @@ UIThemeManager="*res://scripts/autoloads/UIThemeManager.gd"
 ToneEngine="*res://scripts/autoloads/ToneEngine.gd"
 SaveManager="*res://scripts/autoloads/SaveManager.gd"
 AudioManager="*res://scripts/autoloads/AudioManager.gd"
+UserSettings="*res://scripts/autoloads/UserSettings.gd"
 DebugOverlay="*res://scenes/ui/DebugOverlay.tscn"
 SeedBubbleManager="*res://scripts/autoloads/SeedBubbleManager.gd"
 BurstNodeManager="*res://scripts/autoloads/BurstNodeManager.gd"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
 

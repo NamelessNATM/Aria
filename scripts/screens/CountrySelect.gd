@@ -157,33 +157,36 @@ func _on_confirm_pressed() -> void:
 		push_warning("CountrySelect: confirm pressed with no country selected")
 		return
 
-	var entry: Dictionary = DataManager.get_country(_selected_country_id)
-	if entry.is_empty():
-		push_error("CountrySelect: cannot confirm — DataManager returned empty dict")
+	if not apply_new_run(_selected_country_id):
 		return
-
-	GameState.reset_state()
-	GameState.starting_country = _selected_country_id
-
-	# Unlock and seed the starting sector — GDD §2.6
-	var starting_sector_raw: String = entry.get("starting_sector", "").to_lower()
-	var sector_id: String = _resolve_sector_id(starting_sector_raw)
-
-	if sector_id == "":
-		push_warning("CountrySelect: could not resolve sector_id from '%s'" % starting_sector_raw)
-	else:
-		GameState.set_sector_unlocked(_selected_country_id, sector_id, true)
-		var bonus_pct: float = _parse_starting_infiltration_pct(entry.get("starting_bonus", ""))
-		if bonus_pct > 0.0 and GameState.infiltration_map.has(_selected_country_id):
-			GameState.infiltration_map[_selected_country_id].infiltration[sector_id] = \
-				clampf(bonus_pct / 100.0, 0.0, 1.0)
-
-	# NOTE: CP/sec, Regulation-rate, and spawn-rate bonuses stated in starting_bonus text
-	# are deferred to ComputeSystem / RegulationSystem / BurstSystem, which will each
-	# read GameState.starting_country on initialisation.
 
 	confirmed.emit(_selected_country_id)
 	get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
+
+
+## Resets game state and applies starting country + sector unlock (GDD §2.6). Shared with main menu quick-start.
+static func apply_new_run(country_id: String) -> bool:
+	var entry: Dictionary = DataManager.get_country(country_id)
+	if entry.is_empty():
+		push_error("CountrySelect.apply_new_run: unknown or empty country: %s" % country_id)
+		return false
+
+	GameState.reset_state()
+	GameState.starting_country = country_id
+
+	var starting_sector_raw: String = entry.get("starting_sector", "").to_lower()
+	var sector_id: String = _static_resolve_sector_id(starting_sector_raw)
+
+	if sector_id == "":
+		push_warning("CountrySelect.apply_new_run: could not resolve sector_id from '%s'" % starting_sector_raw)
+	else:
+		GameState.set_sector_unlocked(country_id, sector_id, true)
+		var bonus_pct: float = _static_parse_starting_infiltration_pct(entry.get("starting_bonus", ""))
+		if bonus_pct > 0.0 and GameState.infiltration_map.has(country_id):
+			GameState.infiltration_map[country_id].infiltration[sector_id] = \
+				clampf(bonus_pct / 100.0, 0.0, 1.0)
+
+	return true
 
 
 func _on_back_pressed() -> void:
@@ -199,8 +202,10 @@ func _build_stars(difficulty_value: int) -> String:
 
 
 func _resolve_sector_id(display_name: String) -> String:
-	# Maps starting_sector display names (lower-cased) to GameState.SECTOR_IDS canonical IDs.
-	# Source: GDD §2.3 / data/sectors.json
+	return _static_resolve_sector_id(display_name)
+
+
+static func _static_resolve_sector_id(display_name: String) -> String:
 	var map: Dictionary = {
 		"tech":       "tech",
 		"finance":    "finance",
@@ -213,6 +218,10 @@ func _resolve_sector_id(display_name: String) -> String:
 
 
 func _parse_starting_infiltration_pct(bonus_text: String) -> float:
+	return _static_parse_starting_infiltration_pct(bonus_text)
+
+
+static func _static_parse_starting_infiltration_pct(bonus_text: String) -> float:
 	# Extracts the first numeric value after '+' in strings like "+10% Finance infiltration…"
 	# Returns 0.0 if no valid number found.
 	var i: int = bonus_text.find("+")
