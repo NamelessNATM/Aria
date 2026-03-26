@@ -429,3 +429,7 @@ normalisation handled in code.
 ## [0.0.30] - 2026-03-26
 ### Added
 - Added temporary click-debug logs (no behavior changes) to trace map click flow: `CountryNode.enable_input()`, `CountryNode._unhandled_input()` (left-click only), polygon-hit branch, `WorldMap._on_country_clicked(country_id)`, and `CountryDetailPanel.open(country_id)`.
+
+## [0.0.31] - 2026-03-26
+### Added
+- Added temporary CP panel sizing debug prints in `HUD.gd` `_sync_cp_panel_rect()` to log total panel minimum size, `CPTotalLabel` minimum size, and `CPIcon` runtime size for UI layout verification.

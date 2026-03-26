@@ -472,6 +472,12 @@ func _sync_cp_panel_rect() -> void:
 	_cp_panel.queue_sort()
 	_cp_panel.reset_size()
 	var min_size: Vector2 = _cp_panel.get_combined_minimum_size()
+	
+	# --- ADD THESE FOR STEP 5 ---
+	print("TEST - Total Min Size: ", min_size)
+	print("TEST - CPTotalLabel Min Size: ", _cp_total_label.get_minimum_size())
+	print("TEST - CPIcon Size: ", _cp_panel.get_node("CPPanelMargin/CPRow/CPIcon").size)
+	# ----------------------------
 	# get_combined_minimum_size() under-counts Label + LabelSettings glow slightly; pad stays modest to avoid covering the intel strip.
 	min_size += CP_PANEL_PAD
 	min_size.x = clampf(min_size.x, CP_PANEL_MIN_W, CP_PANEL_MAX_W)
