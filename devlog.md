@@ -4,6 +4,81 @@ All notable changes to this project are documented in this file.
 
 This project follows Semantic Versioning.
 
+---
+### Thursday Mar 26, 2026 — Fix country node initialisation and sector chain key mismatch
+**WBS ref:** §2.2 Map Scene (`world_map.tscn` country node build via `WorldMap._build_country_nodes`) + §4.2 Country Type Sector Chains (sector unlock order via `sector_chains.json` / `DataManager.get_sector_chain()`)
+**What was built:**
+Two bugs fixed. First: _build_country_nodes() in WorldMap.gd was 
+guarded by an inverted condition (`if not _countries_json.has("countries")`) 
+meaning country nodes were never built and no clicks registered on 
+the gameplay WorldMap. Condition corrected to `if _countries_json.has("countries")`. 
+Second: countries.json "type" values (e.g. "Tech Hub") did not match 
+sector_chains.json "country_type" keys (e.g. "tech_hub"), causing 
+DataManager.get_sector_chain() to fail every frame for every country. 
+Fixed by adding a get_sector_chain_key() normalisation helper in 
+InfiltrationEngine.gd.
+**Test result:** All countries selectable on gameplay WorldMap. 
+Country detail panel opens correctly on click. No sector chain 
+errors in Godot Output.
+**Notes:** The CountrySelect screen was a red herring — it uses an 
+embedded preview WorldMap instance and was working correctly 
+throughout. The gameplay WorldMap was the broken instance. 
+sector_chains.json and countries.json remain unchanged — 
+normalisation handled in code.
+**Next:** §11.8 Tutorial Tooltip System — implement 12 anchored tooltip triggers + card UI.
+
+## [0.0.49] - 2026-03-26
+### Added
+- **`CountrySelect.gd`** — temporary **`print`** diagnostics for country selection and **`apply_new_run`** (signal receipt, early returns, success).
+
+## [0.0.50] - 2026-03-26
+### Added
+- **`PauseMenu.gd`** — temporary **`print`** diagnostics for pause-menu save/load slot list population and slot click/press handlers.
+
+## [0.0.51] - 2026-03-26
+### Fixed
+- **`CountrySelect.gd`** — hide embedded **`WorldMap`** HUD (including **`PauseMenu`**) during country-select preview.
+- **`WorldMap.gd`** — remove harmful `_ready()` guard that reset `country_select_mode`, breaking `CountrySelect` embedded-map mode.
+### Removed
+- Temporary `[DEBUG]` `print` statements from **`PauseMenu.gd`** and **`DebugOverlay.gd`**.
+
+## [0.0.52] - 2026-03-26
+### Fixed
+- **`CountrySelect.gd`** — remove embedded **`WorldMap`** HUD (including embedded **`PauseMenu`**) via `queue_free()` instead of hiding, preventing input interception and `_ready()` side effects.
+
+## [0.0.53] - 2026-03-26
+### Fixed
+- **`WorldMap.gd`** — corrected the inverted `_countries_json` guard condition in `_ready()` so country nodes build only when `countries` exists.
+- **`InfiltrationEngine.gd`** — normalise `country_type` display strings to snake_case sector-chain keys before calling `DataManager.get_sector_chain()`.
+
+## [0.0.48] - 2026-03-26
+### Fixed
+- **Main menu never opened country select** — **New Game** and **Continue** (when no save) used **`CountrySelect.apply_new_run("usa")`** and jumped straight to **`world_map.tscn`**, so **`country_select_mode`** was never set and the right-hand preview flow was bypassed. **`MainMenu.gd`** now routes both to **`country_select.tscn`**; **`CountrySelect._ready()`** calls **`GameState.reset_state()`** so the embedded map matches a fresh run (replacing the old pre-load **`apply_new_run`**).
+### Changed
+- **`WorldMap.gd`** debug log **`country_clicked_before_detail`** includes **`country_select_mode`** for verification.
+
+## [0.0.47] - 2026-03-26
+### Fixed
+- **Country select — preview not clickable** — Embedded **`WorldMap`** HUD uses **`CanvasLayer`**, which drew above the right-hand preview **`PanelContainer`**, so clicks hit the HUD instead of **CONFIRM — BEGIN INFILTRATION**. **`CountrySelect.gd`** now adds preview + back button under a **`CanvasLayer`** at **layer 20** (above **`CountryDetailLayer`**). **`WorldMap.gd`** gains **`country_select_mode`** (set by country select before **`add_child`**) so country clicks **do not** open the in-game **`CountryDetailPanel`** on this screen (that panel was redundant and competed for attention).
+### Changed
+- Debug NDJSON append helpers use **`file_exists` + append** so **`CountrySelect`** logs reliably when the log file is new; verification payloads include **`runId`: `post-fix`** until instrumentation is removed after user confirmation.
+
+## [0.0.46] - 2026-03-26
+### Removed
+- Temporary **debug-mode NDJSON instrumentation** (file append to `.cursor/debug.log`) from **`MainMenu.gd`**, **`CountrySelect.gd`**, **`WorldMap.gd`**, and **`CountryNode.gd`** after the new-game country-selection issue was verified fixed.
+
+## [0.0.45] - 2026-03-26
+### Fixed
+- **`MainMenu.gd`** — **`%RowContinue`** did not resolve at runtime (`Node not found` on the main menu root), which caused **`visible`** assignment on a null instance. Continue row is referenced with **`@onready _row_continue`** using the explicit node path **`$Foreground/.../RowContinue`**.
+
+## [0.0.44] - 2026-03-26
+### Changed
+- **`MainMenu.gd`** — Continue row visibility, subtitle timestamp, and input signals are centralized in **`_refresh_continue_row()`**; **`_ready()`** calls it instead of duplicating **`_has_continue`** / panel visibility. Row loop skips **`continue`** so signals are not connected twice. **`main_menu.tscn`** — **`RowContinue`** has **`unique_name_in_owner`** (editor metadata; script uses an explicit path for the continue row).
+
+## [0.0.43] - 2026-03-26
+### Changed
+- **`SaveManager.gd`** — Save/load/continue/autosave delegate to **`SaveEngine`** static APIs; **`has_continue_available()`** uses **`SaveEngine.any_save_exists()`**; **`try_continue_run()`** / **`get_continue_timestamp()`** use **`get_most_recent_slot()`**; **`AutosaveTimer`** in **`_ready()`** calls **`SaveEngine.quick_save()`** on interval (**`AUTOSAVE_INTERVAL_SEC`**).
+
 ## [0.0.42] - 2026-03-26
 ### Changed
 - **`WBS.md`** — Marked **§11.7 Main Menu** (`main_menu.tscn`) complete (checklist + heading).

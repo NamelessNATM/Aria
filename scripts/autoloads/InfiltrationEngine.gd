@@ -23,6 +23,23 @@ var _visibility_timer: Dictionary = {} # key -> float (seconds elapsed in window
 func _ready() -> void:
 	UNLOCK_THRESHOLD = float(DataManager.get_sector_chains_meta().get("unlock_threshold_pct", 25.0))
 
+func get_sector_chain_key(type: String) -> String:
+	# sector_chains.json keys are snake_case; countries.json uses display strings.
+	match type:
+		"Tech Hub":
+			return "tech_hub"
+		"Financial Hub":
+			return "financial_hub"
+		"Military State":
+			return "military_state"
+		"Media Capital":
+			return "media_capital"
+		"Healthcare Leader":
+			return "healthcare_leader"
+		"Gov. Stronghold":
+			return "gov_stronghold"
+	return type
+
 
 func tick(delta: float) -> void:
 	var scaled_delta: float = delta * GameState.game_speed
@@ -39,7 +56,8 @@ func tick(delta: float) -> void:
 			push_error("InfiltrationEngine: tick() — missing country type for country_id: %s" % cid)
 			continue
 
-		var chain_data: Dictionary = DataManager.get_sector_chain(country_type)
+		var chain_key: String = get_sector_chain_key(country_type)
+		var chain_data: Dictionary = DataManager.get_sector_chain(chain_key)
 		if chain_data.is_empty() or not chain_data.has("chain"):
 			push_error("InfiltrationEngine: tick() — invalid chain data for country_type: %s" % country_type)
 			continue

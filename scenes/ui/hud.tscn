@@ -12,28 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://b8wbx7kauvu21" path="res://assets/icons/activity.svg" id="10_activity_icon"]
 [ext_resource type="Texture2D" uid="uid://bjihrjexpo2ws" path="res://assets/icons/shield.svg" id="11_shield_icon"]
 [ext_resource type="Texture2D" uid="uid://dmu7fcc83vhhl" path="res://assets/icons/globe.svg" id="12_globe_icon"]
-[ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="16_settings_icon"]
-[ext_resource type="Script" path="res://scripts/ui/CPRateUnderline.gd" id="13_cp_rate_underline"]
-[ext_resource type="PackedScene" uid="uid://country_detail_panel_wire" path="res://scenes/ui/country_detail_panel.tscn" id="14_country_detail_panel"]
-[ext_resource type="PackedScene" uid="uid://world_data_panel_v1" path="res://scenes/ui/world_data_panel.tscn" id="15_world_data_panel"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CPGenTooltip"]
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-bg_color = Color(0.04, 0.06, 0.1, 0.95)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0.78, 0.88, 0.5)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-shadow_color = Color(0, 0.71, 0.83, 0.2)
-shadow_size = 12
+[ext_resource type="Script" uid="uid://r7w2nfj110ws" path="res://scripts/ui/CPRateUnderline.gd" id="13_cp_rate_underline"]
+[ext_resource type="PackedScene" path="res://scenes/ui/country_detail_panel.tscn" id="14_country_detail_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world_data_panel.tscn" id="15_world_data_panel"]
+[ext_resource type="Texture2D" uid="uid://bm7xj6qpvvp5t" path="res://assets/icons/settings.svg" id="16_settings_icon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
 content_margin_left = 0.0
@@ -118,10 +100,6 @@ void fragment() {
 shader = SubResource("Shader_2")
 shader_parameter/icon_color = Color(0, 0.78, 1, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_TooltipActivity"]
-shader = SubResource("Shader_2")
-shader_parameter/icon_color = Color(0, 0.78, 1, 1)
-
 [sub_resource type="FontVariation" id="FontVariation_1"]
 variation_embolden = 0.8
 
@@ -132,6 +110,37 @@ font_color = Color(0.6, 0.95, 1, 1)
 shadow_size = 4
 shadow_color = Color(0, 0.85, 1, 0.35)
 shadow_offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CPGenTooltip"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.06, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.78, 0.88, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0.71, 0.83, 0.2)
+shadow_size = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_TooltipActivity"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0, 0.78, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CmNormal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
 content_margin_left = 0.0
@@ -194,6 +203,31 @@ shader_parameter/tint_color = Color(0.031, 0.184, 0.243, 0.9)
 shader = SubResource("Shader_1")
 shader_parameter/blur_amount = 4.0
 shader_parameter/tint_color = Color(0.05, 0.075, 0.13, 0.78)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldNormal"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_right = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldHover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.15, 0.22, 0.31, 1)
+border_width_right = 1
+border_color = Color(0.35, 0.42, 0.55, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_WorldGlobe"]
+shader = SubResource("Shader_2")
+shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_CmCaption"]
+variation_embolden = 0.85
 
 [sub_resource type="Gradient" id="Gradient_UpgradeBg"]
 colors = PackedColorArray(0.118, 0.161, 0.231, 1, 0.059, 0.09, 0.15, 1)
@@ -278,15 +312,6 @@ shadow_size = 5
 shadow_color = Color(0, 0.85, 1, 0.5)
 shadow_offset = Vector2(0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CmNormal"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 1
-border_color = Color(0.35, 0.42, 0.55, 0.5)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_CmHover"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -299,31 +324,6 @@ border_color = Color(0.35, 0.42, 0.55, 0.5)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_CmShield"]
 shader = SubResource("Shader_2")
 shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldNormal"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0, 0, 0, 0)
-border_width_right = 1
-border_color = Color(0.35, 0.42, 0.55, 0.5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_WorldHover"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.15, 0.22, 0.31, 1)
-border_width_right = 1
-border_color = Color(0.35, 0.42, 0.55, 0.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_WorldGlobe"]
-shader = SubResource("Shader_2")
-shader_parameter/icon_color = Color(0.58, 0.64, 0.72, 1)
-
-[sub_resource type="FontVariation" id="FontVariation_CmCaption"]
-variation_embolden = 0.85
 
 [node name="HUD" type="CanvasLayer" unique_id=38741900 groups=["hud"]]
 script = ExtResource("1_hud")
@@ -544,15 +544,14 @@ text = "COMPUTE POWER (CP)"
 [node name="CPValueRow" type="HBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol" unique_id=291978007]
 layout_mode = 2
 theme_override_constants/separation = 6
-alignment = 0
 
 [node name="CPTotalLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1171560262]
-clip_text = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
 text = "0"
 label_settings = SubResource("LabelSettings_1")
 vertical_alignment = 2
+clip_text = true
 
 [node name="CPRatePad" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1781721268]
 layout_mode = 2
@@ -564,10 +563,9 @@ theme_override_constants/margin_bottom = 0
 [node name="CPRateHover" type="Control" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
 layout_mode = 2
 mouse_default_cursor_shape = 14
-mouse_filter = 0
 
 [node name="CPRateStack" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover" unique_id=728710161]
-layout_mode = 2
+layout_mode = 0
 theme_override_constants/separation = 0
 
 [node name="CPRateLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPRateStack" unique_id=728710162]
@@ -981,6 +979,8 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -116.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="BottomDashboardCol" type="VBoxContainer" parent="BottomDashboard" unique_id=2100334051]
@@ -1085,17 +1085,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 0
 
 [node name="WorldButton" type="Button" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign" unique_id=2100334074]
-clip_contents = false
 custom_minimum_size = Vector2(160, 80)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_WorldNormal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_WorldHover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_WorldHover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_WorldHover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_WorldNormal")
 flat = true
 
@@ -1124,11 +1122,10 @@ stretch_mode = 5
 
 [node name="WorldCaption" type="Label" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarLeft/LeftBarAlign/WorldButton/WorldBtnLayout/WorldBtnContent" unique_id=2100334078]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
 theme_override_constants/line_spacing = 0
-theme_override_constants/letter_spacing = 4
 theme_override_fonts/font = SubResource("FontVariation_CmCaption")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
 text = "WORLD"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1168,6 +1165,7 @@ layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 1.0
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.024, 0.714, 0.831, 0.3)
 
@@ -1178,6 +1176,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -1.0
+grow_horizontal = 0
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.024, 0.714, 0.831, 0.3)
 
@@ -1227,14 +1227,13 @@ grow_vertical = 2
 alignment = 2
 
 [node name="CountermeasuresButton" type="Button" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign" unique_id=2100334058]
-clip_contents = false
 custom_minimum_size = Vector2(160, 80)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_CmNormal")
-theme_override_styles/hover = SubResource("StyleBoxFlat_CmHover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_CmHover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_CmHover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_CmNormal")
 flat = true
 
@@ -1263,10 +1262,10 @@ stretch_mode = 5
 
 [node name="CmCaption" type="Label" parent="BottomDashboard/BottomDashboardCol/MainBottomBar/BottomBarRow/BottomBarRight/RightBarAlign/CountermeasuresButton/CmBtnLayout/CmBtnContent" unique_id=2100334067]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
 theme_override_constants/line_spacing = 0
 theme_override_fonts/font = SubResource("FontVariation_CmCaption")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
 text = "COUNTERMEASURES"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1276,9 +1275,7 @@ z_index = 1
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.0
 offset_left = -40.0
 offset_top = 8.0
 offset_right = -32.0
@@ -1289,17 +1286,21 @@ mouse_filter = 2
 color = Color(0.94, 0.27, 0.27, 1)
 
 [node name="UpgradePanel" parent="." unique_id=2100334003 instance=ExtResource("9_upgrade_panel")]
+offset_top = 0.0
+offset_bottom = 0.0
+
+[node name="WorldDataLayer" type="CanvasLayer" parent="." unique_id=1519493081]
+layer = 11
+
+[node name="WorldDataPanel" parent="WorldDataLayer" unique_id=248895435 instance=ExtResource("15_world_data_panel")]
 layout_mode = 3
-anchors_preset = 12
+anchors_preset = 0
 
-[node name="WorldDataLayer" type="CanvasLayer" parent="."]
+[node name="CountryDetailLayer" type="CanvasLayer" parent="." unique_id=220629858]
 layer = 11
 
-[node name="WorldDataPanel" parent="WorldDataLayer" instance=ExtResource("15_world_data_panel")]
-
-[node name="CountryDetailLayer" type="CanvasLayer" parent="."]
-layer = 11
-
-[node name="CountryDetailPanel" parent="CountryDetailLayer" instance=ExtResource("14_country_detail_panel")]
+[node name="CountryDetailPanel" parent="CountryDetailLayer" unique_id=1581890821 instance=ExtResource("14_country_detail_panel")]
+layout_mode = 3
+anchors_preset = 0
 
 [node name="PauseMenu" parent="." unique_id=1104355640 instance=ExtResource("4_pause_menu")]

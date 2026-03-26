@@ -1,9 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://country_detail_panel_wire"]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/country_detail_panel.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/icons/network.svg" id="2_network"]
-[ext_resource type="Texture2D" path="res://assets/icons/globe.svg" id="3_globe"]
-[ext_resource type="Texture2D" path="res://assets/icons/shield-alert.svg" id="4_shield_alert"]
+[ext_resource type="Script" uid="uid://6ti8oj8gftng" path="res://scripts/ui/country_detail_panel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bjjsxvy5rsw3w" path="res://assets/icons/network.svg" id="2_network"]
+[ext_resource type="Texture2D" uid="uid://dmu7fcc83vhhl" path="res://assets/icons/globe.svg" id="3_globe"]
+[ext_resource type="Texture2D" uid="uid://dsyd1sur5mf4s" path="res://assets/icons/shield-alert.svg" id="4_shield_alert"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_root"]
 content_margin_left = 0.0

@@ -181,7 +181,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 0
 
-[node name="RowContinue" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner"]
+[node name="RowContinue" type="PanelContainer" parent="Foreground/MainColumn/ViewMain/MenuBlock/MenuInner" unique_name_in_owner=true]
 visible = false
 layout_mode = 2
 mouse_filter = 0

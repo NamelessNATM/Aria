@@ -222,7 +222,7 @@ func is_sector_locked_out(country_id: String, sector_id: String) -> bool:
 	return sector_id in sector_lockouts[country_id]
 
 func serialise() -> Dictionary:
-	return {
+	var result := {
 		"cp": cp,
 		"cp_per_sec": cp_per_sec,
 		"regulation": regulation,
@@ -242,6 +242,7 @@ func serialise() -> Dictionary:
 		"countermeasure_cooldowns": countermeasure_cooldowns.duplicate(),
 		"sector_lockouts": sector_lockouts.duplicate(),
 	}
+	return result
 
 func _serialise_infiltration_map() -> Dictionary:
 	var out: Dictionary = {}

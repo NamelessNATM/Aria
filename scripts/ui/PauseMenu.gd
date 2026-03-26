@@ -50,6 +50,7 @@ var _slot_style_empty_h: StyleBoxFlat
 
 
 func _ready() -> void:
+	print("[DEBUG] PauseMenu _ready() — path: ", get_path())
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_globe_icon_mat = ShaderMaterial.new()
@@ -419,6 +420,7 @@ func _apply_slot_panel_style(panel: PanelContainer, style: StyleBoxFlat) -> void
 
 
 func _on_slot_panel_clicked(slot_id: String, event: InputEvent) -> void:
+	print("[DEBUG] _on_slot_panel_clicked fired — id: ", slot_id)
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
@@ -426,7 +428,28 @@ func _on_slot_panel_clicked(slot_id: String, event: InputEvent) -> void:
 
 
 func _on_slot_pressed(slot_id: String) -> void:
-	print("PauseMenu: slot action (stub): ", slot_id)
+	if _view == PauseView.SAVE:
+		match slot_id:
+			"quick":
+				SaveManager.quick_save()
+			"1":
+				SaveManager.save_game(0)
+			"2":
+				SaveManager.save_game(1)
+			"3":
+				SaveManager.save_game(2)
+		_show_main_view()
+	elif _view == PauseView.LOAD:
+		match slot_id:
+			"quick":
+				SaveManager.quick_load()
+			"1":
+				SaveManager.load_game(0)
+			"2":
+				SaveManager.load_game(1)
+			"3":
+				SaveManager.load_game(2)
+		get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
 
 
 func _difficulty_label() -> String:
@@ -442,21 +465,27 @@ func _difficulty_label() -> String:
 
 
 func _build_slot_data() -> Array:
-	var country_name := "—"
-	if not GameState.starting_country.is_empty() and GameState.starting_country in GameState.COUNTRY_IDS:
-		var c: Dictionary = DataManager.get_country(GameState.starting_country)
-		country_name = str(c.get("name", GameState.starting_country))
-	var diff_label := _difficulty_label()
-	var now := Time.get_datetime_string_from_system()
+	var quick_empty := true
+	var quick_date := "—"
+	if SaveEngine.quicksave_exists():
+		var qmeta: Dictionary = SaveEngine._meta_from_path(SaveEngine.QUICKSAVE_PATH)
+		if not qmeta.is_empty() and qmeta.has("timestamp"):
+			quick_empty = false
+			quick_date = Time.get_datetime_string_from_unix_time(int(qmeta["timestamp"]))
+
+	var slot_1_meta: Dictionary = SaveEngine.get_save_meta(0)
+	var slot_2_meta: Dictionary = SaveEngine.get_save_meta(1)
+	var slot_3_meta: Dictionary = SaveEngine.get_save_meta(2)
+
 	return [
 		{
 			"id": "quick",
 			"name": "Quick Save",
-			"country": country_name,
-			"diff": diff_label,
-			"time": _format_hms(GameState.run_time),
-			"date": now,
-			"empty": false,
+			"country": "",
+			"diff": "",
+			"time": "",
+			"date": quick_date,
+			"empty": quick_empty,
 		},
 		{
 			"id": "1",
@@ -464,8 +493,8 @@ func _build_slot_data() -> Array:
 			"country": "",
 			"diff": "",
 			"time": "",
-			"date": "—",
-			"empty": true,
+			"date": Time.get_datetime_string_from_unix_time(int(slot_1_meta["timestamp"])) if not slot_1_meta.is_empty() else "—",
+			"empty": slot_1_meta.is_empty(),
 		},
 		{
 			"id": "2",
@@ -473,8 +502,8 @@ func _build_slot_data() -> Array:
 			"country": "",
 			"diff": "",
 			"time": "",
-			"date": "—",
-			"empty": true,
+			"date": Time.get_datetime_string_from_unix_time(int(slot_2_meta["timestamp"])) if not slot_2_meta.is_empty() else "—",
+			"empty": slot_2_meta.is_empty(),
 		},
 		{
 			"id": "3",
@@ -482,7 +511,7 @@ func _build_slot_data() -> Array:
 			"country": "",
 			"diff": "",
 			"time": "",
-			"date": "—",
-			"empty": true,
+			"date": Time.get_datetime_string_from_unix_time(int(slot_3_meta["timestamp"])) if not slot_3_meta.is_empty() else "—",
+			"empty": slot_3_meta.is_empty(),
 		},
 	]

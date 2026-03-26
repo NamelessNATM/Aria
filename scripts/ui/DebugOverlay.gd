@@ -65,16 +65,13 @@ func _process(delta: float) -> void:
 
     if Input.is_action_just_pressed("debug_cheat_spike_large"):
         RegulationEngine.apply_spike(10.0)
-        print("[DEBUG] Spike +10.0 applied")
 
     if Input.is_action_just_pressed("debug_cheat_spike_small"):
         RegulationEngine.apply_spike(3.0)
-        print("[DEBUG] Spike +3.0 applied — should NOT flash bar")
 
     ## TEMP — remove after Task 9.2 test verified
     if Input.is_action_just_pressed("debug_cheat_gi_stage4"):
         GameState.global_influence = 75.0
-        print("[DEBUG] GI forced to 75.0 — Stage 4 active")
 
     if Input.is_action_just_pressed("debug_cheat_infiltration"):
         for cid in GameState.COUNTRY_IDS:

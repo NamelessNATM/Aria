@@ -1,8 +1,8 @@
 extends Control
-## Main menu — layout and copy match `main_menu_wireframe.jsx`. Continue / New Game → world map.
+## Main menu — layout and copy match `main_menu_wireframe.jsx`. New Game → country select → world map; Continue → load save or country select.
 
 const WORLD_MAP := "res://scenes/map/world_map.tscn"
-const DEFAULT_NEW_GAME_COUNTRY := "usa"
+const COUNTRY_SELECT := "res://scenes/screens/country_select.tscn"
 
 const _COL_SLATE200 := Color(0.89, 0.91, 0.94)
 const _COL_SLATE400 := Color(0.58, 0.64, 0.69)
@@ -40,6 +40,9 @@ const _COL_CYAN500 := Color(0.02, 0.71, 0.83)
 @onready var _panel_settings_fs: PanelContainer = (
 	$Foreground/MainColumn/ViewSettings/SettingsGrid/VideoCol/PanelFs as PanelContainer
 )
+@onready var _row_continue: PanelContainer = (
+	$Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue as PanelContainer
+)
 
 var _hovered_row: String = ""
 var _cursor_on: bool = true
@@ -59,13 +62,12 @@ func _ready() -> void:
 		"quit": _row_refs("Quit"),
 	}
 
-	_has_continue = SaveManager.has_continue_available()
-	_menu_rows["continue"]["panel"].visible = _has_continue
+	_refresh_continue_row()
 
 	for id: String in _menu_rows:
 		var d: Dictionary = _menu_rows[id]
 		var p: Control = d["panel"]
-		if not p.visible and id == "continue":
+		if id == "continue":
 			continue
 		p.mouse_entered.connect(_on_row_mouse_entered.bind(id))
 		p.mouse_exited.connect(_on_row_mouse_exited)
@@ -84,6 +86,26 @@ func _ready() -> void:
 	_setup_settings_panels()
 	_refresh_settings_labels()
 	_modulate_fade_in()
+
+
+func _refresh_continue_row() -> void:
+	_has_continue = SaveManager.has_continue_available()
+	if _row_continue == null:
+		return
+	_row_continue.visible = _has_continue
+	if _has_continue:
+		var subtitle := _row_continue.get_node("HBox/VBox/Subtitle") as Label
+		if subtitle:
+			subtitle.text = SaveManager.get_continue_timestamp()
+		if not _row_continue.mouse_entered.is_connected(_on_row_mouse_entered.bind("continue")):
+			_row_continue.mouse_entered.connect(_on_row_mouse_entered.bind("continue"))
+			_row_continue.mouse_exited.connect(_on_row_mouse_exited)
+			_row_continue.gui_input.connect(_on_row_gui_input.bind("continue"))
+	else:
+		if _row_continue.mouse_entered.is_connected(_on_row_mouse_entered.bind("continue")):
+			_row_continue.mouse_entered.disconnect(_on_row_mouse_entered.bind("continue"))
+			_row_continue.mouse_exited.disconnect(_on_row_mouse_exited)
+			_row_continue.gui_input.disconnect(_on_row_gui_input.bind("continue"))
 
 
 func _notification(what: int) -> void:
@@ -203,18 +225,14 @@ func _show_main() -> void:
 
 
 func _go_world_map_new() -> void:
-	if not CountrySelect.apply_new_run(DEFAULT_NEW_GAME_COUNTRY):
-		return
-	get_tree().change_scene_to_file(WORLD_MAP)
+	get_tree().change_scene_to_file(COUNTRY_SELECT)
 
 
 func _go_world_map_continue() -> void:
 	if SaveManager.try_continue_run():
 		get_tree().change_scene_to_file(WORLD_MAP)
 		return
-	if not CountrySelect.apply_new_run(DEFAULT_NEW_GAME_COUNTRY):
-		return
-	get_tree().change_scene_to_file(WORLD_MAP)
+	get_tree().change_scene_to_file(COUNTRY_SELECT)
 
 
 func _on_settings_return_pressed() -> void:

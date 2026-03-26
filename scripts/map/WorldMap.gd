@@ -40,6 +40,8 @@ var _upgrade_panel: Node = null
 @onready var _world_data_panel: Control = $HUD/WorldDataLayer/WorldDataPanel
 
 var _panning: bool = false
+## When true (embedded in country select), country clicks do not open the in-game country detail panel.
+var country_select_mode: bool = false
 
 
 func _ready() -> void:
@@ -48,7 +50,7 @@ func _ready() -> void:
 	_camera.position = Vector2(VIEWPORT_WIDTH * 0.5, VIEWPORT_HEIGHT * 0.5)
 
 	_load_json_files()
-	if not _countries_json.has("countries"):
+	if _countries_json.has("countries"):
 		push_warning("WorldMap: countries.json missing top-level \"countries\"")
 	_apply_background_size()
 	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
@@ -185,9 +187,10 @@ func _scale_points_to_viewport(raw: Array, scale_x: float, scale_y: float) -> Pa
 
 func _on_country_clicked(country_id: String) -> void:
 	EventBus.close_world_data_requested.emit()
-	if _country_detail_panel != null:
+	if not country_select_mode and _country_detail_panel != null:
 		_country_detail_panel.open(country_id)
 	country_selected.emit(country_id)
+
 
 func _on_active_effects_changed(country_id: String, effects: Array) -> void:
 	if _country_nodes.has(country_id):

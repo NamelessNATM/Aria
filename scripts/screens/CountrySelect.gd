@@ -9,6 +9,8 @@ const STAR_EMPTY   := "☆"
 const MAX_STARS    := 4  # GDD §2.6 — difficulty_value scale: 1=Easy, 2=Medium, 3=Hard, 4=Very Hard
 
 var _world_map: Node2D = null
+## Renders above embedded WorldMap HUD (CanvasLayers) so the preview is clickable.
+var _overlay_layer: CanvasLayer = null
 var _preview_card: PanelContainer = null
 var _label_name: Label = null
 var _label_type: Label = null
@@ -25,6 +27,8 @@ func _ready() -> void:
 	anchor_right  = 1.0
 	anchor_bottom = 1.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Fresh run state for embedded map (replaces prior main-menu apply_new_run before world_map).
+	GameState.reset_state()
 
 	# ── Map ──────────────────────────────────────────────────────────────────
 	var map_scene: PackedScene = load("res://scenes/map/world_map.tscn")
@@ -32,7 +36,16 @@ func _ready() -> void:
 		push_error("CountrySelect: could not load world_map.tscn")
 		return
 	_world_map = map_scene.instantiate()
+	_world_map.country_select_mode = true
 	add_child(_world_map)
+
+	var hud := _world_map.get_node_or_null("HUD")
+	if hud:
+		hud.queue_free()
+
+	_overlay_layer = CanvasLayer.new()
+	_overlay_layer.layer = 20
+	add_child(_overlay_layer)
 
 	# Disable the map's own Camera2D so it does not fight the viewport.
 	# make_current() has already fired inside WorldMap._ready(); override it here.
@@ -61,7 +74,7 @@ func _build_preview_card() -> void:
 	_preview_card.anchor_top    = 0.15
 	_preview_card.anchor_bottom = 0.88
 	_preview_card.visible = false
-	add_child(_preview_card)
+	_overlay_layer.add_child(_preview_card)
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left",   16)
@@ -122,7 +135,7 @@ func _build_back_button() -> void:
 	_btn_back.offset_right  = 180.0
 	_btn_back.offset_top    = -64.0
 	_btn_back.offset_bottom = -24.0
-	add_child(_btn_back)
+	_overlay_layer.add_child(_btn_back)
 	_btn_back.pressed.connect(_on_back_pressed)
 
 
