@@ -162,7 +162,42 @@ static func _meta_from_path(path: String) -> Dictionary:
 	if not d.has("timestamp"):
 		push_error("SaveEngine: corrupt save (missing timestamp), path: %s" % path)
 		return {}
+	var gs: Variant = d.get("game_state", {})
+	var country_id: String = ""
+	var difficulty: int = 0
+	var run_time: float = 0.0
+	if typeof(gs) == TYPE_DICTIONARY:
+		var gsd: Dictionary = gs
+		country_id = str(gsd.get("starting_country", ""))
+		difficulty = int(gsd.get("difficulty", 0))
+		run_time = float(gsd.get("run_time", 0.0))
 	return {
 		"version": d["version"],
 		"timestamp": d["timestamp"],
+		"country": country_id,
+		"difficulty": difficulty,
+		"run_time": run_time,
 	}
+
+
+static func delete_save(slot_id: String) -> bool:
+	ensure_save_dir()
+	var fname: String
+	match slot_id:
+		"quick":
+			fname = "quicksave.sav"
+		"1":
+			fname = "slot_0.sav"
+		"2":
+			fname = "slot_1.sav"
+		"3":
+			fname = "slot_2.sav"
+		_:
+			return false
+	var full_path := SAVE_DIR + fname
+	if not FileAccess.file_exists(full_path):
+		return false
+	var dir := DirAccess.open("user://saves")
+	if dir == null:
+		return false
+	return dir.remove(fname) == OK

@@ -277,15 +277,15 @@ func deserialise(data: Dictionary) -> void:
 			var raw: Dictionary = data["infiltration_map"][cid]
 			cs.infiltration   = raw.get("infiltration",   {})
 			cs.unlocked       = raw.get("unlocked",       {})
-			cs.active_effects = raw.get("active_effects", [])
+			cs.active_effects.assign(raw.get("active_effects", []))
 			cs.is_seeded      = raw.get("is_seeded",      false)
 			infiltration_map[cid] = cs
 	else:
 		# No saved infiltration_map — rebuild clean (e.g. legacy save or first boot)
 		for cid in COUNTRY_IDS:
 			infiltration_map[cid] = CountryState.new()
-	upgrades_owned = data.get("upgrades_owned", [])
-	active_synergies = data.get("active_synergies", [])
+	upgrades_owned.assign(data.get("upgrades_owned", []))
+	active_synergies.assign(data.get("active_synergies", []))
 	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
 	sector_lockouts = data.get("sector_lockouts", {})
 

@@ -41,6 +41,10 @@ func save_exists(slot: int) -> bool:
 	return SaveEngine.save_exists(slot)
 
 
+func delete_save(slot_id: String) -> bool:
+	return SaveEngine.delete_save(slot_id)
+
+
 func has_continue_available() -> bool:
 	return SaveEngine.any_save_exists()
 

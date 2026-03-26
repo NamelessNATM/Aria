@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-26 — Save Slot UI Implementation
+**WBS ref:** Phase 12 · Task 12.2
+**What was built:** Implemented rich save slot UI in `PauseMenu.gd`, displaying country, difficulty, formatted run time, and timestamp. Added an overwrite confirmation overlay for occupied slots. Added a `[ X ]` delete button mapped to `SaveManager.delete_save()` and `SaveEngine.delete_save()` to remove `.sav` files from disk and refresh the UI dynamically.
+**Test result:** Verified empty slot display (`— empty —`), metadata mapping for occupied slots, overwrite confirmation interception/cancellation, and slot deletion behavior. Fixed a typed array assignment crash in `GameState.deserialise()` using `.assign()` for `active_effects`, `upgrades_owned`, and `active_synergies`. All tests passed.
+**Notes:** Phase 12 is now fully complete.
+**Next:** Phase 13 — Audio (Task 13.1 / 13.3 AudioManager)
+---
+
+---
 ### [2026-03-26] — Fix country click detection coordinate space mismatch
 **WBS ref:** Phase 9 · WorldMap country interaction
 **What was built:** Replaced incorrect mouse position calculation in CountryNode._unhandled_input(). The ternary using get_viewport().get_mouse_position() returned raw unscaled window pixels, causing polygon hit tests to fail at non-1080p resolutions. Root cause: MainMenu now applies video settings on boot, scaling the viewport. Fix: replaced entire local_pos calculation with get_local_mouse_position() which automatically handles viewport scale, camera offset, and node transform.

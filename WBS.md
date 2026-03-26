@@ -514,10 +514,10 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Corruption guard: validate save file on load; show error if corrupt
 
 ### 12.2 Save Slot UI
-- [ ] Slot cards: show country name, difficulty, run time, timestamp
-- [ ] Empty slots: show `— empty —`
-- [ ] Overwrite confirmation dialog
-- [ ] Delete slot option
+- [x] Slot cards: show country name, difficulty, run time, timestamp
+- [x] Empty slots: show `— empty —`
+- [x] Overwrite confirmation dialog
+- [x] Delete slot option
 
 ---
 

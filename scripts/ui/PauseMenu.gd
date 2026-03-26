@@ -47,6 +47,7 @@ var _slot_style_filled_n: StyleBoxFlat
 var _slot_style_filled_h: StyleBoxFlat
 var _slot_style_empty_n: StyleBoxFlat
 var _slot_style_empty_h: StyleBoxFlat
+var _overwrite_overlay: Control = null
 
 
 func _ready() -> void:
@@ -142,6 +143,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and \
 			event.keycode == KEY_ESCAPE and not event.echo:
+		if _overwrite_overlay != null and is_instance_valid(_overwrite_overlay):
+			_dismiss_overwrite_confirm()
+			get_viewport().set_input_as_handled()
+			return
 		close_pause()
 		get_viewport().set_input_as_handled()
 
@@ -356,7 +361,6 @@ func _populate_save_slots() -> void:
 		inner.add_theme_constant_override(&"separation", 4)
 		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var row1 := HBoxContainer.new()
-		row1.alignment = BoxContainer.ALIGNMENT_END
 		row1.add_theme_constant_override(&"separation", 8)
 		var name_l := Label.new()
 		name_l.text = str(slot.get("name", ""))
@@ -372,6 +376,17 @@ func _populate_save_slots() -> void:
 		date_l.add_theme_color_override(&"font_color", Color(0.45, 0.5, 0.58, 1))
 		row1.add_child(name_l)
 		row1.add_child(date_l)
+		if filled:
+			var del_btn := Button.new()
+			del_btn.text = "[ X ]"
+			del_btn.flat = true
+			del_btn.focus_mode = Control.FOCUS_NONE
+			del_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			del_btn.add_theme_font_size_override(&"font_size", 11)
+			del_btn.add_theme_color_override(&"font_color", Color(0.82, 0.44, 0.44, 1))
+			del_btn.add_theme_color_override(&"font_hover_color", Color(0.95, 0.55, 0.55, 1))
+			del_btn.pressed.connect(_on_delete_pressed.bind(slot.get("id", "")))
+			row1.add_child(del_btn)
 		inner.add_child(row1)
 		if filled:
 			var row2 := HBoxContainer.new()
@@ -424,7 +439,7 @@ func _populate_save_slots() -> void:
 			inner.add_child(row2)
 		else:
 			var empty_l := Label.new()
-			empty_l.text = "Empty Slot"
+			empty_l.text = "— empty —"
 			empty_l.add_theme_font_size_override(&"font_size", 12)
 			empty_l.add_theme_color_override(&"font_color", Color(0.35, 0.4, 0.48, 1))
 			inner.add_child(empty_l)
@@ -479,15 +494,10 @@ func _on_slot_panel_clicked(event: InputEvent, slot_id: String) -> void:
 
 func _on_slot_pressed(slot_id: String) -> void:
 	if _view == PauseView.SAVE:
-		match slot_id:
-			"quick":
-				SaveManager.quick_save()
-			"1":
-				SaveManager.save_game(0)
-			"2":
-				SaveManager.save_game(1)
-			"3":
-				SaveManager.save_game(2)
+		if _slot_occupied(slot_id):
+			_show_overwrite_confirm(slot_id)
+			return
+		_perform_save_to_slot(slot_id)
 		_show_main_view()
 	elif _view == PauseView.LOAD:
 		match slot_id:
@@ -502,8 +512,8 @@ func _on_slot_pressed(slot_id: String) -> void:
 		get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
 
 
-func _difficulty_label() -> String:
-	match GameState.difficulty:
+func _difficulty_label_for_value(difficulty: int) -> String:
+	match clampi(difficulty, 0, 2):
 		0:
 			return "Easy"
 		1:
@@ -514,54 +524,151 @@ func _difficulty_label() -> String:
 			return "Normal"
 
 
+func _format_slot_run_time(seconds: float) -> String:
+	var t: int = maxi(0, int(roundf(seconds))) % 86400
+	var h: int = t / 3600
+	var m: int = (t % 3600) / 60
+	var s: int = t % 60
+	if h > 0:
+		return "%02d:%02d:%02d" % [h, m, s]
+	return "%02d:%02d" % [m, s]
+
+
+func _slot_occupied(slot_id: String) -> bool:
+	match slot_id:
+		"quick":
+			return SaveEngine.quicksave_exists()
+		"1":
+			return SaveEngine.save_exists(0)
+		"2":
+			return SaveEngine.save_exists(1)
+		"3":
+			return SaveEngine.save_exists(2)
+		_:
+			return false
+
+
+func _on_delete_pressed(slot_id: String) -> void:
+	if SaveManager.delete_save(slot_id):
+		_populate_save_slots()
+
+
+func _perform_save_to_slot(slot_id: String) -> void:
+	match slot_id:
+		"quick":
+			SaveManager.quick_save()
+		"1":
+			SaveManager.save_game(0)
+		"2":
+			SaveManager.save_game(1)
+		"3":
+			SaveManager.save_game(2)
+
+
+func _overwrite_confirm_message(slot_id: String) -> String:
+	match slot_id:
+		"quick":
+			return "Overwrite Quick Save?"
+		"1", "2", "3":
+			return "Overwrite Save in Slot %s?" % slot_id
+		_:
+			return "Overwrite this save?"
+
+
+func _show_overwrite_confirm(slot_id: String) -> void:
+	_dismiss_overwrite_confirm()
+	var overlay := ColorRect.new()
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.offset_left = 0.0
+	overlay.offset_top = 0.0
+	overlay.offset_right = 0.0
+	overlay.offset_bottom = 0.0
+	overlay.color = Color(0.04, 0.06, 0.1, 0.72)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := PanelContainer.new()
+	var pad := MarginContainer.new()
+	pad.add_theme_constant_override(&"margin_left", 20)
+	pad.add_theme_constant_override(&"margin_top", 16)
+	pad.add_theme_constant_override(&"margin_right", 20)
+	pad.add_theme_constant_override(&"margin_bottom", 16)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override(&"separation", 14)
+	var msg := Label.new()
+	msg.text = _overwrite_confirm_message(slot_id)
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	msg.add_theme_font_size_override(&"font_size", 14)
+	msg.add_theme_color_override(&"font_color", Color(0.88, 0.91, 0.96, 1))
+	var btn_row := HBoxContainer.new()
+	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	btn_row.add_theme_constant_override(&"separation", 12)
+	var cancel_btn := Button.new()
+	cancel_btn.text = "Cancel"
+	cancel_btn.pressed.connect(_dismiss_overwrite_confirm)
+	var confirm_btn := Button.new()
+	confirm_btn.text = "Confirm"
+	confirm_btn.pressed.connect(_on_overwrite_confirm_pressed.bind(slot_id))
+	btn_row.add_child(cancel_btn)
+	btn_row.add_child(confirm_btn)
+	vbox.add_child(msg)
+	vbox.add_child(btn_row)
+	pad.add_child(vbox)
+	panel.add_child(pad)
+	center.add_child(panel)
+	overlay.add_child(center)
+	_root.add_child(overlay)
+	_overwrite_overlay = overlay
+
+
+func _dismiss_overwrite_confirm() -> void:
+	if _overwrite_overlay != null and is_instance_valid(_overwrite_overlay):
+		_overwrite_overlay.queue_free()
+	_overwrite_overlay = null
+
+
+func _on_overwrite_confirm_pressed(slot_id: String) -> void:
+	_dismiss_overwrite_confirm()
+	_perform_save_to_slot(slot_id)
+	_show_main_view()
+
+
+func _make_slot_dict(id: String, label: String, meta: Dictionary) -> Dictionary:
+	var empty := meta.is_empty() or not meta.has("timestamp")
+	var country_id: String = str(meta.get("country", ""))
+	var country_name := ""
+	if not country_id.is_empty():
+		var cdata: Dictionary = DataManager.get_country(country_id)
+		if not cdata.is_empty():
+			country_name = str(cdata.get("name", country_id))
+		else:
+			country_name = country_id
+	var diff_str := ""
+	var time_str := ""
+	var date_str := "—"
+	if not empty:
+		diff_str = _difficulty_label_for_value(int(meta.get("difficulty", 0)))
+		time_str = _format_slot_run_time(float(meta.get("run_time", 0.0)))
+		date_str = Time.get_datetime_string_from_unix_time(int(meta["timestamp"]))
+	return {
+		"id": id,
+		"name": label,
+		"country": country_name,
+		"diff": diff_str,
+		"time": time_str,
+		"date": date_str,
+		"empty": empty,
+	}
+
+
 func _build_slot_data() -> Array:
-	var quick_empty := true
-	var quick_date := "—"
+	var qmeta: Dictionary = {}
 	if SaveEngine.quicksave_exists():
-		var qmeta: Dictionary = SaveEngine._meta_from_path(SaveEngine.QUICKSAVE_PATH)
-		if not qmeta.is_empty() and qmeta.has("timestamp"):
-			quick_empty = false
-			quick_date = Time.get_datetime_string_from_unix_time(int(qmeta["timestamp"]))
-
-	var slot_1_meta: Dictionary = SaveEngine.get_save_meta(0)
-	var slot_2_meta: Dictionary = SaveEngine.get_save_meta(1)
-	var slot_3_meta: Dictionary = SaveEngine.get_save_meta(2)
-
+		qmeta = SaveEngine._meta_from_path(SaveEngine.QUICKSAVE_PATH)
 	return [
-		{
-			"id": "quick",
-			"name": "Quick Save",
-			"country": "",
-			"diff": "",
-			"time": "",
-			"date": quick_date,
-			"empty": quick_empty,
-		},
-		{
-			"id": "1",
-			"name": "Slot 1",
-			"country": "",
-			"diff": "",
-			"time": "",
-			"date": Time.get_datetime_string_from_unix_time(int(slot_1_meta["timestamp"])) if not slot_1_meta.is_empty() else "—",
-			"empty": slot_1_meta.is_empty(),
-		},
-		{
-			"id": "2",
-			"name": "Slot 2",
-			"country": "",
-			"diff": "",
-			"time": "",
-			"date": Time.get_datetime_string_from_unix_time(int(slot_2_meta["timestamp"])) if not slot_2_meta.is_empty() else "—",
-			"empty": slot_2_meta.is_empty(),
-		},
-		{
-			"id": "3",
-			"name": "Slot 3",
-			"country": "",
-			"diff": "",
-			"time": "",
-			"date": Time.get_datetime_string_from_unix_time(int(slot_3_meta["timestamp"])) if not slot_3_meta.is_empty() else "—",
-			"empty": slot_3_meta.is_empty(),
-		},
+		_make_slot_dict("quick", "Quick Save", qmeta),
+		_make_slot_dict("1", "Slot 1", SaveEngine.get_save_meta(0)),
+		_make_slot_dict("2", "Slot 2", SaveEngine.get_save_meta(1)),
+		_make_slot_dict("3", "Slot 3", SaveEngine.get_save_meta(2)),
 	]

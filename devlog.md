@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — GameState deserialise typed arrays
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GameState.gd` `deserialise()` now uses `.assign()` for `cs.active_effects`, `upgrades_owned`, and `active_synergies` so JSON untyped `Array` values populate `Array[String]` without assignment errors in Godot 4.
+**Test result:** GDScript lint clean.
+
+### Thursday Mar 26, 2026 — Task 12.2 Save Slot UI (pause slots, delete, overwrite confirm)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** §12.2 Save Slot UI (GDD §12.6)
+**What was changed:** `SaveEngine._meta_from_path()` now returns `country`, `difficulty`, and `run_time` from `game_state` for slot cards; `SaveEngine.delete_save(slot_id)` removes the matching `.sav` file from `user://saves/`. `SaveManager.delete_save()` delegates to `SaveEngine`. `PauseMenu.gd` populates slot rows with country name via `DataManager`, difficulty label, formatted run time (`MM:SS` or `HH:MM:SS`), empty slot text `— empty —`, per-slot `[ X ]` delete controls, and a fullscreen overwrite confirmation (Confirm/Cancel) before saving when a slot is occupied; Escape dismisses the dialog only. No new nodes in `pause_menu.tscn`; overlay is built at runtime.
+**Test result:** Not run (Godot CLI not available in this environment); GDScript lint clean.
+
 ### Thursday Mar 26, 2026 — Mark Save Engine WBS items complete
 **WBS ref:** §12.1 Save Engine (`SaveEngine.gd`)
 **What was changed:** Updated `WBS.md` checkboxes for `save(slot)`, `load(slot)`, slots/quick-save, auto-save cadence, save versioning, and corruption guard from `- [ ]` to `- [x]`.
