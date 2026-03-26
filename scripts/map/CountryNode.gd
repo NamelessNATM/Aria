@@ -386,6 +386,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var local_pos := get_local_mouse_position()
 		if Geometry2D.is_point_in_polygon(local_pos, _polygon):
+			get_viewport().set_input_as_handled()
 			country_clicked.emit(country_id)
 
 

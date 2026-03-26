@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — Fix country click input propagation and remove diagnostics
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/CountryNode.gd` now calls `get_viewport().set_input_as_handled()` in `_unhandled_input(event)` immediately after confirming the click is inside the country polygon and before emitting `country_clicked`. Removed temporary diagnostic `print()` statements from `scripts/map/CountryNode.gd` (`enable_input()`, `_unhandled_input()`), `scripts/map/WorldMap.gd` (`_on_country_clicked()`), and `scripts/ui/country_detail_panel.gd` (`open()`, `close()`, `_kill_tween_if_running()`).
+**Test result:** GDScript lint clean for touched files.
+
+### Thursday Mar 26, 2026 — CountryDetailPanel diagnostics round 3 (time scale / tween)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** End-of-`open(country_id)` debug prints in `scripts/ui/country_detail_panel.gd` now log `Engine.time_scale`, `SLIDE_DURATION`, panel `size`, and tween `is_valid()` / `is_running()` (replacing prior SceneTree/pause/CanvasLayer prints).
+**Test result:** Not run (diagnostic-log change only).
+
+### Thursday Mar 26, 2026 — Add CountryDetailPanel engine-state diagnostics
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Replaced the end-of-`open(country_id)` debug prints in `scripts/ui/country_detail_panel.gd` with engine-state diagnostics for SceneTree attachment, pause state, node `process_mode`, and parent `CanvasLayer.visible`.
+**Test result:** Not run (diagnostic-log change only).
+
 ### Thursday Mar 26, 2026 — GameState deserialise typed arrays
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `GameState.gd` `deserialise()` now uses `.assign()` for `cs.active_effects`, `upgrades_owned`, and `active_synergies` so JSON untyped `Array` values populate `Array[String]` without assignment errors in Godot 4.
@@ -410,3 +425,7 @@ normalisation handled in code.
 ### Notes
 - **Kernel seed** button is UI-only until InfiltrationEngine seeding is wired (press logs a warning).
 - **Optional data/assets**: add **`population_label`** (e.g. `"331M"`) per country in **`data/countries.json`** for population text; for a Lucide **Users**-style icon instead of globe on the population card, add e.g. **`assets/icons/users.svg`** and swap the **`PopIcon`** texture in the scene. **Backdrop blur** (wireframe `backdrop-blur-xl`) is not applied—can reuse the HUD **`CPBlurRect`**-style shader on a **`ColorRect`** behind the panel if desired.
+
+## [0.0.30] - 2026-03-26
+### Added
+- Added temporary click-debug logs (no behavior changes) to trace map click flow: `CountryNode.enable_input()`, `CountryNode._unhandled_input()` (left-click only), polygon-hit branch, `WorldMap._on_country_clicked(country_id)`, and `CountryDetailPanel.open(country_id)`.
