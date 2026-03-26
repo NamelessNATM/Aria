@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-26] — Fix CP Panel Layout & Truncation
+**WBS ref:** Phase 11 · Task 11.1
+**What was built:** Fixed HUD layout cascade where `clip_text = true` on the CP Total Label caused it to collapse to 0 width. Converted the CP Rate hover area into a `MarginContainer` to prevent text truncation and overflow, matching the wireframe layout.
+**Test result:** Verified panel dynamically resizes correctly; CP number, CPU icon, and CP rate now render without overlapping or clipping.
+**Notes:** Map offset bug reported earlier seems to have resolved itself, possibly an intermittent viewport initialization glitch. Monitoring for recurrence.
+**Next:** Phase 11 · Task 11.8 — Tutorial Tooltip System
+---
+
+---
 ### 2026-03-26 — Save Slot UI Implementation
 **WBS ref:** Phase 12 · Task 12.2
 **What was built:** Implemented rich save slot UI in `PauseMenu.gd`, displaying country, difficulty, formatted run time, and timestamp. Added an overwrite confirmation overlay for occupied slots. Added a `[ X ]` delete button mapped to `SaveManager.delete_save()` and `SaveEngine.delete_save()` to remove `.sav` files from disk and refresh the UI dynamically.

@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — Fix CP rate hover container layout mode
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scenes/ui/hud.tscn` `CPRateHover` was changed from `Control` to `MarginContainer` so it behaves as a proper wrapping container for hover content. `CPRateStack` (its direct child) now uses `layout_mode = 2`, which is required for children under container parents.
+**Test result:** Not run (scene/layout metadata change only).
+
+### Thursday Mar 26, 2026 — Add CP rate-node sizing diagnostics
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Added temporary test prints in `scripts/ui/HUD.gd` `_sync_cp_panel_rect()` for `CPRatePad.get_minimum_size()` and `_cp_rate_hover.get_minimum_size()` to verify CP rate row layout sizing.
+**Test result:** Not run (diagnostic-log change only).
+
 ### Thursday Mar 26, 2026 — Fix country click input propagation and remove diagnostics
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/map/CountryNode.gd` now calls `get_viewport().set_input_as_handled()` in `_unhandled_input(event)` immediately after confirming the click is inside the country polygon and before emitting `country_clicked`. Removed temporary diagnostic `print()` statements from `scripts/map/CountryNode.gd` (`enable_input()`, `_unhandled_input()`), `scripts/map/WorldMap.gd` (`_on_country_clicked()`), and `scripts/ui/country_detail_panel.gd` (`open()`, `close()`, `_kill_tween_if_running()`).
@@ -433,3 +443,8 @@ normalisation handled in code.
 ## [0.0.31] - 2026-03-26
 ### Added
 - Added temporary CP panel sizing debug prints in `HUD.gd` `_sync_cp_panel_rect()` to log total panel minimum size, `CPTotalLabel` minimum size, and `CPIcon` runtime size for UI layout verification.
+
+## [0.0.32] - 2026-03-26
+### Fixed
+- `scenes/ui/hud.tscn`: `CPTotalLabel` now uses `size_flags_horizontal = 3` (Expand + Fill) and no longer uses `clip_text`, so the total CP label can expand and push the CP rate section to the right as intended.
+- `scripts/ui/HUD.gd`: removed temporary CP sizing test `print()` statements from `_sync_cp_panel_rect()` after verification.

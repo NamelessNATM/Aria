@@ -410,6 +410,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 
 ### 11.1 Main HUD (`main_hud.tscn`)
 - [x] Top-left: CP total + `/sec` rate, live update [GDD §1.5]
+- [x] Stabilise CP cluster layout (CP value, CPU icon, `/sec` hover area) to prevent truncation/overlap and match wireframe spacing
 - [x] Regulation bar (full width or prominent) + rate display [GDD §4.1]
 - [x] Global Influence % display [GDD §1.3]
 - [x] Influence Drift multiplier badge [GDD §1.3]
@@ -481,7 +482,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Quit
 - [x] Atmospheric background: animated map in dim state, subtle pulsing
 
-### 11.8 Tutorial Tooltip System (`tutorial_tooltip.tscn`) [GDD §12.4]
+### [~] 11.8 Tutorial Tooltip System (`tutorial_tooltip.tscn`) [GDD §12.4]
 - [ ] 12 tooltip triggers, each anchored to a specific UI element [GDD §12.4 table]
 - [ ] 280px wide card, dark panel, 1px accent border, ARIA logo, arrow to anchor
 - [ ] Stage 1 ARIA voice text

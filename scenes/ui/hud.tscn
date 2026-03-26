@@ -547,11 +547,11 @@ theme_override_constants/separation = 6
 
 [node name="CPTotalLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1171560262]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
 text = "0"
 label_settings = SubResource("LabelSettings_1")
 vertical_alignment = 2
-clip_text = true
 
 [node name="CPRatePad" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow" unique_id=1781721268]
 layout_mode = 2
@@ -560,12 +560,12 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="CPRateHover" type="Control" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
+[node name="CPRateHover" type="MarginContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad" unique_id=728710160]
 layout_mode = 2
 mouse_default_cursor_shape = 14
 
 [node name="CPRateStack" type="VBoxContainer" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover" unique_id=728710161]
-layout_mode = 0
+layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="CPRateLabel" type="Label" parent="CPPanel/CPPanelMargin/CPRow/CPInnerCol/CPValueRow/CPRatePad/CPRateHover/CPRateStack" unique_id=728710162]
