@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — Stop per-frame active status row rebuilding
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/country_detail_panel.gd` now keeps `_rebuild_active_status_rows()` in `_populate()` and `_on_active_effects_changed()` only. `_process()` was changed to iterate existing `_active_status_rows` children, identify pushback rows via row metadata, and update only the countdown label text from `InfiltrationEngine.get_pushback_cooldowns_for_country()` without creating/freeing UI nodes each frame.
+**Test result:** GDScript lint clean for `scripts/ui/country_detail_panel.gd`.
+
+### Thursday Mar 26, 2026 — Fix EventBus signal syntax typo (`qsignal` -> `signal`)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Corrected a typo in `EventBus.gd` where `cp_changed` was declared with `qsignal` instead of `signal`.
+**Test result:** Headless boot exit code 0; parse error resolved.
+
+### Thursday Mar 26, 2026 — Dirty-flag world panel refresh and camera-independent panel/mouse coordinates
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/world_data_panel.gd` now adds `_overview_dirty` / `_data_dirty` flags; `_refresh_overview_if_visible()` and `_refresh_data_if_visible()` only mark dirty, and `_process()` performs at most one refresh pass per frame for the active tab. `scripts/ui/world_data_panel.gd` and `scripts/ui/country_detail_panel.gd` now use `get_viewport_rect().size.y` in `_apply_layout()` so panel height is based on true window size, independent of camera zoom. `scripts/map/BurstNode.gd` now uses `get_global_mouse_position()` for click-distance checks so bubble clicks stay accurate under camera pan/zoom.
+**Test result:** Not run (logic/layout/input coordinate updates only); lint check pending.
+
 ### Thursday Mar 26, 2026 — Fix CP rate hover container layout mode
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scenes/ui/hud.tscn` `CPRateHover` was changed from `Control` to `MarginContainer` so it behaves as a proper wrapping container for hover content. `CPRateStack` (its direct child) now uses `layout_mode = 2`, which is required for children under container parents.

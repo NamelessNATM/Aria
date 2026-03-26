@@ -33,6 +33,8 @@ const COLOR_RED := Color(0.863, 0.149, 0.149, 1)
 var _tween: Tween = null
 var _panel_open: bool = false
 var _world_tab: int = 0 ## 0 overview, 1 data
+var _data_dirty: bool = false
+var _overview_dirty: bool = false
 
 ## Sort: column index maps to Tree columns; 0=name, 1=avg, 2=min, 3+=sector index
 var _sort_column: int = 1
@@ -150,7 +152,7 @@ func _kill_tween_if_running() -> void:
 
 
 func _apply_layout() -> void:
-	var h: float = get_viewport().get_visible_rect().size.y - INSET_TOP - INSET_BOTTOM
+	var h: float = get_viewport_rect().size.y - INSET_TOP - INSET_BOTTOM
 	size = Vector2(PANEL_WIDTH, h)
 	if is_instance_valid(_root_panel):
 		_root_panel.custom_minimum_size = Vector2(PANEL_WIDTH, h)
@@ -209,12 +211,23 @@ func _on_game_state_reset() -> void:
 
 func _refresh_overview_if_visible() -> void:
 	if visible and _world_tab == 0:
-		_refresh_overview()
+		_overview_dirty = true
 
 
 func _refresh_data_if_visible() -> void:
 	if visible and _world_tab == 1:
+		_data_dirty = true
+
+
+func _process(_delta: float) -> void:
+	if not visible:
+		return
+	if _overview_dirty and _world_tab == 0:
+		_refresh_overview()
+		_overview_dirty = false
+	if _data_dirty and _world_tab == 1:
 		_rebuild_data_tree()
+		_data_dirty = false
 
 
 func _refresh_all_content() -> void:

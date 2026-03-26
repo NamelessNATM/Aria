@@ -94,7 +94,7 @@ func _input(event: InputEvent) -> void:
 	var mouse_event := event as InputEventMouseButton
 	if mouse_event.button_index != MOUSE_BUTTON_LEFT or not mouse_event.pressed:
 		return
-	var distance := mouse_event.global_position.distance_to(global_position)
+	var distance := get_global_mouse_position().distance_to(global_position)
 	if distance > 28.0:
 		return
 	get_viewport().set_input_as_handled()

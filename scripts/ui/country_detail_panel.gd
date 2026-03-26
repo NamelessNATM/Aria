@@ -272,14 +272,14 @@ func _rebuild_active_status_rows(country_id: String) -> void:
 		_active_status_rows.add_child(empty)
 		return
 	if has_fr:
-		_active_status_rows.add_child(
-			_make_active_status_row(
-				"Formal Review",
-				"Active",
-				COLOR_FORMAL_REVIEW,
-				COLOR_FORMAL_REVIEW,
-			)
+		var fr_row := _make_active_status_row(
+			"Formal Review",
+			"Active",
+			COLOR_FORMAL_REVIEW,
+			COLOR_FORMAL_REVIEW,
 		)
+		fr_row.set_meta(&"active_effect_type", "formal_review")
+		_active_status_rows.add_child(fr_row)
 	var country: Dictionary = _country_by_id.get(country_id, {})
 	var type_key := _country_type_key(country)
 	var ordered: Array[String] = []
@@ -298,14 +298,15 @@ func _rebuild_active_status_rows(country_id: String) -> void:
 		if rem <= 0.0:
 			continue
 		var sname := _sector_display_name(sector_id)
-		_active_status_rows.add_child(
-			_make_active_status_row(
-				"Pushback — %s" % sname,
-				_format_pushback_countdown(rem),
-				COLOR_PUSHBACK,
-				Color(0.133, 0.827, 0.933, 1),
-			)
+		var pb_row := _make_active_status_row(
+			"Pushback — %s" % sname,
+			_format_pushback_countdown(rem),
+			COLOR_PUSHBACK,
+			Color(0.133, 0.827, 0.933, 1),
 		)
+		pb_row.set_meta(&"active_effect_type", "pushback")
+		pb_row.set_meta(&"sector_id", sector_id)
+		_active_status_rows.add_child(pb_row)
 
 
 func _make_active_status_row(
@@ -384,7 +385,23 @@ func _process(_delta: float) -> void:
 	if not visible or _open_country_id.is_empty():
 		set_process(false)
 		return
-	_rebuild_active_status_rows(_open_country_id)
+	var cooldowns: Dictionary = InfiltrationEngine.get_pushback_cooldowns_for_country(_open_country_id)
+	for row in _active_status_rows.get_children():
+		if row is not HBoxContainer:
+			continue
+		if not row.has_meta(&"active_effect_type"):
+			continue
+		if str(row.get_meta(&"active_effect_type", "")) != "pushback":
+			continue
+		var sector_id := str(row.get_meta(&"sector_id", ""))
+		if sector_id.is_empty():
+			continue
+		var right_label := row.get_child(2) as Label
+		if right_label == null:
+			continue
+		var rem: float = float(cooldowns.get(sector_id, 0.0))
+		right_label.text = _format_pushback_countdown(rem)
+	_sync_active_status_process()
 
 
 func _rebuild_sector_rows(country_id: String) -> void:
@@ -576,7 +593,7 @@ func _on_footer_deploy_pressed() -> void:
 
 
 func _apply_layout() -> void:
-	var h: float = get_viewport().get_visible_rect().size.y - INSET_TOP - INSET_BOTTOM
+	var h: float = get_viewport_rect().size.y - INSET_TOP - INSET_BOTTOM
 	size = Vector2(PANEL_WIDTH, h)
 	position.y = INSET_TOP
 	if position.x > -PANEL_WIDTH * 0.5:

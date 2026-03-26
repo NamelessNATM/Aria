@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-26] — Fix EventBus signal syntax error
+**WBS ref:** N/A (Bug fix)
+**What was built:** Corrected a typo in `EventBus.gd` where `cp_changed` was declared with `qsignal` instead of `signal`.
+**Test result:** Headless boot exit code 0, parse error resolved.
+**Notes:** Unblocks further game loop and UI testing.
+**Next:** Phase 11 · Task 11.8 — Tutorial Tooltip System
+---
+
+---
 ### [2026-03-26] — Fix CP Panel Layout & Truncation
 **WBS ref:** Phase 11 · Task 11.1
 **What was built:** Fixed HUD layout cascade where `clip_text = true` on the CP Total Label caused it to collapse to 0 width. Converted the CP Rate hover area into a `MarginContainer` to prevent text truncation and overflow, matching the wireframe layout.
