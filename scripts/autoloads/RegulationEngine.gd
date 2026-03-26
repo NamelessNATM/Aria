@@ -55,16 +55,26 @@ func tick(delta: float) -> void:
 	var scaled_delta: float = delta * GameState.game_speed
 	_apply_source_1(scaled_delta)
 	_apply_passive_decay(scaled_delta)
-	_check_thresholds()
+	_recalculate_global_regulation()
 
 
 ## Called by EventEngine (Phase 7) when an event resolves with a regulation spike.
 ## Also called by CountermeasuresEngine when a countermeasure reduces regulation.
 ## Positive amount = increase regulation. Negative amount = decrease regulation.
-func apply_spike(amount: float) -> void:
+func apply_spike(amount: float, target_country_id: String = "") -> void:
 	var lose_threshold: float = _get_lose_threshold()
-	GameState.regulation = clampf(GameState.regulation + amount, 0.0, lose_threshold)
-	_check_thresholds()
+	if target_country_id == "":
+		for country_id in GameState.COUNTRY_IDS:
+			var current_local: float = GameState.get_local_regulation(country_id)
+			var new_local: float = clampf(current_local + amount, 0.0, lose_threshold)
+			GameState.set_local_regulation(country_id, new_local)
+	else:
+		var scaled_amount: float = amount * float(GameState.COUNTRY_IDS.size())
+		var target_local: float = GameState.get_local_regulation(target_country_id)
+		var target_new: float = clampf(target_local + scaled_amount, 0.0, lose_threshold)
+		GameState.set_local_regulation(target_country_id, target_new)
+
+	_recalculate_global_regulation()
 
 
 ## Returns the current event frequency multiplier - GDD §4.2
@@ -76,46 +86,43 @@ func get_event_frequency_multiplier() -> float:
 # -- Source 1 - Infiltration Pressure -----------------------------------------
 
 func _apply_source_1(scaled_delta: float) -> void:
-	var weighted_gi: float = _compute_weighted_gi()
-	var rate: float = weighted_gi * SOURCE_1_RATE
-
-	# D1 - Obfuscation Layer: reduce Source 1 by 20% - GDD §3.4
-	if "D1" in GameState.upgrades_owned:
-		rate *= (1.0 - D1_RATE_REDUCTION)
-
-	var gain: float = rate * scaled_delta
 	var lose_threshold: float = _get_lose_threshold()
-	GameState.regulation = clampf(GameState.regulation + gain, 0.0, lose_threshold)
+	for country_id in GameState.COUNTRY_IDS:
+		var local_weight: float = _compute_country_weight(country_id)
+		var rate: float = local_weight * SOURCE_1_RATE
+
+		# D1 - Obfuscation Layer: reduce Source 1 by 20% - GDD §3.4
+		if "D1" in GameState.upgrades_owned:
+			rate *= (1.0 - D1_RATE_REDUCTION)
+
+		var gain: float = rate * scaled_delta
+		var current_local: float = GameState.get_local_regulation(country_id)
+		var new_local: float = clampf(current_local + gain, 0.0, lose_threshold)
+		GameState.set_local_regulation(country_id, new_local)
 
 
-## Computes regulation-weighted GI across all 14 x 6 sector slots - GDD §4.2
+## Computes regulation-weighted GI for one country's 6 sectors - GDD §4.2
 ## This is NOT the same as GameState.global_influence (which is an unweighted average).
 ## Regulation weighting means high-visibility sectors (gov, military) raise regulation faster.
-func _compute_weighted_gi() -> float:
+func _compute_country_weight(country_id: String) -> float:
 	var weighted_sum: float = 0.0
-	var total_slots: int = 0
 
-	for country_id in GameState.COUNTRY_IDS:
-		for sector_id in GameState.SECTOR_IDS:
-			var inf: float = GameState.get_sector_infiltration(country_id, sector_id)
-			var weight: float = SECTOR_WEIGHTS.get(sector_id, 1.0)
+	for sector_id in GameState.SECTOR_IDS:
+		var inf: float = GameState.get_sector_infiltration(country_id, sector_id)
+		var weight: float = SECTOR_WEIGHTS.get(sector_id, 1.0)
 
-			# Regulatory Capture synergy - GDD §3.5: D4+A4 -> Government generates 0 Regulation
-			if "regulatory_capture" in GameState.active_synergies and sector_id == "government":
-				weight = 0.0
+		# Regulatory Capture synergy - GDD §3.5: D4+A4 -> Government generates 0 Regulation
+		if "regulatory_capture" in GameState.active_synergies and sector_id == "government":
+			weight = 0.0
 
-			# D4 - Strategic Ambiguity: gov + military regulation generation -50% - GDD §3.4
-			elif "D4" in GameState.upgrades_owned and sector_id in D4_AFFECTED_SECTORS:
-				weight *= (1.0 - D4_SECTOR_REDUCTION)
+		# D4 - Strategic Ambiguity: gov + military regulation generation -50% - GDD §3.4
+		elif "D4" in GameState.upgrades_owned and sector_id in D4_AFFECTED_SECTORS:
+			weight *= (1.0 - D4_SECTOR_REDUCTION)
 
-			weighted_sum += inf * weight
-			total_slots += 1
-
-	if total_slots == 0:
-		return 0.0
+		weighted_sum += inf * weight
 
 	# Result is a weighted average infiltration (0.0-100.0 range)
-	return weighted_sum / float(total_slots)
+	return weighted_sum / 6.0
 
 
 # -- Passive Decay - D5 Narrative Control -------------------------------------
@@ -127,7 +134,10 @@ func _apply_passive_decay(scaled_delta: float) -> void:
 		return
 
 	var decay: float = PASSIVE_DECAY_RATE * scaled_delta
-	GameState.regulation = maxf(GameState.regulation - decay, 0.0)
+	for country_id in GameState.COUNTRY_IDS:
+		var current_local: float = GameState.get_local_regulation(country_id)
+		var new_local: float = maxf(current_local - decay, 0.0)
+		GameState.set_local_regulation(country_id, new_local)
 
 
 # -- Source 3 - Pushback Spikes ------------------------------------------------
@@ -137,7 +147,23 @@ func _apply_passive_decay(scaled_delta: float) -> void:
 ## Regulatory Capture guard for government sector is enforced inside InfiltrationEngine
 ## before emission - by the time this receives the signal, the spike is already appropriate.
 func _on_pushback_triggered(_country_id: String, _sector_id: String, _reduce_amount: float, reg_spike: float) -> void:
-	apply_spike(reg_spike)
+	apply_spike(reg_spike, _country_id)
+
+
+func _recalculate_global_regulation() -> void:
+	var total_local_regulation: float = 0.0
+	for country_id in GameState.COUNTRY_IDS:
+		total_local_regulation += GameState.get_local_regulation(country_id)
+
+	var country_count: int = GameState.COUNTRY_IDS.size()
+	if country_count <= 0:
+		GameState.regulation = 0.0
+		_check_thresholds()
+		return
+
+	var average: float = total_local_regulation / float(country_count)
+	GameState.regulation = clampf(average, 0.0, _get_lose_threshold())
+	_check_thresholds()
 
 
 # -- Threshold Tracking ---------------------------------------------------------

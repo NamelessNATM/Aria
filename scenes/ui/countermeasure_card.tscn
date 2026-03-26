@@ -7,50 +7,70 @@ custom_minimum_size = Vector2(0, 0)
 size_flags_horizontal = 3
 script = ExtResource("1_countermeasure_card")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="CardMargins" type="MarginContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="CardHeader" type="HBoxContainer" parent="VBoxContainer"]
+[node name="MainColumn" type="VBoxContainer" parent="CardMargins"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CardMargins/MainColumn"]
+layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="CountermeasureName" type="Label" parent="VBoxContainer/CardHeader"]
+[node name="CountermeasureName" type="Label" parent="CardMargins/MainColumn/HeaderRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
 text = "COUNTERMEASURE"
 
-[node name="CostLabel" type="Label" parent="VBoxContainer/CardHeader"]
+[node name="CostLabel" type="Label" parent="CardMargins/MainColumn/HeaderRow"]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
 text = "CP 0"
 horizontal_alignment = 2
 
-[node name="EffectLabel" type="Label" parent="VBoxContainer"]
+[node name="EffectLabel" type="Label" parent="CardMargins/MainColumn"]
 layout_mode = 2
+size_flags_horizontal = 3
 autowrap_mode = 3
 text = "Effect description"
 
-[node name="AriaLabel" type="Label" parent="VBoxContainer"]
+[node name="AriaLabel" type="Label" parent="CardMargins/MainColumn"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "\"ARIA commentary\""
 
-[node name="CooldownBar" type="ProgressBar" parent="VBoxContainer"]
+[node name="DeployButton" type="Button" parent="CardMargins/MainColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 1, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.98, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.65, 0.9, 0.98, 1)
+theme_override_constants/letter_spacing = 2
+theme_override_font_sizes/font_size = 11
+flat = false
+text = "DEPLOY"
+tooltip_text = "Deploy"
+
+[node name="CooldownBar" type="ProgressBar" parent="CardMargins/MainColumn"]
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 value = 1.0
 show_percentage = false
 
-[node name="CooldownLabel" type="Label" parent="VBoxContainer"]
+[node name="CooldownLabel" type="Label" parent="CardMargins/MainColumn"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.45, 0.52, 0.62, 1)
 text = "READY"
-
-[node name="DeployButton" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-custom_minimum_size = Vector2(120, 36)
-tooltip_text = "Deploy"

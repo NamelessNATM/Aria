@@ -16,6 +16,7 @@ signal difficulty_changed(value: int)
 signal starting_country_changed(value: String)
 signal sector_infiltration_changed(country_id: String, sector_id: String, value: float)
 signal sector_unlocked_changed(country_id: String, sector_id: String, value: bool)
+signal local_regulation_changed(country_id: String, value: float)
 signal active_effects_changed(country_id: String, effects: Array)
 signal upgrades_owned_changed(upgrades: Array[String])
 signal active_synergies_changed(synergies: Array[String])
@@ -30,6 +31,7 @@ class CountryState:
 	var active_effects: Array[String] = []
 	# is_seeded: true once any sector has been planted (even at 0.01%)
 	var is_seeded: bool = false
+	var local_regulation: float = 0.0
 
 	func _init() -> void:
 		# Source: GDD §2.3 / data/sectors.json — these 6 IDs are canonical
@@ -186,6 +188,17 @@ func set_active_effects(country_id: String, effects: Array) -> void:
 		infiltration_map[country_id].active_effects.assign(effects)
 		active_effects_changed.emit(country_id, effects)
 
+func get_local_regulation(country_id: String) -> float:
+	if infiltration_map.has(country_id):
+		return infiltration_map[country_id].local_regulation
+	return 0.0
+
+func set_local_regulation(country_id: String, value: float) -> void:
+	if infiltration_map.has(country_id):
+		var clamped_value := maxf(value, 0.0)
+		infiltration_map[country_id].local_regulation = clamped_value
+		local_regulation_changed.emit(country_id, clamped_value)
+
 func add_upgrade(upgrade_id: String) -> void:
 	if not upgrades_owned.has(upgrade_id):
 		upgrades_owned.append(upgrade_id)
@@ -253,6 +266,7 @@ func _serialise_infiltration_map() -> Dictionary:
 			"unlocked":     cs.unlocked.duplicate(),
 			"active_effects": cs.active_effects.duplicate(),
 			"is_seeded":    cs.is_seeded,
+			"local_regulation": cs.local_regulation,
 		}
 	return out
 
@@ -279,6 +293,7 @@ func deserialise(data: Dictionary) -> void:
 			cs.unlocked       = raw.get("unlocked",       {})
 			cs.active_effects.assign(raw.get("active_effects", []))
 			cs.is_seeded      = raw.get("is_seeded",      false)
+			cs.local_regulation = raw.get("local_regulation", 0.0)
 			infiltration_map[cid] = cs
 	else:
 		# No saved infiltration_map — rebuild clean (e.g. legacy save or first boot)

@@ -6,7 +6,9 @@ const COUNTERMEASURES_DATA_PATH: String = "res://data/countermeasures.json"
 var _countermeasures: Array = []
 var _pending_id: String = ""
 var _exclusive_event_ids: Array = []
+var _target_country_id: String = ""
 
+@onready var _title: Label = $PanelContainer/VBoxContainer/Header/Title
 @onready var _regulation_display: Label = $PanelContainer/VBoxContainer/Header/RegulationDisplay
 @onready var _close_button: Button = $PanelContainer/VBoxContainer/Header/CloseButton
 @onready var _card_grid: GridContainer = $PanelContainer/VBoxContainer/ScrollContainer/CardArea/CardGrid
@@ -35,7 +37,14 @@ func _ready() -> void:
 	_lock_banner.hide()
 	hide()
 
-func open() -> void:
+func open(country_id: String = "") -> void:
+	_target_country_id = country_id
+	if _target_country_id.is_empty():
+		_title.text = "GLOBAL COUNTERMEASURES"
+	else:
+		var country: Dictionary = DataManager.get_country(_target_country_id)
+		var country_name: String = String(country.get("name", "Unknown"))
+		_title.text = "COUNTERMEASURES: %s" % country_name.to_upper()
 	show()
 	_refresh_all_cards()
 	_update_regulation_display()
@@ -44,6 +53,7 @@ func close() -> void:
 	hide()
 	_confirmation_popup.hide()
 	_pending_id = ""
+	_target_country_id = ""
 
 func _build_cards() -> void:
 	for child in _card_grid.get_children():
@@ -134,7 +144,7 @@ func _on_deploy_requested(id: String) -> void:
 func _on_confirm_deploy() -> void:
 	if _pending_id.is_empty():
 		return
-	CountermeasureEngine.use(_pending_id)
+	CountermeasureEngine.use(_pending_id, _target_country_id)
 	_confirmation_popup.hide()
 	_pending_id = ""
 

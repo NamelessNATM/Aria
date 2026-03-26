@@ -4,24 +4,63 @@ signal deploy_requested(countermeasure_id: String)
 signal tooltip_requested(text: String, global_pos: Vector2)
 signal tooltip_dismissed()
 
+## Wireframe (`wireframe.jsx`) footer CTA: `bg-cyan-900 text-cyan-200`, `text-xs font-black tracking-widest`, optional cyan glow.
+
+const COLOR_DEPLOY_BG := Color(0.08, 0.31, 0.39, 1)
+const COLOR_DEPLOY_BG_HOVER := Color(0.1, 0.38, 0.48, 1)
+const COLOR_DEPLOY_BG_DISABLED := Color(0.06, 0.12, 0.16, 1)
+
 var _data: Dictionary = {}
 var _countermeasure_id: String = ""
 var _cooldown_total: float = 0.0
 var _is_locked: bool = false
 var _hovered: bool = false
 
-@onready var _name_label: Label = $VBoxContainer/CardHeader/CountermeasureName
-@onready var _cost_label: Label = $VBoxContainer/CardHeader/CostLabel
-@onready var _effect_label: Label = $VBoxContainer/EffectLabel
-@onready var _aria_label: Label = $VBoxContainer/AriaLabel
-@onready var _cooldown_bar: ProgressBar = $VBoxContainer/CooldownBar
-@onready var _cooldown_label: Label = $VBoxContainer/CooldownLabel
-@onready var _deploy_button: Button = $VBoxContainer/DeployButton
+var _sb_deploy_normal: StyleBoxFlat
+var _sb_deploy_hover: StyleBoxFlat
+var _sb_deploy_pressed: StyleBoxFlat
+var _sb_deploy_disabled: StyleBoxFlat
+
+@onready var _name_label: Label = $CardMargins/MainColumn/HeaderRow/CountermeasureName
+@onready var _cost_label: Label = $CardMargins/MainColumn/HeaderRow/CostLabel
+@onready var _effect_label: Label = $CardMargins/MainColumn/EffectLabel
+@onready var _aria_label: Label = $CardMargins/MainColumn/AriaLabel
+@onready var _cooldown_bar: ProgressBar = $CardMargins/MainColumn/CooldownBar
+@onready var _cooldown_label: Label = $CardMargins/MainColumn/CooldownLabel
+@onready var _deploy_button: Button = $CardMargins/MainColumn/DeployButton
 
 func _ready() -> void:
+	_build_deploy_styleboxes()
+	_apply_deploy_styleboxes()
 	_deploy_button.pressed.connect(_on_deploy_pressed)
 	_deploy_button.mouse_entered.connect(_on_button_hover_enter)
 	_deploy_button.mouse_exited.connect(_on_button_hover_exit)
+
+func _build_deploy_styleboxes() -> void:
+	_sb_deploy_normal = _make_deploy_stylebox(COLOR_DEPLOY_BG, 0.3)
+	_sb_deploy_hover = _make_deploy_stylebox(COLOR_DEPLOY_BG_HOVER, 0.35)
+	_sb_deploy_pressed = _make_deploy_stylebox(COLOR_DEPLOY_BG_HOVER, 0.25)
+	_sb_deploy_disabled = _make_deploy_stylebox(COLOR_DEPLOY_BG_DISABLED, 0.0)
+
+
+func _make_deploy_stylebox(bg: Color, shadow_a: float) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.set_border_width_all(0)
+	sb.set_corner_radius_all(6)
+	sb.shadow_color = Color(0.024, 0.714, 0.831, shadow_a)
+	sb.shadow_size = 12 if shadow_a > 0.0 else 0
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	return sb
+
+func _apply_deploy_styleboxes() -> void:
+	_deploy_button.add_theme_stylebox_override(&"normal", _sb_deploy_normal)
+	_deploy_button.add_theme_stylebox_override(&"hover", _sb_deploy_hover)
+	_deploy_button.add_theme_stylebox_override(&"pressed", _sb_deploy_pressed)
+	_deploy_button.add_theme_stylebox_override(&"disabled", _sb_deploy_disabled)
 
 func setup(data: Dictionary) -> void:
 	_data = data
@@ -34,28 +73,12 @@ func setup(data: Dictionary) -> void:
 	_aria_label.text = _pick_aria_line()
 	_aria_label.add_theme_font_size_override("font_size", 11)
 	_cooldown_bar.max_value = _cooldown_total
-	_deploy_button.text = _get_deploy_icon(_countermeasure_id)
+	_deploy_button.text = "DEPLOY"
+	_deploy_button.icon = null
 	_effect_label.visible = false
 	_aria_label.visible = false
 
 	refresh_state()
-
-func _get_deploy_icon(id: String) -> String:
-	match id:
-		"lobby_politicians":
-			return "[L]"
-		"pr_blitz":
-			return "[P]"
-		"acquire_competitor":
-			return "[A]"
-		"deploy_disinformation":
-			return "[D]"
-		"fund_think_tank":
-			return "[F]"
-		"regulatory_capture":
-			return "[R]"
-		_:
-			return "[>]"
 
 func refresh_state() -> void:
 	_update_cost_display()
@@ -83,8 +106,9 @@ func set_locked(locked: bool) -> void:
 	_is_locked = locked
 	if _is_locked:
 		_deploy_button.disabled = true
-		_deploy_button.modulate = Color(0.5, 0.5, 0.5)
+		_deploy_button.modulate = Color(0.55, 0.58, 0.62, 0.85)
 	else:
+		_deploy_button.modulate = Color(1, 1, 1)
 		_update_deploy_button_state()
 
 func _get_effective_cost() -> int:
@@ -143,12 +167,12 @@ func _update_cooldown_display() -> void:
 func _update_deploy_button_state() -> void:
 	if _is_locked:
 		_deploy_button.disabled = true
-		_deploy_button.modulate = Color(0.5, 0.5, 0.5)
+		_deploy_button.modulate = Color(0.55, 0.58, 0.62, 0.85)
 		return
 	var disabled: bool = CountermeasureEngine.is_on_cooldown(_countermeasure_id) or GameState.cp < _get_effective_cost()
 	_deploy_button.disabled = disabled
 	if disabled:
-		_deploy_button.modulate = Color(0.5, 0.5, 0.5)
+		_deploy_button.modulate = Color(0.65, 0.68, 0.72, 0.9)
 	else:
 		_deploy_button.modulate = Color(1, 1, 1)
 

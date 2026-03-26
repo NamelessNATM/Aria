@@ -16,7 +16,7 @@ func _process(delta: float) -> void:
 		EventBus.countermeasure_cooldown_changed.emit(id, remaining)
 	_cooldowns = GameState.countermeasure_cooldowns
 
-func use(countermeasure_id: String) -> bool:
+func use(countermeasure_id: String, target_country_id: String = "") -> bool:
 	var data: Dictionary = DataManager.get_countermeasure(countermeasure_id)
 	if data.is_empty():
 		push_error("CountermeasureEngine: use() — missing data for id: %s" % countermeasure_id)
@@ -30,7 +30,7 @@ func use(countermeasure_id: String) -> bool:
 		return false
 
 	GameState.cp -= cost
-	_apply_effect(data)
+	_apply_effect(data, target_country_id)
 
 	var cooldown: float = float(data.get("cooldown", 0.0))
 	GameState.countermeasure_cooldowns[countermeasure_id] = cooldown
@@ -74,7 +74,7 @@ func consume_event_suppression() -> bool:
 		return true
 	return false
 
-func _apply_effect(data: Dictionary) -> void:
+func _apply_effect(data: Dictionary, target_country_id: String) -> void:
 	var effect: Dictionary = data.get("effect", {})
 	var reg_reduction: float = float(effect.get("regulation_reduction_pct", 0))
 	if reg_reduction > 0.0:
@@ -85,7 +85,7 @@ func _apply_effect(data: Dictionary) -> void:
 				RegulationEngine.apply_spike(float(backfire_dict.get("regulation_spike_pct", 0.0)))
 				EventBus.countermeasure_backfired.emit(String(data.get("id", "")))
 				return
-		RegulationEngine.apply_spike(-reg_reduction)
+		RegulationEngine.apply_spike(-reg_reduction, target_country_id)
 
 	if bool(effect.get("suppresses_next_event", false)):
 		_suppress_next_event = true

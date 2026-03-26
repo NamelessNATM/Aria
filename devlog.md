@@ -5,6 +5,36 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — Wireframe tab + deploy CTA styling for countermeasures
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/country_detail_panel.gd` matches `wireframe.jsx` country tabs: **OVERVIEW** uses cyan bottom border and cyan-300 text when active; **COUNTERMEASURES** uses amber border and amber-300 text when active; inactive tab uses slate-500 text. Tab buttons use 10px font and 16px row spacing (`gap-4` parity). `scripts/ui/CountermeasureCard.gd` and `scenes/ui/countermeasure_card.tscn`: replaced the icon-only deploy control with a full-width **DEPLOY** button styled like the wireframe footer CTA (`bg-cyan-900` / hover `cyan-800`, letter-spacing, soft cyan shadow); card body is a single column with the CTA below the title row.
+**Test result:** Godot 4.6 headless boot OK (`--quit-after 1`).
+
+### Friday Mar 27, 2026 — Fix CountryDetailPanel `CardGrid` node path after countermeasures tab layout
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/country_detail_panel.gd` `@onready` for `_card_grid` now points to `ScrollCountermeasures/CardArea/CountermeasureMargin/CountermeasureVBox/CardGrid`, matching `country_detail_panel.tscn` after the margin + intro label were added (the old `CardArea/CardGrid` path failed at load and broke `_build_countermeasure_cards()`). Debug NDJSON instrumentation for `CardGrid` resolution was removed after verification.
+**Test result:** Headless `CountrySelect` scene load exit code 0; user confirmed no editor/runtime errors.
+
+### Thursday Mar 26, 2026 — Wireframe-style layout for country countermeasures tab
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Updated `scenes/ui/country_detail_panel.tscn` COUNTERMEASURES tab to mirror the `wireframe.jsx` country detail design by adding an inset margin container and an introductory description label above the countermeasure card grid, so the tab now reads as “flavor text + stacked cards” instead of a bare grid filling the scroll area.
+**Test result:** Not run (scene/layout metadata change only).
+
+### Thursday Mar 26, 2026 — Remove stale SVG import metadata files
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Deleted stale Godot import metadata files: `assets/icons/database.svg.import`, `assets/icons/radio.svg.import`, `assets/icons/zap.svg.import`, `assets/icons/shield.svg.import`, and `assets/icons/activity.svg.import`.
+**Test result:** N/A (file cleanup only).
+
+### Thursday Mar 26, 2026 — Add targeted country parameter to CountermeasureEngine use/apply flow
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/CountermeasureEngine.gd` now supports targeted countermeasure application by updating `use()` to `func use(countermeasure_id: String, target_country_id: String = "") -> bool`, threading `target_country_id` into `_apply_effect(data, target_country_id)`, and updating `_apply_effect()` to call `RegulationEngine.apply_spike(-reg_reduction, target_country_id)` for regulation reduction effects. Cooldown handling, CP cost checks/consumption, and backfire chance logic were left unchanged.
+**Test result:** GDScript lint clean for `scripts/autoloads/CountermeasureEngine.gd`.
+
+### Thursday Mar 26, 2026 — Add per-country local regulation to GameState persistence
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/GameState.gd` `CountryState` now includes `local_regulation` (`float`, default `0.0`), with a new `local_regulation_changed(country_id, value)` signal and `get_local_regulation` / `set_local_regulation` accessors. Save/load support was extended by adding `local_regulation` to `_serialise_infiltration_map()` and restoring it in `deserialise()` with a legacy-safe default of `0.0`.
+**Test result:** Not run (targeted state-model/persistence change only).
+
 ### Thursday Mar 26, 2026 — Stop per-frame active status row rebuilding
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/ui/country_detail_panel.gd` now keeps `_rebuild_active_status_rows()` in `_populate()` and `_on_active_effects_changed()` only. `_process()` was changed to iterate existing `_active_status_rows` children, identify pushback rows via row metadata, and update only the countdown label text from `InfiltrationEngine.get_pushback_cooldowns_for_country()` without creating/freeing UI nodes each frame.
@@ -463,3 +493,40 @@ normalisation handled in code.
 ### Fixed
 - `scenes/ui/hud.tscn`: `CPTotalLabel` now uses `size_flags_horizontal = 3` (Expand + Fill) and no longer uses `clip_text`, so the total CP label can expand and push the CP rate section to the right as intended.
 - `scripts/ui/HUD.gd`: removed temporary CP sizing test `print()` statements from `_sync_cp_panel_rect()` after verification.
+
+## [0.0.33] - 2026-03-26
+### Changed
+- `scripts/autoloads/RegulationEngine.gd`: rewired regulation flow to Path B (local regulation drives global regulation). Source 1 and D5 passive decay now update each country's `local_regulation`; global `GameState.regulation` is recalculated from the country average via new `_recalculate_global_regulation()`.
+- `scripts/autoloads/RegulationEngine.gd`: replaced `_compute_weighted_gi()` with `_compute_country_weight(country_id)` and updated pushback handling to call `apply_spike(reg_spike, _country_id)` so country-targeted spikes correctly localize while preserving global-scale impact math.
+
+## [0.0.34] - 2026-03-26
+### Added
+- `scenes/ui/country_detail_panel.tscn`: added `CountermeasuresButton` in the header row so country detail can open contextual countermeasures directly.
+
+### Changed
+- `scripts/ui/country_detail_panel.gd`: added `countermeasures_requested(country_id)` signal, wired `CountermeasuresButton` in `_ready()`, and implemented `_on_countermeasures_pressed()` to emit the selected country id then close the panel.
+- `scripts/map/WorldMap.gd`: connected `CountryDetailPanel.countermeasures_requested` to `_on_country_countermeasures_requested(country_id)` and open the countermeasures panel with `open(country_id)`, while keeping existing global hotkey/button opens unchanged (`open()` with no args).
+- `scripts/ui/CountermeasuresPanel.gd`: added contextual target state (`_target_country_id`), changed `open()` to accept optional `country_id`, updates title text for global vs country context, and deploy confirmation now calls `CountermeasureEngine.use(_pending_id, _target_country_id)`.
+
+## [0.0.35] - 2026-03-26
+### Changed
+- `scenes/ui/country_detail_panel.tscn`: merged the standalone countermeasures UI into country detail using native tabs: removed `HeaderRow/CountermeasuresButton`, set `RootPanel.custom_minimum_size.x = 460`, added `TabMargin/TabRow` with equal-width `TabOverview` + `TabCountermeasures`, renamed main stats scroll to `ScrollOverview`, added hidden `ScrollCountermeasures`, transplanted `CardArea` (`CardGrid`, `LockBanner`) into `ScrollCountermeasures`, and transplanted `ConfirmationPopup` + `TooltipPanel` as root-level siblings of `RootPanel`.
+- `scripts/ui/country_detail_panel.gd`: integrated tab switching with `_set_tab(index)` (`open()` now defaults to overview), migrated countermeasure card/deploy logic from `CountermeasuresPanel` (card build/refresh, lock handling, confirmation popup, tooltip handlers), and deployment now strictly targets the open country via `CountermeasureEngine.use(_pending_id, _open_country_id)`.
+- `scripts/map/WorldMap.gd`: removed standalone countermeasures panel input/button wiring and country-detail-to-countermeasures bridge so the old detached panel is no longer toggled from world map controls.
+
+## [0.0.36] - 2026-03-26
+### Changed
+- `scenes/ui/countermeasure_card.tscn`: rebuilt the card layout into a responsive horizontal structure (`CardMargins` -> `MainLayout` -> `InfoColumn` + centered `ActionColumn`) so title/cost/effect text and controls align with the modern HUD style; `EffectLabel` now uses `autowrap_mode = 3` plus horizontal expand/fill to prevent truncation.
+- `scenes/ui/countermeasure_card.tscn`: switched `DeployButton` to a compact icon-first control with `custom_minimum_size = Vector2(48, 48)`, and moved deploy/cooldown widgets into the dedicated action column.
+- `scripts/ui/CountermeasureCard.gd`: updated all `@onready` node paths to the new scene tree and changed deploy button setup to icon mode (`text = ""`, `icon`, `expand_icon = true`, centered icon alignment).
+- `scripts/ui/CountermeasureCard.gd`: replaced token-string deploy glyphs with `Texture2D` icon loading for `data_scrub` (`database.svg`), `media_blackout` (`radio.svg`), `false_flag` (`zap.svg`), `legal_injunction` (`shield.svg`), with `activity.svg` as fallback.
+
+## [0.0.37] - 2026-03-26
+### Changed
+- `assets/icons/database.svg`, `assets/icons/radio.svg`, `assets/icons/zap.svg`, `assets/icons/shield.svg`, `assets/icons/activity.svg`: force re-downloaded from `unpkg.com/lucide-static@latest` using `curl -L` so redirects are followed and local icon files are refreshed from source.
+
+## [0.0.38] - 2026-03-26
+### Changed
+- `scripts/ui/country_detail_panel.gd`: synced country tabs to the world-data tab style system by adding `_style_tab_idle` / `_style_tab_active`, introducing `_make_tab_stylebox(active)`, initializing styles in `_ready()`, and applying tab font/style overrides (`font_color`, `normal`, `hover`, `pressed`) in `_set_tab(index)` for `TabOverview` and `TabCountermeasures`.
+- `scripts/ui/CountermeasureCard.gd`: updated `_ready()` to create and apply a sleek `StyleBoxFlat` for `DeployButton` (`bg_color = Color(0.04, 0.16, 0.2, 1.0)`, 1px cyan border with alpha, 6px radius) across `normal`, `hover`, and `pressed` states to match the country panel deploy button look.
+

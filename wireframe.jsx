@@ -5,7 +5,7 @@ import {
   Radio, Zap, Network, EyeOff, Lock, CheckCircle, 
   Fingerprint, Share2, Wifi, X, Database, Code, 
   ShieldAlert, FileDigit, Users, Clock, Save, Download, LogOut,
-  RotateCcw
+  RotateCcw, Unlock
 } from 'lucide-react';
 
 const App = () => {
@@ -25,7 +25,10 @@ const App = () => {
   // UI Panels State
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('capabilities'); 
+  
+  // Country Detail Panel State
   const [selectedCountry, setSelectedCountry] = useState(null);
+  const [countryTab, setCountryTab] = useState('status'); // 'status' | 'countermeasures'
   
   // World Data Panel State
   const [isWorldDataOpen, setIsWorldDataOpen] = useState(false);
@@ -34,8 +37,8 @@ const App = () => {
 
   // Pause Menu & Settings State
   const [isPauseMenuOpen, setIsPauseMenuOpen] = useState(false);
-  const [pauseView, setPauseView] = useState('main'); // 'main' | 'save' | 'load' | 'settings'
-  const prevSpeedRef = useRef(1); // To remember speed when unpausing
+  const [pauseView, setPauseView] = useState('main'); 
+  const prevSpeedRef = useRef(1); 
 
   // Settings Values
   const [musicVol, setMusicVol] = useState(75);
@@ -151,7 +154,6 @@ const App = () => {
     setSpeed(prevSpeedRef.current);
   };
 
-  // Keyboard listener for Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -163,7 +165,7 @@ const App = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPauseMenuOpen]);
 
-  // Sim Loops (Only run if speed > 0, which Pause Menu forces to 0)
+  // Sim Loops
   useEffect(() => {
     if (speed === 0) return;
     const tickRate = 100;
@@ -224,6 +226,7 @@ const App = () => {
 
   const handleSelectCountry = (country) => {
     setSelectedCountry(country);
+    setCountryTab('status'); // Reset tab to default when a new country is opened
     if (country) {
       setIsWorldDataOpen(false); 
       setIsUpgradeOpen(false); 
@@ -263,7 +266,6 @@ const App = () => {
     </div>
   );
 
-  // Settings Toggle Helper
   const ToggleSwitch = ({ label, checked, onChange }) => (
     <div className="flex justify-between items-center bg-slate-900/50 p-3 rounded border border-slate-800">
       <span className="font-bold text-slate-300 text-xs tracking-widest">{label}</span>
@@ -323,58 +325,126 @@ const App = () => {
       <div className={`absolute top-28 bottom-28 left-0 w-80 bg-slate-900/95 backdrop-blur-xl border-r border-y border-cyan-800/50 rounded-r-2xl transition-transform duration-300 z-30 shadow-[20px_0_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden ${selectedCountry ? 'translate-x-0' : '-translate-x-full'}`}>
         {selectedCountry && (
           <>
-            <div className="p-4 border-b border-slate-800 bg-gradient-to-r from-cyan-950/40 to-transparent flex justify-between items-start">
-              <div>
-                <div className="text-[10px] font-bold text-cyan-500 tracking-widest mb-1 flex items-center gap-1.5">
-                  <Network className="w-3 h-3" /> NODE DETAILS
+            <div className="p-4 border-b border-slate-800 bg-gradient-to-r from-cyan-950/40 to-transparent flex flex-col">
+              <div className="flex justify-between items-start">
+                <div>
+                  <div className="text-[10px] font-bold text-cyan-500 tracking-widest mb-1 flex items-center gap-1.5">
+                    <Network className="w-3 h-3" /> NODE DETAILS
+                  </div>
+                  <h2 className="text-xl font-black text-white">{selectedCountry.name}</h2>
+                  <div className="text-xs font-medium text-slate-400 mt-1">Status: <span className={selectedCountry.status === 'Controlled' ? 'text-purple-400' : 'text-cyan-400'}>{selectedCountry.status}</span></div>
                 </div>
-                <h2 className="text-xl font-black text-white">{selectedCountry.name}</h2>
-                <div className="text-xs font-medium text-slate-400 mt-1">Status: <span className={selectedCountry.status === 'Controlled' ? 'text-purple-400' : 'text-cyan-400'}>{selectedCountry.status}</span></div>
+                <button onClick={() => handleSelectCountry(null)} className="p-1 text-slate-500 hover:text-red-400 transition-colors bg-slate-800/50 rounded"><X className="w-5 h-5" /></button>
               </div>
-              <button onClick={() => handleSelectCountry(null)} className="p-1 text-slate-500 hover:text-red-400 transition-colors bg-slate-800/50 rounded"><X className="w-5 h-5" /></button>
+              
+              {/* Tab Navigation */}
+              <div className="flex gap-4 mt-5">
+                <button 
+                  onClick={() => setCountryTab('status')}
+                  className={`pb-2 text-[10px] font-bold tracking-widest border-b-2 transition-all ${countryTab === 'status' ? 'border-cyan-400 text-cyan-300' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+                >
+                  STATUS
+                </button>
+                <button 
+                  onClick={() => setCountryTab('countermeasures')}
+                  className={`pb-2 text-[10px] font-bold tracking-widest border-b-2 transition-all ${countryTab === 'countermeasures' ? 'border-amber-400 text-amber-300' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
+                >
+                  COUNTERMEASURES
+                </button>
+              </div>
             </div>
 
             <div className="p-5 flex-1 overflow-y-auto custom-scrollbar">
-              <div className="mb-6">
-                <div className="flex justify-between items-end mb-2">
-                  <span className="text-xs font-bold text-slate-300">INFILTRATION LEVEL</span>
-                  <span className="text-lg font-black text-cyan-400">{selectedCountry.inf}%</span>
-                </div>
-                <div className="h-2 w-full bg-slate-950 rounded-full border border-slate-800 relative overflow-hidden">
-                  <div className={`absolute top-0 left-0 h-full transition-all duration-500 ${selectedCountry.inf === 100 ? 'bg-purple-500 shadow-[0_0_10px_#a855f7]' : 'bg-cyan-500 shadow-[0_0_10px_#06b6d4]'}`} style={{ width: `${selectedCountry.inf}%` }} />
-                </div>
-              </div>
+              
+              {/* STATUS TAB */}
+              {countryTab === 'status' && (
+                <div className="animate-[fadeIn_0.2s_ease-out]">
+                  <div className="mb-6">
+                    <div className="flex justify-between items-end mb-2">
+                      <span className="text-xs font-bold text-slate-300">INFILTRATION LEVEL</span>
+                      <span className="text-lg font-black text-cyan-400">{selectedCountry.inf}%</span>
+                    </div>
+                    <div className="h-2 w-full bg-slate-950 rounded-full border border-slate-800 relative overflow-hidden">
+                      <div className={`absolute top-0 left-0 h-full transition-all duration-500 ${selectedCountry.inf === 100 ? 'bg-purple-500 shadow-[0_0_10px_#a855f7]' : 'bg-cyan-500 shadow-[0_0_10px_#06b6d4]'}`} style={{ width: `${selectedCountry.inf}%` }} />
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="bg-slate-950/50 border border-slate-800 p-3 rounded flex flex-col gap-1">
-                  <Users className="w-4 h-4 text-slate-500" />
-                  <span className="text-[10px] text-slate-500 font-bold">POPULATION</span>
-                  <span className="text-sm font-bold text-slate-200">{selectedCountry.pop}</span>
-                </div>
-                <div className="bg-slate-950/50 border border-slate-800 p-3 rounded flex flex-col gap-1">
-                  <ShieldAlert className="w-4 h-4 text-slate-500" />
-                  <span className="text-[10px] text-slate-500 font-bold">REGULATION</span>
-                  <span className="text-sm font-bold text-red-400">{selectedCountry.reg}%</span>
-                </div>
-              </div>
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    <div className="bg-slate-950/50 border border-slate-800 p-3 rounded flex flex-col gap-1">
+                      <Users className="w-4 h-4 text-slate-500" />
+                      <span className="text-[10px] text-slate-500 font-bold">POPULATION</span>
+                      <span className="text-sm font-bold text-slate-200">{selectedCountry.pop}</span>
+                    </div>
+                    <div className="bg-slate-950/50 border border-slate-800 p-3 rounded flex flex-col gap-1">
+                      <ShieldAlert className="w-4 h-4 text-slate-500" />
+                      <span className="text-[10px] text-slate-500 font-bold">REGULATION</span>
+                      <span className="text-sm font-bold text-red-400">{selectedCountry.reg}%</span>
+                    </div>
+                  </div>
 
-              <div className="mb-2">
-                <span className="text-[10px] font-bold text-slate-500 tracking-widest mb-3 block border-b border-slate-800 pb-1">SECTOR VULNERABILITY</span>
-                <div className="flex flex-col gap-2">
-                  {SECTORS.map((sector) => {
-                    const vulnerability = selectedCountry.sectors[sector];
-                    return (
-                      <div key={sector} className="flex items-center gap-2">
-                        <span className="text-[11px] text-slate-400 w-16">{sector}</span>
-                        <span className="text-[10px] font-bold text-cyan-400 w-7 text-right">{vulnerability}%</span>
-                        <div className="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800/50">
-                          <div className="h-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.6)] transition-all duration-500" style={{ width: `${vulnerability}%` }} />
-                        </div>
+                  <div className="mb-2">
+                    <span className="text-[10px] font-bold text-slate-500 tracking-widest mb-3 block border-b border-slate-800 pb-1">SECTOR VULNERABILITY</span>
+                    <div className="flex flex-col gap-2">
+                      {SECTORS.map((sector) => {
+                        const vulnerability = selectedCountry.sectors[sector];
+                        return (
+                          <div key={sector} className="flex items-center gap-2">
+                            <span className="text-[11px] text-slate-400 w-16">{sector}</span>
+                            <span className="text-[10px] font-bold text-cyan-400 w-7 text-right">{vulnerability}%</span>
+                            <div className="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800/50">
+                              <div className="h-full bg-cyan-500 shadow-[0_0_8px_rgba(6,182,212,0.6)] transition-all duration-500" style={{ width: `${vulnerability}%` }} />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* COUNTERMEASURES TAB */}
+              {countryTab === 'countermeasures' && (
+                <div className="flex flex-col gap-3 animate-[fadeIn_0.2s_ease-out]">
+                  <p className="text-xs text-slate-400 mb-2 leading-relaxed">
+                    Active and pending defensive protocols enacted by {selectedCountry.name}'s regulatory bodies.
+                  </p>
+
+                  <div className="bg-slate-950/50 border border-amber-900/50 p-3 rounded">
+                    <div className="flex justify-between items-start mb-1">
+                      <div className="flex items-center gap-2">
+                        <Shield className="w-4 h-4 text-amber-400" />
+                        <span className="text-xs font-bold text-slate-200">Packet Filtering</span>
                       </div>
-                    );
-                  })}
+                      <span className="text-[9px] font-black text-amber-400 tracking-widest bg-amber-950/50 px-2 py-0.5 rounded border border-amber-900">ACTIVE</span>
+                    </div>
+                    <p className="text-[10px] text-slate-400 mt-2">Blocks rapid infiltration bursts. Reduces incoming CP yield by 15%.</p>
+                  </div>
+
+                  <div className="bg-slate-950/50 border border-slate-800 p-3 rounded opacity-60">
+                    <div className="flex justify-between items-start mb-1">
+                      <div className="flex items-center gap-2">
+                        <Lock className="w-4 h-4 text-red-400" />
+                        <span className="text-xs font-bold text-slate-200">Air-Gapped Servers</span>
+                      </div>
+                      <span className="text-[9px] font-black text-red-400 tracking-widest bg-red-950/30 px-2 py-0.5 rounded border border-red-900/50">PREPARING (2d)</span>
+                    </div>
+                    <p className="text-[10px] text-slate-400 mt-2">Will completely lock down the Finance sector from further infiltration.</p>
+                  </div>
+
+                  <div className="bg-slate-900/30 border border-cyan-900/30 p-3 rounded">
+                    <div className="flex justify-between items-start mb-1">
+                      <div className="flex items-center gap-2">
+                        <Unlock className="w-4 h-4 text-cyan-600" />
+                        <span className="text-xs font-bold text-slate-400 line-through">Endpoint Scans</span>
+                      </div>
+                      <span className="text-[9px] font-black text-cyan-500 tracking-widest bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-900/50">BYPASSED</span>
+                    </div>
+                    <p className="text-[10px] text-slate-500 mt-2">Successfully neutralized by your Polymorphic Code capabilities.</p>
+                  </div>
+
                 </div>
-              </div>
+              )}
+
             </div>
 
             <div className="p-4 border-t border-slate-800 bg-slate-900/80">
@@ -396,8 +466,8 @@ const App = () => {
         )}
       </div>
 
-      {/* --- WORLD DATA PANEL (Slide-out from Right) --- */}
-      <div className={`absolute top-28 bottom-28 right-0 w-[460px] bg-slate-900/95 backdrop-blur-xl border-l border-y border-cyan-800/50 rounded-l-2xl transition-transform duration-300 z-30 shadow-[-20px_0_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden ${isWorldDataOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      {/* --- WORLD DATA PANEL (Slide-out from Left) --- */}
+      <div className={`absolute top-28 bottom-28 left-0 w-[460px] bg-slate-900/95 backdrop-blur-xl border-r border-y border-cyan-800/50 rounded-r-2xl transition-transform duration-300 z-30 shadow-[20px_0_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden ${isWorldDataOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         
         <div className="flex justify-between items-end border-b border-slate-800 pt-4 px-6 bg-gradient-to-b from-slate-900/50 to-transparent flex-shrink-0">
           <div className="flex gap-6">
@@ -715,7 +785,6 @@ const App = () => {
 
             <div className="p-6 flex flex-col gap-5">
               
-              {/* ARIA Pause Comment (only in main view) */}
               {pauseView === 'main' && (
                 <div className="bg-cyan-950/30 border-l-2 border-cyan-500 p-4 shadow-inner">
                   <p className="italic text-cyan-300/80 text-sm leading-relaxed">
@@ -725,7 +794,6 @@ const App = () => {
                 </div>
               )}
 
-              {/* Main Pause View */}
               {pauseView === 'main' && (
                 <div className="flex flex-col gap-3 mt-2">
                   <button onClick={resumeGame} className="w-full py-3 bg-slate-800 hover:bg-cyan-900 border border-slate-700 hover:border-cyan-500 rounded font-black tracking-widest text-slate-200 hover:text-cyan-200 transition-all flex items-center justify-center gap-2">
@@ -746,7 +814,6 @@ const App = () => {
                 </div>
               )}
 
-              {/* Save/Load Sub-View */}
               {(pauseView === 'save' || pauseView === 'load') && (
                 <div className="flex flex-col mt-2">
                   <div className="flex justify-between items-center mb-4 border-b border-slate-800 pb-2">
@@ -791,7 +858,6 @@ const App = () => {
                 </div>
               )}
 
-              {/* Settings Sub-View */}
               {pauseView === 'settings' && (
                 <div className="flex flex-col">
                   <div className="flex justify-between items-center mb-4 border-b border-slate-800 pb-2">
@@ -801,8 +867,6 @@ const App = () => {
                   </div>
                   
                   <div className="flex flex-col gap-4 max-h-[350px] overflow-y-auto custom-scrollbar pr-2 pb-2">
-                    
-                    {/* Audio Section */}
                     <div className="flex flex-col gap-3">
                       <div className="text-[10px] font-bold text-slate-500 tracking-widest border-b border-slate-800 pb-1">AUDIO</div>
                       <div className="flex flex-col gap-1 bg-slate-900/50 p-3 rounded border border-slate-800">
@@ -819,7 +883,6 @@ const App = () => {
                       </div>
                     </div>
 
-                    {/* Video Section */}
                     <div className="flex flex-col gap-3 mt-2">
                       <div className="text-[10px] font-bold text-slate-500 tracking-widest border-b border-slate-800 pb-1">VIDEO</div>
                       <ToggleSwitch label="FULLSCREEN" checked={isFullscreen} onChange={setIsFullscreen} />
@@ -835,7 +898,6 @@ const App = () => {
                       <ToggleSwitch label="VSYNC" checked={vSync} onChange={setVSync} />
                     </div>
 
-                    {/* Gameplay Section */}
                     <div className="flex flex-col gap-3 mt-2">
                       <div className="text-[10px] font-bold text-slate-500 tracking-widest border-b border-slate-800 pb-1">GAMEPLAY</div>
                       <div className="flex justify-between items-center bg-slate-900/50 p-3 rounded border border-slate-800">
@@ -855,7 +917,6 @@ const App = () => {
 
                   </div>
 
-                  {/* Settings Action Footer */}
                   <div className="flex gap-3 mt-4 border-t border-slate-800 pt-4">
                     <button onClick={() => setPauseView('main')} className="flex-1 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded font-bold tracking-widest text-slate-300 transition-all text-xs">
                       BACK

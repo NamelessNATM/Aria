@@ -3,7 +3,7 @@ extends Control
 ## Wireframe-style country detail panel (`wireframe.jsx`): left slide-out, NODE DETAILS header,
 ## infiltration bar, population / regulation stat cards, sector vulnerability rows, footer CTA.
 
-const PANEL_WIDTH := 320.0
+const PANEL_WIDTH := 460.0
 const INSET_TOP := 112.0
 const INSET_BOTTOM := 112.0
 const SLIDE_DURATION := 0.3
@@ -11,6 +11,8 @@ const KERNEL_SEED_COST := 15.0
 
 const PATH_COUNTRIES := "res://data/countries.json"
 const PATH_SECTORS := "res://data/sectors.json"
+const COUNTERMEASURE_CARD_SCENE: PackedScene = preload("res://scenes/ui/countermeasure_card.tscn")
+const COUNTERMEASURES_DATA_PATH: String = "res://data/countermeasures.json"
 
 const COLOR_CYAN_FILL := Color(0.024, 0.714, 0.831, 1)
 const COLOR_PURPLE_FILL := Color(0.6, 0.35, 0.95, 1)
@@ -19,6 +21,13 @@ const COLOR_STAR_ON := Color(0.98, 0.82, 0.35, 1)
 const COLOR_STAR_OFF := Color(0.22, 0.28, 0.36, 0.55)
 const COLOR_FORMAL_REVIEW := Color(0.961, 0.651, 0.137, 1) ## GDD §4.4 / CountryNode
 const COLOR_PUSHBACK := Color(0.906, 0.298, 0.235, 1) ## WorldMap pushback accent
+
+## `wireframe.jsx` country panel tabs: STATUS = cyan underline/text, COUNTERMEASURES = amber.
+const COLOR_TAB_TEXT_CYAN := Color(0.404, 0.91, 0.976, 1)
+const COLOR_TAB_TEXT_AMBER := Color(0.988, 0.827, 0.302, 1)
+const COLOR_TAB_TEXT_IDLE := Color(0.39, 0.45, 0.55, 1)
+const COLOR_TAB_BORDER_CYAN := Color(0.133, 0.827, 0.933, 1)
+const COLOR_TAB_BORDER_AMBER := Color(0.996, 0.75, 0.3, 1)
 
 ## Maps `countries.json` display `type` strings to keys used in `sectors.json` / `sector_chains.json`.
 const _COUNTRY_TYPE_TO_KEY := {
@@ -37,40 +46,72 @@ const _COUNTRY_TYPE_TO_KEY := {
 @onready var _star_hbox: HBoxContainer = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/DifficultyBlock/DifficultyCard/DifficultyInner/DifficultyRow/StarHBox
 @onready var _status_value: Label = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/HeaderLeft/StatusLine/StatusValue
 @onready var _close_button: Button = $RootPanel/OuterVBox/HeaderStripe/HeaderMargin/HeaderRow/CloseButton
-@onready var _infil_pct: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilHeaderRow/InfilPct
-@onready var _infil_bar: Control = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilBar
-@onready var _infil_fill: ColorRect = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/InfilBlock/InfilBar/InfilBarFill
-@onready var _seed_bubble_section: Control = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SeedBubbleSection
-@onready var _seed_bubble_label: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SeedBubbleSection/SeedBubbleLabel
-@onready var _pop_value: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/StatsGrid/PopCard/PopVBox/PopValue
-@onready var _reg_value: Label = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/StatsGrid/RegCard/RegVBox/RegValue
-@onready var _active_status_rows: VBoxContainer = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/ActiveStatusSection/ActiveStatusRows
-@onready var _sector_rows: VBoxContainer = $RootPanel/OuterVBox/Scroll/ScrollMargin/ScrollVBox/SectorSection/SectorRows
+@onready var _tab_overview: Button = $RootPanel/OuterVBox/TabMargin/TabRow/TabOverview
+@onready var _tab_countermeasures: Button = $RootPanel/OuterVBox/TabMargin/TabRow/TabCountermeasures
+@onready var _scroll_overview: ScrollContainer = $RootPanel/OuterVBox/ScrollOverview
+@onready var _scroll_countermeasures: ScrollContainer = $RootPanel/OuterVBox/ScrollCountermeasures
+@onready var _infil_pct: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilHeaderRow/InfilPct
+@onready var _infil_bar: Control = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar
+@onready var _infil_fill: ColorRect = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar/InfilBarFill
+@onready var _seed_bubble_section: Control = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/SeedBubbleSection
+@onready var _seed_bubble_label: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/SeedBubbleSection/SeedBubbleLabel
+@onready var _pop_value: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/StatsGrid/PopCard/PopVBox/PopValue
+@onready var _reg_value: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/StatsGrid/RegCard/RegVBox/RegValue
+@onready var _active_status_rows: VBoxContainer = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/ActiveStatusSection/ActiveStatusRows
+@onready var _sector_rows: VBoxContainer = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/SectorSection/SectorRows
 @onready var _footer_deploy: Button = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterDeploy
 @onready var _footer_full: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterFull
 @onready var _footer_progress: Label = $RootPanel/OuterVBox/Footer/FooterMargin/FooterStack/FooterProgress
+@onready var _card_grid: GridContainer = $RootPanel/OuterVBox/ScrollCountermeasures/CardArea/CountermeasureMargin/CountermeasureVBox/CardGrid
+@onready var _lock_banner: Label = $RootPanel/OuterVBox/ScrollCountermeasures/CardArea/LockBanner
+@onready var _confirmation_popup: PanelContainer = $ConfirmationPopup
+@onready var _popup_text: Label = $ConfirmationPopup/VBoxContainer/PopupText
+@onready var _confirm_button: Button = $ConfirmationPopup/VBoxContainer/ButtonRow/ConfirmButton
+@onready var _cancel_button: Button = $ConfirmationPopup/VBoxContainer/ButtonRow/CancelButton
+@onready var _tooltip_panel: PanelContainer = $TooltipPanel
+@onready var _tooltip_label: Label = $TooltipPanel/TooltipLabel
 
 var _tween: Tween = null
 var _countries_data: Dictionary = {}
 var _country_by_id: Dictionary = {}
 var _sector_by_id: Dictionary = {}
 var _open_country_id: String = ""
+var _countermeasures: Array = []
+var _pending_id: String = ""
+var _exclusive_event_ids: Array = []
 
 var _sb_deploy_normal: StyleBoxFlat
 var _sb_deploy_hover: StyleBoxFlat
 var _star_labels: Array[Label] = []
+var _style_tab_idle: StyleBoxFlat
+var _style_tab_active_cyan: StyleBoxFlat
+var _style_tab_active_amber: StyleBoxFlat
 
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(PANEL_WIDTH, 0)
+	_style_tab_idle = _make_tab_stylebox(false)
+	_style_tab_active_cyan = _make_tab_stylebox(true, true)
+	_style_tab_active_amber = _make_tab_stylebox(true, false)
+	_tab_overview.add_theme_font_size_override(&"font_size", 10)
+	_tab_countermeasures.add_theme_font_size_override(&"font_size", 10)
 	for c in _star_hbox.get_children():
 		if c is Label:
 			_star_labels.append(c as Label)
 	_load_static_data()
+	_load_countermeasures()
+	_build_countermeasure_cards()
 	_close_button.pressed.connect(close)
+	_tab_overview.pressed.connect(func() -> void: _set_tab(0))
+	_tab_countermeasures.pressed.connect(func() -> void: _set_tab(1))
 	_footer_deploy.pressed.connect(_on_footer_deploy_pressed)
+	_confirm_button.pressed.connect(_on_confirm_deploy)
+	_cancel_button.pressed.connect(_on_cancel_deploy)
 	_init_footer_button_styles()
 	_apply_footer_button_styles()
+	_confirmation_popup.hide()
+	_lock_banner.hide()
+	_set_tab(0)
 	position = Vector2(-PANEL_WIDTH, INSET_TOP)
 	visible = false
 	GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
@@ -78,6 +119,13 @@ func _ready() -> void:
 	GameState.sector_lockouts_changed.connect(_on_sector_lockouts_changed)
 	GameState.cp_changed.connect(_on_cp_changed_for_footer)
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
+	EventBus.countermeasure_cooldown_changed.connect(_on_cooldown_changed)
+	EventBus.countermeasure_used.connect(_on_countermeasure_used)
+	EventBus.cp_changed.connect(func(_new_value: float): _refresh_all_cards())
+	EventBus.event_activated.connect(_on_event_activated_from_bus)
+	if EventBus.has_signal("event_dismissed"):
+		EventBus.event_dismissed.connect(_on_event_cleared)
+	EventBus.event_expired.connect(_on_event_cleared)
 	if not SeedBubbleManager.active_seed_bubbles_changed.is_connected(_on_seed_bubbles_changed):
 		SeedBubbleManager.active_seed_bubbles_changed.connect(_on_seed_bubbles_changed)
 	set_process(false)
@@ -120,6 +168,7 @@ func open(country_id: String) -> void:
 	_open_country_id = country_id
 	_kill_tween_if_running()
 	_populate(country_id)
+	_set_tab(0)
 	visible = true
 	_apply_layout()
 	_tween = create_tween()
@@ -131,6 +180,8 @@ func open(country_id: String) -> void:
 func close() -> void:
 	set_process(false)
 	_open_country_id = ""
+	_confirmation_popup.hide()
+	_pending_id = ""
 	_kill_tween_if_running()
 	_tween = create_tween()
 	_tween.set_trans(Tween.TRANS_CUBIC)
@@ -592,6 +643,49 @@ func _on_footer_deploy_pressed() -> void:
 	push_warning("CountryDetailPanel: kernel seed deploy not wired to InfiltrationEngine yet (country=%s)" % _open_country_id)
 
 
+func _set_tab(index: int) -> void:
+	var show_overview := index == 0
+	_scroll_overview.visible = show_overview
+	_scroll_countermeasures.visible = not show_overview
+	_tab_overview.disabled = show_overview
+	_tab_countermeasures.disabled = not show_overview
+	var idle_c := COLOR_TAB_TEXT_IDLE
+	if show_overview:
+		_tab_overview.add_theme_color_override(&"font_color", COLOR_TAB_TEXT_CYAN)
+		_tab_countermeasures.add_theme_color_override(&"font_color", idle_c)
+		_tab_overview.add_theme_stylebox_override(&"normal", _style_tab_active_cyan)
+		_tab_countermeasures.add_theme_stylebox_override(&"normal", _style_tab_idle)
+	else:
+		_tab_overview.add_theme_color_override(&"font_color", idle_c)
+		_tab_countermeasures.add_theme_color_override(&"font_color", COLOR_TAB_TEXT_AMBER)
+		_tab_overview.add_theme_stylebox_override(&"normal", _style_tab_idle)
+		_tab_countermeasures.add_theme_stylebox_override(&"normal", _style_tab_active_amber)
+	_tab_overview.add_theme_stylebox_override(&"hover", _tab_overview.get_theme_stylebox(&"normal"))
+	_tab_overview.add_theme_stylebox_override(&"pressed", _tab_overview.get_theme_stylebox(&"normal"))
+	_tab_countermeasures.add_theme_stylebox_override(&"hover", _tab_countermeasures.get_theme_stylebox(&"normal"))
+	_tab_countermeasures.add_theme_stylebox_override(&"pressed", _tab_countermeasures.get_theme_stylebox(&"normal"))
+	if not show_overview:
+		_refresh_countermeasures()
+
+
+func _make_tab_stylebox(active: bool, accent_cyan: bool = true) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0, 0, 0, 0)
+	s.set_border_width_all(0)
+	s.set_border_width(SIDE_BOTTOM, 2)
+	if not active:
+		s.border_color = Color(0, 0, 0, 0)
+	elif accent_cyan:
+		s.border_color = COLOR_TAB_BORDER_CYAN
+	else:
+		s.border_color = COLOR_TAB_BORDER_AMBER
+	s.content_margin_left = 8
+	s.content_margin_right = 8
+	s.content_margin_top = 10
+	s.content_margin_bottom = 10
+	return s
+
+
 func _apply_layout() -> void:
 	var h: float = get_viewport_rect().size.y - INSET_TOP - INSET_BOTTOM
 	size = Vector2(PANEL_WIDTH, h)
@@ -625,6 +719,147 @@ func _load_static_data() -> void:
 			var sid := str(d.get("id", ""))
 			if sid != "":
 				_sector_by_id[sid] = d
+
+
+func _load_countermeasures() -> void:
+	var payload: Variant = DataManager._load_json(COUNTERMEASURES_DATA_PATH)
+	if not (payload is Dictionary):
+		push_error("CountryDetailPanel: failed to load %s" % COUNTERMEASURES_DATA_PATH)
+		_countermeasures = []
+		return
+	_countermeasures = (payload as Dictionary).get("countermeasures", [])
+
+
+func _build_countermeasure_cards() -> void:
+	for child in _card_grid.get_children():
+		child.queue_free()
+	for cm_var in _countermeasures:
+		if not (cm_var is Dictionary):
+			continue
+		var card := COUNTERMEASURE_CARD_SCENE.instantiate()
+		_card_grid.add_child(card)
+		card.setup(cm_var)
+		card.deploy_requested.connect(_on_deploy_requested)
+		card.tooltip_requested.connect(_on_card_tooltip_requested)
+		card.tooltip_dismissed.connect(hide_tooltip)
+		if not _exclusive_event_ids.is_empty() and card.has_method("set_locked"):
+			card.set_locked(true)
+
+
+func _refresh_all_cards() -> void:
+	for child in _card_grid.get_children():
+		if child.has_method("refresh_state"):
+			child.refresh_state()
+
+
+func _refresh_countermeasures() -> void:
+	_refresh_all_cards()
+
+
+func _find_card_by_id(countermeasure_id: String) -> Node:
+	for child in _card_grid.get_children():
+		if child.has_method("get_countermeasure_id") and child.get_countermeasure_id() == countermeasure_id:
+			return child
+	return null
+
+
+func _on_cooldown_changed(id: String, remaining: float) -> void:
+	var card := _find_card_by_id(id)
+	if card != null and card.has_method("set_cooldown"):
+		card.set_cooldown(remaining)
+
+
+func _on_countermeasure_used(id: String) -> void:
+	var card := _find_card_by_id(id)
+	if card != null and card.has_method("refresh_state"):
+		card.refresh_state()
+
+
+func _on_deploy_requested(id: String) -> void:
+	var countermeasure: Dictionary = {}
+	for cm_var in _countermeasures:
+		if cm_var is Dictionary and String((cm_var as Dictionary).get("id", "")) == id:
+			countermeasure = cm_var as Dictionary
+			break
+	if countermeasure.is_empty():
+		return
+	var cost: int = 0
+	var card := _find_card_by_id(id)
+	if card != null and card.has_method("_get_effective_cost"):
+		cost = int(card.call("_get_effective_cost"))
+	var effect: Dictionary = countermeasure.get("effect", {})
+	var popup_text: String = "%s\nCost: %d CP\n%s" % [
+		String(countermeasure.get("name", "UNKNOWN COUNTERMEASURE")),
+		cost,
+		String(effect.get("description", ""))
+	]
+	if id == "deploy_disinformation":
+		var backfire: Dictionary = effect.get("backfire", {})
+		var chance_pct: int = int(backfire.get("chance_pct", 0))
+		var regulation_spike_pct: int = int(backfire.get("regulation_spike_pct", 0))
+		popup_text += "\n⚠ %d%% chance: +%d%% Regulation backfire" % [chance_pct, regulation_spike_pct]
+	_popup_text.text = popup_text
+	_confirmation_popup.show()
+	_pending_id = id
+
+
+func _on_confirm_deploy() -> void:
+	if _pending_id.is_empty() or _open_country_id.is_empty():
+		return
+	CountermeasureEngine.use(_pending_id, _open_country_id)
+	_confirmation_popup.hide()
+	_pending_id = ""
+
+
+func _on_cancel_deploy() -> void:
+	_confirmation_popup.hide()
+	_pending_id = ""
+
+
+func show_tooltip(text: String, global_pos: Vector2) -> void:
+	_tooltip_label.text = text
+	_tooltip_panel.visible = true
+	await get_tree().process_frame
+	_tooltip_panel.size = Vector2(220, min(_tooltip_panel.size.y, 120))
+	_tooltip_panel.global_position = Vector2(global_pos.x - 220, global_pos.y)
+
+
+func hide_tooltip() -> void:
+	_tooltip_panel.visible = false
+
+
+func _on_card_tooltip_requested(text: String, global_pos: Vector2) -> void:
+	show_tooltip(text, global_pos)
+
+
+func _on_event_activated_from_bus(event_id: String, event_data: Dictionary) -> void:
+	var payload: Dictionary = event_data.duplicate(true)
+	if not payload.has("id"):
+		payload["id"] = event_id
+	_on_event_activated(payload)
+
+
+func _on_event_activated(event: Dictionary) -> void:
+	if bool(event.get("countermeasure_options_exclusive", false)):
+		var event_id: String = String(event.get("id", ""))
+		if not event_id.is_empty() and not _exclusive_event_ids.has(event_id):
+			_exclusive_event_ids.append(event_id)
+			_set_panel_locked(true)
+
+
+func _on_event_cleared(event_id: String) -> void:
+	_exclusive_event_ids.erase(event_id)
+	if _exclusive_event_ids.is_empty():
+		_set_panel_locked(false)
+
+
+func _set_panel_locked(locked: bool) -> void:
+	_lock_banner.visible = locked
+	for child in _card_grid.get_children():
+		if child.has_method("set_locked"):
+			child.set_locked(locked)
+	if not locked:
+		_refresh_all_cards()
 
 
 func _load_json(path: String) -> Dictionary:
