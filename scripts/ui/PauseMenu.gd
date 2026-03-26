@@ -50,7 +50,6 @@ var _slot_style_empty_h: StyleBoxFlat
 
 
 func _ready() -> void:
-	print("[DEBUG] PauseMenu _ready() — path: ", get_path())
 	visible = false
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_globe_icon_mat = ShaderMaterial.new()
@@ -472,7 +471,6 @@ func _apply_slot_panel_style(panel: PanelContainer, style: StyleBoxFlat) -> void
 
 
 func _on_slot_panel_clicked(event: InputEvent, slot_id: String) -> void:
-	print("[DEBUG] _on_slot_panel_clicked fired — id: ", slot_id)
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:

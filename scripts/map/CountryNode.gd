@@ -385,9 +385,6 @@ func _sync_status_effects(effects: Array) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var local_pos := get_local_mouse_position()
-		print("[HIT] id=", country_id, " local=", local_pos, 
-			" viewport_mouse=", get_viewport().get_mouse_position(),
-			" global_mouse=", get_global_mouse_position())
 		if Geometry2D.is_point_in_polygon(local_pos, _polygon):
 			country_clicked.emit(country_id)
 

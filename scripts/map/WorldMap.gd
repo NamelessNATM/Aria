@@ -72,6 +72,16 @@ func _ready() -> void:
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
 	GameState.state_reset.connect(_on_state_reset)
 
+	EventBus.game_won.connect(func(_ending_id: String) -> void:
+		SaveManager.stop_autosave()
+	)
+	EventBus.game_lost.connect(func(_ending_id: String) -> void:
+		SaveManager.stop_autosave()
+	)
+	# Only autosave during active gameplay (not when this map is embedded in country-select).
+	if not country_select_mode:
+		SaveManager.start_autosave()
+
 func _process(delta: float) -> void:
 	InfiltrationEngine.tick(delta)
 	RegulationEngine.tick(delta)

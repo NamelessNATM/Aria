@@ -506,12 +506,12 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 ## PHASE 12 — SAVE / LOAD SYSTEM
 
 ### 12.1 Save Engine (`SaveEngine.gd`)
-- [ ] `save(slot)` — serialise full `GameState` to JSON, write to user data path
-- [ ] `load(slot)` — read JSON, deserialise into `GameState`, refresh all systems
-- [ ] 3 named slots + 1 Quick Save slot
-- [ ] Auto-save: every 5 minutes during active gameplay
-- [ ] Save file format: include version number for forward compatibility
-- [ ] Corruption guard: validate save file on load; show error if corrupt
+- [x] `save(slot)` — serialise full `GameState` to JSON, write to user data path
+- [x] `load(slot)` — read JSON, deserialise into `GameState`, refresh all systems
+- [x] 3 named slots + 1 Quick Save slot
+- [x] Auto-save: every 5 minutes during active gameplay
+- [x] Save file format: include version number for forward compatibility
+- [x] Corruption guard: validate save file on load; show error if corrupt
 
 ### 12.2 Save Slot UI
 - [ ] Slot cards: show country name, difficulty, run time, timestamp

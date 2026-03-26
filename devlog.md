@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Thursday Mar 26, 2026 — Mark Save Engine WBS items complete
+**WBS ref:** §12.1 Save Engine (`SaveEngine.gd`)
+**What was changed:** Updated `WBS.md` checkboxes for `save(slot)`, `load(slot)`, slots/quick-save, auto-save cadence, save versioning, and corruption guard from `- [ ]` to `- [x]`.
+**Test result:** N/A (documentation-only).
+
+### Thursday Mar 26, 2026 — Remove autosave debug print
+**What was changed:** `scripts/autoloads/SaveManager.gd` `_on_autosave_tick()` no longer prints `Autosave fired!`; it now calls `SaveEngine.quick_save()` silently again.
+
+### Thursday Mar 26, 2026 — Log autosave trigger in SaveManager
+**What was changed:** `scripts/autoloads/SaveManager.gd` `_on_autosave_tick()` now prints `Autosave fired!` before calling `SaveEngine.quick_save()` to make autosave ticks visible during testing.
+
 ### Thursday Mar 26, 2026 — Improve CountryNode debug bounding box print
 **What was changed:** `scripts/map/CountryNode.gd` debug `print` now logs polygon vertex count plus computed local-space bounding box (`bb_min`/`bb_max`) alongside the existing point-in-polygon hit test.
 
@@ -50,6 +61,21 @@ normalisation handled in code.
 ### Thursday Mar 26, 2026 — Fix pause menu toast alignment enum
 **What was changed:** `PauseMenu.gd` uses the correct Godot global constant `HORIZONTAL_ALIGNMENT_CENTER` for toast label centering (fixes static type/lint error).
 **Test result:** No remaining linter errors in `PauseMenu.gd`.
+
+### Thursday Mar 26, 2026 — Wire WorldMap autosave lifecycle hooks
+**What was changed:** `WorldMap.gd` now starts `SaveManager` autosave only during active gameplay (`not country_select_mode`) and stops it when `EventBus.game_won` / `EventBus.game_lost` fire.
+**Notes:** Signal handler lambdas accept the single `String` ending/lose ID argument to match the declared `EventBus` signal signatures.
+
+### Thursday Mar 26, 2026 — Speed up autosave interval for SaveEngine testing
+**WBS ref:** §12.1 Save Engine (`SaveEngine.gd`) — auto-save interval.
+**What was changed:** `SaveEngine.gd` `AUTOSAVE_INTERVAL_SEC` reduced from `300.0` to `10.0` seconds to make the autosave loop easier to verify during playtesting.
+**Notes:** No save/load file format or slot logic was changed.
+
+### Thursday Mar 26, 2026 — Restore default autosave interval
+**WBS ref:** §12.1 Save Engine (`SaveEngine.gd`) — auto-save interval.
+**What was changed:** `SaveEngine.gd` `AUTOSAVE_INTERVAL_SEC` restored from `10.0` back to `300.0` seconds for production pacing.
+**Notes:** No save/load file format or slot logic was changed.
+**Test result:** N/A (configuration-only).
 
 ## [0.0.49] - 2026-03-26
 ### Added
@@ -97,6 +123,11 @@ normalisation handled in code.
 ## [0.0.57] - 2026-03-26
 ### Fixed
 - **`CountryNode.gd`** — use `get_local_mouse_position()` for left-click hit-testing to keep coordinates consistent with the 1080p polygon arrays when the camera is disabled.
+
+## [0.0.58] - 2026-03-26
+### Removed
+- Noisy debug `print()` spam from `scripts/ui/PauseMenu.gd` (`_ready` + slot click handler).
+- Mouse polygon hit-test debug `print()` from `scripts/map/CountryNode.gd` (`[HIT] id=...`).
 
 ## [0.0.48] - 2026-03-26
 ### Fixed
