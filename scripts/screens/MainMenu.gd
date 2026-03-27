@@ -43,6 +43,7 @@ const _COL_CYAN500 := Color(0.02, 0.71, 0.83)
 @onready var _row_continue: PanelContainer = (
 	$Foreground/MainColumn/ViewMain/MenuBlock/MenuInner/RowContinue as PanelContainer
 )
+@onready var _main_menu_music: AudioStreamPlayer = $MainMenuMusic
 
 var _hovered_row: String = ""
 var _cursor_on: bool = true
@@ -86,6 +87,17 @@ func _ready() -> void:
 	_setup_settings_panels()
 	_refresh_settings_labels()
 	_modulate_fade_in()
+
+	var s := _main_menu_music.stream
+	if s is AudioStreamOggVorbis:
+		var dup := (s as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+		dup.loop = true
+		_main_menu_music.stream = dup
+	_main_menu_music.play()
+
+
+func _exit_tree() -> void:
+	_main_menu_music.stop()
 
 
 func _refresh_continue_row() -> void:

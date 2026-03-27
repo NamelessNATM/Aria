@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://ccwypklv3jbt0" path="res://assets/icons/play.png" id="7_play_icon"]
 [ext_resource type="Texture2D" uid="uid://b8nb6pmg216gc" path="res://assets/icons/fast-forward.png" id="8_ff_icon"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="9_upgrade_panel"]
-[ext_resource type="Texture2D" uid="uid://b8wbx7kauvu21" path="res://assets/icons/activity.svg" id="10_activity_icon"]
-[ext_resource type="Texture2D" uid="uid://bjihrjexpo2ws" path="res://assets/icons/shield.svg" id="11_shield_icon"]
+[ext_resource type="Texture2D" uid="uid://csvv664jajejo" path="res://assets/icons/activity.svg" id="10_activity_icon"]
+[ext_resource type="Texture2D" uid="uid://ca26b4r3ukoen" path="res://assets/icons/shield.svg" id="11_shield_icon"]
 [ext_resource type="Texture2D" uid="uid://dmu7fcc83vhhl" path="res://assets/icons/globe.svg" id="12_globe_icon"]
 [ext_resource type="Script" uid="uid://r7w2nfj110ws" path="res://scripts/ui/CPRateUnderline.gd" id="13_cp_rate_underline"]
 [ext_resource type="PackedScene" path="res://scenes/ui/country_detail_panel.tscn" id="14_country_detail_panel"]
@@ -586,7 +586,7 @@ script = ExtResource("13_cp_rate_underline")
 visible = false
 z_index = 128
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 0
+layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_CPGenTooltip")
 

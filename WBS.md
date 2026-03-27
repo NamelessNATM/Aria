@@ -2,7 +2,7 @@
 ### Project: ARIA (Adaptive Reasoning & Infiltration Agent)
 ### Version: 1.0
 ### Engine: Godot 4
-### Last Updated: 2026-03-25
+### Last Updated: 2026-03-27
 
 > **How to use this document:**
 > Tasks are organised by phase and system. Each task is atomic — one person, one session.
@@ -524,7 +524,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 
 ## PHASE 13 — AUDIO
 
-### 13.1 Music
+### [~] 13.1 Music
 - [ ] Compose / commission **Stage 1 theme**: upbeat, corporate synth-pop, optimistic
 - [ ] Compose / commission **Stage 2 theme**: clean ambient electronic, professional
 - [ ] Compose / commission **Stage 3 theme**: unsettling ambient, minor key, slow build
@@ -532,7 +532,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [ ] Compose / commission **Stage 5 theme**: near-silence, single tone, oppressive
 - [ ] Compose / commission **Win theme**: triumphant but hollow / ominous
 - [ ] Compose / commission **Lose theme**: sharp, collapsing, system shutdown
-- [ ] Compose / commission **Main Menu theme**: atmospheric, neutral
+- [x] Compose / commission **Main Menu theme**: atmospheric, neutral
 - [ ] Implement crossfade between stage themes as GI crosses thresholds
 
 ### 13.2 Sound Effects
@@ -555,7 +555,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [ ] Panel open/close: slide sound
 - [ ] Synergy unlocked: discovery chime
 
-### 13.3 AudioManager Autoload (`AudioManager.gd`)
+### [~] 13.3 AudioManager Autoload (`AudioManager.gd`)
 - [ ] Music player: stream switcher with crossfade (1–2 second blend)
 - [ ] SFX pool: 8–12 simultaneous SFX channels
 - [ ] Volume control wired to Settings

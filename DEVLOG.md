@@ -1,6 +1,19 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-27] — Main Menu Music
+**WBS ref:** Phase 13 · Task 13.1
+**What was built:** Added looping AudioStreamPlayer to main_menu.tscn
+playing main_menu_theme.ogg on the Music bus. Stream is duplicated in
+_ready() with loop = true. Music stops cleanly in _exit_tree().
+**Test result:** Music plays on main menu load, responds to Music volume
+slider, stops on scene transition. Passed.
+**Notes:** Music and SFX buses were already present in default_bus_layout.tres.
+File placed at res://assets/audio/music/main_menu_theme.ogg.
+**Next:** Next task in Phase 13.
+---
+
+---
 ### [2026-03-26] — Fix EventBus signal syntax error
 **WBS ref:** N/A (Bug fix)
 **What was built:** Corrected a typo in `EventBus.gd` where `cp_changed` was declared with `qsignal` instead of `signal`.

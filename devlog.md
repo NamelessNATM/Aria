@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — Main menu: background music (Music bus, scene-local)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scenes/screens/main_menu.tscn` — added `MainMenuMusic` (`AudioStreamPlayer`) as a direct child of the root with `stream` `res://assets/audio/music/main_menu_theme.ogg`, `autoplay` off, bus `Music`. `scripts/screens/MainMenu.gd` — `@onready` for `$MainMenuMusic`; at end of `_ready()` duplicate OGG stream with `loop = true` (import has `loop=false`) then `play()`; `_exit_tree()` calls `stop()` so music ends when leaving the menu. Existing master/music sliders and `UserSettings.apply_audio()` unchanged.
+**Test result:** Godot 4.6 headless boot OK (`--quit-after 2`); GDScript lint clean for `MainMenu.gd`.
+
 ### Friday Mar 27, 2026 — BurstNode: remove `_input()` debug prints
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/map/BurstNode.gd` — removed the three diagnostic `print()` calls from `_input()` (top of handler, after `_expired` check, after distance calculation); no other logic changes.

@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://main_menu_wire_v1"]
+[gd_scene load_steps=12 format=3 uid="uid://main_menu_wire_v1"]
 
 [ext_resource type="Script" path="res://scripts/screens/MainMenu.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/screens/main_menu_atmosphere.gd" id="2_atmo"]
 [ext_resource type="Shader" path="res://shaders/main_menu_radial.gdshader" id="3_radial"]
 [ext_resource type="Texture2D" path="res://assets/icons/code.svg" id="4_code"]
 [ext_resource type="Texture2D" path="res://assets/icons/settings.svg" id="5_settings"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/main_menu_theme.ogg" id="6_music"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_Radial"]
 shader = ExtResource("3_radial")
@@ -54,6 +55,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 script = ExtResource("1_main")
+
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="."]
+autoplay = false
+bus = "Music"
+stream = ExtResource("6_music")
 
 [node name="BgSolid" type="ColorRect" parent="."]
 layout_mode = 1
