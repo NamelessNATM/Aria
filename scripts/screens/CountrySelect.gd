@@ -174,7 +174,7 @@ func _on_confirm_pressed() -> void:
 		return
 
 	confirmed.emit(_selected_country_id)
-	get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
+	get_tree().change_scene_to_file("res://scenes/screens/opening_sequence.tscn")
 
 
 ## Resets game state and applies starting country + sector unlock (GDD §2.6). Shared with main menu quick-start.

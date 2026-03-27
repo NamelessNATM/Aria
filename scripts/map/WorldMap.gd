@@ -64,6 +64,9 @@ func _ready() -> void:
 	_clamp_camera_to_playfield()
 	GameState.active_effects_changed.connect(_on_active_effects_changed)
 	GameState.state_reset.connect(_on_state_reset)
+	GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
+	EventBus.pushback_triggered.connect(_on_pushback_triggered)
+	_sync_country_fill_from_state()
 
 	EventBus.game_won.connect(func(_ending_id: String) -> void:
 		SaveManager.stop_autosave()
@@ -211,9 +214,40 @@ func _on_active_effects_changed(country_id: String, effects: Array) -> void:
 	if _country_nodes.has(country_id):
 		_country_nodes[country_id]._sync_status_effects(effects)
 
+
+func _on_sector_infiltration_changed(country_id: String, sector_id: String, value: float) -> void:
+	if not _country_nodes.has(country_id):
+		return
+	var cn: CountryNode = _country_nodes[country_id]
+	if not is_instance_valid(cn):
+		return
+	cn.update_infiltration({sector_id: value})
+
+
+func _sync_country_fill_from_state() -> void:
+	for country_id: String in GameState.COUNTRY_IDS:
+		if not _country_nodes.has(country_id):
+			continue
+		var cn: CountryNode = _country_nodes[country_id]
+		if not is_instance_valid(cn):
+			continue
+		var sector_data: Dictionary = {}
+		for sector_id: String in GameState.SECTOR_IDS:
+			sector_data[sector_id] = GameState.get_sector_infiltration(country_id, sector_id)
+		cn.update_infiltration(sector_data)
+
+
 func _on_state_reset() -> void:
 	for cid in _country_nodes:
 		_country_nodes[cid]._sync_status_effects([])
+
+
+func _on_pushback_triggered(country_id: String, _sector_id: String, _reduce_amount: float, _reg_spike: float) -> void:
+	if not _country_nodes.has(country_id):
+		return
+	var cn: CountryNode = _country_nodes[country_id]
+	if is_instance_valid(cn):
+		cn.trigger_pushback_flash()
 
 
 func _unhandled_input(event: InputEvent) -> void:

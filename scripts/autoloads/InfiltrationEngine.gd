@@ -372,6 +372,68 @@ func _remove_pushback_effect_tag(country_id: String, key: String) -> void:
 		GameState.set_active_effects(country_id, effects)
 
 
+## Debug helper: force a full pushback application path for UI/VFX testing.
+## Usage from console wrapper:
+##   debug_force_pushback("usa", "tech")                  # auto reduce + auto reg spike
+##   debug_force_pushback("usa", "tech", 10.0, 5.0)       # explicit values
+func debug_force_pushback(
+	country_id: String,
+	sector_id: String,
+	reduce_amount: float = -1.0,
+	reg_spike: float = -1.0
+) -> bool:
+	if country_id not in GameState.COUNTRY_IDS:
+		push_error("InfiltrationEngine.debug_force_pushback() — unknown country_id: %s" % country_id)
+		return false
+	if sector_id not in GameState.SECTOR_IDS:
+		push_error("InfiltrationEngine.debug_force_pushback() — unknown sector_id: %s" % sector_id)
+		return false
+
+	var country_data: Dictionary = DataManager.get_country(country_id)
+	if country_data.is_empty():
+		push_error("InfiltrationEngine.debug_force_pushback() — empty country data for: %s" % country_id)
+		return false
+	var country_type: String = str(country_data.get("type", ""))
+	if country_type.is_empty():
+		push_error("InfiltrationEngine.debug_force_pushback() — missing country type for: %s" % country_id)
+		return false
+
+	var sector_data: Dictionary = DataManager.get_sector(sector_id)
+	if sector_data.is_empty():
+		push_error("InfiltrationEngine.debug_force_pushback() — empty sector data for: %s" % sector_id)
+		return false
+
+	var final_reduce: float = reduce_amount
+	if final_reduce < 0.0:
+		var resistance_ratings: Dictionary = sector_data.get("resistance_ratings", {})
+		var rr: float = float(resistance_ratings.get(country_type, 5.0))
+		if rr <= 0.0:
+			rr = 1.0
+		if country_id == AETHON_COUNTRY_ID:
+			rr *= AETHON_RESISTANCE_MULT
+		var t: float = clampf((rr - 1.0) / 9.0, 0.0, 1.0)
+		final_reduce = lerpf(PUSHBACK_REDUCE_MIN, PUSHBACK_REDUCE_MAX, t)
+
+	var final_spike: float = reg_spike if reg_spike >= 0.0 else randf_range(PUSHBACK_REG_MIN, PUSHBACK_REG_MAX)
+
+	var current: float = GameState.get_sector_infiltration(country_id, sector_id)
+	var reduced: float = maxf(current - final_reduce, 0.0)
+	GameState.set_sector_infiltration(country_id, sector_id, reduced)
+
+	var key: String = country_id + ":" + sector_id
+	_pushback_cooldowns[key] = _get_pushback_cooldown()
+	_visibility_accum.erase(key)
+	_visibility_timer.erase(key)
+
+	var effects: Array = GameState.get_active_effects(country_id)
+	var effect_tag: String = "pushback:" + sector_id
+	if effect_tag not in effects:
+		effects.append(effect_tag)
+		GameState.set_active_effects(country_id, effects)
+	EventBus.pushback_triggered.emit(country_id, sector_id, final_reduce, final_spike)
+	return true
+
+
 ## Remaining pushback cooldown seconds per sector for UI (e.g. country detail panel).
 func get_pushback_cooldowns_for_country(country_id: String) -> Dictionary:
 	var out: Dictionary = {}

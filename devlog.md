@@ -5,6 +5,36 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — Opening sequence debug instrumentation cleanup
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/screens/OpeningSequence.gd` — removed temporary debug-mode NDJSON instrumentation (`_debug_log`, debug constants, and agent log regions) after user-confirmed fix; retained runtime-safe theme overrides via `add_theme_constant_override`, `add_theme_color_override`, and `add_theme_font_size_override`.
+**Test result:** GDScript lint clean for `OpeningSequence.gd`.
+
+### Friday Mar 27, 2026 — Opening sequence wireframe visual parity pass
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scenes/screens/opening_sequence.tscn` — rebuilt layout to match the JSX terminal wireframe: full-screen dark atmosphere overlays, centered terminal shell, cyan header bar (`BOOT_SEQ // KERNEL ACCESS`) with status dots, framed body panel, boot line viewport, and footer with `[ PRESS ANY KEY TO SKIP ]` plus emphasized proceed button. `scripts/screens/OpeningSequence.gd` — rewired node paths for the new scene tree, upgraded line rendering from plain labels to per-line terminal rows (`>` prompt + styled text), added color heuristics for warning/success/directive/ARIA-like lines, and implemented input skip behavior (key/mouse after skip window) that instantly reveals remaining lines then surfaces the dismiss button.
+**Test result:** Cursor lints clean for `opening_sequence.tscn` and `OpeningSequence.gd`; runtime visual parity check pending in Godot editor.
+
+### Friday Mar 27, 2026 — Add Opening Sequence scene scaffold
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scenes/screens/opening_sequence.tscn` — created a new Godot 4 scene with root `Control` (`OpeningSequence`) full-rect anchors, script `res://scripts/screens/OpeningSequence.gd`, centered `BootRoot` -> `MainVBox` -> `LinesContainer` + hidden `DismissButton`, and root timers `LineTimer` / `SkipTimer` with `one_shot = true`.
+**Test result:** Static scene text validation complete; runtime load test pending in Godot editor.
+
+### Friday Mar 27, 2026 — Debug console `GI <number>` command wiring
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/DebugOverlay.gd` — updated `gi` console command handling to require a numeric argument (`is_valid_float()`), clamp value to `0..100`, and set `GameState.global_influence` directly so `GI 20` reliably applies 20% influence.
+**Test result:** Static validation only; runtime console check pending (`GI 20`, `GI abc`, `GI 120`).
+
+### Friday Mar 27, 2026 — Event popup urgent stings for major/crisis tiers (GDD §13.2)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/AudioManager.gd` — added SFX preloads for `event_major.wav` (`event_major`) and `event_crisis.wav` (`event_crisis`) in `_ready()` `_sfx_streams`. `scripts/ui/EventPopupManager.gd` — in `_on_event_activated`, after MINOR early-return, added tier-gated calls to `AudioManager.play_sfx("event_crisis")` for `CRISIS` and `AudioManager.play_sfx("event_major")` for `MAJOR`.
+**Test result:** Lint check pending for touched scripts.
+
+### Friday Mar 27, 2026 — Event popup spawn position tuning + debug instrumentation cleanup
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/EventPopupManager.gd` — kept the validated spawn-order fix (reflow before `initialise`) and tuned `STACK_MARGIN_TOP` to `88` so popup cards spawn lower and fully visible. `scripts/ui/EventPopupManager.gd` and `scripts/ui/EventPopup.gd` — removed temporary debug-mode instrumentation (`_debug_log`, debug constants, and agent log blocks) after user-confirmed fix.
+**Test result:** User verified popup position issue is fixed in runtime.
+
 ### Friday Mar 27, 2026 — WBS: mark regulation spike alarm stab complete
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `WBS.md` — in `13.2 Sound Effects`, marked `Regulation spike: alarm stab` as done.
@@ -639,4 +669,52 @@ normalisation handled in code.
 ### Changed
 - `scripts/ui/country_detail_panel.gd`: synced country tabs to the world-data tab style system by adding `_style_tab_idle` / `_style_tab_active`, introducing `_make_tab_stylebox(active)`, initializing styles in `_ready()`, and applying tab font/style overrides (`font_color`, `normal`, `hover`, `pressed`) in `_set_tab(index)` for `TabOverview` and `TabCountermeasures`.
 - `scripts/ui/CountermeasureCard.gd`: updated `_ready()` to create and apply a sleek `StyleBoxFlat` for `DeployButton` (`bg_color = Color(0.04, 0.16, 0.2, 1.0)`, 1px cyan border with alpha, 6px radius) across `normal`, `hover`, and `pressed` states to match the country panel deploy button look.
+
+## [0.0.39] - 2026-03-27
+### Changed
+- `scenes/ui/event_popup.tscn`: redesigned the event popup card to match `wireframe.jsx` structure and style (dark translucent card, left tier strip, headline row with tier dot, thin divider, ARIA quote panel, compact action row, and slim bottom timer bar).
+- `scripts/ui/EventPopup.gd`: updated node bindings and popup behavior for the new layout, including tier-color glow accents, wireframe-like intro slide/fade animation, ARIA quote rendering, and countermeasure button presentation that prioritizes the first option plus IGNORE.
+
+## [0.0.40] - 2026-03-27
+### Changed
+- `WBS.md`: marked audio checklist items as complete for `Event popup: urgent sting`, `Event resolved positively: soft relief tone`, and `Event auto-resolved negatively: heavy thud`.
+
+## [0.0.41] - 2026-03-27
+### Changed
+- `assets/shaders/map_fill.gdshader`: added transient pushback-wave uniforms (`pushback_amount`, `pushback_colour`, `pushback_front`, `pushback_softness`) and blend logic so a temporary red resistance sweep can render over controlled fill without changing persistent control state.
+- `scripts/map/CountryNode.gd`: switched country control rendering to fixed HUD-cyan (`fill_colour` + border glow) based purely on average sector control percent, removing sector-hue blending from map fill.
+- `scripts/map/CountryNode.gd`: replaced shader-capable pushback feedback with tween-driven wave animation on new shader uniforms (attack/decay/travel constants), while keeping the legacy overlay pulse only as fallback when shader material is unavailable.
+- `scripts/map/WorldMap.gd`: wired `EventBus.pushback_triggered` to country nodes so pushback events now trigger the new transient red map-wave VFX on the affected country.
+
+## [0.0.59] - 2026-03-27
+### Changed
+- `scripts/map/WorldMap.gd`: removed temporary debug instrumentation and retained the production fix that syncs country fill state from `GameState` at startup and forwards `sector_infiltration_changed` updates to `CountryNode`.
+- `scripts/map/CountryNode.gd`: removed temporary debug instrumentation; kept the validated visual behavior (pure cyan control fill, no progression-time border halo, transient shader pushback wave).
+
+## [0.0.60] - 2026-03-27
+### Changed
+- `scripts/autoloads/InfiltrationEngine.gd`: added `debug_force_pushback(country_id, sector_id, reduce_amount=-1, reg_spike=-1)` to simulate the full pushback path for testing (infiltration reduction, cooldown tagging, active effect tag, and `EventBus.pushback_triggered` emission).
+- `scripts/ui/DebugOverlay.gd`: added console command `pushback <country_id> <sector_id> [reduce_amount] [reg_spike]` to invoke forced pushback tests from the in-game debug console.
+
+## [0.0.61] - 2026-03-27
+### Changed
+- `scripts/autoloads/InfiltrationEngine.gd`: removed temporary debug instrumentation used to trace forced pushback event emission while retaining `debug_force_pushback(...)`.
+- `scripts/map/WorldMap.gd`: removed temporary debug instrumentation from the pushback event routing path.
+- `scripts/map/CountryNode.gd`: removed temporary debug instrumentation from pushback-wave trigger/setup/completion paths.
+- `scripts/ui/DebugOverlay.gd`: removed temporary debug instrumentation from console-toggle input tracing while retaining console command behavior.
+
+## [0.0.62] - 2026-03-27
+### Added
+- `scripts/screens/OpeningSequence.gd`: new terminal-boot sequence controller that reads `opening_sequence` from `DataManager`, reveals `lines` at `line_delay_seconds`, unlocks dismiss when either all lines are shown or `skip_after_seconds` elapses, and uses JSON `dismiss_button_label` before transitioning to world map on dismiss.
+
+### Changed
+- `scripts/screens/CountrySelect.gd`: `_on_confirm_pressed()` now routes new runs to `res://scenes/screens/opening_sequence.tscn` instead of loading `world_map.tscn` directly.
+
+## [0.0.63] - 2026-03-27
+### Changed
+- `scenes/screens/opening_sequence.tscn`: replaced the opening sequence scene layout/styles with the finalized boot UI spec (new panel style resources, label settings, resized root container, and updated footer button/skip-label configuration).
+
+## [0.0.64] - 2026-03-27
+### Changed
+- `scenes/screens/opening_sequence.tscn`: wired `assets/audio/sfx/boot_up_sequence.wav` into the opening scene by adding a dedicated `AudioStreamPlayer` (`BootUpSfx`) with `autoplay = true` so the boot SFX fires automatically when the sequence screen loads.
 

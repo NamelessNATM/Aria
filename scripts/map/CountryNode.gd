@@ -11,9 +11,15 @@ var _fill_sprite: Sprite2D = null
 var _shader_mat: ShaderMaterial = null
 var _sector_colours: Dictionary = {}
 var _sector_infiltration: Dictionary = {}
+const COLOR_CONTROL_FILL := Color(0.133, 0.827, 0.933, 1.0)
+const COLOR_PUSHBACK_WAVE := Color(0.906, 0.298, 0.235, 1.0)
 const COLOR_PUSHBACK_FLASH := Color("#E74C3C")
 const FLASH_PULSE_DURATION := 0.18
 const FLASH_PULSE_COUNT := 3
+const PUSHBACK_WAVE_ATTACK_SEC := 0.16
+const PUSHBACK_WAVE_DECAY_SEC := 0.3
+const PUSHBACK_WAVE_TRAVEL := 0.3
+const PUSHBACK_WAVE_SOFTNESS := 0.08
 const COLOR_FORMAL_REVIEW_OUTLINE := Color("#F5A623")
 const FORMAL_REVIEW_PULSE_DURATION := 1.2
 const FORMAL_REVIEW_OUTLINE_OPACITY_MIN := 0.35
@@ -32,6 +38,7 @@ const ARIA_WATERMARK_OPACITY := 0.18
 const ARIA_WATERMARK_SIZE := 48.0
 var _flash_overlay: Polygon2D = null
 var _flash_tween: Tween = null
+var _pushback_wave_tween: Tween = null
 var _formal_review_overlay: Polygon2D = null
 var _formal_review_outline: Line2D = null
 var _formal_review_tween: Tween = null
@@ -112,7 +119,11 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		_shader_mat.set_shader_parameter("country_uv_y_min", uv_y_min)
 		_shader_mat.set_shader_parameter("country_uv_y_max", uv_y_max)
 		_shader_mat.set_shader_parameter("border_glow_intensity", 0.0)
-		_shader_mat.set_shader_parameter("border_glow_colour", Color("#00FFFF"))
+		_shader_mat.set_shader_parameter("border_glow_colour", COLOR_CONTROL_FILL)
+		_shader_mat.set_shader_parameter("pushback_amount", 0.0)
+		_shader_mat.set_shader_parameter("pushback_colour", COLOR_PUSHBACK_WAVE)
+		_shader_mat.set_shader_parameter("pushback_front", 0.0)
+		_shader_mat.set_shader_parameter("pushback_softness", PUSHBACK_WAVE_SOFTNESS)
 		_fill_sprite = Sprite2D.new()
 		_fill_sprite.name = "FillSprite"
 		_fill_sprite.texture = mask_tex
@@ -178,25 +189,11 @@ func update_infiltration(sector_data: Dictionary) -> void:
 		count += 1
 	var avg_pct := (total / count) if count > 0 else 0.0
 
-	var blended := Color(0, 0, 0, 0)
-	var weight_sum := 0.0
-	for sector_id in _sector_infiltration:
-		var w: float = float(_sector_infiltration[sector_id])
-		if _sector_colours.has(sector_id) and w > 0.0:
-			blended.r += _sector_colours[sector_id].r * w
-			blended.g += _sector_colours[sector_id].g * w
-			blended.b += _sector_colours[sector_id].b * w
-			weight_sum += w
-	if weight_sum > 0.0:
-		blended /= weight_sum
-		blended.a = 1.0
-	else:
-		blended = Color("#00FFFF")  # GDD §2.8 — tech colour as default
-
 	_shader_mat.set_shader_parameter("fill_amount", avg_pct / 100.0)
-	_shader_mat.set_shader_parameter("fill_colour", blended)
-	_shader_mat.set_shader_parameter("border_glow_intensity", avg_pct / 100.0)
-	_shader_mat.set_shader_parameter("border_glow_colour", blended)
+	_shader_mat.set_shader_parameter("fill_colour", COLOR_CONTROL_FILL)
+	# Keep country fill clean; border glow made a faint outer halo during normal progression.
+	_shader_mat.set_shader_parameter("border_glow_intensity", 0.0)
+	_shader_mat.set_shader_parameter("border_glow_colour", COLOR_CONTROL_FILL)
 	# Trigger celebration once when all sectors reach 100%
 	if avg_pct >= 100.0 and not _fully_controlled:
 		trigger_fully_controlled()
@@ -300,29 +297,63 @@ func _place_watermark_placeholder() -> void:
 
 
 func trigger_pushback_flash() -> void:
-	if _flash_overlay == null:
+	if _shader_mat == null:
+		if _flash_overlay == null:
+			return
+		if _flash_tween != null and _flash_tween.is_valid():
+			_flash_tween.kill()
+		_flash_overlay.color = Color(
+			COLOR_PUSHBACK_FLASH.r,
+			COLOR_PUSHBACK_FLASH.g,
+			COLOR_PUSHBACK_FLASH.b,
+			0.0
+		)
+		_flash_tween = create_tween()
+		for i in range(FLASH_PULSE_COUNT):
+			_flash_tween.tween_method(
+				_set_flash_alpha,
+				0.0, 0.55,
+				FLASH_PULSE_DURATION
+			)
+			_flash_tween.tween_method(
+				_set_flash_alpha,
+				0.55, 0.0,
+				FLASH_PULSE_DURATION
+			)
+		_flash_tween.tween_callback(func(): _set_flash_alpha(0.0))
 		return
-	if _flash_tween != null and _flash_tween.is_valid():
-		_flash_tween.kill()
-	_flash_overlay.color = Color(
-		COLOR_PUSHBACK_FLASH.r,
-		COLOR_PUSHBACK_FLASH.g,
-		COLOR_PUSHBACK_FLASH.b,
-		0.0
+
+	if _pushback_wave_tween != null and _pushback_wave_tween.is_valid():
+		_pushback_wave_tween.kill()
+
+	var fill_front: float = clampf(float(_shader_mat.get_shader_parameter("fill_amount")), 0.0, 1.0)
+	var retreat_front: float = clampf(fill_front - PUSHBACK_WAVE_TRAVEL, 0.0, 1.0)
+	_shader_mat.set_shader_parameter("pushback_colour", COLOR_PUSHBACK_WAVE)
+	_shader_mat.set_shader_parameter("pushback_softness", PUSHBACK_WAVE_SOFTNESS)
+	_shader_mat.set_shader_parameter("pushback_front", fill_front)
+	_shader_mat.set_shader_parameter("pushback_amount", 0.0)
+
+	_pushback_wave_tween = create_tween()
+	_pushback_wave_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_pushback_wave_tween.parallel().tween_method(_set_pushback_front, fill_front, retreat_front, PUSHBACK_WAVE_ATTACK_SEC + PUSHBACK_WAVE_DECAY_SEC)
+	_pushback_wave_tween.tween_method(_set_pushback_amount, 0.0, 1.0, PUSHBACK_WAVE_ATTACK_SEC)
+	_pushback_wave_tween.tween_method(_set_pushback_amount, 1.0, 0.0, PUSHBACK_WAVE_DECAY_SEC)
+	_pushback_wave_tween.tween_callback(func() -> void:
+		_set_pushback_amount(0.0)
+		_set_pushback_front(retreat_front)
 	)
-	_flash_tween = create_tween()
-	for i in range(FLASH_PULSE_COUNT):
-		_flash_tween.tween_method(
-			_set_flash_alpha,
-			0.0, 0.55,
-			FLASH_PULSE_DURATION
-		)
-		_flash_tween.tween_method(
-			_set_flash_alpha,
-			0.55, 0.0,
-			FLASH_PULSE_DURATION
-		)
-	_flash_tween.tween_callback(func(): _set_flash_alpha(0.0))
+
+
+func _set_pushback_amount(v: float) -> void:
+	if _shader_mat == null:
+		return
+	_shader_mat.set_shader_parameter("pushback_amount", clampf(v, 0.0, 1.0))
+
+
+func _set_pushback_front(v: float) -> void:
+	if _shader_mat == null:
+		return
+	_shader_mat.set_shader_parameter("pushback_front", clampf(v, 0.0, 1.0))
 
 
 func _set_flash_alpha(alpha: float) -> void:

@@ -9,6 +9,10 @@ uniform float country_uv_y_min = 0.0;
 uniform float country_uv_y_max = 1.0;
 uniform float border_glow_intensity : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 border_glow_colour : source_color = vec4(0.0, 1.0, 1.0, 1.0);
+uniform float pushback_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 pushback_colour : source_color = vec4(0.906, 0.298, 0.235, 1.0);
+uniform float pushback_front : hint_range(0.0, 1.0) = 0.0;
+uniform float pushback_softness : hint_range(0.01, 0.35) = 0.08;
 
 // Thresholds (see task spec — no undocumented literals)
 const float MASK_ALPHA_CUTOFF = 0.5;
@@ -52,5 +56,13 @@ void fragment() {
 		} else {
 			COLOR = base_colour;
 		}
+
+		// Pushback wave rides over already controlled cyan area.
+		float fill_space_y = 1.0 - local_t;
+		float front_dist = abs(fill_space_y - pushback_front);
+		float wave_core = 1.0 - smoothstep(pushback_softness, pushback_softness * 2.5, front_dist);
+		float controlled_mask = is_filled ? 1.0 : 0.0;
+		float pushback_alpha = clamp(pushback_amount * wave_core * controlled_mask, 0.0, 1.0);
+		COLOR.rgb = mix(COLOR.rgb, pushback_colour.rgb, pushback_alpha);
 	}
 }

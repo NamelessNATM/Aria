@@ -9,6 +9,8 @@ var _sfx_streams: Dictionary = {}
 func _ready() -> void:
 	_sfx_streams["sector_unlock"] = preload("res://assets/audio/sfx/sector_unlock.wav")
 	_sfx_streams["regulation_spike"] = preload("res://assets/audio/sfx/regulation_spike.wav")
+	_sfx_streams["event_major"] = preload("res://assets/audio/sfx/event_major.wav")
+	_sfx_streams["event_crisis"] = preload("res://assets/audio/sfx/event_crisis.wav")
 
 	for i in range(SFX_POOL_SIZE):
 		var player := AudioStreamPlayer.new()

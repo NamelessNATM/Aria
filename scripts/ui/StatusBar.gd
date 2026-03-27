@@ -39,6 +39,7 @@ func _ready() -> void:
 	EventBus.regulation_threshold_crossed.connect(_on_regulation_threshold)
 	EventBus.infiltration_changed.connect(_on_infiltration_changed)
 	EventBus.tone_changed.connect(_on_tone_changed)
+	EventBus.status_bar_text_requested.connect(_on_status_bar_text_requested)
 	EventBus.show_influence_drift_changed.connect(_on_show_influence_drift_changed)
 	GameState.global_influence_changed.connect(_on_gi_changed)
 
@@ -228,3 +229,10 @@ func _on_tone_changed(_new_stage: int) -> void:
 	_cursor.visible = false
 	_blink_visible = true
 	_blink_timer = 0.0
+
+func _on_status_bar_text_requested(text: String, duration_seconds: float) -> void:
+	if text.is_empty():
+		return
+	_set_commentary_line(_resolve_vars(text), true)
+	_is_reactive = true
+	_reactive_timer = maxf(0.0, duration_seconds)

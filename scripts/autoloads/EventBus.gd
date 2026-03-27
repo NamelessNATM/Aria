@@ -143,7 +143,7 @@ signal news_ticker_requested(text: String)
 
 ## status_bar_text_requested
 ## Emitted by: EndConditionEngine (win announcement status beat)
-signal status_bar_text_requested(text: String)
+signal status_bar_text_requested(text: String, duration_seconds: float)
 
 signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)

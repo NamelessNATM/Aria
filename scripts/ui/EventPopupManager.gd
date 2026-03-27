@@ -11,7 +11,7 @@ const POPUP_SCENE: PackedScene = preload("res://scenes/ui/event_popup.tscn")
 
 ## GDD §9.3: ticker height is 28px. Popups stack below it with a top margin.
 const TICKER_HEIGHT: int = 28
-const STACK_MARGIN_TOP: int = 8
+const STACK_MARGIN_TOP: int = 88
 const STACK_GAP: int = 4
 
 ## GDD §9.7: up to 3 visible simultaneously.
@@ -29,18 +29,22 @@ func _on_event_activated(event_id: String, event_data: Dictionary) -> void:
 	var tier: String = event_data.get("tier", "MINOR")
 	if tier == "MINOR":
 		return
+	if tier == "CRISIS":
+		AudioManager.play_sfx("event_crisis")
+	elif tier == "MAJOR":
+		AudioManager.play_sfx("event_major")
 
 	if _active_popups.size() >= MAX_VISIBLE_POPUPS:
 		return
 
 	var popup: EventPopup = POPUP_SCENE.instantiate() as EventPopup
 	add_child(popup)
-	popup.initialise(event_id, event_data)
-	popup.dismissed.connect(_on_popup_dismissed)
 
 	# Newest popup goes to the top of the stack
 	_active_popups.insert(0, popup)
 	_reflow_positions()
+	popup.dismissed.connect(_on_popup_dismissed)
+	popup.initialise(event_id, event_data)
 
 func _on_popup_dismissed(_event_id: String) -> void:
 	# Remove freed node from tracking array and reflow

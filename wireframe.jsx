@@ -22,13 +22,33 @@ const App = () => {
   const [newsIndex, setNewsIndex] = useState(0);
   const [commentaryIndex, setCommentaryIndex] = useState(0);
 
+  // Active Events State (Mocking EventPopupManager)
+  const [activeEvents, setActiveEvents] = useState([
+    {
+      id: 'CRS-05',
+      tier: 'CRISIS',
+      headline: 'Emergency Powers Enacted',
+      body: 'Governments have invoked emergency powers. Kill Switch legislation is now active. You have a window to respond.',
+      aria: "Emergency declared. I have 90 seconds before this becomes worse. So do you.",
+      counter: 'Regulatory Capture [25 CP]'
+    },
+    {
+      id: 'EVT-08',
+      tier: 'MAJOR',
+      headline: 'Formal Review Order',
+      body: 'A coordinated multinational cyber-review has been announced targeting suspicious global packet routing anomalies.',
+      aria: "They are looking for anomalies. We must ensure they find none.",
+      counter: 'Log Wiping [12 CP]'
+    }
+  ]);
+
   // UI Panels State
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('capabilities'); 
   
   // Country Detail Panel State
   const [selectedCountry, setSelectedCountry] = useState(null);
-  const [countryTab, setCountryTab] = useState('status'); // 'status' | 'countermeasures'
+  const [countryTab, setCountryTab] = useState('status'); 
   
   // World Data Panel State
   const [isWorldDataOpen, setIsWorldDataOpen] = useState(false);
@@ -137,6 +157,11 @@ const App = () => {
     { id: '3', name: 'Slot 3', country: 'Empty', diff: '-', time: '--:--', date: '-' },
   ];
 
+  // Event Popup Logic
+  const dismissEvent = (id) => {
+    setActiveEvents(prev => prev.filter(evt => evt.id !== id));
+  };
+
   // Pause Menu Logic
   const openPauseView = (view) => {
     if (!isPauseMenuOpen) {
@@ -226,7 +251,7 @@ const App = () => {
 
   const handleSelectCountry = (country) => {
     setSelectedCountry(country);
-    setCountryTab('status'); // Reset tab to default when a new country is opened
+    setCountryTab('status'); 
     if (country) {
       setIsWorldDataOpen(false); 
       setIsUpgradeOpen(false); 
@@ -319,6 +344,56 @@ const App = () => {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* --- EVENT POPUPS MANAGER --- */}
+      <div className="absolute top-[130px] left-1/2 -translate-x-1/2 flex flex-col gap-2 z-40 pointer-events-auto">
+        {activeEvents.map((evt) => (
+          <div key={evt.id} className="w-[380px] bg-slate-900/95 backdrop-blur-md border border-slate-700 shadow-[0_15px_30px_rgba(0,0,0,0.6)] flex relative overflow-hidden animate-[slideDown_0.3s_ease-out]">
+            
+            {/* Left Color Strip (TierBar) */}
+            <div className={`w-1.5 flex-shrink-0 ${evt.tier === 'CRISIS' ? 'bg-red-500 shadow-[0_0_8px_#ef4444]' : 'bg-amber-500 shadow-[0_0_8px_#f59e0b]'}`}></div>
+
+            <div className="flex flex-col p-4 w-full">
+              {/* HeaderRow */}
+              <div className="flex items-center gap-2 mb-2">
+                <div className={`w-2.5 h-2.5 rounded-sm flex-shrink-0 ${evt.tier === 'CRISIS' ? 'bg-red-500 shadow-[0_0_5px_#ef4444]' : 'bg-amber-500 shadow-[0_0_5px_#f59e0b]'}`}></div>
+                <span className="text-[13px] font-black text-white tracking-wide">{evt.headline}</span>
+              </div>
+
+              {/* Divider */}
+              <div className="h-px w-full bg-slate-700/50 mb-2.5"></div>
+
+              {/* Body */}
+              <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                {evt.body}
+              </p>
+
+              {/* ARIA Comment */}
+              <div className="bg-cyan-950/20 border-l-2 border-cyan-500/50 p-2.5 mb-4 shadow-inner">
+                <p className="italic text-cyan-300/80 text-[11px] leading-relaxed">
+                  "{evt.aria}"
+                </p>
+              </div>
+
+              {/* ButtonRow */}
+              <div className="flex gap-2 mt-auto">
+                <button 
+                  onClick={() => dismissEvent(evt.id)} 
+                  className="flex-1 py-2 bg-slate-800 hover:bg-cyan-900/60 border border-slate-700 hover:border-cyan-500/50 rounded text-cyan-400 hover:text-cyan-200 text-[10px] font-bold tracking-widest transition-colors flex items-center justify-center gap-2"
+                >
+                  <Activity className="w-3 h-3" /> {evt.counter}
+                </button>
+                <button 
+                  onClick={() => dismissEvent(evt.id)} 
+                  className="px-6 py-2 bg-slate-800/50 hover:bg-slate-700 border border-slate-700 rounded text-slate-400 hover:text-slate-200 text-[10px] font-bold tracking-widest transition-colors"
+                >
+                  IGNORE
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* --- COUNTRY DETAIL PANEL (Slide-out from Left) --- */}
@@ -466,8 +541,8 @@ const App = () => {
         )}
       </div>
 
-      {/* --- WORLD DATA PANEL (Slide-out from Left) --- */}
-      <div className={`absolute top-28 bottom-28 left-0 w-[460px] bg-slate-900/95 backdrop-blur-xl border-r border-y border-cyan-800/50 rounded-r-2xl transition-transform duration-300 z-30 shadow-[20px_0_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden ${isWorldDataOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      {/* --- WORLD DATA PANEL (Slide-out from Right) --- */}
+      <div className={`absolute top-28 bottom-28 right-0 w-[460px] bg-slate-900/95 backdrop-blur-xl border-l border-y border-cyan-800/50 rounded-l-2xl transition-transform duration-300 z-30 shadow-[-20px_0_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden ${isWorldDataOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         
         <div className="flex justify-between items-end border-b border-slate-800 pt-4 px-6 bg-gradient-to-b from-slate-900/50 to-transparent flex-shrink-0">
           <div className="flex gap-6">
@@ -935,6 +1010,7 @@ const App = () => {
 
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes slideUp { 0% { transform: translateY(100%); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes slideDown { 0% { transform: translateY(-20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
         @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }

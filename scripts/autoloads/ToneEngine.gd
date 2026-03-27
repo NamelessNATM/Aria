@@ -111,6 +111,13 @@ func _evaluate_stage() -> void:
 	if effective_stage == GameState.tone_stage:
 		return
 	var previous_stage: int = GameState.tone_stage
+	var event_id: String = "stage_transition_" + str(previous_stage) + "_to_" + str(effective_stage)
+	var data: Dictionary = DataManager.get_narrative_event(event_id)
+	if not data.is_empty() and data.has("text"):
+		EventBus.status_bar_text_requested.emit(
+			str(data["text"]),
+			float(data.get("display_seconds", 6.0))
+		)
 	GameState.tone_stage = effective_stage
 	EventBus.tone_changed.emit(effective_stage)
 	EventBus.tone_stage_changed.emit(previous_stage, effective_stage)

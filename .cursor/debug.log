@@ -1,1 +1,1 @@
-{"data":{"card_grid_child_count":0,"card_grid_valid":true},"hypothesisId":"H1","location":"country_detail_panel.gd:_ready","message":"CardGrid @onready verify","runId":"post-fix","timestamp":6221}
+{"data":{"line_label_class":"Label","row_class":"HBoxContainer"},"hypothesisId":"H2","id":"log_1774601414.44392_2260397913","location":"OpeningSequence.gd:_add_line_row","message":"line_row_added","runId":"run-1","timestamp":1774601414443.93}

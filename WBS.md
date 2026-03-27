@@ -545,9 +545,9 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Country seeded: directional whoosh
 - [~] Pushback: sharp buzz/alert
 - [x] Regulation spike: alarm stab
-- [ ] Event popup: urgent sting
-- [ ] Event resolved positively: soft relief tone
-- [ ] Event auto-resolved negatively: heavy thud
+- [x] Event popup: urgent sting
+- [x] Event resolved positively: soft relief tone
+- [x] Event auto-resolved negatively: heavy thud
 - [ ] Country fully controlled: triumphant fill sound
 - [ ] Narrative cutscene: eerie ambient sting
 - [ ] C6 Recursive Self-Improvement purchased: special ominous chime sequence
