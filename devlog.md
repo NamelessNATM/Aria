@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — World map: texture-accurate scale + event-local hit tests
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/WorldMap.gd` — `_apply_background_size()` now scales the background from the texture’s actual `get_size()` to `VIEWPORT_WIDTH`/`VIEWPORT_HEIGHT`, with 2000×857 fallback when no texture; removed the redundant `_ready()` line that re-applied fixed 2000×857 scale. `scripts/map/CountryNode.gd` — mask `_fill_sprite` scale uses `mask_tex.get_size()`; `_unhandled_input()` uses `make_input_local(event).position` instead of `get_local_mouse_position()` for polygon checks.
+**Test result:** GDScript lint clean for touched files.
+
 ### Friday Mar 27, 2026 — Countermeasures tab: centered controls + working vertical scroll
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scenes/ui/country_detail_panel.tscn` — wrapped the countermeasures scroll area in `CountermeasuresBlock` (so `LockBanner` can overlay without breaking `ScrollContainer`’s single scroll child), removed the old `CardArea` + full-rect `CardGrid` that forced content to fill the viewport (which prevented scrolling). Scroll content now uses `size_flags_vertical = 0` shrink-to-fit so tall card lists scroll; `vertical_scroll_mode` auto; `follow_focus = false`. Tab row uses `HBoxContainer` alignment center and tab buttons no longer expand to equal width so the pair reads centered. Intro text is `horizontal_alignment` center. `scripts/ui/country_detail_panel.gd` toggles `_countermeasures_block.visible` for the countermeasures tab and updates node paths. `scenes/ui/countermeasure_card.tscn` — `MainColumn` alignment center, `DeployButton` fixed width (200px), centered text (`alignment` center), horizontal `size_flags` shrink-center.

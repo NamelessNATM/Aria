@@ -51,7 +51,6 @@ func _ready() -> void:
 	if _countries_json.has("countries"):
 		push_warning("WorldMap: countries.json missing top-level \"countries\"")
 	_apply_background_size()
-	_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 	_build_country_nodes()
 	_ui_layer = CanvasLayer.new()
 	_ui_layer.layer = 10
@@ -122,6 +121,11 @@ func _load_json(path: String) -> Dictionary:
 
 func _apply_background_size() -> void:
 	_background.position = Vector2.ZERO
+	if _background.texture != null:
+		var tex_size := _background.texture.get_size()
+		_background.scale = Vector2(VIEWPORT_WIDTH / tex_size.x, VIEWPORT_HEIGHT / tex_size.y)
+	else:
+		_background.scale = Vector2(VIEWPORT_WIDTH / 2000.0, VIEWPORT_HEIGHT / 857.0)
 
 
 func _build_country_nodes() -> void:

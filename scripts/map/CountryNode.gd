@@ -117,8 +117,9 @@ func initialise(id: String, packed: PackedVector2Array, display_name: String) ->
 		_fill_sprite.name = "FillSprite"
 		_fill_sprite.texture = mask_tex
 		_fill_sprite.centered = false # top-left origin — pixel (0,0) of texture = scene (0,0)
-		# Scale mask from 2000×857 canvas to 1920×1080 viewport — matches WorldMap scale_x/scale_y
-		_fill_sprite.scale = Vector2(1920.0 / 2000.0, 1080.0 / 857.0)
+		# Scale mask dynamically from actual texture size to 1920x1080 viewport
+		var tex_size := mask_tex.get_size()
+		_fill_sprite.scale = Vector2(1920.0 / tex_size.x, 1080.0 / tex_size.y)
 		_fill_sprite.position = Vector2.ZERO # align mask pixel-space with map polygon space
 		_fill_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		_fill_sprite.material = _shader_mat
@@ -384,7 +385,8 @@ func _sync_status_effects(effects: Array) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var local_pos := get_local_mouse_position()
+		var local_event := make_input_local(event) as InputEventMouseButton
+		var local_pos := local_event.position
 		if Geometry2D.is_point_in_polygon(local_pos, _polygon):
 			get_viewport().set_input_as_handled()
 			country_clicked.emit(country_id)
