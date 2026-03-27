@@ -2888,6 +2888,31 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 They glow at their type colour, pulse once per second, fade over 20 seconds if unclicked.
 Size: 32×32px clickable area. Never stack — offset if spawning near an existing node.
 
+#### §9.5.1 — Burst node type visual and audio spec
+
+Each burst node type has a fixed icon, colour, and appear-sound pitch.
+All colours are sourced from §1.2. All icons are Lucide SVGs stored in assets/icons/.
+
+| BurstType enum value     | Icon file          | Colour  | Appear pitch_scale | CP range  |
+|--------------------------|--------------------|---------|-------------------|-----------|
+| DATA_HARVEST             | database.svg       | #4A90D9 | 1.40              | 15–30     |
+| VIRAL_MOMENT             | trending-up.svg    | #5DBF6A | 1.15              | 25–50     |
+| LEAKED_CREDENTIALS       | key.svg            | #E8C84A | 0.95              | 40–80     |
+| WHISTLEBLOWER_SILENCED   | mic-off.svg        | #D94A4A | 0.75              | 60–120    |
+| INVESTMENT_ROUND         | dollar-sign.svg    | #F0A500 | 1.00              | 100–200   |
+
+**Icon rendering rules:**
+- All icons rendered at 24×24px inside a 32×32px circular ring
+- Icon stroke colour set via node modulate matching the type colour above
+- Ring border: type colour at 45% opacity
+- Ring fill: type colour at 12% opacity
+
+**Appear sound rules:**
+- One base audio file: assets/audio/sfx/burst_appear.wav (to be sourced — see §11.3)
+- Pitch varied per type using AudioStreamPlayer.pitch_scale values above
+- INVESTMENT_ROUND is the pitch anchor (1.00×); all others relative to it
+- Sound plays on node _ready(), before pulse animation begins
+
 ---
 
 ### 9.6 The Dual Aesthetic — UI Chrome Shift Across Stages

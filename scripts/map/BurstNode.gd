@@ -47,6 +47,7 @@ var _cp_amount: float = 0.0
 var _expired := false
 
 var _pulse_tween: Tween
+var _icon_sprite: Sprite2D
 
 @onready var _glow_circle: Node2D = $GlowCircle
 @onready var _pulse_ring: Node2D = $GlowCircle/PulseRing
@@ -60,6 +61,33 @@ func _ready() -> void:
 	var entry: Dictionary = TYPE_DATA_MAP.get(burst_type, TYPE_DATA)
 	_label.text = str(entry.get("label", "Burst"))
 	var type_colour: Color = entry.get("colour", Color.WHITE)
+	var icon_texture := load(_get_icon_path()) as Texture2D
+	
+	# Hide the old pulsing circle background
+	_pulse_ring.hide()
+	
+	if icon_texture != null:
+		_icon_sprite = Sprite2D.new()
+		_icon_sprite.texture = icon_texture
+		_icon_sprite.scale = Vector2(1.0, 1.0)
+		
+		# Inline shader to force color onto black SVGs while respecting alpha tweens
+		var mat := ShaderMaterial.new()
+		var shader := Shader.new()
+		shader.code = """
+			shader_type canvas_item;
+			uniform vec4 icon_color : source_color = vec4(1.0);
+			void fragment() {
+				vec4 tex = texture(TEXTURE, UV);
+				// Apply target RGB, keep texture's shape (tex.a), and multiply by node's modulate alpha (COLOR.a)
+				COLOR = vec4(icon_color.rgb, tex.a * COLOR.a);
+			}
+		"""
+		mat.shader = shader
+		mat.set_shader_parameter("icon_color", type_colour)
+		_icon_sprite.material = mat
+		
+		_glow_circle.add_child(_icon_sprite)
 	if _pulse_ring.has_method("set_ring_color"):
 		_pulse_ring.call("set_ring_color", type_colour)
 	_cp_amount = randf_range(float(entry.get("cp_min", 0.0)), float(entry.get("cp_max", 0.0)))
@@ -71,22 +99,55 @@ func _ready() -> void:
 	_expiry_timer.start()
 
 	_start_pulse_tween()
+	var _appear_sound := AudioStreamPlayer.new()
+	add_child(_appear_sound)
+	var stream := load("res://assets/audio/sfx/burst_appear.wav")
+	if stream != null:
+		_appear_sound.stream = stream
+		_appear_sound.pitch_scale = _get_appear_pitch()
+		_appear_sound.play()
 	_glow_circle.queue_redraw()
 	_pulse_ring.queue_redraw()
+
+
+func _get_appear_pitch() -> float:
+	match burst_type:
+		BurstType.DATA_HARVEST:           return 1.40
+		BurstType.VIRAL_MOMENT:           return 1.15
+		BurstType.LEAKED_CREDENTIALS:     return 0.95
+		BurstType.WHISTLEBLOWER_SILENCED: return 0.75
+		BurstType.INVESTMENT_ROUND:       return 1.00
+		_:                                return 1.00
+
+
+func _get_icon_path() -> String:
+	match burst_type:
+		BurstType.DATA_HARVEST:           return "res://assets/icons/database.svg"
+		BurstType.VIRAL_MOMENT:           return "res://assets/icons/trending-up.svg"
+		BurstType.LEAKED_CREDENTIALS:     return "res://assets/icons/key.svg"
+		BurstType.WHISTLEBLOWER_SILENCED: return "res://assets/icons/mic-off.svg"
+		BurstType.INVESTMENT_ROUND:       return "res://assets/icons/dollar-sign.svg"
+		_:                                return "res://assets/icons/database.svg"
 
 
 func _start_pulse_tween() -> void:
 	if is_instance_valid(_pulse_tween):
 		_pulse_tween.kill()
+		
+	# Target the newly created icon instead of the pulse ring
+	if _icon_sprite == null:
+		return
+		
 	_pulse_tween = create_tween().set_loops()
 	_pulse_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_pulse_tween.tween_property(_pulse_ring, "scale", Vector2(1.2, 1.2), 0.6).from(Vector2(0.8, 0.8))
-	_pulse_tween.parallel().tween_property(_pulse_ring, "modulate:a", 1.0, 0.6).from(0.4)
-	_pulse_tween.tween_property(_pulse_ring, "scale", Vector2(0.8, 0.8), 0.6)
-	_pulse_tween.parallel().tween_property(_pulse_ring, "modulate:a", 0.4, 0.6)
+	_pulse_tween.tween_property(_icon_sprite, "scale", Vector2(1.2, 1.2), 0.6).from(Vector2(1.0, 1.0))
+	_pulse_tween.parallel().tween_property(_icon_sprite, "modulate:a", 1.0, 0.6).from(0.6)
+	_pulse_tween.tween_property(_icon_sprite, "scale", Vector2(1.0, 1.0), 0.6)
+	_pulse_tween.parallel().tween_property(_icon_sprite, "modulate:a", 0.6, 0.6)
 
 
-func _input(event: InputEvent) -> void:
+# Replace _input() with _unhandled_input() and use make_input_local()
+func _unhandled_input(event: InputEvent) -> void:
 	if _expired:
 		return
 	if not event is InputEventMouseButton:
@@ -94,9 +155,12 @@ func _input(event: InputEvent) -> void:
 	var mouse_event := event as InputEventMouseButton
 	if mouse_event.button_index != MOUSE_BUTTON_LEFT or not mouse_event.pressed:
 		return
-	var distance := get_global_mouse_position().distance_to(global_position)
-	if distance > 28.0:
+		
+	# Use local position to accurately measure distance regardless of camera zoom
+	var local_event := make_input_local(mouse_event) as InputEventMouseButton
+	if local_event.position.length() > 28.0:
 		return
+		
 	get_viewport().set_input_as_handled()
 	_expired = true
 	_expiry_timer.stop()

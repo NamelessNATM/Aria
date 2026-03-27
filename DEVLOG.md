@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-27] — AudioManager SFX pool and Sector Unlock audio wired
+**WBS ref:** Phase 13 · Task 13.2 & 13.3
+**What was built:** Implemented an 8-channel round-robin `AudioStreamPlayer` pool in `AudioManager.gd` per WBS 13.3. Preloaded `sector_unlock.wav` and fully implemented `play_sfx()` and the `GameState.sector_unlocked_changed` hook to play the SFX upon sector unlock.
+**Test result:** Verified in-game that unlocking a sector successfully pulls an AudioStreamPlayer from the pool and plays the crack+chime sound effect without interrupting other sounds.
+**Notes:** The pooling system is now ready to support all other SFX (burst nodes, upgrades, etc.) by simply adding them to the preload dictionary.
+**Next:** Wire up remaining SFX (country seeded, pushback, regulation spike) or implement music crossfading.
+---
+
+---
 ### [2026-03-27] — Main Menu Music
 **WBS ref:** Phase 13 · Task 13.1
 **What was built:** Added looping AudioStreamPlayer to main_menu.tscn

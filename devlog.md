@@ -5,6 +5,51 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — AudioManager SFX pool and sector unlock audio
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `AudioManager.gd` — 8-channel round-robin `AudioStreamPlayer` pool; preloaded `sector_unlock.wav`; `play_sfx()` and `GameState.sector_unlocked_changed` hook for sector-unlock SFX. `WBS.md` — marked sector unlock SFX (13.2), SFX pool and `play_sfx` API (13.3) complete.
+**Test result:** In-game sector unlock plays crack+chime via pool without cutting other sounds.
+
+### Friday Mar 27, 2026 — WBS: mark upgrade refunded SFX task complete
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — in `13.2 Sound Effects`, marked `Upgrade refunded: muted reversed chime` as done.
+**Test result:** N/A (planning/checklist update only).
+
+### Friday Mar 27, 2026 — WBS: mark upgrade purchased SFX task complete
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — in `13.2 Sound Effects`, marked `Upgrade purchased: satisfying chime (stage-appropriate)` as done.
+**Test result:** N/A (planning/checklist update only).
+
+### Friday Mar 27, 2026 — WBS: mark burst node SFX tasks complete
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — in `13.2 Sound Effects`, marked the three CP burst node SFX checklist items as done (`appear`, `click`, `expire`).
+**Test result:** N/A (planning/checklist update only).
+
+### Friday Mar 27, 2026 — BurstNode: shader-tinted burst icons (black SVG + alpha tween)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/BurstNode.gd` — burst type icons no longer use `Sprite2D.modulate` for tint; an inline `canvas_item` fragment shader sets RGB from `icon_color` (type colour), keeps texture alpha, and multiplies by `COLOR.a` so existing `modulate:a` pulse tweens still work on black SVG assets.
+**Test result:** GDScript lint clean for `BurstNode.gd`.
+
+### Friday Mar 27, 2026 — BurstNode: icon-only pulse tween + camera-safe click hit test
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/BurstNode.gd` now stores a class-level `_icon_sprite`, hides the legacy pulse ring visual in `_ready()`, and animates the burst icon directly in `_start_pulse_tween()` (scale/alpha loop) when an icon is available. Input handling was moved from `_input(event)` to `_unhandled_input(event)` and now uses `make_input_local(mouse_event)` so click-radius checks remain accurate under camera zoom/pan.
+**Test result:** GDScript lint clean for `BurstNode.gd`.
+
+### Friday Mar 27, 2026 — BurstNode: appear SFX pitch map + type icon overlay
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/BurstNode.gd` `_ready()` now loads a burst-type icon texture (`database`, `trending-up`, `key`, `mic-off`, `dollar-sign`) and adds a tinted `Sprite2D` under `GlowCircle` using the existing type colour; after `_start_pulse_tween()` it now spawns an `AudioStreamPlayer`, safely loads `res://assets/audio/sfx/burst_appear.wav`, and plays it with burst-type-specific `pitch_scale`. Added private helpers `_get_appear_pitch()` and `_get_icon_path()` with values/paths matching GDD §9.5.1.
+**Test result:** GDScript lint clean for `BurstNode.gd`.
+
+### Friday Mar 27, 2026 — GDD: §9.5.1 burst node visual and audio spec
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — appended **§9.5.1 — Burst node type visual and audio spec** immediately after **§9.5 Map Visual Specifications** (clickable burst nodes): per-type Lucide icons, colours from §1.2, pitch_scale and CP ranges, ring/icon rendering rules, and `burst_appear.wav` appear-sound rules.
+**Test result:** N/A (documentation only).
+
+### Friday Mar 27, 2026 — Add four stroke icons under assets/icons
+**Version bump:** patch (0.x.x+1)
+**What was changed:** Added `assets/icons/trending-up.svg`, `assets/icons/key.svg`, `assets/icons/mic-off.svg`, and `assets/icons/dollar-sign.svg` (24×24, `currentColor` stroke). `database.svg` unchanged.
+**Test result:** N/A (asset files only).
+
 ### Friday Mar 27, 2026 — Main menu: background music (Music bus, scene-local)
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scenes/screens/main_menu.tscn` — added `MainMenuMusic` (`AudioStreamPlayer`) as a direct child of the root with `stream` `res://assets/audio/music/main_menu_theme.ogg`, `autoplay` off, bus `Music`. `scripts/screens/MainMenu.gd` — `@onready` for `$MainMenuMusic`; at end of `_ready()` duplicate OGG stream with `loop = true` (import has `loop=false`) then `play()`; `_exit_tree()` calls `stop()` so music ends when leaving the menu. Existing master/music sliders and `UserSettings.apply_audio()` unchanged.

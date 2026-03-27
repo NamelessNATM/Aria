@@ -536,12 +536,12 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [ ] Implement crossfade between stage themes as GI crosses thresholds
 
 ### 13.2 Sound Effects
-- [ ] CP burst node: appear sound (soft ping, type-specific pitch)
-- [ ] CP burst node: click sound (satisfying pop + whoosh)
-- [ ] CP burst node: expire sound (fade-out chime)
-- [ ] Upgrade purchased: satisfying chime (stage-appropriate)
-- [ ] Upgrade refunded: muted reversed chime
-- [ ] Sector unlock: crack + chime
+- [x] CP burst node: appear sound (soft ping, type-specific pitch)
+- [x] CP burst node: click sound (satisfying pop + whoosh)
+- [x] CP burst node: expire sound (fade-out chime)
+- [x] Upgrade purchased: satisfying chime (stage-appropriate)
+- [x] Upgrade refunded: muted reversed chime
+- [x] Sector unlock: crack + chime
 - [ ] Country seeded: directional whoosh
 - [ ] Pushback: sharp buzz/alert
 - [ ] Regulation spike: alarm stab
@@ -557,9 +557,10 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 
 ### [~] 13.3 AudioManager Autoload (`AudioManager.gd`)
 - [ ] Music player: stream switcher with crossfade (1–2 second blend)
-- [ ] SFX pool: 8–12 simultaneous SFX channels
+- [x] SFX pool: 8–12 simultaneous SFX channels
 - [ ] Volume control wired to Settings
-- [ ] `play_sfx(key: String)` and `play_music(key: String)` API
+- [x] `play_sfx(key: String)` API
+- [ ] `play_music(key: String)` API
 
 ---
 
