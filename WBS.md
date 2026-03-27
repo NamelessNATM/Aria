@@ -544,7 +544,7 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Sector unlock: crack + chime
 - [x] Country seeded: directional whoosh
 - [~] Pushback: sharp buzz/alert
-- [ ] Regulation spike: alarm stab
+- [x] Regulation spike: alarm stab
 - [ ] Event popup: urgent sting
 - [ ] Event resolved positively: soft relief tone
 - [ ] Event auto-resolved negatively: heavy thud

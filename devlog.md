@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — WBS: mark regulation spike alarm stab complete
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — in `13.2 Sound Effects`, marked `Regulation spike: alarm stab` as done.
+**Test result:** N/A (planning/checklist update only).
+
+### Friday Mar 27, 2026 — Regulation spike SFX (GDD §4.1, AudioManager + RegulationEngine)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `AudioManager.gd` — preloaded `regulation_spike.wav` as SFX key `regulation_spike`. `RegulationEngine.gd` — `apply_spike()` calls `AudioManager.play_sfx("regulation_spike")` when `amount >= 5.0` (GDD §4.1 visual spike threshold), immediately before `_recalculate_global_regulation()`.
+**Test result:** GDScript lint clean for edited files.
+
 ### Friday Mar 27, 2026 — Seed Bubble UI fix & directional spread SFX (WBS 2.5 / 11.3 / 13.2)
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `SeedBubble.gd` — `GameState.set_sector_unlocked` before planting infiltration so Country Detail Panel shows unlocked sectors; spatial `seed_spread.wav` on spread via ephemeral `AudioStreamPlayer2D`. `WBS.md` — marked **Country seeded: directional whoosh** complete; **Pushback: sharp buzz/alert** as next focus `[~]`. `DEVLOG.md` — narrative devlog entry added.

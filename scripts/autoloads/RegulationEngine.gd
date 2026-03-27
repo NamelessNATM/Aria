@@ -74,6 +74,10 @@ func apply_spike(amount: float, target_country_id: String = "") -> void:
 		var target_new: float = clampf(target_local + scaled_amount, 0.0, lose_threshold)
 		GameState.set_local_regulation(target_country_id, target_new)
 
+	# GDD §4.1: a regulation "spike" is visually defined as >= 5.0% local change.
+	if amount >= 5.0:
+		AudioManager.play_sfx("regulation_spike")
+
 	_recalculate_global_regulation()
 
 
