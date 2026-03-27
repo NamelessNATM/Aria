@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — BurstNode: remove `_input()` debug prints
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/BurstNode.gd` — removed the three diagnostic `print()` calls from `_input()` (top of handler, after `_expired` check, after distance calculation); no other logic changes.
+**Test result:** GDScript lint clean for `BurstNode.gd`.
+
+### Friday Mar 27, 2026 — BurstNode: diagnostic prints in `_input()`
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/BurstNode.gd` — added three `print()` diagnostics in `_input()` only (event received, after expired check, distance/global mouse/global position before radius check); no logic changes.
+**Test result:** GDScript lint clean for `BurstNode.gd`.
+
 ### Friday Mar 27, 2026 — World map: no camera zoom when scrolling over UI panels
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/map/WorldMap.gd` — added `_is_mouse_over_ui(pos)` to detect hover over country detail, world data, upgrade, and countermeasures panels; wheel zoom in `_unhandled_input` only applies when the pointer is not over those panels. World data panel close-on-outside-click now uses `has_method("is_open")` before `is_open()`.
