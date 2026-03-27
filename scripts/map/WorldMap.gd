@@ -247,27 +247,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if mb.pressed:
+			var click_pos: Vector2 = mb.global_position
+			var over_ui := _is_mouse_over_ui(click_pos)
+
 			if mb.button_index == MOUSE_BUTTON_LEFT:
-				var click_pos: Vector2 = mb.global_position
 				if _country_detail_panel != null and _country_detail_panel.visible:
 					var panel_rect: Rect2 = _country_detail_panel.get_global_rect()
 					if not panel_rect.has_point(click_pos):
 						_country_detail_panel.close()
 						get_viewport().set_input_as_handled()
 						return
-				elif _world_data_panel != null and _world_data_panel.is_open():
+				elif _world_data_panel != null and _world_data_panel.has_method("is_open") and _world_data_panel.is_open():
 					var wrect: Rect2 = _world_data_panel.get_global_rect()
 					if not wrect.has_point(click_pos):
 						_world_data_panel.close()
 						get_viewport().set_input_as_handled()
 						return
+
 			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-				_zoom_camera(1.1)
-				get_viewport().set_input_as_handled()
+				if not over_ui:
+					_zoom_camera(1.1)
+					get_viewport().set_input_as_handled()
 				return
 			if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				_zoom_camera(1.0 / 1.1)
-				get_viewport().set_input_as_handled()
+				if not over_ui:
+					_zoom_camera(1.0 / 1.1)
+					get_viewport().set_input_as_handled()
 				return
 	elif event is InputEventMouseMotion and _panning:
 		var mm := event as InputEventMouseMotion
@@ -281,3 +286,16 @@ func _zoom_camera(factor: float) -> void:
 	z = clampf(z, ZOOM_MIN, ZOOM_MAX)
 	_camera.zoom = Vector2(z, z)
 	_clamp_camera_to_playfield()
+
+
+func _is_mouse_over_ui(pos: Vector2) -> bool:
+	if _country_detail_panel != null and _country_detail_panel.visible and _country_detail_panel.get_global_rect().has_point(pos):
+		return true
+	if _world_data_panel != null and _world_data_panel.has_method("is_open") and _world_data_panel.is_open() and _world_data_panel.get_global_rect().has_point(pos):
+		return true
+	if _upgrade_panel != null and _upgrade_panel.visible and _upgrade_panel.get_global_rect().has_point(pos):
+		return true
+	var cm_panel = get_node_or_null("HUD/CountermeasuresPanel")
+	if cm_panel != null and cm_panel.visible and cm_panel.get_global_rect().has_point(pos):
+		return true
+	return false

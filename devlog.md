@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — World map: no camera zoom when scrolling over UI panels
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/WorldMap.gd` — added `_is_mouse_over_ui(pos)` to detect hover over country detail, world data, upgrade, and countermeasures panels; wheel zoom in `_unhandled_input` only applies when the pointer is not over those panels. World data panel close-on-outside-click now uses `has_method("is_open")` before `is_open()`.
+**Test result:** GDScript lint clean for `WorldMap.gd`.
+
 ### Friday Mar 27, 2026 — World map: texture-accurate scale + event-local hit tests
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/map/WorldMap.gd` — `_apply_background_size()` now scales the background from the texture’s actual `get_size()` to `VIEWPORT_WIDTH`/`VIEWPORT_HEIGHT`, with 2000×857 fallback when no texture; removed the redundant `_ready()` line that re-applied fixed 2000×857 scale. `scripts/map/CountryNode.gd` — mask `_fill_sprite` scale uses `mask_tex.get_size()`; `_unhandled_input()` uses `make_input_local(event).position` instead of `get_local_mouse_position()` for polygon checks.
