@@ -542,8 +542,8 @@ Stage 2/4 win status bar lines are TODO — author in GDD §7.7 before 10.2
 - [x] Upgrade purchased: satisfying chime (stage-appropriate)
 - [x] Upgrade refunded: muted reversed chime
 - [x] Sector unlock: crack + chime
-- [ ] Country seeded: directional whoosh
-- [ ] Pushback: sharp buzz/alert
+- [x] Country seeded: directional whoosh
+- [~] Pushback: sharp buzz/alert
 - [ ] Regulation spike: alarm stab
 - [ ] Event popup: urgent sting
 - [ ] Event resolved positively: soft relief tone

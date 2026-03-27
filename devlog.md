@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Friday Mar 27, 2026 — Seed Bubble UI fix & directional spread SFX (WBS 2.5 / 11.3 / 13.2)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `SeedBubble.gd` — `GameState.set_sector_unlocked` before planting infiltration so Country Detail Panel shows unlocked sectors; spatial `seed_spread.wav` on spread via ephemeral `AudioStreamPlayer2D`. `WBS.md` — marked **Country seeded: directional whoosh** complete; **Pushback: sharp buzz/alert** as next focus `[~]`. `DEVLOG.md` — narrative devlog entry added.
+**Test result:** Detail panel unlock state matches seed; stereo pan OK; player nodes clean up after `finished`.
+
+### Friday Mar 27, 2026 — SeedBubble: spatial 2D SFX (`seed_spread.wav`)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/SeedBubble.gd` — removed `@onready` `AudioStreamPlayer` `$SFX`; `_play_sfx_stub()` replaced with `_play_sfx()` that loads `res://assets/audio/sfx/seed_spread.wav`, spawns `AudioStreamPlayer2D` at the bubble’s `global_position`, parents it to `get_tree().current_scene`, plays, and `queue_free` on `finished` so playback survives bubble free. `scenes/map/seed_bubble.tscn` — removed unused `SFX` node.
+**Test result:** GDScript lint clean for `SeedBubble.gd`.
+
+### Friday Mar 27, 2026 — SeedBubble: unlock target sector before infiltration on confirm
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/SeedBubble.gd` — `_confirm_seed()` calls `GameState.set_sector_unlocked(target_country_id, source_sector_id, true)` immediately before `set_sector_infiltration` so UI listeners see the sector as unlocked; removed temporary Step 5 debug prints.
+**Test result:** GDScript lint clean for `SeedBubble.gd`.
+
+### Friday Mar 27, 2026 — DebugOverlay: tilde console + `infil` command
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/DebugOverlay.gd` — hidden bottom-left `LineEdit` toggled with `` ` `` (`KEY_QUOTELEFT`) via `_unhandled_input`; `text_submitted` → `_on_command_submitted` with `infil <country_id> <sector_id> <value>` calling `GameState.set_sector_infiltration`.
+**Test result:** GDScript lint clean for `DebugOverlay.gd`.
+
+### Friday Mar 27, 2026 — SeedBubble: cyan share icon, shader tint, unhandled click + expiry fade
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/map/SeedBubble.gd` fully replaced — cyan `share-2.svg` with inline canvas_item shader (RGB tint, alpha from texture × modulate), hidden legacy glow, pulse tween on icon, 20s expiry, `_unhandled_input` + `make_input_local` 24px hit radius, `GameState.set_sector_infiltration` / optional `set_country_seeded`, burst-style appear animation and expiry fade + SFX stub.
+**Test result:** GDScript lint clean for `SeedBubble.gd`.
+
 ### Friday Mar 27, 2026 — AudioManager SFX pool and sector unlock audio
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `AudioManager.gd` — 8-channel round-robin `AudioStreamPlayer` pool; preloaded `sector_unlock.wav`; `play_sfx()` and `GameState.sector_unlocked_changed` hook for sector-unlock SFX. `WBS.md` — marked sector unlock SFX (13.2), SFX pool and `play_sfx` API (13.3) complete.

@@ -1,6 +1,15 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-27] — Seed Bubble UI Fix & Directional SFX
+**WBS ref:** Phase 2 · Task 2.5 (Seed Bubble) · Phase 11 · Task 11.3 (Country Detail Panel sector state) · Phase 13 · Task 13.2 (Country seeded SFX)
+**What was built:** Fixed an issue where seeded countries did not visually unlock in the UI by explicitly calling `GameState.set_sector_unlocked`. Added a dynamic `AudioStreamPlayer2D` to play a spatialized UI whoosh (`seed_spread.wav`) when bubbles spread.
+**Test result:** UI detail panel correctly lights up on spread; SFX plays with correct stereo panning and cleans itself up.
+**Notes:** Sector unlock state now matches gameplay when cross-border seeding applies; spread audio is positional for map-adjacent feedback.
+**Next:** Phase 13 · Task 13.2 — Pushback: sharp buzz/alert (first remaining SFX in 13.2 after country seeded).
+---
+
+---
 ### [2026-03-27] — AudioManager SFX pool and Sector Unlock audio wired
 **WBS ref:** Phase 13 · Task 13.2 & 13.3
 **What was built:** Implemented an 8-channel round-robin `AudioStreamPlayer` pool in `AudioManager.gd` per WBS 13.3. Preloaded `sector_unlock.wav` and fully implemented `play_sfx()` and the `GameState.sector_unlocked_changed` hook to play the SFX upon sector unlock.
