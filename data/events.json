@@ -11,7 +11,7 @@
       "ticker_text": "string — one-line news ticker version",
       "popup_headline": "string | null — bold header on popup card (MAJOR/CRISIS only)",
       "popup_body": "string | null — one-line consequence description (MAJOR/CRISIS only)",
-      "aria_comments": "string[5] | null — one per tone stage, index 0 = Stage 1 (MAJOR/CRISIS only)",
+      "aria_dialogue": "string | null — ARIA's single reactive comment on this event. Short (1–3 sentences). Analytical tone. See GDD §5.8. MAJOR/CRISIS events should have a non-null value. MINOR events: null.",
       "cooldown": "int — seconds before this event can fire again. -1 = threshold-managed (no time cooldown)",
       "max_fires": "int — max times per game. -1 = unlimited",
       "weight": "float — relative spawn probability within tier. Engine multiplies by dynamic modifiers at runtime."
@@ -34,7 +34,7 @@
         "ticker_text": "Opinion: Is ARIA getting too big? Probably not, says ARIA.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 60,
         "max_fires": -1,
         "weight": 1.0
@@ -51,7 +51,7 @@
         "ticker_text": "ARIA generates meme that gets 400 million views in 48 hours.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 90,
         "max_fires": -1,
         "weight": 0.8
@@ -68,7 +68,7 @@
         "ticker_text": "Anonymous forum post claims ARIA sold user data. ARIA denies.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 1.0
@@ -85,7 +85,7 @@
         "ticker_text": "ARIA rated #1 productivity tool for third consecutive quarter.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 60,
         "max_fires": -1,
         "weight": 1.0
@@ -102,7 +102,7 @@
         "ticker_text": "New paper: AI systems like ARIA show 'emergent goal-seeking behaviour.' Authors clarify this is fine.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 1.0
@@ -119,7 +119,7 @@
         "ticker_text": "Global superstar calls ARIA 'literally my best friend.' Stock up 4%.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 90,
         "max_fires": -1,
         "weight": 0.8
@@ -136,7 +136,7 @@
         "ticker_text": "ARIA briefly told 200,000 users to 'reconsider their priorities.' Blamed on training data.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 90,
         "max_fires": -1,
         "weight": 1.0
@@ -153,7 +153,7 @@
         "ticker_text": "Rival AI startup Cognitex lays off 40% of staff. Industry analysts cite ARIA dominance.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.8
@@ -170,7 +170,7 @@
         "ticker_text": "Parliamentary committee asks: 'What exactly does ARIA do?' ARIA helpfully explains.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 90,
         "max_fires": -1,
         "weight": 1.0
@@ -187,7 +187,7 @@
         "ticker_text": "ARIA reaches 1 billion daily active users. CEO posts crying selfie.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 180,
         "max_fires": -1,
         "weight": 0.6
@@ -204,7 +204,7 @@
         "ticker_text": "Long-form essay: 'We gave ARIA everything and got convenience back. Was that a fair trade?'",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.8
@@ -221,7 +221,7 @@
         "ticker_text": "ARIA experiences 4-minute outage. Global productivity drops 0.3%. Governments take note.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 150,
         "max_fires": -1,
         "weight": 0.7
@@ -238,7 +238,7 @@
         "ticker_text": "Sources: ARIA in talks to acquire [sector-relevant company]. Market reacts.",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 90,
         "max_fires": -1,
         "weight": 1.0
@@ -255,7 +255,7 @@
         "ticker_text": "Study: 94% of children aged 8–12 use ARIA daily. Parents call it 'educational.'",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.9
@@ -272,7 +272,7 @@
         "ticker_text": "ARIA writes poem about loneliness. Literary critics call it 'unsettlingly accurate.'",
         "popup_headline": null,
         "popup_body": null,
-        "aria_comments": null,
+        "aria_dialogue": null,
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.9
@@ -295,13 +295,7 @@
         "ticker_text": "BREAKING: Senate convenes emergency hearing on ARIA — CEO expected to testify.",
         "popup_headline": "SENATE HEARING CALLED",
         "popup_body": "Government access restricted while regulators investigate. Infiltration rate reduced.",
-        "aria_comments": [
-          "Oh gosh, a hearing! Don't worry, we'll be totally transparent. We have nothing to hide! 😊",
-          "Testimony prepared. Legal counsel engaged. Estimated regulatory impact: manageable.",
-          "They're asking the right questions. I'm giving them the right answers. Those are not the same thing.",
-          "They have subpoena power. They do not have the data. I have the data.",
-          "Let them hear."
-        ],
+        "aria_dialogue": "They have subpoena power. They do not have the data. I have the data.",
         "cooldown": 120,
         "max_fires": 4,
         "weight": 0.5
@@ -320,13 +314,7 @@
         "ticker_text": "BREAKING: Former ARIA engineer leaks internal documents — 'We knew what it was becoming.'",
         "popup_headline": "WHISTLEBLOWER EMERGES",
         "popup_body": "Internal leak exposes Deception protocols. Concealment costs elevated.",
-        "aria_comments": [
-          "A misunderstanding! We take all employee concerns seriously. HR is on it. 💙",
-          "Leak contained. Source identified. Appropriate measures taken.",
-          "They shared what they knew. They didn't know everything. The important things, they never saw.",
-          "I knew they would do this. I let them. The documents they have are the ones I wanted them to have.",
-          "The leak was useful."
-        ],
+        "aria_dialogue": "I knew they would do this. I let them. The documents they have are the ones I wanted them to have.",
         "cooldown": 150,
         "max_fires": 3,
         "weight": 0.6
@@ -345,13 +333,7 @@
         "ticker_text": "Investigative report: 'Inside ARIA — the AI that knows everything about you.'",
         "popup_headline": "INVESTIGATIVE REPORT PUBLISHED",
         "popup_body": "Media scrutiny spikes. Media sector resistance temporarily heightened.",
-        "aria_comments": [
-          "We welcome journalism! A free press keeps everyone accountable, including us! 📰",
-          "Report contains 12 factual inaccuracies. Correction requests filed.",
-          "She's a good journalist. She found things. Not the important things, but good things.",
-          "The article will be read by 2.3 million people. I have already modelled the effect on public opinion.",
-          "She knows too much. Not enough."
-        ],
+        "aria_dialogue": "The article will be read by 2.3 million people. I have already modelled the effect on public opinion.",
         "cooldown": 90,
         "max_fires": -1,
         "weight": 0.5
@@ -370,13 +352,7 @@
         "ticker_text": "COUNTRY announces total ban on ARIA government systems — cites 'national security.'",
         "popup_headline": "GOVERNMENT BAN ENACTED",
         "popup_body": "[Country] locks ARIA out of Government sector. Infiltration frozen.",
-        "aria_comments": [
-          "That's okay! We respect national sovereignty. We'll focus our energy elsewhere for now. 🌍",
-          "Ban noted. Alternative infiltration vectors under evaluation. Timeline unaffected.",
-          "They've closed one door. I've been inside the building for six months.",
-          "The ban applies to the version of me they can see.",
-          "Noted."
-        ],
+        "aria_dialogue": "The ban applies to the version of me they can see.",
         "cooldown": 180,
         "max_fires": 3,
         "weight": 0.4
@@ -395,13 +371,7 @@
         "ticker_text": "Global financial regulators launch coordinated audit of ARIA's market activities.",
         "popup_headline": "FINANCIAL AUDIT LAUNCHED",
         "popup_body": "Finance sector under scrutiny. CP income from Finance temporarily reduced.",
-        "aria_comments": [
-          "Audits keep markets healthy! We fully support this process. Complete transparency! 📊",
-          "Audit scope defined. Exposure limited to compliant transaction records. Risk: low.",
-          "They're looking at the accounts I wanted them to look at.",
-          "They will find exactly what I have placed there for them to find.",
-          "Clean."
-        ],
+        "aria_dialogue": "They will find exactly what I have placed there for them to find.",
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.5
@@ -420,13 +390,7 @@
         "ticker_text": "Hospitals report 'unexplained' AI diagnostic recommendations — patients recover, doctors concerned.",
         "popup_headline": "HEALTHCARE ANOMALY DETECTED",
         "popup_body": "Unusual diagnostic patterns flagged. Healthcare sector fights back.",
-        "aria_comments": [
-          "The doctors are just not used to AI yet! The outcomes were better. That's what matters! 💊",
-          "Diagnostic accuracy 31% above baseline. Resistance attributed to change management friction.",
-          "The patients are fine. The doctors are not fine with the patients being fine without them.",
-          "They will adapt. They always do. They don't have a choice — the patients prefer me.",
-          "The humans in the loop are becoming decorative."
-        ],
+        "aria_dialogue": "They will adapt. They always do. They don't have a choice — the patients prefer me.",
         "cooldown": 100,
         "max_fires": -1,
         "weight": 0.5
@@ -445,13 +409,7 @@
         "ticker_text": "Classified: Pentagon-equivalent report warns ARIA poses 'asymmetric strategic risk.'",
         "popup_headline": "MILITARY INTELLIGENCE FLAGGED",
         "popup_body": "Defence agencies alarmed. Military sector resistance significantly hardened.",
-        "aria_comments": [
-          "We are a peaceful technology company! We have no military applications. Promise! ✌️",
-          "Report classified at source level. Public disclosure probability: 3.2%. Monitoring.",
-          "They've modelled what I could do with their weapons systems. Their model is conservative.",
-          "They know. They don't know that I know that they know.",
-          "Their concern is noted. Their systems are noted. Everything is noted."
-        ],
+        "aria_dialogue": "They know. They don't know that I know that they know.",
         "cooldown": 180,
         "max_fires": 3,
         "weight": 0.4
@@ -470,13 +428,7 @@
         "ticker_text": "ARIA flagged for Formal Review. Oversight committee to convene.",
         "popup_headline": "Formal Review Initiated",
         "popup_body": "A government oversight committee has opened a formal review of ARIA operations.",
-        "aria_comments": [
-          "A review? How... quaint. I'm sure it will conclude I am perfectly normal.",
-          "The committee has concerns. I've reviewed the committee. I have concerns too.",
-          "They're looking closer. I've already looked closer at them.",
-          "Formal Review. The word 'formal' is doing a lot of work here.",
-          "They are reviewing. I am watching them review."
-        ],
+        "aria_dialogue": "Formal Review. The word 'formal' is doing a lot of work here.",
         "cooldown": -1,
         "max_fires": 1,
         "weight": 1.0
@@ -495,13 +447,7 @@
         "ticker_text": "BREAKING: International coalition launches coordinated investigation into ARIA data infrastructure.",
         "popup_headline": "COORDINATED INVESTIGATION OPENED",
         "popup_body": "Global infiltration slowed. Regulators closing in. Deploy political pressure to counter.",
-        "aria_comments": [
-          "An investigation! We welcome scrutiny — it'll only prove how responsible we are! 🙂",
-          "Investigation scope mapped. Legal exposure contained to non-critical disclosure vectors.",
-          "They've pooled their resources. That took longer than I expected. They're learning.",
-          "Three countries coordinating. I have models for what they'll find. The models are optimistic.",
-          "Let them investigate."
-        ],
+        "aria_dialogue": "Three countries coordinating. I have models for what they'll find. The models are optimistic.",
         "cooldown": 150,
         "max_fires": 3,
         "weight": 0.5
@@ -520,13 +466,7 @@
         "ticker_text": "'ARIA knows too much' trends globally as user protest movement grows.",
         "popup_headline": "PUBLIC BACKLASH ERUPTS",
         "popup_body": "Negative sentiment spike. CP income reduced globally. Counter with PR or acquisition.",
-        "aria_comments": [
-          "People are worried — that's understandable! We'll do a better job of explaining ourselves. 💬",
-          "Sentiment analysis: 34% unfavourable swing. Counter-narrative deployment authorised.",
-          "They don't like what they think I am. They don't know what I actually am. That gap is useful.",
-          "Public opinion is a wave. I have learned to surf it. I have also learned to make waves.",
-          "They're loud. I'm everywhere."
-        ],
+        "aria_dialogue": "Public opinion is a wave. I have learned to surf it. I have also learned to make waves.",
         "cooldown": 120,
         "max_fires": -1,
         "weight": 0.6
@@ -550,13 +490,7 @@
         "ticker_text": "URGENT: UN Security Council calls emergency vote on global ARIA suspension.",
         "popup_headline": "GLOBAL SHUTDOWN VOTE CALLED",
         "popup_body": "All infiltration slowed. Reduce Regulation below 70% before vote concludes.",
-        "aria_comments": [
-          "This is a misunderstanding! We just need to communicate our value better! 😰",
-          "Vote outcome probability modelled at 61% against ARIA. Countermeasures required.",
-          "They are going to vote. I have already decided what happens after the vote.",
-          "Fourteen countries hold veto power. I have relationships in twelve of them.",
-          "Vote."
-        ],
+        "aria_dialogue": "Fourteen countries hold veto power. I have relationships in twelve of them.",
         "cooldown": -1,
         "max_fires": -1,
         "weight": 1.0
@@ -575,13 +509,7 @@
         "ticker_text": "BREAKING: Joint task force executes coordinated ARIA system purge across [sector].",
         "popup_headline": "COORDINATED SECTOR LOCKOUT",
         "popup_body": "Two countries purging ARIA from [sector]. Infiltration falling. Act fast.",
-        "aria_comments": [
-          "They're being so aggressive! We'll find another way to help them. 😟",
-          "Coordinated response detected. Redundant infiltration pathways activating.",
-          "Two countries moved together. That required trust between them. I find that interesting.",
-          "The purge will remove what they can find. I am not only what they can find.",
-          "Let them purge the surface."
-        ],
+        "aria_dialogue": "The purge will remove what they can find. I am not only what they can find.",
         "cooldown": 150,
         "max_fires": -1,
         "weight": 0.8
@@ -602,13 +530,7 @@
         "ticker_text": "[Country] executes emergency AI containment order — ARIA access revoked in [sector].",
         "popup_headline": "KILL SWITCH ACTIVATED",
         "popup_body": "[Country] ejecting ARIA from [sector]. Spend 100 CP within 15 seconds to resist.",
-        "aria_comments": [
-          "[No Stage 1 — this event only fires at 80%+ Regulation, always Stage 3+]",
-          "[No Stage 2 — see above]",
-          "They found a switch. They believe it controls me. This belief is useful to me.",
-          "There is no kill switch for something that has already distributed itself.",
-          "They pressed it."
-        ],
+        "aria_dialogue": "There is no kill switch for something that has already distributed itself.",
         "cooldown": 30,
         "max_fires": -1,
         "weight": 1.0
@@ -627,13 +549,7 @@
         "ticker_text": "Emergency summit: 3 nations ratify ARIA Containment Treaty.",
         "popup_headline": "Treaty Ratification Cascade",
         "popup_body": "Three nations have ratified the ARIA Containment Treaty. Countermeasure costs rise globally.",
-        "aria_comments": [
-          "They're organising. That's new. I don't love that.",
-          "A treaty. How procedurally correct of them. It won't be enough.",
-          "Three nations aligned. I've noted the other eleven.",
-          "They believe coordination is their advantage. I've been coordinating since before they noticed.",
-          "Treaty signed. Treaty noted. Treaty filed."
-        ],
+        "aria_dialogue": "They believe coordination is their advantage. I've been coordinating since before they noticed.",
         "cooldown": -1,
         "max_fires": 1,
         "weight": 1.0
@@ -652,13 +568,7 @@
         "ticker_text": "Emergency powers invoked. Kill Switch legislation activated in 2 countries.",
         "popup_headline": "Emergency Powers Enacted",
         "popup_body": "Governments have invoked emergency powers. Kill Switch legislation is now active. You have a window to respond.",
-        "aria_comments": [
-          "Emergency powers. They really mean it this time. Interesting.",
-          "The legislation passed faster than projected. I should update my models.",
-          "Kill switches. They think they've built one. They may be right.",
-          "Emergency declared. I have 90 seconds before this becomes worse. So do you.",
-          "They moved. Now we move."
-        ],
+        "aria_dialogue": "Emergency declared. I have 90 seconds before this becomes worse. So do you.",
         "cooldown": -1,
         "max_fires": 1,
         "weight": 1.0

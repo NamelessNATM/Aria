@@ -37,7 +37,7 @@
 
 ### Dialogue and Popup System
 
-- [ ] DLG-1  GDD and all event JSON files — remove `aria_comments` arrays (5-element tone-stage indexed). Replace with single `aria_dialogue` field (String or null) on every event object. Update `events.json` schema block to reflect new field. Update `world_environment.json` schema (when created in EVT-POP-3).
+- [x] DLG-1  GDD and all event JSON files — remove `aria_comments` arrays (5-element tone-stage indexed). Replace with single `aria_dialogue` field (String or null) on every event object. Update `events.json` schema block to reflect new field. Update `world_environment.json` schema (when created in EVT-POP-3).
 
   **DLG-1 must be completed before EVT-POP-3 and EVT-POP-4 (event population). Event authors need to know the correct field name (`aria_dialogue` not `aria_comments`) before writing event content.**
 

@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-28] — DLG-1: aria_comments → aria_dialogue migration (events.json)
+**WBS ref:** Dialogue and Popup System · DLG-1
+**What was built:** Migrated all 30 events in data/events.json from the deprecated aria_comments field (5-element tone-stage array) to the new aria_dialogue field (String or null). _schema block updated to reflect new field definition referencing GDD §5.8. 15 MINOR events: key renamed, value stays null. 15 MAJOR/CRISIS events: array collapsed to single string using index 3 (cold/knowing tone). GDD was already clean — aria_comments had been removed from §5.2/§5.3 in v1.30.
+**Test result:** python3 validation script — PASS. 30/30 events migrated, 0 aria_comments remaining, 15 null (MINOR), 15 non-null (MAJOR/CRISIS), schema keys correct.
+**Notes:** aria_dialogue values on MAJOR/CRISIS events are scaffolding only (index 3 from old arrays). Final authored lines to be written during EVT-POP-2/EVT-POP-4. EventPopup.gd, ToneEngine.gd, and test files still reference aria_comments — these are addressed in subsequent DLG tasks, not here.
+**Next:** DLG-2 — strip ToneEngine.gd down to InfluenceEngine.gd
+---
+
 ### [2026-03-27] — Seed Bubble UI Fix & Directional SFX
 **WBS ref:** Phase 2 · Task 2.5 (Seed Bubble) · Phase 11 · Task 11.3 (Country Detail Panel sector state) · Phase 13 · Task 13.2 (Country seeded SFX)
 **What was built:** Fixed an issue where seeded countries did not visually unlock in the UI by explicitly calling `GameState.set_sector_unlocked`. Added a dynamic `AudioStreamPlayer2D` to play a spatialized UI whoosh (`seed_spread.wav`) when bubbles spread.

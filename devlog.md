@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-1 `data/events.json` (`aria_dialogue`)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `data/events.json` — **DLG-1:** Migrated all 30 events from deprecated `aria_comments` (5-element tone-stage array) to `aria_dialogue` (String or null). `_schema` updated for the new field (GDD §5.8). 15 MINOR: key renamed, value null. 15 MAJOR/CRISIS: array collapsed to one string (index 3, cold/knowing). GDD already had `aria_comments` removed from §5.2/§5.3 (v1.30). `WBS.md` — DLG-1 marked complete.
+**Test result:** python3 validation script — PASS (30/30 migrated, 0 `aria_comments` remaining, 15 null / 15 non-null, schema keys correct).
+**Notes:** `aria_dialogue` on MAJOR/CRISIS is scaffolding only; final copy in EVT-POP-2/EVT-POP-4. EventPopup.gd, ToneEngine.gd, tests still reference `aria_comments` — later DLG tasks.
+**Next:** DLG-2 — strip ToneEngine.gd down to InfluenceEngine.gd.
+
 ### Saturday Mar 28, 2026 — WBS Phase 15 Steam release prep (PROMPT 9)
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `WBS.md` — **§15.3** replaced **Release Prep** with **Steam Release Preparation** (Steamworks setup, store assets, Steam Cloud, 34 achievements / GodotSteam wiring, build pipeline / SteamCMD, playtest, release checklist, post-release 48h). **§15.1** QA Checklist: added `README.md` local-dev note, Steam store assets pointer to §15.3, GDD stamp pointer to §15.3 release checklist; removed duplicate release-only bullets from old §15.3 (itch.io, etc.).
