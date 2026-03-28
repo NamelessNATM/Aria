@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — EventBus / HUD: remove synergy_unlocked (SYN-3)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** SYN-3
+**What was changed:** `scripts/autoloads/EventBus.gd` — removed `synergy_unlocked` signal and its doc comment block. `scripts/ui/HUD.gd` — removed `_ready()` connect, `_on_synergy_unlocked`, and `_show_synergy_toast`.
+**Test result:** Not run (deletion only).
+**Next:** As needed per WBS.
+
 ### Saturday Mar 28, 2026 — GameState: remove synergy system (SYN-2)
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** SYN-2
