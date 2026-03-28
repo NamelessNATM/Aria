@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — SYN-2: Remove active_synergies from GameState.gd
+**WBS ref:** Dialogue and Popup System + Synergy removal · SYN-2
+**What was built:** Deleted `signal active_synergies_changed`, `var active_synergies`, the clear in `reset_state()`, `add_synergy()`, `remove_synergy()`, the serialise entry, and the deserialise assign. Six targets removed, no surrounding code disturbed.
+**Test result:** PASS — `--headless --quit-after 1` produced zero `active_synergies` references. Pre-existing errors (SECTOR_IDS, sector_infiltration_changed) are unrelated.
+**Notes:** InfiltrationEngine.gd, RegulationEngine.gd, and SeedBubbleManager.gd still reference GameState.active_synergies — expected, scoped to SYN-5.
+**Next:** SYN-3 — remove `synergy_unlocked` signal from EventBus.gd.
+---
+
 ### 2026-03-28 — SYN-1: Remove synergy system from UpgradeEngine.gd
 **WBS ref:** Dialogue and Popup System + Synergy removal · SYN-1
 **What was built:** Removed synergy combo handling from `UpgradeEngine.gd` (`_check_synergies`, `_remove_synergies_for`, and synergy logic in `purchase()` / `refund()`).

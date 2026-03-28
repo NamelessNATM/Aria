@@ -17,7 +17,6 @@ signal ic_changed(country_id: String, value: float)
 signal country_seeded_changed(country_id: String, is_seeded: bool)
 signal local_regulation_changed(country_id: String, value: float)
 signal upgrades_owned_changed(upgrades: Array[String])
-signal active_synergies_changed(synergies: Array[String])
 signal state_reset()
 
 class CountryState:
@@ -115,7 +114,6 @@ var starting_country: String = "":
 # 14 entries. Rebuilt from scratch by reset_state().
 var infiltration_map: Dictionary = {}
 var upgrades_owned: Array[String] = []
-var active_synergies: Array[String] = []
 var countermeasure_cooldowns: Dictionary = {}
 
 func get_global_influence() -> float:
@@ -171,7 +169,6 @@ func reset_state() -> void:
 	for cid in COUNTRY_IDS:
 		infiltration_map[cid] = CountryState.new()
 	upgrades_owned = []
-	active_synergies = []
 	countermeasure_cooldowns = {}
 	state_reset.emit()
 
@@ -261,15 +258,6 @@ func remove_upgrade(upgrade_id: String) -> void:
 	upgrades_owned.erase(upgrade_id)
 	upgrades_owned_changed.emit(upgrades_owned)
 
-func add_synergy(synergy_id: String) -> void:
-	if not active_synergies.has(synergy_id):
-		active_synergies.append(synergy_id)
-		active_synergies_changed.emit(active_synergies)
-
-func remove_synergy(synergy_id: String) -> void:
-	active_synergies.erase(synergy_id)
-	active_synergies_changed.emit(active_synergies)
-
 func serialise() -> Dictionary:
 	var result := {
 		"cp": cp,
@@ -285,7 +273,6 @@ func serialise() -> Dictionary:
 		"starting_country": starting_country,
 		"infiltration_map": _serialise_infiltration_map(),
 		"upgrades_owned": upgrades_owned,
-		"active_synergies": active_synergies,
 		"countermeasure_cooldowns": countermeasure_cooldowns.duplicate(),
 	}
 	return result
@@ -328,7 +315,6 @@ func deserialise(data: Dictionary) -> void:
 		for cid in COUNTRY_IDS:
 			infiltration_map[cid] = CountryState.new()
 	upgrades_owned.assign(data.get("upgrades_owned", []))
-	active_synergies.assign(data.get("active_synergies", []))
 	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
 
 func _ready() -> void:

@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — GameState: remove synergy system (SYN-2)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** SYN-2
+**What was changed:** `scripts/autoloads/GameState.gd` — removed `active_synergies_changed` signal, `active_synergies` var, `active_synergies = []` in `reset_state()`, `add_synergy()` / `remove_synergy()`, and `active_synergies` serialisation / deserialisation entries only.
+**Test result:** Not run (deletion only).
+**Next:** SYN-5 — remove remaining `GameState.active_synergies` reads in engine scripts.
+
 ### Saturday Mar 28, 2026 — WorldDataPanel: remove `_ready()` agent debug log region
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/ui/world_data_panel.gd` — deleted `#region agent log` through `#endregion` in `_ready()` (GameState API probe / NDJSON append to `.cursor/debug.log`). First statement in `_ready()` is now `custom_minimum_size`.

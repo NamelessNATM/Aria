@@ -87,9 +87,9 @@
 
 - [x] SYN-1  `UpgradeEngine.gd` — remove synergy system entirely. Delete `_check_synergies()`. Delete `_remove_synergies_for()`. Remove all synergy combo logic from `purchase()` and `refund()`.
 
-- [ ] SYN-2  `GameState.gd` — remove `active_synergies`: delete `active_synergies` Array; delete `add_synergy()`; delete `remove_synergy()`; delete `active_synergies_changed` signal (if exists).
+- [x] SYN-2  `GameState.gd` — remove `active_synergies`: delete `active_synergies` Array; delete `add_synergy()`; delete `remove_synergy()`; delete `active_synergies_changed` signal (if exists).
 
-- [ ] SYN-3  `EventBus.gd` — remove `synergy_unlocked` signal.
+- [~] SYN-3  `EventBus.gd` — remove `synergy_unlocked` signal.
 
 - [ ] SYN-4  `upgrades.json` — remove `synergy_combos` section. Remove `_meta` reference to synergy combos.
 
