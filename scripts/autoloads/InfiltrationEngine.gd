@@ -152,14 +152,6 @@ func _compute_gain(country_id: String, sector_id: String, country_type: String, 
 
 	var gain: float = (effective_rate / rr) * delta
 
-	# Autonomous Expansion synergy — GDD §3.5
-	# If active AND this country is seeded, double the gain.
-	if "autonomous_expansion" in GameState.active_synergies:
-		if GameState.infiltration_map.has(country_id):
-			var country_state = GameState.infiltration_map[country_id]
-			if bool(country_state.is_seeded):
-				gain *= 2.0
-
 	return gain
 
 
@@ -213,7 +205,6 @@ func get_global_spread_breakdown() -> Dictionary:
 
 func _get_spread_multiplier(sector_id: String) -> float:
 	var owned: Array[String] = GameState.upgrades_owned
-	var synergies: Array[String] = GameState.active_synergies
 	var bonus: float = 0.0
 
 	# Adoption tree — global spread bonuses — GDD §3.2
@@ -230,15 +221,7 @@ func _get_spread_multiplier(sector_id: String) -> float:
 	if "C4" in owned:
 		bonus += 0.10
 
-	# Synergies — GDD §3.5
-	if "full_spectrum_dominance" in synergies:
-		bonus += 0.25
-
-	var multiplier: float = 1.0 + bonus
-	if "information_warfare" in synergies and sector_id == "media":
-		multiplier *= 2.0
-
-	return multiplier
+	return 1.0 + bonus
 
 
 func _check_pushback(country_id: String, sector_id: String, country_type: String, gain: float, current_infiltration: float, delta: float) -> void:
@@ -251,11 +234,6 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 	# A4 lock-in: disable pushback once sector >= 50% — GDD §3.2
 	if "A4" in GameState.upgrades_owned and current_infiltration >= 50.0:
 		return
-
-	# TODO Phase 6: when RegulationEngine adds steady-state Government regulation output,
-	# apply the Regulatory Capture guard there:
-	#   if "regulatory_capture" in GameState.active_synergies: return  (skip generation)
-	# GDD §3.5: D4+A4 → Government sector generates 0 Regulation.
 
 	if not _visibility_accum.has(key):
 		_visibility_accum[key] = 0.0
@@ -296,32 +274,7 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 			effects.append(effect_tag)
 			GameState.set_active_effects(country_id, effects)
 
-		if "the_panopticon" in GameState.active_synergies:
-			# GDD §3.5: player gets 10-second advance warning before pushback fires.
-			# Store payload in a local dict and fire a one-shot Timer before emitting triggered.
-			EventBus.pushback_predicted.emit(country_id, sector_id, 10.0)
-			var payload := {
-				"country_id": country_id,
-				"sector_id": sector_id,
-				"reduce_amount": reduce_amount,
-				"reg_spike": reg_spike
-			}
-			var delay_timer := Timer.new()
-			delay_timer.one_shot = true
-			delay_timer.wait_time = 10.0
-			add_child(delay_timer)
-			delay_timer.timeout.connect(func():
-				EventBus.pushback_triggered.emit(
-					payload["country_id"],
-					payload["sector_id"],
-					payload["reduce_amount"],
-					payload["reg_spike"]
-				)
-				delay_timer.queue_free()
-			)
-			delay_timer.start()
-		else:
-			EventBus.pushback_triggered.emit(country_id, sector_id, reduce_amount, reg_spike)
+		EventBus.pushback_triggered.emit(country_id, sector_id, reduce_amount, reg_spike)
 
 
 func _get_pushback_cooldown() -> float:
@@ -381,7 +334,6 @@ func _check_seed(country_id: String, sector_id: String) -> void:
 	if GameState.get_sector_infiltration(country_id, sector_id) >= threshold:
 		GameState.set_country_seeded(country_id, true)
 		# TODO: Emit EventBus.seed_threshold_reached(country_id, sector_id)
-		# Signal not yet declared on EventBus — add in a future step alongside SeedBubbleManager wiring.
 
 
 func _sort_chain_steps(a: Dictionary, b: Dictionary) -> bool:

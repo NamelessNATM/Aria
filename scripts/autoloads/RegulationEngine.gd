@@ -121,12 +121,8 @@ func _compute_country_weight(country_id: String) -> float:
 		var inf: float = GameState.get_sector_infiltration(country_id, sector_id)
 		var weight: float = SECTOR_WEIGHTS.get(sector_id, 1.0)
 
-		# Regulatory Capture synergy - GDD §3.5: D4+A4 -> Government generates 0 Regulation
-		if "regulatory_capture" in GameState.active_synergies and sector_id == "government":
-			weight = 0.0
-
 		# D4 - Strategic Ambiguity: gov + military regulation generation -50% - GDD §3.4
-		elif "D4" in GameState.upgrades_owned and sector_id in D4_AFFECTED_SECTORS:
+		if "D4" in GameState.upgrades_owned and sector_id in D4_AFFECTED_SECTORS:
 			weight *= (1.0 - D4_SECTOR_REDUCTION)
 
 		# Control Silence rule: fully infiltrated sectors stop contributing Source 1 growth.
@@ -158,8 +154,6 @@ func _apply_passive_decay(scaled_delta: float) -> void:
 
 ## Receives the spike already computed by InfiltrationEngine._check_pushback().
 ## InfiltrationEngine owns the spike formula (randf_range 3-8); RegulationEngine applies it.
-## Regulatory Capture guard for government sector is enforced inside InfiltrationEngine
-## before emission - by the time this receives the signal, the spike is already appropriate.
 func _on_pushback_triggered(_country_id: String, _sector_id: String, _reduce_amount: float, reg_spike: float) -> void:
 	apply_spike(reg_spike, _country_id)
 

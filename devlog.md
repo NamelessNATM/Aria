@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — Remove seed bubble system (GDD §11.3 / §2.5 [REMOVED])
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** GDD seed bubble removal
+**What was changed:** Deleted `scripts/autoloads/SeedBubbleManager.gd`, `scripts/map/SeedBubble.gd`, `scripts/debug/SeedBubbleTest.gd`, `scenes/map/seed_bubble.tscn`. `project.godot` — removed `SeedBubbleManager` autoload. `scenes/map/world_map.tscn` — removed `SeedBubbleTest` node and script ext_resource; `load_steps` 6→5. `scripts/ui/country_detail_panel.gd` / `scenes/ui/country_detail_panel.tscn` — removed seed-bubble UI section, signal hookup, and related helpers per scope. `InfiltrationEngine.gd` — removed TODO comment line referencing SeedBubbleManager. `UpgradeEngine.gd` — removed two TODO comment lines mentioning regulatory_capture synergy (D4).
+**Test result:** `grep -rn "SeedBubbleManager\|SeedBubble\|seed_bubble\|active_seed_bubbles_changed\|active_synergies\|regulatory_capture synergy" scripts/ scenes/` — no matches. Historical mentions remain in `devlog.md`, `DEVLOG.md`, `WBS.md`, `GDD.md`.
+**Next:** As needed per WBS.
+
+### Saturday Mar 28, 2026 — InfiltrationEngine / RegulationEngine: remove remaining synergy reads (SYN-5)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** SYN-5
+**What was changed:** `scripts/autoloads/InfiltrationEngine.gd` — removed `autonomous_expansion` gain doubling in `_compute_gain()`, `full_spectrum_dominance` / `information_warfare` / `active_synergies` from `_get_spread_multiplier()`, `the_panopticon` delayed pushback (immediate `pushback_triggered` only), and the obsolete `regulatory_capture` TODO in `_check_pushback()`. `scripts/autoloads/RegulationEngine.gd` — removed `regulatory_capture` government weight zeroing in `_compute_country_weight()` and dropped stale doc lines on `_on_pushback_triggered` that referred to that guard.
+**Test result:** Not run (logic deletion only); linter clean on touched `.gd` files.
+**Next:** As needed per WBS.
+
 ### Saturday Mar 28, 2026 — remove `tests/test_upgrade_engine.py`
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** (housekeeping)

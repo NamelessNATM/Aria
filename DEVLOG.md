@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — SYN-5: Remove active_synergies reads from all engine files + seed bubble system deletion
+**WBS ref:** Synergy removal · SYN-5
+**What was built:** Removed all active_synergies reads from InfiltrationEngine.gd (autonomous_expansion, full_spectrum_dominance, information_warfare, the_panopticon), RegulationEngine.gd (regulatory_capture), and confirmed CPEngine.gd was already clean. Deleted the entire seed bubble system: SeedBubbleManager.gd, SeedBubble.gd, SeedBubbleTest.gd, seed_bubble.tscn, SeedBubbleSection UI nodes in country_detail_panel.tscn, all seed bubble references in country_detail_panel.gd, SeedBubbleTest node from world_map.tscn, and SeedBubbleManager autoload from project.godot. Also removed stale regulatory_capture synergy comments from UpgradeEngine.gd.
+**Test result:** Headless parse check passed — exit code 0, no new errors. Grep across scripts/ and scenes/ confirmed zero remaining references to active_synergies, all five synergy IDs, SeedBubbleManager, SeedBubble, seed_bubble, or active_seed_bubbles_changed.
+**Notes:** the_panopticon and full_spectrum_dominance were not listed in the original SYN-5 scope but were confirmed in scope during the read pass. _display_country_name() in country_detail_panel.gd is now unused — its only caller was the seed bubble UI section. Not deleted as it was not in scope; flag for cleanup if it causes a lint warning later. ObjectDB / resource-leak warnings at exit are pre-existing and unrelated to this task.
+**Next:** SYN-6 — verify simulation still runs correctly after synergy removal. Run test playthrough and confirm no broken references.
+---
+
 ### 2026-03-28 — SYN-2: Remove active_synergies from GameState.gd
 **WBS ref:** Dialogue and Popup System + Synergy removal · SYN-2
 **What was built:** Deleted `signal active_synergies_changed`, `var active_synergies`, the clear in `reset_state()`, `add_synergy()`, `remove_synergy()`, the serialise entry, and the deserialise assign. Six targets removed, no surrounding code disturbed.

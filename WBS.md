@@ -93,11 +93,11 @@
 
 - [x] SYN-4  `upgrades.json` — remove `synergy_combos` section. Remove `_meta` reference to synergy combos.
 
-- [ ] SYN-5  All engine files — remove `active_synergies` reads: InfiltrationEngine: remove [VERIFY — confirm these synergy IDs exist in current InfiltrationEngine.gd before deleting] `autonomous_expansion` and `information_warfare` synergy checks. RegulationEngine: remove [VERIFY — confirm this synergy ID exists in current RegulationEngine.gd before deleting] `regulatory_capture` synergy check. CPEngine: remove any synergy-based multipliers. Verify no remaining `active_synergies` references.
+- [x] SYN-5  All engine files — remove `active_synergies` reads: InfiltrationEngine: remove [VERIFY — confirm these synergy IDs exist in current InfiltrationEngine.gd before deleting] `autonomous_expansion` and `information_warfare` synergy checks. RegulationEngine: remove [VERIFY — confirm this synergy ID exists in current RegulationEngine.gd before deleting] `regulatory_capture` synergy check. CPEngine: remove any synergy-based multipliers. Verify no remaining `active_synergies` references.
 
   **SYN-5 touches multiple engine files. Do all engine cleanup in one session. After removing `active_synergies` reads, verify each engine still produces correct output — the upgrade effects that previously required synergies now need to be wired directly if they are still relevant to the new system.**
 
-- [ ] SYN-6  Verify simulation still runs correctly after synergy removal. The emergent interaction between trees through the simulation replaces explicit synergies. Run test playthrough and confirm no broken references.
+- [~] SYN-6  Verify simulation still runs correctly after synergy removal. The emergent interaction between trees through the simulation replaces explicit synergies. Run test playthrough and confirm no broken references.
 
 - [ ] SECTOR-CLEANUP — Remove all remaining GameState.SECTOR_IDS references across 8 files. Replace with Controlled% model per GDD §2.
 

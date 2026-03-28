@@ -141,7 +141,6 @@ func _apply_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 
 	# TODO Phase 6 — wire to RegulationEngine:
 	#   "regulation_generation_rate_reduction_pct"  (D1)
-	#   "government_regulation_generation_pct"      (D4 / regulatory_capture synergy)
 	#   "regulation_passive_decay_per_sec"          (D5)
 	#   "regulation_lose_threshold_pct"             (D6)
 
@@ -160,7 +159,6 @@ func _remove_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 
 	# TODO Phase 6 — wire to RegulationEngine:
 	#   "regulation_generation_rate_reduction_pct"  (D1)
-	#   "government_regulation_generation_pct"      (D4 / regulatory_capture synergy)
 	#   "regulation_passive_decay_per_sec"          (D5)
 	#   "regulation_lose_threshold_pct"             (D6)
 

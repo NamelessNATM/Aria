@@ -54,8 +54,6 @@ const _COUNTRY_TYPE_TO_KEY := {
 @onready var _infil_pct: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilHeaderRow/InfilPct
 @onready var _infil_bar: Control = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar
 @onready var _infil_fill: ColorRect = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/InfilBlock/InfilBar/InfilBarFill
-@onready var _seed_bubble_section: Control = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/SeedBubbleSection
-@onready var _seed_bubble_label: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/SeedBubbleSection/SeedBubbleLabel
 @onready var _pop_value: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/StatsGrid/PopCard/PopVBox/PopValue
 @onready var _reg_value: Label = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/StatsGrid/RegCard/RegVBox/RegValue
 @onready var _active_status_rows: VBoxContainer = $RootPanel/OuterVBox/ScrollOverview/ScrollMargin/ScrollVBox/ActiveStatusSection/ActiveStatusRows
@@ -127,8 +125,6 @@ func _ready() -> void:
 	if EventBus.has_signal("event_dismissed"):
 		EventBus.event_dismissed.connect(_on_event_cleared)
 	EventBus.event_expired.connect(_on_event_cleared)
-	if not SeedBubbleManager.active_seed_bubbles_changed.is_connected(_on_seed_bubbles_changed):
-		SeedBubbleManager.active_seed_bubbles_changed.connect(_on_seed_bubbles_changed)
 	set_process(false)
 	call_deferred("_apply_layout")
 
@@ -158,11 +154,6 @@ func _on_active_effects_changed(country_id: String, _effects: Array) -> void:
 	if visible and country_id == _open_country_id:
 		_rebuild_active_status_rows(country_id)
 		_sync_active_status_process()
-
-
-func _on_seed_bubbles_changed() -> void:
-	if visible and not _open_country_id.is_empty():
-		_update_seed_bubble_section(_open_country_id)
 
 
 func open(country_id: String) -> void:
@@ -212,7 +203,6 @@ func _populate(country_id: String) -> void:
 		_reg_value.text = "0%"
 		_clear_sector_rows()
 		_clear_active_status_rows()
-		_set_seed_bubble_section_visible(false)
 		_set_footer_mode(0.0)
 		set_process(false)
 		return
@@ -246,7 +236,6 @@ func _populate(country_id: String) -> void:
 	_rebuild_sector_rows(country_id)
 	_rebuild_active_status_rows(country_id)
 	_sync_active_status_process()
-	_update_seed_bubble_section(country_id)
 	_set_footer_mode(avg_inf)
 	call_deferred("_sync_infil_bar")
 
@@ -401,23 +390,6 @@ func _format_pushback_countdown(seconds: float) -> String:
 		var sec := int(floor(s - m * 60.0))
 		return "%d:%02d" % [m, sec]
 	return "%ds" % maxi(0, int(ceil(s - 0.001)))
-
-
-func _update_seed_bubble_section(country_id: String) -> void:
-	var targets: Array[String] = SeedBubbleManager.get_seed_targets_for_source(country_id)
-	if targets.is_empty():
-		_set_seed_bubble_section_visible(false)
-		return
-	var parts: Array[String] = []
-	for tid in targets:
-		parts.append(_display_country_name(tid))
-	_seed_bubble_label.text = "Ready to seed %s" % ", ".join(parts)
-	_set_seed_bubble_section_visible(true)
-
-
-func _set_seed_bubble_section_visible(on: bool) -> void:
-	if is_instance_valid(_seed_bubble_section):
-		_seed_bubble_section.visible = on
 
 
 func _display_country_name(country_id: String) -> String:
