@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — data/upgrades.json: legacy cleared; WBS line updated
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** `upgrades.json` task line
+**What was changed:** `data/upgrades.json` — removed `tone_stages` and all upgrade entries; `upgrades` is `{}`; `_meta.total_upgrades` set to 0; `_meta.notes` replaced with a single entry awaiting ST-1, DT-1, CT-1. `WBS.md` — task line rewritten to describe cleared legacy and readiness for ST-1 / DT-1 / CT-1.
+**Test result:** `python3 -m json.tool data/upgrades.json`.
+**Next:** Populate via ST-1, DT-1, CT-1 as planned.
+
 ### Saturday Mar 28, 2026 — WBS: cp_multiplier deferred to CMD-9; CMD-9c sector file cleanup task added
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Phase 1 · §1.1 / CMD-9 / CMD-9c
