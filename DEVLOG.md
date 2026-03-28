@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — WBS: cp_multiplier deferred to CMD-9; CMD-9c sector file cleanup task added
+**WBS ref:** Phase 1 · §1.1 / CMD-9 / CMD-9c
+**What was built:** Documentation-only WBS update. Moved `cp_multiplier` sub-task from §1.1 to CMD-9 (values require the full country design pass — cannot be set independently). Added CMD-9c as a new task between CMD-9b and CMD-10: deletes data/sectors.json, data/sector_chains.json, the associated DataManager.gd loader blocks and accessors, and two legacy Python test files (test_sector_chains_4_2.py, test_infiltration_engine_unlock.py).
+**Test result:** Documentation-only — Godot not run.
+**Notes:** CMD-9c is tagged [SECTOR-REMOVED] and must not be executed until CMD-9c is the active task. The physical files still exist on disk until then.
+**Next:** Continue CMD series in dependency order — CMD-1 through CMD-8 before CMD-9/9b/9c.
+---
+
 ### 2026-03-28 — Autoload singleton scaffold complete
 **WBS ref:** Phase 0.2 · Create autoload singletons scaffold
 **What was built:** Created ResourceEngine.gd stub (extends Node, _ready wires state_reset, tick() stub awaiting Phase 4 implementation). Registered ResourceEngine in project.godot immediately after CPEngine. All 13 required autoload scripts now exist on disk and are registered.

@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — WBS: cp_multiplier deferred to CMD-9; CMD-9c sector file cleanup task added
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Phase 1 · §1.1 / CMD-9 / CMD-9c
+**What was changed:** `WBS.md` — documentation only. Moved `cp_multiplier` sub-task from §1.1 to CMD-9. Added CMD-9c between CMD-9b and CMD-10 ([SECTOR-REMOVED]): planned removal of sector JSON files, DataManager loaders/accessors, and two legacy Python tests; files remain on disk until CMD-9c is active.
+**Test result:** N/A (documentation only).
+**Next:** CMD series in dependency order — CMD-1 through CMD-8 before CMD-9/9b/9c.
+
 ### Saturday Mar 28, 2026 — WBS: CMD-1 note (GDD §2.4 follow-up)
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** CMD-1 `data/countries.json`

@@ -129,7 +129,6 @@
 
 ### 1.1 JSON Data Files
 - [x] `countries.json` — 14 countries: name, difficulty, flavour, **internet-only** `connections` (no `connection_type`; no land/sea/air), region [GDD §2.4, §2.5, §2.6]; **`detection_sensitivity`**, **`infrastructure_quality`**, **`institutional_coherence_base`** per §2.9 / §11.3 (**CMD-1** supersedes CPA-1 for schema). Cross-country spread reads `connections` [GDD §2.3]. Country type / starting sector fields **[REMOVED — replaced by country axis system CMD-1 through CMD-10]**. See §2.9.
-- [ ] Add `cp_multiplier` field to each country entry in `countries.json` [BALANCE-TBD]
 - [SECTOR-REMOVED] `sectors.json` — 6 sector types: name, base CP multiplier, resistance rating defaults, regulation weight [GDD §1.2B, §4.2]
 - [SECTOR-REMOVED] `sector_chains.json` — 6 country types × sector unlock order [GDD §2.3] [REMOVED — replaced by country axis system CMD-1 through CMD-10]
 - [x] `upgrades.json` — Spread S1–S14, Detection D1–D17; **Capability trunk C1–C5** per GDD §3, §1.3, §3.4 — schema / trunk rows: task **CT-1** [GDD §3]; **A1–A6 [REMOVED — replaced by Spread Tree ST-1 through ST-15]**; **old Capabilities C1–C6 [REMOVED — replaced by Capability Tree CT-1 through CT-12]**
@@ -224,10 +223,19 @@ Code review checklist item: search for `set_controlled_pct` calls in any engine 
   Resolves BUG-1 — CPEngine not ticking. See GDD §11.5.
 
 - [ ] CMD-9 Country design pass — set real axis values for all 14 countries: `detection_sensitivity` (DS), `infrastructure_quality` (IQ), `institutional_coherence_base` (IC), `cp_multiplier`, based on real-world country characteristics. [COUNTRY-DESIGN-PENDING — do not begin until AdversaryEngine, InfiltrationEngine, and RegulationEngine are all wired to read axis values, so real values can be tested immediately]. [ADVERSARY-DESIGN-PENDING — GDD §4.3 / world_responses; AdversaryEngine conditions consume DS/IQ/IC.] **Dependency:** CMD-9 (country design pass) is a **BLOCKING** task for all [COUNTRY-DESIGN-PENDING] items throughout the WBS. Complete CMD-9 before resolving any COUNTRY-DESIGN-PENDING flag.
+  - [ ] Add cp_multiplier field to each country entry in countries.json. Values set during this design pass alongside DS/IQ/IC. [BALANCE-TBD — do not set values before CMD-9 design pass is complete]
 
 - [ ] CMD-9b Country design pass — set connection frequency values for all connections in `countries.json`. Values reflect real-world internet traffic volume on each connection. Use GDP and geographic position as design guides. Higher frequency on major internet exchange routes (transatlantic, trans-pacific, etc.). Lower frequency on regional or lower-traffic connections. [COUNTRY-DESIGN-PENDING — complete alongside DS/IQ/IC value assignment in CMD-9]
 
   **CMD-9b is part of the country design pass (CMD-9). Do not set real frequency values until ST-6 is implemented and testable so values can be validated against actual spread behaviour.**
+
+- [ ] CMD-9c File cleanup — delete legacy sector files and all associated loader/test code:
+  - Delete data/sectors.json
+  - Delete data/sector_chains.json
+  - Remove sectors.json and sector_chains.json loader blocks from DataManager.gd (_load_json calls, _sectors/_sector_chains/_sector_chains_meta dict declarations, get_sector() / get_sector_chain() / get_sector_chains_meta() accessors)
+  - Delete tests/test_sector_chains_4_2.py
+  - Delete tests/test_infiltration_engine_unlock.py
+  [SECTOR-REMOVED — these files belong to the old six-sector system. Safe to delete once CMD-9c is executed. Do not delete until this task is active.]
 
 - [ ] CMD-10 Balance pass — validate axis values produce intended strategic tension matrix: High IQ + High DS + High IC countries feel hardest. Low IQ + Low DS + Low IC countries feel easiest. Starting country selection feels meaningful. [BALANCE-TBD — after CMD-9]
 
