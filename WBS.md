@@ -91,7 +91,7 @@
 
 - [x] SYN-3  `EventBus.gd` — remove `synergy_unlocked` signal.
 
-- [ ] SYN-4  `upgrades.json` — remove `synergy_combos` section. Remove `_meta` reference to synergy combos.
+- [x] SYN-4  `upgrades.json` — remove `synergy_combos` section. Remove `_meta` reference to synergy combos.
 
 - [ ] SYN-5  All engine files — remove `active_synergies` reads: InfiltrationEngine: remove [VERIFY — confirm these synergy IDs exist in current InfiltrationEngine.gd before deleting] `autonomous_expansion` and `information_warfare` synergy checks. RegulationEngine: remove [VERIFY — confirm this synergy ID exists in current RegulationEngine.gd before deleting] `regulatory_capture` synergy check. CPEngine: remove any synergy-based multipliers. Verify no remaining `active_synergies` references.
 

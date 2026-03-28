@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — remove `tests/test_upgrade_engine.py`
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** (housekeeping)
+**What was changed:** Deleted `tests/test_upgrade_engine.py` entirely.
+**Test result:** `ls tests/` confirms file absent; `grep -r "test_upgrade_engine" . --include="*.py" --include="*.gd" --include="*.md"` — matches only in `devlog.md` and `DEVLOG.md` (historical changelog text); no `.py` or `.gd` references.
+**Next:** As needed per WBS.
+
+### Saturday Mar 28, 2026 — data/upgrades.json: remove `synergy_combos` (SYN-4)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** SYN-4
+**What was changed:** `data/upgrades.json` — removed top-level `synergy_combos` array (5 entries). `_meta` had no synergy-combo fields or notes; nothing to remove there. Added trailing newline at EOF.
+**Test result:** `python3 -m json.tool data/upgrades.json`.
+**Next:** As needed per WBS.
+
 ### Saturday Mar 28, 2026 — EventBus / HUD: remove synergy_unlocked (SYN-3)
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** SYN-3
