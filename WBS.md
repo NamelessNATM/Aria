@@ -69,7 +69,7 @@
 
       **Supersedes TICK-2. TICK-2 is resolved by this task.**
 
-- [~] DLG-3  Delete `NarrativeEvent.gd` and `c6_event.tscn`. Remove from project autoloads. Remove from `WorldMap` connections. Remove `narrative_event_dismissed` and `narrative_event_effect_requested` from `EventBus.gd`. Verify no remaining callers.
+- [x] DLG-3  Delete `NarrativeEvent.gd` and `narrative_event.tscn`. Remove NarrativeEvent from `world_map.tscn`. Remove `narrative_event_dismissed` and `narrative_event_effect_requested` from `EventBus.gd`. Verify no remaining callers.
 
 - [ ] DLG-4  `UpgradeEngine.gd` — remove narrative event triggers from upgrade purchase. Remove: C5 narrative trigger, `triggers_narrative_event` field reading, `GameState.c5_purchased` flag, any `NarrativeEvent` calls. C5 purchase: add CAPABILITY event to events.json (EVT-POP-4) with aria_dialogue line instead.
 

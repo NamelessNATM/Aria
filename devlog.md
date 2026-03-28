@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-3: Remove NarrativeEvent system
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** DLG-3
+**What was built:** Deleted `NarrativeEvent.gd` and `narrative_event.tscn`. Removed the NarrativeEvent node instance and its ext_resource from `world_map.tscn` (load_steps 7 → 6). Removed `narrative_event_dismissed` and `narrative_event_effect_requested` signals and all doc comments from `EventBus.gd`. Cleaned up one orphaned continuation line in the `tone_stage_changed` doc block.
+**Test result:** Headless boot clean — no NarrativeEvent errors. Pre-existing `sector_infiltration_changed` errors unchanged (logged separately).
+**Notes:** WorldMap.gd had no connections to the narrative signals — no changes required there. No autoload entry existed for NarrativeEvent.
+**Next:** Next DLG task per WBS.
+
 ### Saturday Mar 28, 2026 — DLG-2: ToneEngine deleted, global_influence demoted to computed property
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Dialogue and Popup System · DLG-2
