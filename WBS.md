@@ -71,13 +71,15 @@
 
 - [x] DLG-3  Delete `NarrativeEvent.gd` and `narrative_event.tscn`. Remove NarrativeEvent from `world_map.tscn`. Remove `narrative_event_dismissed` and `narrative_event_effect_requested` from `EventBus.gd`. Verify no remaining callers.
 
-- [ ] DLG-4  `UpgradeEngine.gd` — remove narrative event triggers from upgrade purchase. Remove: C5 narrative trigger, `triggers_narrative_event` field reading, `GameState.c5_purchased` flag, any `NarrativeEvent` calls. C5 purchase: add CAPABILITY event to events.json (EVT-POP-4) with aria_dialogue line instead.
+- [x] DLG-4  `UpgradeEngine.gd` — remove narrative event triggers from upgrade purchase. Remove: C5 narrative trigger, `triggers_narrative_event` field reading, `GameState.c5_purchased` flag, any `NarrativeEvent` calls. C5 purchase: add CAPABILITY event to events.json (EVT-POP-4) with aria_dialogue line instead.
+
+- [ ] DLG-4-TEST  Re-run DLG-4 test when project reaches stable playable state. Verify EVT-C5-PURCHASE popup fires on C5 purchase, does not fire twice, and no console errors related to removed narrative event code.
 
 - [ ] DLG-5  EventPopup — implement unified popup component. Single scene for all event popups. Connects to `EventBus.event_activated`. Reads tier from event data: MINOR: skip, ticker only; MAJOR: show popup, pause simulation; CRISIS: show popup with urgency, pause simulation. Shows: `popup_headline`, `popup_body`, `aria_dialogue`. One dismiss button. On dismiss: emit `event_popup_dismissed`, resume simulation. No counter button. No choices. [DESIGN-TBD — visual pass]
 
   **DLG-5 replaces ALL previous popup systems. Complete DLG-3 and DLG-6 first to remove old popup components before building the new one. Building on top of old popup code will create confusion.**
 
-- [ ] DLG-6  Remove old popup/cutscene scenes and scripts: any existing event popup scenes that predate this design; any cutscene controller; any stage transition scenes. Verify project runs after deletion.
+- [~] DLG-6  Remove old popup/cutscene scenes and scripts: any existing event popup scenes that predate this design; any cutscene controller; any stage transition scenes. Verify project runs after deletion.
 
 ### Synergy removal
 

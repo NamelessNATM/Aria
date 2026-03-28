@@ -169,7 +169,7 @@ func _resolve_stage_text(beat: Dictionary) -> String:
 		if not by_stage is Dictionary:
 			return ""
 		var d: Dictionary = by_stage as Dictionary
-		var key: String = str(GameState.tone_stage)
+		var key: String = str(GameState.get_tone_stage())
 		var val: Variant = d.get(key, null)
 		if val == null:
 			val = d.get("1", null)

@@ -196,7 +196,7 @@ func _on_purchase_pressed(upgrade_id: String) -> void:
 	var upgrade: Dictionary = DataManager.get_upgrade(upgrade_id)
 	var base_cost: float = float(upgrade.get("base_cost", 0))
 	var actual_cost: float = CPEngine.get_actual_cost(base_cost)
-	var tone: int = GameState.tone_stage
+	var tone: int = GameState.get_tone_stage()
 	var description: String = DataManager.get_aria_voice(upgrade_id, tone)
 
 	var dialog: ConfirmationDialog = ConfirmationDialog.new()

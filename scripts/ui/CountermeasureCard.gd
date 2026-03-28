@@ -113,7 +113,7 @@ func set_locked(locked: bool) -> void:
 
 func _get_effective_cost() -> int:
 	var base_cost: float = float(_data.get("cost", 0.0))
-	var influence_drift: float = float(GameState.get("influence_drift") if GameState.get("influence_drift") != null else GameState.global_influence)
+	var influence_drift: float = GameState.get_global_influence()
 	var drift_mult: float = 1.0 + (influence_drift / 100.0) * 1.5
 	var cost: float = base_cost * drift_mult
 	var regulation_pct: float = _resolve_regulation_pct()

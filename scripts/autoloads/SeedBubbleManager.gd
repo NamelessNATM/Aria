@@ -22,8 +22,8 @@ signal active_seed_bubbles_changed()
 
 
 func _ready() -> void:
-	if not GameState.sector_infiltration_changed.is_connected(_on_sector_infiltration_changed):
-		GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
+	if not GameState.controlled_pct_changed.is_connected(_on_controlled_pct_changed):
+		GameState.controlled_pct_changed.connect(_on_controlled_pct_changed)
 
 
 func get_spawn_threshold() -> float:
@@ -57,7 +57,7 @@ func get_seed_targets_for_source(country_id: String) -> Array[String]:
 	return out
 
 
-func _on_sector_infiltration_changed(country_id: String, sector_id: String, value: float) -> void:
+func _on_controlled_pct_changed(country_id: String, value: float) -> void:
 	_prune_inactive_bubbles()
 
 	_threshold_source_country_id = country_id
@@ -65,6 +65,8 @@ func _on_sector_infiltration_changed(country_id: String, sector_id: String, valu
 	if value < threshold:
 		return
 
+	# Single controlled_pct per country; sector id unused for bubble identity.
+	var sector_id := ""
 	var adjacent_country_ids := _get_adjacent_country_ids(country_id)
 	for target_country_id in adjacent_country_ids:
 		if _is_country_seeded(target_country_id):

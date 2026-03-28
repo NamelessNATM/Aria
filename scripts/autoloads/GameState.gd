@@ -128,6 +128,28 @@ func get_global_influence() -> float:
 		total += get_controlled_pct(id)
 	return total / seeded.size()
 
+## ARIA voice / UI tone index 1–5 from mean controlled% on seeded countries.
+## Thresholds match data/upgrades.json _meta (Stage 1: 0–20%, … Stage 5: 90–100%).
+func get_tone_stage() -> int:
+	var gi := get_global_influence()
+	if gi < 20.0:
+		return 1
+	if gi < 40.0:
+		return 2
+	if gi < 70.0:
+		return 3
+	if gi < 90.0:
+		return 4
+	return 5
+
+## Debug console / cheats: seed all countries and set each controlled% to target so GI ≈ target.
+func debug_set_global_influence_uniform(target_gi: float) -> void:
+	var t := clampf(target_gi, 0.0, 100.0)
+	for cid in COUNTRY_IDS:
+		set_country_seeded(cid, true)
+		var cur := get_controlled_pct(cid)
+		transfer_controlled(cid, t - cur, TRANSFER_SOURCE_DEBUG)
+
 func get_country_seeded(country_id: String) -> bool:
 	if country_id in infiltration_map:
 		return infiltration_map[country_id].is_seeded
@@ -310,4 +332,16 @@ func deserialise(data: Dictionary) -> void:
 	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
 
 func _ready() -> void:
+	#region agent log
+	var _gf := FileAccess.open("/home/hamza/Storage/Aria/.cursor/debug.log", FileAccess.APPEND)
+	if _gf:
+		_gf.store_line(JSON.stringify({
+			"timestamp": Time.get_ticks_msec(),
+			"location": "GameState.gd:_ready",
+			"message": "GameState autoload _ready",
+			"data": {"script_path": str(get_script().resource_path)},
+			"hypothesisId": "H2"
+		}))
+		_gf.close()
+	#endregion
 	reset_state()

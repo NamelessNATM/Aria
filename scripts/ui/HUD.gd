@@ -189,7 +189,7 @@ func _ready() -> void:
 	_refresh_upgrades_button_visual()
 	_refresh_world_button_visual(false)
 
-	_apply_ticker_stage_style(GameState.tone_stage)
+	_apply_ticker_stage_style(GameState.get_tone_stage())
 	_update_regulation_bar(GameState.regulation)
 	_ticker_timer.wait_time = TICKER_INTERVAL_SEC
 	_ticker_timer.timeout.connect(_on_ticker_timer_timeout)

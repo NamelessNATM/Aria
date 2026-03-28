@@ -45,6 +45,34 @@ var _style_tab_active: StyleBoxFlat
 
 
 func _ready() -> void:
+	#region agent log
+	var _gs_script: Script = GameState.get_script()
+	var _has_sector := false
+	var _const_keys: Array = []
+	if _gs_script is GDScript:
+		var _cm: Dictionary = (_gs_script as GDScript).get_script_constant_map()
+		_const_keys = _cm.keys()
+		_has_sector = _const_keys.has("SECTOR_IDS")
+	var _sig_names: PackedStringArray = []
+	for _p in GameState.get_signal_list():
+		if _p is Dictionary:
+			_sig_names.append(str(_p.get("name", "")))
+	var _f := FileAccess.open("/home/hamza/Storage/Aria/.cursor/debug.log", FileAccess.APPEND)
+	if _f:
+		_f.store_line(JSON.stringify({
+			"timestamp": Time.get_ticks_msec(),
+			"location": "world_data_panel.gd:_ready:probe",
+			"message": "GameState API probe before SECTOR_IDS use",
+			"data": {
+				"has_sector_ids_const": _has_sector,
+				"gamestate_script": str(_gs_script.resource_path) if _gs_script else "",
+				"has_sector_infiltration_signal": _sig_names.has("sector_infiltration_changed"),
+				"constant_key_count": _const_keys.size()
+			},
+			"hypothesisId": "H1-H4"
+		}))
+		_f.close()
+	#endregion
 	custom_minimum_size = Vector2(PANEL_WIDTH, 0)
 	_style_tab_idle = _make_tab_stylebox(false)
 	_style_tab_active = _make_tab_stylebox(true)

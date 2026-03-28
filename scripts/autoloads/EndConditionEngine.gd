@@ -22,7 +22,7 @@ var _lose_triggered: bool = false
 # -- Lifecycle -----------------------------------------------------------------
 
 func _ready() -> void:
-	GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
+	GameState.controlled_pct_changed.connect(_on_controlled_pct_changed)
 	EventBus.game_over.connect(_on_game_over)
 	EventBus.sector_permanently_locked.connect(_on_sector_permanently_locked)
 	GameState.state_reset.connect(_on_state_reset)
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 # -- Win path ------------------------------------------------------------------
 
-func _on_sector_infiltration_changed(_country_id: String, _sector_id: String, value: float) -> void:
+func _on_controlled_pct_changed(_country_id: String, value: float) -> void:
 	if _win_triggered:
 		return
 	if value < _sector_infiltration_target_pct:
@@ -41,10 +41,9 @@ func _on_sector_infiltration_changed(_country_id: String, _sector_id: String, va
 
 func _check_win_condition() -> void:
 	for country_id in GameState.COUNTRY_IDS:
-		for sector_id in GameState.SECTOR_IDS:
-			var inf: float = GameState.get_sector_infiltration(country_id, sector_id)
-			if inf < _sector_infiltration_target_pct:
-				return
+		var inf: float = GameState.get_controlled_pct(country_id)
+		if inf < _sector_infiltration_target_pct:
+			return
 	_trigger_win()
 
 
@@ -80,7 +79,7 @@ func _resolve_win_announcement_status_bar_text(beat: Dictionary) -> String:
 	if not by_stage is Dictionary:
 		return ""
 	var d: Dictionary = by_stage as Dictionary
-	var stage_key: String = str(GameState.tone_stage)
+	var stage_key: String = str(GameState.get_tone_stage())
 	var line: Variant = d.get(stage_key, d.get("1", ""))
 	var s: String = str(line)
 	if s.begins_with("TODO"):

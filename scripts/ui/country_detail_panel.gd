@@ -522,8 +522,8 @@ func _make_sector_row(
 	vulnerability_pct: float,
 	resistance_rating: int,
 ) -> Control:
-	var unlocked := GameState.is_sector_unlocked(country_id, sector_id)
-	var locked_out := GameState.is_sector_locked_out(country_id, sector_id)
+	var unlocked: bool = GameState.is_sector_unlocked(country_id, sector_id)
+	var locked_out: bool = GameState.is_sector_locked_out(country_id, sector_id)
 	var accent := _sector_accent_color(sector_id)
 
 	var row := HBoxContainer.new()

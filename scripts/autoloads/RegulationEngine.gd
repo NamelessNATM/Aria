@@ -91,7 +91,7 @@ func get_event_frequency_multiplier() -> float:
 
 func _apply_source_1(scaled_delta: float) -> void:
 	# Detection threshold: Source 1 does not accumulate below 15% global influence.
-	if GameState.global_influence < 15.0:
+	if GameState.get_global_influence() < 15.0:
 		return
 
 	var lose_threshold: float = _get_lose_threshold()
@@ -112,7 +112,7 @@ func _apply_source_1(scaled_delta: float) -> void:
 
 
 ## Computes regulation-weighted GI for one country's 6 sectors - GDD §4.2
-## This is NOT the same as GameState.global_influence (which is an unweighted average).
+## This is NOT the same as GameState.get_global_influence() (mean controlled% on seeded countries).
 ## Regulation weighting means high-visibility sectors (gov, military) raise regulation faster.
 func _compute_country_weight(country_id: String) -> float:
 	var weighted_sum: float = 0.0

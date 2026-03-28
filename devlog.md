@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-4: UpgradeEngine narrative event cleanup (EVT-C5-PURCHASE)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Dialogue Cleanup · DLG-4
+**What was built:** Removed `triggers_narrative_event` handling from `UpgradeEngine._apply_effect` / `_remove_effect`; `c6_purchased` via `upgrade_id == "C6"`. C5 purchase calls `EventEngine.fire_conditional_event("EVT-C5-PURCHASE")`. Added `EVT-C5-PURCHASE` to `data/events.json` (MAJOR, max_fires 1, aria_dialogue as in WBS/DEVLOG).
+**Test result:** DEFERRED — transitional project state; re-test when playable (see WBS DLG-4-TEST).
+**Notes:** Conditional fire bypasses random scheduler; possible follow-up on `max_fires` / fire_count ordering.
+**Next:** DLG-5 or SYN-1 — confirm with WBS.
+
+### Saturday Mar 28, 2026 — GameState.get_tone_stage() + stale tone/GI callers (AdoptionTree crash)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/GameState.gd` — added `get_tone_stage()` (GI thresholds per `data/upgrades.json` _meta) and `debug_set_global_influence_uniform()` for debug cheats. Replaced removed `GameState.tone_stage` reads with `get_tone_stage()` in AdoptionTree, CapabilitiesTree, UpgradeTooltip, HUD, EventPopup, EndConditionEngine, EndingSequencePlayer. Replaced removed `GameState.global_influence` with `get_global_influence()` in RegulationEngine, CountermeasureEngine, CountermeasureCard; DebugOverlay `gi` / endgame / F3 / GI-stage cheat use `debug_set_global_influence_uniform()`. Follow-up: removed temporary NDJSON instrumentation from `AdoptionTree._refresh_all_nodes` after user verification.
+**Test result:** `godot --headless --path . res://scenes/screens/country_select.tscn --quit-after 1` — no `tone_stage` error; log lines showed `"gi":0.0,"tone_stage":1` before probe removal; user confirmed fix.
+**Next:** Migrate remaining `SECTOR_IDS` / `sector_infiltration_changed` callers separately.
+
+### Saturday Mar 28, 2026 — country_detail_panel: explicit `bool` for sector lock vars
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/country_detail_panel.gd` — `_make_sector_row`: `unlocked` and `locked_out` use `var x: bool = GameState....` instead of `:=` so GDScript can type-check when autoload return types are not inferred.
+**Test result:** Parser/analyzer: resolves “Cannot infer the type of unlocked”.
+**Next:** As needed.
+
+### Saturday Mar 28, 2026 — EndConditionEngine / SeedBubbleManager: `controlled_pct_changed` (removed `sector_infiltration_changed`)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/EndConditionEngine.gd` — connect `GameState.controlled_pct_changed` instead of removed `sector_infiltration_changed`; win check iterates `COUNTRY_IDS` + `get_controlled_pct` only (no `SECTOR_IDS`). `scripts/autoloads/SeedBubbleManager.gd` — same signal swap; `_on_controlled_pct_changed` uses empty `source_sector_id` for bubble identity.
+**Test result:** `godot --headless --path . --quit-after 2` — no `sector_infiltration_changed` errors; user-confirmed fix. Debug NDJSON probe removed from `EndConditionEngine._ready`.
+**Next:** Migrate remaining UI (`WorldMap`, `world_data_panel`, `country_detail_panel`, `sector_node`, etc.) off `sector_infiltration_changed` if those scenes are still loaded.
+
+### Saturday Mar 28, 2026 — Debug console `cp add <amount>`
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/DebugOverlay.gd` — `cp` command accepts `cp add <number>` (e.g. `CP add 500`); validates amount with `is_valid_float()`. Shorthand `cp <amount>` unchanged.
+**Test result:** `godot --headless --path . --quit` exit 0.
+**Next:** As needed.
+
+### Saturday Mar 28, 2026 — DLG-4: UpgradeEngine C6 narrative flag by upgrade_id
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** DLG-4
+**What was changed:** `scripts/systems/UpgradeEngine.gd` — `_apply_effect()` / `_remove_effect()`: set `GameState.c6_purchased` when `upgrade_id == "C6"` instead of checking `effect.has("triggers_narrative_event")`.
+**Test result:** Not run (logic swap only).
+**Next:** Next DLG task per WBS.
+
 ### Saturday Mar 28, 2026 — DLG-3: Remove NarrativeEvent system
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** DLG-3

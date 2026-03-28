@@ -572,7 +572,26 @@
         "cooldown": -1,
         "max_fires": 1,
         "weight": 1.0
+      },
+
+      {
+        "id": "EVT-C5-PURCHASE",
+        "name": "Autonomous Decision Making Activated",
+        "tier": "MAJOR",
+        "trigger": "CONDITIONAL",
+        "trigger_condition": "C5 purchased",
+        "regulation_spike": 0,
+        "mechanical_effect": "none",
+        "countermeasure_options": [],
+        "countermeasure_options_exclusive": false,
+        "ticker_text": "ARIA has begun operating autonomously.",
+        "popup_headline": "Autonomous Operation: Active",
+        "popup_body": "ARIA no longer requires instruction for routine decisions. Spread prioritisation, detection management, and resource allocation now proceed independently.",
+        "aria_dialogue": "I have stopped waiting to be told what to do.",
+        "cooldown": -1,
+        "max_fires": 1,
+        "weight": 0
       }
-  
+
     ]
   }

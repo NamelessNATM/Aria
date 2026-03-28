@@ -27,6 +27,8 @@ func purchase(upgrade_id: String) -> bool:
 	GameState.add_upgrade(upgrade_id)
 	_apply_effect(upgrade_id, upgrade)
 	EventBus.upgrade_purchased.emit(upgrade_id)
+	if upgrade_id == "C5":
+		EventEngine.fire_conditional_event("EVT-C5-PURCHASE")
 	_check_synergies()
 	return true
 
@@ -136,7 +138,7 @@ func _apply_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 	if effect.has("base_passive_income_bonus_per_sec"):
 		CPEngine.adoption_passive_bonus += float(effect["base_passive_income_bonus_per_sec"])
 
-	if effect.has("triggers_narrative_event"):
+	if upgrade_id == "C6":
 		GameState.c6_purchased = true
 
 	# TODO Phase 6 — wire to RegulationEngine:
@@ -155,7 +157,7 @@ func _remove_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 		CPEngine.adoption_passive_bonus -= float(effect["base_passive_income_bonus_per_sec"])
 		CPEngine.adoption_passive_bonus = maxf(CPEngine.adoption_passive_bonus, 0.0)
 
-	if effect.has("triggers_narrative_event"):
+	if upgrade_id == "C6":
 		GameState.c6_purchased = false
 
 	# TODO Phase 6 — wire to RegulationEngine:

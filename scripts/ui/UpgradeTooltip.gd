@@ -34,7 +34,7 @@ func show_for(upgrade_id: String, global_pos: Vector2) -> void:
 		var base_cost: float = float(upgrade.get("base_cost", 0))
 		_cost.text = "%d CP" % int(CPEngine.get_actual_cost(base_cost))
 
-	var aria_text: String = DataManager.get_aria_voice(upgrade_id, GameState.tone_stage)
+	var aria_text: String = DataManager.get_aria_voice(upgrade_id, GameState.get_tone_stage())
 	_aria.text = aria_text
 	_separator.visible = aria_text != ""
 	_aria.visible = aria_text != ""

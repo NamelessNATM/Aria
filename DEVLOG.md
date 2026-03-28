@@ -1,6 +1,24 @@
 # Devlog — ARIA changelog
 
 ---
+### [2026-03-28] — DLG-4: UpgradeEngine narrative event cleanup
+**WBS ref:** Dialogue Cleanup · DLG-4
+**What was built:** Removed triggers_narrative_event field reading from
+UpgradeEngine._apply_effect and _remove_effect. Replaced with direct
+upgrade_id == "C6" check to preserve c6_purchased flag. Added C5 purchase
+hook in purchase() calling EventEngine.fire_conditional_event("EVT-C5-PURCHASE").
+Appended EVT-C5-PURCHASE event to data/events.json (MAJOR tier, max_fires 1,
+aria_dialogue: "I have stopped waiting to be told what to do.").
+**Test result:** DEFERRED — game is currently in a transitional state and
+cannot be playtested. Code change is low-risk (dead code removal + JSON append).
+Test to be re-run when project reaches a stable playable state.
+**Notes:** EVT-C5-PURCHASE uses fire_conditional_event which bypasses the
+random scheduler — fires only when UpgradeEngine explicitly calls it.
+max_fires: 1 noted as potentially needing a follow-up pass if the fire_count
+edge case (incrementing before queue check) causes issues in playtesting.
+**Next:** DLG-5 or SYN-1 — confirm with WBS.
+---
+
 ### [2026-03-28] — DLG-1: aria_comments → aria_dialogue migration (events.json)
 **WBS ref:** Dialogue and Popup System · DLG-1
 **What was built:** Migrated all 30 events in data/events.json from the deprecated aria_comments field (5-element tone-stage array) to the new aria_dialogue field (String or null). _schema block updated to reflect new field definition referencing GDD §5.8. 15 MINOR events: key renamed, value stays null. 15 MAJOR/CRISIS events: array collapsed to single string using index 3 (cold/knowing tone). GDD was already clean — aria_comments had been removed from §5.2/§5.3 in v1.30.

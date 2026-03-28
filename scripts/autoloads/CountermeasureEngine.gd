@@ -54,7 +54,7 @@ func get_effective_cost(countermeasure_id: String) -> float:
 		return 0.0
 
 	var base_cost: float = float(data.get("cost", 0.0))
-	var drift_mult: float = 1.0 + (GameState.global_influence / 100.0) * 1.5
+	var drift_mult: float = 1.0 + (GameState.get_global_influence() / 100.0) * 1.5
 	var cost: float = base_cost * drift_mult
 
 	var special_rules: Array = data.get("special_rules", [])

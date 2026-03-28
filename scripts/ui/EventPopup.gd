@@ -60,7 +60,7 @@ func initialise(event_id: String, event_data: Dictionary) -> void:
 	_body_label.text = event_data.get("popup_body", "")
 
 	# ARIA comment — stage-indexed, clamped to valid range
-	var stage_index: int = clampi(GameState.tone_stage - 1, 0, 4)
+	var stage_index: int = clampi(GameState.get_tone_stage() - 1, 0, 4)
 	var aria_comments: Variant = event_data.get("aria_comments", null)
 	if aria_comments is Array and aria_comments.size() > stage_index:
 		_aria_comment.text = "\"%s\"" % aria_comments[stage_index]

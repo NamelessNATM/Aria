@@ -86,16 +86,20 @@ func _on_command_submitted(text: String) -> void:
 			print("[CONSOLE] Set ALL sectors to ", val)
 
 		"cp":
-			if parts.size() == 2:
+			if parts.size() == 3 and parts[1].to_lower() == "add" and parts[2].is_valid_float():
+				var add_amt: float = parts[2].to_float()
+				GameState.cp += add_amt
+				print("[CONSOLE] Added ", add_amt, " CP")
+			elif parts.size() == 2 and parts[1].is_valid_float():
 				GameState.cp += parts[1].to_float()
 				print("[CONSOLE] Added ", parts[1], " CP")
 			else:
-				print("[CONSOLE] Error: Usage -> cp <amount>")
+				print("[CONSOLE] Error: Usage -> cp add <amount>  (shorthand: cp <amount>)")
 
 		"gi":
 			if parts.size() == 2 and parts[1].is_valid_float():
 				var gi_value: float = clampf(parts[1].to_float(), 0.0, 100.0)
-				GameState.global_influence = gi_value
+				GameState.debug_set_global_influence_uniform(gi_value)
 				print("[CONSOLE] Set Global Influence to ", gi_value)
 			else:
 				print("[CONSOLE] Error: Usage -> gi <value>")
@@ -138,9 +142,8 @@ func _on_command_submitted(text: String) -> void:
 
 		"endgame":
 			GameState.cp = 500.0
-			GameState.global_influence = 80.0
+			GameState.debug_set_global_influence_uniform(80.0)
 			GameState.regulation = 60.0
-			GameState.tone_stage = 4
 			GameState.c6_purchased = false
 			print("[CONSOLE] Endgame state applied")
 
@@ -168,9 +171,8 @@ func _process(delta: float) -> void:
 
 		if Input.is_action_just_pressed("debug_cheat_endgame"):
 			GameState.cp = 500.0
-			GameState.global_influence = 80.0
+			GameState.debug_set_global_influence_uniform(80.0)
 			GameState.regulation = 60.0
-			GameState.tone_stage = 4
 			GameState.c6_purchased = false
 			print("[CHEAT] Endgame state applied")
 
@@ -194,7 +196,7 @@ func _process(delta: float) -> void:
 
 		## TEMP — remove after Task 9.2 test verified
 		if Input.is_action_just_pressed("debug_cheat_gi_stage4"):
-			GameState.global_influence = 75.0
+			GameState.debug_set_global_influence_uniform(75.0)
 
 		if Input.is_action_just_pressed("debug_test_infiltration"):
 			print("[F8] handler reached")
