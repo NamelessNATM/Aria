@@ -3,7 +3,6 @@ extends Node
 signal cp_changed(value: float)
 signal cp_per_sec_changed(value: float)
 signal regulation_changed(value: float)
-signal global_influence_changed(value: float)
 signal game_speed_changed(value: float)
 signal tone_stage_changed(value: int)
 signal run_time_changed(value: float)
@@ -71,21 +70,11 @@ var regulation: float = 0.0:
 		regulation = value
 		regulation_changed.emit(value)
 
-var global_influence: float = 0.0:
-	set(value):
-		global_influence = value
-		global_influence_changed.emit(value)
-
 var game_speed: float = 1.0:
 	set(value):
 		game_speed = clampf(value, 0.1, 10.0)
 		Engine.time_scale = game_speed
 		game_speed_changed.emit(value)
-
-var tone_stage: int = 1:
-	set(value):
-		tone_stage = value
-		tone_stage_changed.emit(value)
 
 var run_time: float = 0.0:
 	set(value):
@@ -129,13 +118,26 @@ var upgrades_owned: Array[String] = []
 var active_synergies: Array[String] = []
 var countermeasure_cooldowns: Dictionary = {}
 
+func get_global_influence() -> float:
+	var seeded: Array = COUNTRY_IDS.filter(
+		func(id): return get_country_seeded(id))
+	if seeded.is_empty():
+		return 0.0
+	var total: float = 0.0
+	for id in seeded:
+		total += get_controlled_pct(id)
+	return total / seeded.size()
+
+func get_country_seeded(country_id: String) -> bool:
+	if country_id in infiltration_map:
+		return infiltration_map[country_id].is_seeded
+	return false
+
 func reset_state() -> void:
 	cp = 10.0
 	cp_per_sec = 0.0
 	regulation = 0.0
-	global_influence = 0.0
 	game_speed = 1.0
-	tone_stage = 1
 	run_time = 0.0
 	regulation_peak = 0.0
 	deception_score = 0.0
@@ -251,9 +253,7 @@ func serialise() -> Dictionary:
 		"cp": cp,
 		"cp_per_sec": cp_per_sec,
 		"regulation": regulation,
-		"global_influence": global_influence,
 		"game_speed": game_speed,
-		"tone_stage": tone_stage,
 		"run_time": run_time,
 		"regulation_peak": regulation_peak,
 		"deception_score": deception_score,
@@ -283,9 +283,7 @@ func deserialise(data: Dictionary) -> void:
 	cp = data.get("cp", 0.0)
 	cp_per_sec = data.get("cp_per_sec", 0.0)
 	regulation = data.get("regulation", 0.0)
-	global_influence = data.get("global_influence", 0.0)
 	game_speed = data.get("game_speed", 1.0)
-	tone_stage = data.get("tone_stage", 1)
 	run_time = data.get("run_time", 0.0)
 	regulation_peak = data.get("regulation_peak", 0.0)
 	deception_score = data.get("deception_score", 0.0)

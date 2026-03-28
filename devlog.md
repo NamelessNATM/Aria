@@ -5,6 +5,31 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-2: ToneEngine deleted, global_influence demoted to computed property
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Dialogue and Popup System · DLG-2
+**What was built:** ToneEngine.gd deleted from filesystem and project autoloads. Phase 7 removed from WorldMap._process tick order. global_influence removed as a stored field and signal from GameState; replaced with get_global_influence() computed property (average controlled_pct across seeded countries). tone_stage stored var and setter removed from GameState. serialise() and deserialise() updated to remove global_influence and tone_stage keys. Follow-up cleanup pass fixed stale references in StatusBar.gd, PauseMenu.gd, UIThemeManager.gd, world_data_panel.gd, and DebugOverlay.gd.
+**Test result:** godot --headless --quit-after 3 — no ToneEngine, global_influence, or tone_stage errors. Two pre-existing sector_infiltration_changed errors on EndConditionEngine and SeedBubbleManager remain (pre-existing, out of scope).
+**Notes:** ToneEngine.get_current_stage() calls in StatusBar and PauseMenu replaced with hardcoded stage 1 pending full dialogue system implementation in DLG-5. UIThemeManager now boots at stage 1 with no tone_changed listener — static theme only until §9.6 design pass.
+**Next:** DLG-3 — delete NarrativeEvent.gd and c6_event.tscn, remove narrative_event signals from EventBus.
+
+### Saturday Mar 28, 2026 — DebugOverlay GI display (`get_global_influence`)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/DebugOverlay.gd` — debug label GI line uses `GameState.get_global_influence()` instead of removed `GameState.global_influence`.
+**Test result:** Not run (one-line change).
+
+### Saturday Mar 28, 2026 — DLG-2 (ToneEngine removal, computed GI)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/GameState.gd` — removed stored `global_influence`, `global_influence_changed`, and `tone_stage` (and their `reset_state` / save keys); added `get_global_influence()` per WBS (mean `controlled_pct` over seeded countries) and `get_country_seeded()` so the specified filter compiles. `scripts/map/WorldMap.gd` — removed `ToneEngine.tick(delta)` from `_process`. `project.godot` — removed ToneEngine autoload. Deleted `scripts/autoloads/ToneEngine.gd`.
+**Test result:** Godot 4.6.1 headless boot — project loads; expected script errors remain in other files still referencing removed `GameState.global_influence` / `tone_stage` / `ToneEngine` (follow-up).
+**Notes:** Follow-up needed on callers listed in DLG-2 report (StatusBar, world_data_panel, DebugOverlay, RegulationEngine, etc.).
+
+### Saturday Mar 28, 2026 — GDD §11.4–11.5 + WBS DLG-2 / TICK-2 / TICK-4 / Phase 0 (global influence)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§11.4** GameState: `global_influence` documented as removed as stored field; use `get_global_influence()` on demand, no signal. **§11.5** Phase 7 replaced with [REMOVED] (no ToneEngine/InfluenceEngine); GLOBAL_INFLUENCE block rewritten for on-demand `GameState.get_global_influence()`; RegulationEngine early-exit gate sentence removed with that block. `WBS.md` — **DLG-2** rewritten as full ToneEngine deletion + `get_global_influence()` on GameState (supersedes TICK-2); **TICK-2** resolution note appended; **TICK-4** Phase 7 line → `[REMOVED — no engine]`; **Phase 0.2** autoload scaffold list: removed `InfluenceEngine` / ToneEngine.
+**Test result:** Documentation-only; Godot not run.
+**Notes:** GDD still contains other `global_influence` / ToneEngine mentions (e.g. §3.4 C5 stub, §11.5 BUG-3, changelog) outside this edit scope.
+
 ### Saturday Mar 28, 2026 — DLG-1 `data/events.json` (`aria_dialogue`)
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `data/events.json` — **DLG-1:** Migrated all 30 events from deprecated `aria_comments` (5-element tone-stage array) to `aria_dialogue` (String or null). `_schema` updated for the new field (GDD §5.8). 15 MINOR: key renamed, value null. 15 MAJOR/CRISIS: array collapsed to one string (index 3, cold/knowing). GDD already had `aria_comments` removed from §5.2/§5.3 (v1.30). `WBS.md` — DLG-1 marked complete.

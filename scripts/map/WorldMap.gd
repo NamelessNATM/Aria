@@ -83,7 +83,6 @@ func _process(delta: float) -> void:
 	InfiltrationEngine.tick(delta)
 	RegulationEngine.tick(delta)
 	EventEngine.tick(delta)
-	ToneEngine.tick(delta)
 	AdversaryEngine.apply_pending_spikes_phase()
 
 

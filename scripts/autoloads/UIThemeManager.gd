@@ -3,7 +3,6 @@ extends Node
 ## UIThemeManager — GDD §9.6
 ## Lerps all UI colour values across tone stage transitions over 30 seconds.
 ## update_stage(new_stage) begins a lerp toward the new target theme.
-## tick(delta) must be called each frame by ToneEngine (already wired).
 ## Consumers read interpolated colours via get_current_colour(key).
 ## Colour keys: "panel_bg", "panel_border", "primary_text", "accent", "status_bar_bg"
 
@@ -18,14 +17,13 @@ var _current_stage: int = 1
 
 func _ready() -> void:
 	# Boot: snap to current tone stage immediately — no lerp on first load
-	var boot_stage: int = GameState.tone_stage if GameState.tone_stage > 0 else 1
+	var boot_stage: int = 1
 	_current_stage = boot_stage
 	var boot_data: Dictionary = DataManager.get_theme(boot_stage)
 	current_theme = _theme_to_colour_dict(boot_data)
 	target_theme = current_theme.duplicate()
 	lerp_progress = 1.0
 	_lerp_active = false
-	EventBus.tone_changed.connect(update_stage)
 
 func update_stage(new_stage: int) -> void:
 	if new_stage == _current_stage:

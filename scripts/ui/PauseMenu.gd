@@ -152,7 +152,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open_pause(show_system_settings: bool = false) -> void:
-	var stage := ToneEngine.get_current_stage()
+	var stage := 1
 	_aria_quote.text = "\"%s\"" % DataManager.get_pause_comment(stage).strip_edges()
 	_refresh_header_stats()
 	visible = true

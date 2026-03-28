@@ -74,7 +74,6 @@ func _ready() -> void:
 	if not _data_tree.item_mouse_selected.is_connected(_on_tree_item_mouse_selected):
 		_data_tree.item_mouse_selected.connect(_on_tree_item_mouse_selected)
 
-	GameState.global_influence_changed.connect(func(_v: float) -> void: _refresh_overview_if_visible())
 	GameState.regulation_changed.connect(func(_v: float) -> void: _refresh_overview_if_visible())
 	GameState.cp_per_sec_changed.connect(func(_v: float) -> void: _refresh_overview_if_visible())
 	GameState.upgrades_owned_changed.connect(func(_u: Array[String]) -> void: _refresh_overview_if_visible())
@@ -237,7 +236,7 @@ func _refresh_all_content() -> void:
 
 
 func _refresh_overview() -> void:
-	var gi: float = GameState.global_influence
+	var gi: float = GameState.get_global_influence()
 	var reg: float = GameState.regulation
 	_influence_value.text = "%.2f%%" % gi
 	_regulation_value.text = "%.1f%%" % reg
@@ -486,7 +485,7 @@ func _sync_global_meters() -> void:
 	if p_inf == null or p_reg == null:
 		return
 	var meter_w: float = maxf(40.0, p_inf.size.x)
-	var gi: float = GameState.global_influence
+	var gi: float = GameState.get_global_influence()
 	var reg: float = GameState.regulation
 	_influence_fill.size = Vector2(meter_w * clampf(gi / 100.0, 0.0, 1.0), _influence_fill.size.y)
 	_regulation_fill.size = Vector2(meter_w * clampf(reg / 100.0, 0.0, 1.0), _regulation_fill.size.y)

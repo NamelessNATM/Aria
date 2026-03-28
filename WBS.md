@@ -41,11 +41,35 @@
 
   **DLG-1 must be completed before EVT-POP-3 and EVT-POP-4 (event population). Event authors need to know the correct field name (`aria_dialogue` not `aria_comments`) before writing event content.**
 
-- [ ] DLG-2  ToneEngine.gd — strip down to utility only. Remove: `_evaluate_stage()`, tone_stage management, stage transition logic, C6 boost timer, all stage-indexed behaviour. Keep: `global_influence` calculation (Phase 7). Rename to `InfluenceEngine.gd` — tone is gone, the engine only calculates influence. Update `WorldMap._process` Phase 7 call to `influence_engine.tick(delta)`.
+- [x] DLG-2  ToneEngine.gd — delete entirely.
+      Remove from project autoloads.
+      Remove Phase 7 call from WorldMap._process.
+      Delete ToneEngine.gd from the filesystem.
+      Do not create InfluenceEngine.gd —
+      global_influence is a computed property
+      on GameState (get_global_influence()),
+      not an engine output.
+      Add get_global_influence() -> float to
+      GameState.gd:
+        var seeded := COUNTRY_IDS.filter(
+          func(id): return get_country_seeded(id))
+        if seeded.is_empty(): return 0.0
+        var total := 0.0
+        for id in seeded:
+          total += get_controlled_pct(id)
+        return total / seeded.size()
+      Remove global_influence stored var and
+      global_influence_changed signal from GameState.
+      Remove global_influence from GameState.serialise()
+      and deserialise().
+      Test: World Data Panel global influence bar
+      updates correctly as controlled_pct changes.
+      No Phase 7 call in WorldMap._process.
+      Project loads without errors.
 
-  **DLG-2 significantly reduces ToneEngine complexity. After stripping stage evaluation, verify Phase 7 still correctly calculates and writes `global_influence` each tick. This is ToneEngine's only remaining responsibility.**
+      **Supersedes TICK-2. TICK-2 is resolved by this task.**
 
-- [ ] DLG-3  Delete `NarrativeEvent.gd` and `c6_event.tscn`. Remove from project autoloads. Remove from `WorldMap` connections. Remove `narrative_event_dismissed` and `narrative_event_effect_requested` from `EventBus.gd`. Verify no remaining callers.
+- [~] DLG-3  Delete `NarrativeEvent.gd` and `c6_event.tscn`. Remove from project autoloads. Remove from `WorldMap` connections. Remove `narrative_event_dismissed` and `narrative_event_effect_requested` from `EventBus.gd`. Verify no remaining callers.
 
 - [ ] DLG-4  `UpgradeEngine.gd` — remove narrative event triggers from upgrade purchase. Remove: C5 narrative trigger, `triggers_narrative_event` field reading, `GameState.c5_purchased` flag, any `NarrativeEvent` calls. C5 purchase: add CAPABILITY event to events.json (EVT-POP-4) with aria_dialogue line instead.
 
@@ -86,7 +110,7 @@
 - [x] Define and document naming conventions (snake_case for files, PascalCase for nodes)
 - [x] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
 - [x] Create `/data/` folder for all JSON config files
-- [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`, `RegulationEngine`, `InfiltrationEngine`, `AdversaryEngine`, `CPEngine`, `ResourceEngine`, `BurstNodeManager`, `InfluenceEngine` (renamed from `ToneEngine` per DLG-2)
+- [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`, `RegulationEngine`, `InfiltrationEngine`, `AdversaryEngine`, `CPEngine`, `ResourceEngine`, `BurstNodeManager`
 
 ### 0.3 Dev Tooling
 - [x] Set up debug overlay (show CP/sec, GI, Regulation, game speed)
@@ -1551,6 +1575,9 @@ is rewritten.
           controlled_pct values
           across seeded countries.
           **Superseded in scope by DLG-2** (strip all tone-stage / C6 boost / stage evaluation); TICK-2 and DLG-2 should be merged in one implementation pass.
+          **[RESOLVED BY DLG-2 — ToneEngine deleted,
+          global_influence demoted to computed property.
+          Do not implement as described above.]**
 
   Resolves BUG-3 — stale global_influence. See GDD §11.5.
 
@@ -1598,9 +1625,7 @@ is rewritten.
           Phase 5: cp_engine.tick(delta)
           Phase 6: event_engine
             .tick(delta)
-          Phase 7: influence_engine
-            .tick(delta)
-            [ToneEngine renamed to InfluenceEngine per DLG-2 — update autoload name accordingly]
+          Phase 7: [REMOVED — no engine]
           WorldMap tick Phase 8:
             dispatch_deferred_signals()
           Add comment above each

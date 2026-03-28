@@ -228,7 +228,7 @@ func _refresh() -> void:
 	_label.text = (
         "[DEBUG]\n"
 		+ "CP/sec:     " + ("%.2f" % GameState.cp_per_sec) + "\n"
-		+ "GI:         " + ("%.1f" % GameState.global_influence) + "%\n"
+		+ "GI:         " + ("%.1f" % GameState.get_global_influence()) + "%\n"
 		+ "Regulation: " + ("%.1f" % GameState.regulation) + "%\n"
 		+ "Speed:      " + speed_str
 	)

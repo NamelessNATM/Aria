@@ -41,7 +41,6 @@ func _ready() -> void:
 	EventBus.tone_changed.connect(_on_tone_changed)
 	EventBus.status_bar_text_requested.connect(_on_status_bar_text_requested)
 	EventBus.show_influence_drift_changed.connect(_on_show_influence_drift_changed)
-	GameState.global_influence_changed.connect(_on_gi_changed)
 
 	_idle_timer = randf_range(IDLE_INTERVAL_MIN, IDLE_INTERVAL_MAX)
 	_refresh_influence_pill()
@@ -82,20 +81,13 @@ func _tick_reactive(delta: float) -> void:
 		_show_idle_message()
 
 func _tick_cursor(delta: float) -> void:
-	var stage: int = GameState.tone_stage
-	if stage < 4:
-		if _cursor.visible:
-			_cursor.visible = false
-		return
-	_blink_timer -= delta
-	if _blink_timer <= 0.0:
-		_blink_visible = not _blink_visible
-		_cursor.visible = _blink_visible
-		_blink_timer = CURSOR_BLINK_INTERVAL
+	if _cursor.visible:
+		_cursor.visible = false
+	return
 
 # ── Message display ───────────────────────────────────────────────────────────
 func _show_idle_message() -> void:
-	var stage: int = ToneEngine.get_current_stage()
+	var stage: int = 1
 	var pool: Array = DataManager.get_status_bar_idle(stage)
 	if pool.is_empty():
 		return
@@ -105,7 +97,7 @@ func _show_idle_message() -> void:
 	_idle_timer = randf_range(IDLE_INTERVAL_MIN, IDLE_INTERVAL_MAX)
 
 func _show_reactive_message(key: String) -> void:
-	var stage: int = ToneEngine.get_current_stage()
+	var stage: int = 1
 	var raw: String = DataManager.get_status_bar_reactive(key, stage)
 	if raw.is_empty():
 		return
@@ -117,7 +109,7 @@ func _show_reactive_message(key: String) -> void:
 ## Called by HUD.show_aria_final() just before win or lose screen loads.
 ## Pins the bar to the final message indefinitely (until scene change).
 func show_final_message(type: String) -> void:
-	var stage: int = ToneEngine.get_current_stage()
+	var stage: int = 1
 	var raw: String = DataManager.get_status_bar_final(type, stage)
 	if raw.is_empty():
 		return
@@ -144,7 +136,7 @@ func _set_commentary_line(text: String, wireframe_quoted: bool) -> void:
 
 # ── Variable resolution ───────────────────────────────────────────────────────
 func _resolve_vars(text: String) -> String:
-	text = text.replace("{GI}",          "%.0f" % GameState.global_influence)
+	text = text.replace("{GI}",          "%.0f" % GameState.get_global_influence())
 	text = text.replace("{REG}",         "%.0f" % GameState.regulation)
 	text = text.replace("{CP}",          "%d"   % int(GameState.cp))
 	text = text.replace("{TOP_SECTOR}",  _get_top_sector())
@@ -191,7 +183,7 @@ func _get_top_country() -> String:
 
 func _refresh_influence_pill() -> void:
 	if is_instance_valid(_gi_label):
-		_gi_label.text = "GLOBAL INFLUENCE: %.2f%%" % GameState.global_influence
+		_gi_label.text = "GLOBAL INFLUENCE: %.2f%%" % GameState.get_global_influence()
 	if is_instance_valid(_drift_label):
 		_drift_label.text = "DRIFT: x%.2f" % CPEngine.get_drift_multiplier()
 

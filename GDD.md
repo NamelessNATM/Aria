@@ -2692,7 +2692,7 @@ NEW SIMULATION MECHANICS INTRODUCED BY TRUNK:
    danger thresholds.
    Resource allocation optimised automatically.
    Track autonomy_active (bool) on GameState.
-   [SIMPLIFIED — ToneEngine reduced to a single function: update global_influence calculation each tick (Phase 7). Tone stage evaluation removed. Stage-based dialogue removed. ToneEngine is now a lightweight utility engine not a narrative system.]
+   [REMOVED — ToneEngine deleted. See DLG-2.]
 
 6. C2 WITHOUT D5 REGULATION PENALTY
    If C2 owned and D5 (Resource Capping)
@@ -6900,7 +6900,9 @@ GameState.gd — the single source of runtime truth
     - spread_rate_ceiling: float    ← §2.2; max spread rate given upgrades; default = BASE_RATE
     - actual_spread_rate: float     ← §2.2; current spread rate; drifts toward ceiling; default = BASE_RATE
     - regulation: float             ← 0.0–115.0
-    - global_influence: float       ← 0.0–100.0; written each tick by Phase 7 (**§11.5**)
+    - global_influence: [REMOVED as stored field]
+        Use GameState.get_global_influence() -> float
+        Computed on demand. No signal.
     - run_time: float               ← seconds elapsed
     - regulation_peak: float        ← highest Regulation reached this run
     - deception_score: float        ← [REMOVED — old ending routing stat; Deception tree renamed to Detection tree; ending routing removed with old endings system]
@@ -7469,11 +7471,17 @@ Writes: internal event state
 Defers: event_fired, event_expired,
   event_resolved
 
-PHASE 7 — ToneEngine
-[SIMPLIFIED — ToneEngine reduced to a single function: update global_influence calculation each tick (Phase 7). Tone stage evaluation removed. Stage-based dialogue removed. ToneEngine is now a lightweight utility engine not a narrative system.]
-Reads: controlled_pct (Phase 1) / seeded countries
-Writes: GameState.global_influence only
-Emits: [DESIGN-TBD] if any; tone_stage / tone_changed / tone_stage_changed removed from v1 design
+PHASE 7 — [REMOVED]
+ToneEngine and InfluenceEngine deleted.
+global_influence is not a tick output.
+It is a computed property on GameState:
+  get_global_influence() -> float
+  = average controlled_pct across
+    seeded countries (inline calculation,
+    no engine, no stored field).
+Display consumers (World Data Panel)
+call get_global_influence() directly.
+No engine owns this value.
 
 PHASE 8 — Signal Dispatch
 All deferred signals fire here in
@@ -7523,13 +7531,12 @@ Resolved by: TICK-1 (tick architecture
 enforcement task)
 
 BUG-3: global_influence never updated
-in tick loop. ToneEngine and
-RegulationEngine read stale
-global_influence.
-Fix: ToneEngine Phase 7 calculates
-global_influence fresh each tick
-from controlled_pct average.
-Resolved by: TICK-2 (ToneEngine rewrite)
+in tick loop.
+Fix: global_influence demoted to a
+computed property on GameState:
+get_global_influence() -> float
+No engine owns it. No tick phase.
+Resolved by: DLG-2 (ToneEngine deleted)
 
 BUG-4: Panopticon pushback Timer fires
 asynchronously outside tick order.
@@ -7593,34 +7600,17 @@ of queue on WorldMap vs GameState
 to be decided during TICK tasks]
 
 ---
-GLOBAL_INFLUENCE CALCULATION:
-
-global_influence is not a stored value
-that gets updated by a setter.
-It is calculated fresh in Phase 7
-(ToneEngine) each tick:
-
-global_influence =
-  sum(controlled_pct for each seeded
-  country) / count(seeded countries)
-
-If no countries seeded:
-  global_influence = 0.0
-
-This replaces the previous pattern
-where global_influence was a stored
-field that multiple systems tried
-to keep in sync.
-
-ToneEngine (or renamed **InfluenceEngine**) owns **global_influence** calculation and writes it to GameState once per tick in Phase 7 — its only remaining responsibility (**§11.5** TICK-2 / **DLG-2**).
-All other engines that need
-global_influence must run after
-Phase 7 — or use the previous tick's
-value if they run before Phase 7.
-RegulationEngine (Phase 2) uses
-previous tick's global_influence
-for its early-exit gate — acceptable
-one-tick lag for a gate condition.
+GLOBAL_INFLUENCE:
+Not a stored field. Not a tick output.
+Computed on demand via:
+  GameState.get_global_influence() -> float
+  Returns average controlled_pct across
+  all seeded countries.
+  Returns 0.0 if no countries seeded.
+Display only. No engine reads it mechanically.
+Replaces the previous ToneEngine / InfluenceEngine
+Phase 7 pattern, which had no mechanical consumers
+after tone-stage removal.
 
 ---
 
