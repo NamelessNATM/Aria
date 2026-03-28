@@ -81,7 +81,7 @@
 
   **DLG-5 replaces ALL previous popup systems. Complete DLG-3 and DLG-6 first to remove old popup components before building the new one. Building on top of old popup code will create confusion.**
 
-- [~] DLG-6  Remove old popup/cutscene scenes and scripts: any existing event popup scenes that predate this design; any cutscene controller; any stage transition scenes. Verify project runs after deletion.
+- [x] DLG-6  Remove old popup/cutscene scenes and scripts: any existing event popup scenes that predate this design; any cutscene controller; any stage transition scenes. Verify project runs after deletion.
 
 ### Synergy removal
 

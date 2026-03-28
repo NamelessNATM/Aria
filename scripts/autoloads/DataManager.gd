@@ -9,7 +9,6 @@ var _synergy_combos: Array = []
 var _events: Dictionary = {}
 var _countermeasures: Dictionary = {}
 var _endings: Dictionary = {}
-var _narrative_events: Dictionary = {}
 var _tutorial_tips: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _ui_themes: Dictionary = {}
@@ -189,12 +188,6 @@ func get_ending(key: String) -> Variant:
 		return null
 	return _endings[key]
 
-func get_narrative_event(id: String) -> Dictionary:
-	if not _narrative_events.has(id):
-		push_error("DataManager: get_narrative_event() — unknown id: %s" % id)
-		return {}
-	return _narrative_events[id]
-
 func get_tutorial_tip(id: String) -> Dictionary:
 	if not _tutorial_tips.has(id):
 		push_error("DataManager: get_tutorial_tip() — unknown id: %s" % id)
@@ -256,10 +249,6 @@ func _load_all_data() -> void:
 	data = _load_json("res://data/endings.json")
 	if data != null:
 		_endings = data
-
-	data = _load_json("res://data/narrative_events.json")
-	if data != null:
-		_narrative_events = data["events"]
 
 	data = _load_json("res://data/tutorial_tips.json")
 	if data != null:

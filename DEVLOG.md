@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — DLG-6: Remove legacy opening sequence and narrative events system
+**WBS ref:** Dialogue and Popup System · DLG-6
+**What was built:** Deleted opening_sequence.tscn, OpeningSequence.gd, and data/narrative_events.json. Removed change_scene_to_file("res://scenes/screens/opening_sequence.tscn") call from CountrySelect._on_confirm_pressed(). Removed _narrative_events dict, get_narrative_event() function, and narrative_events.json loader block from DataManager.gd. Zero remaining references to narrative_event, opening_sequence, or narrative_events.json in any .gd or .tscn file.
+**Test result:** DEFERRED — project in transitional state. Verify on next playable boot: project loads without errors, no missing-file warnings for deleted paths.
+**Notes:** EventPopupManager.gd confirmed not legacy — retained as active DLG-5 system. CountrySelect.confirmed signal already handles scene transition correctly via its listener; no replacement wiring needed.
+**Next:** SYN-1 — remove synergy system from UpgradeEngine.gd.
+---
+
 ### 2026-03-28 — DLG-5: EventPopup unified popup implementation
 **WBS ref:** Dialogue and Popup System · DLG-5
 **What was built:** Aligned EventPopup.gd and EventPopupManager.gd to GDD §5.9. Replaced aria_comments array with aria_dialogue string field. Removed counter button logic. Added simulation pause on first MAJOR/CRISIS popup and resume on last dismiss. Added EventBus.event_popup_dismissed signal. Set PROCESS_MODE_ALWAYS on popup so timer survives tree pause. Fixed filter in _on_popup_dismissed to drop dismissed popup by event_id before is_empty() check.

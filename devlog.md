@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-6: Remove legacy opening sequence and narrative events system
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Dialogue and Popup System · DLG-6
+**What was built:** Deleted `opening_sequence.tscn`, `OpeningSequence.gd`, and `data/narrative_events.json`. Removed `change_scene_to_file` to opening sequence from `CountrySelect._on_confirm_pressed()`. Removed `_narrative_events`, `get_narrative_event()`, and `narrative_events.json` loader from `DataManager.gd`. No remaining references in `.gd` / `.tscn` to narrative_event, opening_sequence, or narrative_events.json.
+**Test result:** DEFERRED — transitional state; verify next playable boot for load errors / missing-file warnings.
+**Notes:** EventPopupManager.gd retained (DLG-5). CountrySelect `confirmed` signal handles transition; no replacement wiring.
+**Next:** SYN-1 — remove synergy system from UpgradeEngine.gd.
+
 ### Saturday Mar 28, 2026 — DLG-5: EventPopup / EventPopupManager align GDD §5.9
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Dialogue Cleanup · DLG-5
