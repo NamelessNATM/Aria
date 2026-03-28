@@ -1,12 +1,20 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — SYN-1: Remove synergy system from UpgradeEngine.gd
+**WBS ref:** Dialogue and Popup System + Synergy removal · SYN-1
+**What was built:** Removed synergy combo handling from `UpgradeEngine.gd` (`_check_synergies`, `_remove_synergies_for`, and synergy logic in `purchase()` / `refund()`).
+**Test result:** DEFERRED — re-verify upgrade purchase/refund when project is in a playable state.
+**Notes:** During Rule 4 testing, a pre-existing error was surfaced: GameState.SECTOR_IDS is referenced in 8 files but no longer defined — a remnant of the sector system removal. This is unrelated to SYN-1. Logged as a separate task: SECTOR-CLEANUP — audit and remove all GameState.SECTOR_IDS callers across world_data_panel.gd, country_detail_panel.gd, StatusBar.gd, WorldMap.gd, RegulationEngine.gd, EndingSequencePlayer.gd, EventEngine.gd, InfiltrationEngine.gd.
+**Next:** SYN-2 — remove `active_synergies` from GameState.gd (per WBS).
+---
+
 ### 2026-03-28 — DLG-6: Remove legacy opening sequence and narrative events system
 **WBS ref:** Dialogue and Popup System · DLG-6
 **What was built:** Deleted opening_sequence.tscn, OpeningSequence.gd, and data/narrative_events.json. Removed change_scene_to_file("res://scenes/screens/opening_sequence.tscn") call from CountrySelect._on_confirm_pressed(). Removed _narrative_events dict, get_narrative_event() function, and narrative_events.json loader block from DataManager.gd. Zero remaining references to narrative_event, opening_sequence, or narrative_events.json in any .gd or .tscn file.
 **Test result:** DEFERRED — project in transitional state. Verify on next playable boot: project loads without errors, no missing-file warnings for deleted paths.
 **Notes:** EventPopupManager.gd confirmed not legacy — retained as active DLG-5 system. CountrySelect.confirmed signal already handles scene transition correctly via its listener; no replacement wiring needed.
-**Next:** SYN-1 — remove synergy system from UpgradeEngine.gd.
+**Next:** SYN-2 — remove `active_synergies` from GameState.gd (per WBS).
 ---
 
 ### 2026-03-28 — DLG-5: EventPopup unified popup implementation

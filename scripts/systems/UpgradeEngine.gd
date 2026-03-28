@@ -29,7 +29,6 @@ func purchase(upgrade_id: String) -> bool:
 	EventBus.upgrade_purchased.emit(upgrade_id)
 	if upgrade_id == "C5":
 		EventEngine.fire_conditional_event("EVT-C5-PURCHASE")
-	_check_synergies()
 	return true
 
 
@@ -48,7 +47,6 @@ func refund(upgrade_id: String) -> bool:
 	# GDD §1.4: always base cost, never drift-adjusted
 	var refund_amount: float = CPEngine.get_refund_amount(float(upgrade.get("base_cost", 0)))
 
-	_remove_synergies_for(upgrade_id)
 	GameState.remove_upgrade(upgrade_id)
 	_remove_effect(upgrade_id, upgrade)
 	GameState.cp += refund_amount
@@ -167,45 +165,3 @@ func _remove_effect(upgrade_id: String, upgrade: Dictionary) -> void:
 	#   "regulation_lose_threshold_pct"             (D6)
 
 	# Spread-rate and threshold keys are read live by InfiltrationEngine.
-
-
-func _check_synergies() -> void:
-	var combos: Array = DataManager.get_synergy_combos()
-	for combo_v in combos:
-		if combo_v is not Dictionary:
-			continue
-
-		var combo: Dictionary = combo_v
-		var sid: String = str(combo.get("id", ""))
-		if sid.is_empty():
-			continue
-		if GameState.active_synergies.has(sid):
-			continue
-
-		var required: Array = combo.get("required_upgrades", [])
-		var all_owned: bool = true
-		for req_id in required:
-			if not GameState.upgrades_owned.has(str(req_id)):
-				all_owned = false
-				break
-
-		if all_owned:
-			GameState.add_synergy(sid)
-			EventBus.synergy_unlocked.emit(sid, str(combo.get("name", sid)))
-
-
-func _remove_synergies_for(upgrade_id: String) -> void:
-	var combos: Array = DataManager.get_synergy_combos()
-	for combo_v in combos:
-		if combo_v is not Dictionary:
-			continue
-
-		var combo: Dictionary = combo_v
-		var sid: String = str(combo.get("id", ""))
-		if sid.is_empty():
-			continue
-
-		var required: Array = combo.get("required_upgrades", [])
-		if upgrade_id in required:
-			if GameState.active_synergies.has(sid):
-				GameState.remove_synergy(sid)

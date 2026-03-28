@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — WorldDataPanel: remove `_ready()` agent debug log region
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/world_data_panel.gd` — deleted `#region agent log` through `#endregion` in `_ready()` (GameState API probe / NDJSON append to `.cursor/debug.log`). First statement in `_ready()` is now `custom_minimum_size`.
+**Test result:** Not run (deletion only).
+**Next:** As needed.
+
+### Saturday Mar 28, 2026 — GameState: remove `_ready()` agent debug log region
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/GameState.gd` — deleted `#region agent log` block in `_ready()` (NDJSON append to `.cursor/debug.log`). `_ready()` now only calls `reset_state()`.
+**Test result:** Not run (deletion only).
+**Next:** As needed.
+
+### Saturday Mar 28, 2026 — SYN-1: Remove synergy hooks from UpgradeEngine
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** SYN-1
+**What was changed:** `scripts/systems/UpgradeEngine.gd` — removed `_check_synergies()` call from `purchase()`, `_remove_synergies_for()` call from `refund()`, and deleted `_check_synergies()` / `_remove_synergies_for()` implementations. `_apply_effect` / `_remove_effect` and TODO comments unchanged.
+**Test result:** Not run (deletion only).
+**Next:** As needed per WBS.
+
 ### Saturday Mar 28, 2026 — DLG-6: Remove legacy opening sequence and narrative events system
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Dialogue and Popup System · DLG-6

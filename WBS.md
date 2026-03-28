@@ -85,7 +85,7 @@
 
 ### Synergy removal
 
-- [ ] SYN-1  `UpgradeEngine.gd` — remove synergy system entirely. Delete `_check_synergies()`. Delete `_remove_synergies_for()`. Remove all synergy combo logic from `purchase()` and `refund()`.
+- [x] SYN-1  `UpgradeEngine.gd` — remove synergy system entirely. Delete `_check_synergies()`. Delete `_remove_synergies_for()`. Remove all synergy combo logic from `purchase()` and `refund()`.
 
 - [ ] SYN-2  `GameState.gd` — remove `active_synergies`: delete `active_synergies` Array; delete `add_synergy()`; delete `remove_synergy()`; delete `active_synergies_changed` signal (if exists).
 
@@ -98,6 +98,8 @@
   **SYN-5 touches multiple engine files. Do all engine cleanup in one session. After removing `active_synergies` reads, verify each engine still produces correct output — the upgrade effects that previously required synergies now need to be wired directly if they are still relevant to the new system.**
 
 - [ ] SYN-6  Verify simulation still runs correctly after synergy removal. The emergent interaction between trees through the simulation replaces explicit synergies. Run test playthrough and confirm no broken references.
+
+- [ ] SECTOR-CLEANUP — Remove all remaining GameState.SECTOR_IDS references across 8 files. Replace with Controlled% model per GDD §2.
 
 ---
 

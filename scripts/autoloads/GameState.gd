@@ -332,16 +332,4 @@ func deserialise(data: Dictionary) -> void:
 	countermeasure_cooldowns = data.get("countermeasure_cooldowns", {})
 
 func _ready() -> void:
-	#region agent log
-	var _gf := FileAccess.open("/home/hamza/Storage/Aria/.cursor/debug.log", FileAccess.APPEND)
-	if _gf:
-		_gf.store_line(JSON.stringify({
-			"timestamp": Time.get_ticks_msec(),
-			"location": "GameState.gd:_ready",
-			"message": "GameState autoload _ready",
-			"data": {"script_path": str(get_script().resource_path)},
-			"hypothesisId": "H2"
-		}))
-		_gf.close()
-	#endregion
 	reset_state()
