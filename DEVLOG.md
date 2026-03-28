@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — DLG-5: EventPopup unified popup implementation
+**WBS ref:** Dialogue and Popup System · DLG-5
+**What was built:** Aligned EventPopup.gd and EventPopupManager.gd to GDD §5.9. Replaced aria_comments array with aria_dialogue string field. Removed counter button logic. Added simulation pause on first MAJOR/CRISIS popup and resume on last dismiss. Added EventBus.event_popup_dismissed signal. Set PROCESS_MODE_ALWAYS on popup so timer survives tree pause. Fixed filter in _on_popup_dismissed to drop dismissed popup by event_id before is_empty() check.
+**Test result:** DEFERRED — project in transitional state. Re-test when playable (see DLG-5-TEST below).
+**Notes:** CounterButton1 remains in event_popup.tscn — visual cleanup is DESIGN-TBD. All event data must use aria_dialogue (String) not aria_comments (Array) going forward.
+**Next:** DLG-6 — remove legacy popup/cutscene scenes and scripts.
+---
+
 ### [2026-03-28] — DLG-4: UpgradeEngine narrative event cleanup
 **WBS ref:** Dialogue Cleanup · DLG-4
 **What was built:** Removed triggers_narrative_event field reading from

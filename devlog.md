@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — DLG-5: EventPopup / EventPopupManager align GDD §5.9
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Dialogue Cleanup · DLG-5
+**What was built:** `EventBus.gd` — `event_popup_dismissed(event_id)`. `EventPopup.gd` — `PROCESS_MODE_ALWAYS` in `initialise()`, `aria_dialogue` string (replacing stage-indexed `aria_comments`), removed counter button wiring and `_build_counter_buttons` / `_on_counter_pressed`, ignore button label `DISMISS` + `SIZE_EXPAND_FILL`, emit `EventBus.event_popup_dismissed` from `_dismiss()`. `EventPopupManager.gd` — `_paused_by_popup`; pause tree on first MAJOR/CRISIS popup; resume when `_active_popups` empty after dismiss filter (see follow-up: `queue_free` timing vs `is_instance_valid`).
+**Test result:** Not run (script-only).
+**Notes:** `event_popup.tscn` CounterButton1 unchanged (DESIGN-TBD visual cleanup).
+**Next:** As needed per WBS.
+
 ### Saturday Mar 28, 2026 — DLG-4: UpgradeEngine narrative event cleanup (EVT-C5-PURCHASE)
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Dialogue Cleanup · DLG-4

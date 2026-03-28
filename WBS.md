@@ -75,7 +75,9 @@
 
 - [ ] DLG-4-TEST  Re-run DLG-4 test when project reaches stable playable state. Verify EVT-C5-PURCHASE popup fires on C5 purchase, does not fire twice, and no console errors related to removed narrative event code.
 
-- [ ] DLG-5  EventPopup — implement unified popup component. Single scene for all event popups. Connects to `EventBus.event_activated`. Reads tier from event data: MINOR: skip, ticker only; MAJOR: show popup, pause simulation; CRISIS: show popup with urgency, pause simulation. Shows: `popup_headline`, `popup_body`, `aria_dialogue`. One dismiss button. On dismiss: emit `event_popup_dismissed`, resume simulation. No counter button. No choices. [DESIGN-TBD — visual pass]
+- [x] DLG-5  EventPopup — implement unified popup component. Single scene for all event popups. Connects to `EventBus.event_activated`. Reads tier from event data: MINOR: skip, ticker only; MAJOR: show popup, pause simulation; CRISIS: show popup with urgency, pause simulation. Shows: `popup_headline`, `popup_body`, `aria_dialogue`. One dismiss button. On dismiss: emit `event_popup_dismissed`, resume simulation. No counter button. No choices. [DESIGN-TBD — visual pass]
+
+- [ ] DLG-5-TEST  Re-test EventPopup: verify simulation pauses on MAJOR/CRISIS popup appear, resumes on last dismiss, ARIA panel shows aria_dialogue string, no counter button visible. Run when project is in playable state.
 
   **DLG-5 replaces ALL previous popup systems. Complete DLG-3 and DLG-6 first to remove old popup components before building the new one. Building on top of old popup code will create confusion.**
 

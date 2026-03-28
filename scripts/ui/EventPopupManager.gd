@@ -19,6 +19,7 @@ const MAX_VISIBLE_POPUPS: int = 3
 
 ## Tracks active popup nodes. Index 0 = topmost (newest).
 var _active_popups: Array = []
+var _paused_by_popup: bool = false
 
 func _ready() -> void:
 	EventBus.event_activated.connect(_on_event_activated)
@@ -34,6 +35,10 @@ func _on_event_activated(event_id: String, event_data: Dictionary) -> void:
 	elif tier == "MAJOR":
 		AudioManager.play_sfx("event_major")
 
+	if not _paused_by_popup and (tier == "MAJOR" or tier == "CRISIS"):
+		get_tree().paused = true
+		_paused_by_popup = true
+
 	if _active_popups.size() >= MAX_VISIBLE_POPUPS:
 		return
 
@@ -48,7 +53,10 @@ func _on_event_activated(event_id: String, event_data: Dictionary) -> void:
 
 func _on_popup_dismissed(_event_id: String) -> void:
 	# Remove freed node from tracking array and reflow
-	_active_popups = _active_popups.filter(func(p): return is_instance_valid(p))
+	_active_popups = _active_popups.filter(func(p): return is_instance_valid(p) and p._event_id != _event_id)
+	if _active_popups.is_empty() and _paused_by_popup:
+		get_tree().paused = false
+		_paused_by_popup = false
 	_reflow_positions()
 
 func _on_event_expired(event_id: String) -> void:

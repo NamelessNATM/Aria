@@ -25,7 +25,6 @@ const TIER_COLOUR_FALLBACK: Color = Color("#666666")
 @onready var _aria_panel: PanelContainer = $Card/Row/VBox/Margins/Content/AriaPanel
 @onready var _aria_comment: Label = $Card/Row/VBox/Margins/Content/AriaPanel/AriaComment
 @onready var _button_row: HBoxContainer = $Card/Row/VBox/Margins/Content/ButtonRow
-@onready var _counter_button_1: Button = $Card/Row/VBox/Margins/Content/ButtonRow/CounterButton1
 @onready var _ignore_button: Button = $Card/Row/VBox/Margins/Content/ButtonRow/IgnoreButton
 @onready var _timer_bar: ProgressBar = $Card/Row/VBox/TimerBar
 
@@ -37,6 +36,7 @@ var _dismissed: bool = false
 
 ## Called immediately after instancing. Populates all UI from event data.
 func initialise(event_id: String, event_data: Dictionary) -> void:
+	process_mode = PROCESS_MODE_ALWAYS
 	_event_id = event_id
 	_event_data = event_data
 	_dismissed = false
@@ -59,21 +59,17 @@ func initialise(event_id: String, event_data: Dictionary) -> void:
 	# Body
 	_body_label.text = event_data.get("popup_body", "")
 
-	# ARIA comment — stage-indexed, clamped to valid range
-	var stage_index: int = clampi(GameState.get_tone_stage() - 1, 0, 4)
-	var aria_comments: Variant = event_data.get("aria_comments", null)
-	if aria_comments is Array and aria_comments.size() > stage_index:
-		_aria_comment.text = "\"%s\"" % aria_comments[stage_index]
+	var aria_dialogue: Variant = event_data.get("aria_dialogue", null)
+	if aria_dialogue is String and aria_dialogue.length() > 0:
+		_aria_comment.text = "\"%s\"" % aria_dialogue
 		_aria_panel.visible = true
 	else:
 		_aria_panel.visible = false
 
-	# Countermeasure option buttons
-	var options: Array = event_data.get("countermeasure_options", [])
-	_build_counter_buttons(options)
-
 	# Ignore button
 	_ignore_button.pressed.connect(_on_ignore_pressed)
+	_ignore_button.text = "DISMISS"
+	_ignore_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	# Allow click-anywhere-to-dismiss on the root Control
 	gui_input.connect(_on_gui_input)
@@ -94,26 +90,6 @@ func _process(delta: float) -> void:
 	if _elapsed >= _timeout:
 		_auto_dismiss()
 
-## Build 0, 1, or 2 countermeasure shortcut buttons from the event's options array.
-func _build_counter_buttons(options: Array) -> void:
-	if options.is_empty():
-		_counter_button_1.visible = false
-		_ignore_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		return
-
-	var cm_id: String = str(options[0])
-	var cm_data: Dictionary = DataManager.get_countermeasure(cm_id)
-	if cm_data.is_empty():
-		_counter_button_1.visible = false
-		_ignore_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		return
-
-	var cm_name: String = cm_data.get("name", cm_id)
-	_counter_button_1.text = cm_name.to_upper()
-	_counter_button_1.visible = true
-	_counter_button_1.pressed.connect(_on_counter_pressed.bind(cm_id))
-	_ignore_button.size_flags_horizontal = Control.SIZE_FILL
-
 func _apply_tier_glow(tier_colour: Color) -> void:
 	_tier_bar.color = tier_colour
 
@@ -127,12 +103,6 @@ func _apply_tier_glow(tier_colour: Color) -> void:
 	tier_dot_style.shadow_color = Color(tier_colour.r, tier_colour.g, tier_colour.b, 0.5)
 
 	_tier_dot.set("theme_override_styles/panel", tier_dot_style)
-
-func _on_counter_pressed(_countermeasure_id: String) -> void:
-	if _dismissed:
-		return
-	EventEngine.resolve_event(_event_id, "counter")
-	_dismiss()
 
 func _on_ignore_pressed() -> void:
 	if _dismissed:
@@ -153,6 +123,7 @@ func _on_gui_input(event: InputEvent) -> void:
 func _dismiss() -> void:
 	_dismissed = true
 	dismissed.emit(_event_id)
+	EventBus.event_popup_dismissed.emit(_event_id)
 	queue_free()
 
 ## Returns the tier accent colour for a given tier string.
