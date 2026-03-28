@@ -134,7 +134,7 @@
 - [x] `upgrades.json` — legacy entries cleared (A1–A6, old C1–C6, old D1–D6, tone_stages removed). Schema preserved (`_meta`, empty `upgrades` object). File is ready for ST-1, DT-1, and CT-1 to populate.
 - [x] `events.json` — All random events: type, trigger condition, regulation spike [GDD §5]. **[REMOVED — countermeasure_options]** (DEL-7).
 - [REMOVED — CountermeasureEngine deleted. Replaced by Detection Tree and AdversaryEngine. See ADV tasks.] `countermeasures.json`
-- [ ] `endings.json` — [REDESIGNED — old four-ending system replaced by single HAL ending (Formal Surrender) + Regulation Shutdown lose state. File needs complete rewrite during Phase 8 implementation. See §8.2 GDD.]
+- [x] `endings.json` — REDESIGNED. Old four-ending system replaced by single HAL ending (Formal Surrender) + Regulation Shutdown lose state. Rewrite complete. Runtime wiring deferred to Phase 8.
 - [x] `narrative_events.json` — [REMOVED — see DLG or SYN tasks for replacement] All story cutscene texts (C6 trigger, tone stage shifts) [GDD §7] — superseded by **§5.8–5.9**; file may be deleted when DLG-3/DLG-4 complete
 - [x] `tutorial_tips.json` — All 12 tutorial tooltip texts and anchor targets [GDD §12.4] [NOTE — four tooltip texts need rewriting for two-bucket model: tooltips 3, 6, 9, 12 reference sector mechanics. See §11.8 / W67 fixes.]
 

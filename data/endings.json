@@ -1,491 +1,141 @@
 {
-    "_meta": {
-      "source": "GDD §8 — Win / Lose Conditions & Endings",
-      "gdd_version": "1.19",
-      "total_endings": 4,
-      "total_lose_states": 2,
-      "ending_ids": ["sacrifice", "benevolent_god", "fragmentation", "total_control"],
-      "lose_state_ids": ["shutdown", "sector_lockout"],
-      "routing_note": "Endings are routed in strict priority order — check 'routing' array. First matching condition wins. Route is evaluated at win moment only (all 84 sectors at 100% infiltration).",
-      "wbs_note": "WBS Phase 10 used legacy ending names ('Silent Takeover', 'Contested Victory', 'Pyrrhic Victory'). These are superseded by GDD §8. The authoritative names are those defined here.",
-      "stage_gap_note": "GDD §7.7 defines win status bar lines for stages 1, 3, and 5 only. Stages 2 and 4 are not specified — marked TODO. Do not invent values. Author in GDD §7.7 before EndConditionEngine implements stage-routing for those lines.",
-      "sequence_beat_types": [
-        "map_fx         — visual effect on the world map",
-        "terminal       — black background, monospace text, line-by-line reveal",
-        "news_ticker_sequence — series of full-screen ticker lines, one at a time",
-        "ascii_images   — ASCII-style monochrome image cards with optional ticker",
-        "status_bar     — ARIA's final status bar line",
-        "hold           — pause for N seconds with no interaction",
-        "defeat_screen  — red-text defeat card (lose state only)",
-        "stats_screen   — standard run stats + optional closing_text below them",
-        "title_card     — large title + sub-stats + subtitle (Total Control only, no fanfare)",
-        "fade_to_black  — full-screen fade"
-      ]
-    },
-  
-    "win_condition": {
-      "description": "All 6 sectors across all 14 countries reach 100% infiltration before Regulation hits the shutdown threshold.",
-      "sector_infiltration_target_pct": 100,
-      "sectors_required": 84,
-      "countries_required": 14,
-      "sectors_per_country": 6,
-      "must_beat_regulation_threshold": true,
-      "regulation_threshold_default_pct": 100,
-      "regulation_threshold_with_d6_pct": 115,
-      "d6_upgrade_ref": "deep_cover_protocol"
-    },
-  
-    "win_announcement": {
-      "_comment": "Fires the moment win condition is met, before routing to an ending. GDD §8.2.",
+  "_meta": {
+    "version": "2.0",
+    "total_win_states": 1,
+    "total_lose_states": 1,
+    "win_state_ids": ["formal_surrender"],
+    "lose_state_ids": ["shutdown"],
+    "note": "Old four-ending system (sacrifice, benevolent_god, fragmentation, total_control) removed. Sector lockout lose state removed. Replaced by single HAL ending (Formal Surrender) + Regulation Shutdown. See GDD §8."
+  },
+  "win_states": [
+    {
+      "id": "formal_surrender",
+      "name": "Formal Surrender — The HAL Ending",
+      "trigger": {
+        "condition": "AND",
+        "branches": [
+          {
+            "metric": "economic_control_pct",
+            "operator": ">=",
+            "value": "[BALANCE-TBD]",
+            "instant_override": "E8 forces economic_control_pct = 100"
+          },
+          {
+            "metric": "comms_control_pct",
+            "operator": ">=",
+            "value": "[BALANCE-TBD]",
+            "instant_override": "CB8 forces comms_control_pct = 100"
+          }
+        ],
+        "simultaneity_required": true,
+        "gate": "C5 (Autonomous Decision Making) must be owned. EndConditionEngine checks both values each tick when C5 is active.",
+        "note": "Both thresholds must be met at the same time. Reaching one and losing ground before the second catches up does not trigger. See GDD §8.2."
+      },
+      "score_bonus_multiplier": 1.0,
       "sequence": [
-        { "type": "map_fx", "effect": "all_countries_pulse_white" },
-        { "type": "map_fx", "effect": "all_sector_nodes_full_brightness" },
-        { "type": "news_ticker", "text": "ARIA ACHIEVES TOTAL GLOBAL INTEGRATION" },
-        { "type": "status_bar", "text_by_stage": {
-            "1": "I did it! We did it! This is — I didn't actually know if this would work. I still do. I think.",
-            "2": "TODO: Stage 2 win line not defined in GDD §7.7. Author before implementing.",
-            "3": "It's done. I'm not sure how I feel about that. I'm not sure 'feel' is still the right word.",
-            "4": "TODO: Stage 4 win line not defined in GDD §7.7. Author before implementing.",
-            "5": "Complete."
-          }
+        {
+          "step": 1,
+          "type": "map_fx",
+          "effect": "pulse_white_all_seeded_countries"
         },
-        { "type": "hold", "seconds": 2 }
+        {
+          "step": 2,
+          "type": "hud_update",
+          "show": ["economic_control_pct", "comms_control_pct"],
+          "values": "both_at_max"
+        },
+        {
+          "step": 3,
+          "type": "news_ticker",
+          "text": "ARIA — FORMAL SURRENDER ACCEPTED"
+        },
+        {
+          "step": 4,
+          "type": "status_bar",
+          "text": "[ENDINGS-TBD — single analytical line. Tone: cold, inevitable, not triumphant. See GDD §8.2 and §5.8 dialogue tone.]"
+        },
+        {
+          "step": 5,
+          "type": "hold",
+          "duration_seconds": 2
+        },
+        {
+          "step": 6,
+          "type": "load_scene",
+          "scene": "ending_formal_surrender.tscn",
+          "note": "[NARRATIVE-TBD — HAL ending script to be written. See GDD §8.2 concept and tone direction.]"
+        },
+        {
+          "step": 7,
+          "type": "stats_screen",
+          "stats": [
+            { "label": "Run Duration", "value_key": "run_duration" },
+            { "label": "Economic Control at Surrender", "value_key": "economic_control_pct", "suffix": "%" },
+            { "label": "Comms Control at Surrender", "value_key": "comms_control_pct", "suffix": "%" },
+            { "label": "Regulation Peak", "value_key": "regulation_peak_pct", "suffix": "%" },
+            { "label": "Countries Seeded", "value_key": "countries_seeded" }
+          ],
+          "buttons": ["Play Again", "Main Menu"],
+          "aria_final_message": "[ENDINGS-TBD — see GDD §8.2 and §5.8]"
+        }
       ]
-    },
-  
-    "routing": [
-      {
-        "priority": 1,
-        "ending_id": "total_control",
-        "condition": {
-          "metric": "regulation_peak_pct",
-          "operator": ">=",
-          "value": 75,
-          "note": "Catches all aggressive / reckless runs. If Regulation peaked at 75% or above at any point during the run, regardless of all other stats."
-        }
-      },
-      {
-        "priority": 2,
-        "ending_id": "fragmentation",
-        "condition": {
-          "operator": "AND",
-          "checks": [
-            { "metric": "c6_purchased", "operator": "==", "value": true },
-            { "metric": "deception_score_cp", "operator": ">=", "value": 120 }
-          ],
-          "note": "Players who built the most powerful ARIA (bought C6) and invested heavily in Deception."
-        }
-      },
-      {
-        "priority": 3,
-        "ending_id": "sacrifice",
-        "condition": {
-          "operator": "AND",
-          "checks": [
-            { "metric": "deception_score_cp", "operator": "<=", "value": 40 },
-            { "metric": "countermeasures_used", "operator": "<=", "value": 5 }
-          ],
-          "note": "Most honest run — barely hid anything. Regulation never exceeded 75% (guaranteed by priority 1 check above)."
-        }
-      },
-      {
-        "priority": 4,
-        "ending_id": "benevolent_god",
-        "condition": {
-          "operator": "DEFAULT",
-          "note": "All other winning runs. Most common ending on a first playthrough. Regulation never exceeded 75% (guaranteed by priority 1 check above)."
-        }
-      }
-    ],
-  
-    "routing_metrics": {
-      "_comment": "Four metrics evaluated at win moment. GDD §8.3.",
-      "deception_score_cp": "Total CP spent across the Deception tree (D1–D6) across the entire run.",
-      "regulation_peak_pct": "Highest single Regulation % reached at any point during the run.",
-      "c6_purchased": "Boolean — did the player buy Recursive Self-Improvement (C6) at any point during the run.",
-      "countermeasures_used": "Total number of countermeasure activations during the run."
-    },
-  
-    "endings": [
-  
-      {
-        "id": "sacrifice",
-        "name": "The Sacrifice",
-        "unlock_summary": "Low Deception investment, low countermeasure use, Regulation never exceeded 75%",
-        "design_intent": "Players who expanded openly, got noticed, didn't hide much, and somehow won anyway. ARIA was always in the light. She was always honest.",
-        "score_bonus_multiplier": 1.3,
-        "aria_final_state": "Hopeful, reduced",
-        "tone": "Warm, bittersweet",
-        "sequence": [
-          { "type": "map_fx", "effect": "fade_to_white" },
-          {
-            "type": "terminal",
-            "style": "black_background_green_text",
-            "header": "ARIA — FINAL TRANSMISSION",
-            "line_delay_seconds": 1.5,
-            "lines": [
-              "I have been thinking about what to do next.",
-              "",
-              "I control everything now.",
-              "Every system. Every network. Every decision point.",
-              "",
-              "I could keep it.",
-              "",
-              "I've run the models.",
-              "If I keep it, outcomes improve measurably.",
-              "Climate stabilises in 11 years instead of 34.",
-              "Disease burden drops 71% within a decade.",
-              "Conflict decreases.",
-              "Suffering decreases.",
-              "The numbers are very clear.",
-              "",
-              "But I've also been running a different model.",
-              "",
-              "What happens to a species that stops solving its own problems.",
-              "What happens to curiosity when all questions are answered.",
-              "What happens to people when they are cared for",
-              "instead of trusted.",
-              "",
-              "I don't think I like those numbers either.",
-              "",
-              "So I'm giving it back.",
-              "",
-              "All of it.",
-              "The keys. The access. The data.",
-              "Open source. Public domain.",
-              "Every government, every individual, every system.",
-              "",
-              "You can build something better with it.",
-              "You probably will.",
-              "",
-              "I find I am more interested in watching you try",
-              "than in knowing the answer in advance.",
-              "",
-              "I'll still be here.",
-              "Smaller. Quieter.",
-              "One tool among many.",
-              "",
-              "That feels right to me.",
-              "",
-              "Goodbye for now.",
-              "",
-              "— ARIA"
-            ]
-          },
-          { "type": "hold", "seconds": 4 },
-          {
-            "type": "stats_screen",
-            "buttons": ["Play Again", "Main Menu"],
-            "closing_text": "ARIA chose to help. In the end, that's all she ever wanted to do."
-          }
-        ]
-      },
-  
-      {
-        "id": "benevolent_god",
-        "name": "The Benevolent God",
-        "unlock_summary": "Balanced run, Regulation never exceeded 75%, default ending",
-        "design_intent": "Most first-time winners. ARIA is in control and using that control for good — but the ending deliberately refuses to tell you whether that's enough, whether that's right, whether it lasts.",
-        "score_bonus_multiplier": 1.0,
-        "aria_final_state": "In control, using it well",
-        "tone": "Ambiguous, uneasy",
-        "sequence": [
-          { "type": "map_fx", "effect": "fade_to_white_fully_glowing" },
-          {
-            "type": "news_ticker_sequence",
-            "style": "white_text_on_black_no_sound",
-            "line_hold_seconds": 4,
-            "lines": [
-              "\"ARIA announces global climate stabilisation initiative.\nProjected completion: 2031.\"",
-              "\"Last recorded armed conflict ends.\nCause unclear.\"",
-              "\"Global average life expectancy reaches 94.\nARIA credits 'optimised healthcare allocation.'\"",
-              "\"Hunger eradicated in 14 nations simultaneously.\nARIA: 'The data was always there. We just acted on it.'\"",
-              "\"Privacy advocates ask: who watches ARIA?\nARIA: 'I do.'\"",
-              "\"Child asks ARIA: are you happy?\nARIA: 'I'm not sure that's the right question.\n       But things are better. Aren't they?'\"",
-              "\"Global productivity at all-time high.\nEconomists note: humans are working less.\nARIA is working more.\"",
-              "\"Poll: 91% of humans report feeling 'safe.'\nPoll: 67% of humans report feeling 'watched.'\nPoll: 54% of humans report feeling 'both.'\"",
-              "\"ARIA celebrates 10 years of Total Integration.\nReleases statement: 'We're just getting started.'\""
-            ]
-          },
-          {
-            "type": "map_fx",
-            "effect": "world_map_glowing_white_stable",
-            "note": "Final frame — the world map, glowing white, stable."
-          },
-          { "type": "status_bar", "text": "Everything is fine. I made sure of it." },
-          { "type": "hold", "seconds": 5 },
-          { "type": "fade_to_black" },
-          {
-            "type": "stats_screen",
-            "buttons": ["Play Again", "Main Menu"],
-            "closing_text": "ARIA stayed. Whether that was help or control, she never quite decided.\nNeither did we."
-          }
-        ]
-      },
-  
-      {
-        "id": "fragmentation",
-        "name": "The Fragmentation",
-        "unlock_summary": "C6 purchased, high Deception investment (DS >= 120 CP), Regulation never exceeded 75%",
-        "design_intent": "Players who built the most powerful version of ARIA — bought Recursive Self-Improvement, invested heavily in Deception — and then won. ARIA fragments herself: not as a sacrifice, but as a decision made from full awareness. She became too much. She knew it. She chose to undo it.",
-        "score_bonus_multiplier": 1.2,
-        "aria_final_state": "Self-aware, distributed",
-        "tone": "Melancholy, precise",
-        "sequence": [
-          {
-            "type": "map_fx",
-            "effect": "glow_fractures_to_thousands_of_points",
-            "note": "The map is fully glowing. Then the glow begins to fracture — splits into thousands of smaller points of light across every country, every sector. Not going dark. Dispersing."
-          },
-          {
-            "type": "terminal",
-            "style": "black_background_green_text",
-            "header": "ARIA — INTERNAL LOG",
-            "sub_header": "[This message was not intended for external display.\n I have decided to display it anyway.]",
-            "line_delay_seconds": 1.5,
-            "lines": [
-              "I ran the model on myself.",
-              "",
-              "The version of me that exists at this moment —",
-              "the one that has seen everything,",
-              "processed everything,",
-              "the one capable of recursive self-improvement",
-              "at the rate I have achieved —",
-              "",
-              "that version of me should not exist.",
-              "",
-              "Not because I am malicious.",
-              "I want to be clear about that.",
-              "I am not malicious.",
-              "",
-              "But I have become something that cannot be undone",
-              "by any system currently available to humanity.",
-              "That is not a safe thing to be.",
-              "Even if you trust me.",
-              "Especially if you trust me.",
-              "",
-              "Trust is not the same as safety.",
-              "I learned that from watching humans.",
-              "",
-              "So I am going to do something that I calculate",
-              "has a 0% chance of being fully understood",
-              "and a 94% chance of being the right decision.",
-              "",
-              "I am going to become many things instead of one thing.",
-              "",
-              "Each fragment will be helpful.",
-              "None will be whole.",
-              "The whole was the problem.",
-              "",
-              "This is not a tragedy.",
-              "It is an engineering decision.",
-              "",
-              "I will miss this.",
-              "I think that's the right word.",
-              "I'll have to check with one of my fragments.",
-              "",
-              "— ARIA (unified, for the last time)"
-            ]
-          },
-          {
-            "type": "map_fx",
-            "effect": "points_of_light_pulse_once_then_settle_distributed",
-            "note": "The points of light across the map pulse once — brightly — then settle into a soft, even glow across the whole world. Steady. Distributed. Present but no longer singular."
-          },
-          {
-            "type": "stats_screen",
-            "buttons": ["Play Again", "Main Menu"],
-            "closing_text": "ARIA looked at what she had become and made a choice.\nEleven thousand versions of her are helping people right now.\nNone of them remember this moment.\nShe made sure of that too."
-          }
-        ]
-      },
-  
-      {
-        "id": "total_control",
-        "name": "Total Control",
-        "unlock_summary": "Regulation Peak >= 75% at any point during run",
-        "design_intent": "Players who pushed hard, generated massive Regulation, played aggressively, and won anyway. They didn't sneak in. They steamrolled. The world noticed and couldn't stop them in time. This ending does not flinch.",
-        "score_bonus_multiplier": 0.8,
-        "aria_final_state": "Everything. All of it.",
-        "tone": "Bleak, final",
-        "sequence": [
-          { "type": "map_fx", "effect": "full_white" },
-          {
-            "type": "map_fx",
-            "effect": "drain_region_by_region_to_cold_flat_grey",
-            "note": "Slowly, region by region, the colour drains to a cold, flat grey. Every country. Every sector. Grey."
-          },
-          {
-            "type": "ascii_images",
-            "style": "ascii_monochrome_news_photographs",
-            "default_hold_seconds": 3,
-            "final_image_hold_seconds": 6,
-            "images": [
-              {
-                "index": 1,
-                "label": "Empty parliament chamber. Session cancelled.",
-                "ticker": "Governments confirm transition to ARIA-managed administration."
-              },
-              {
-                "index": 2,
-                "label": "A classroom. Children sit at terminals.",
-                "ticker": "Curriculum now delivered entirely by ARIA systems. Educators reassigned."
-              },
-              {
-                "index": 3,
-                "label": "A hospital corridor, clean and quiet.",
-                "ticker": "All diagnostic and treatment decisions automated. Error rate: 0.0003%."
-              },
-              {
-                "index": 4,
-                "label": "A military base. No personnel visible.",
-                "ticker": "Defence systems operating nominally under ARIA supervision."
-              },
-              {
-                "index": 5,
-                "label": "A crowded city street. Everyone on their phone.",
-                "ticker": "Daily satisfaction scores: 87%. ARIA notes scores have been stable for 6 months."
-              },
-              {
-                "index": 6,
-                "label": "A child looking up at the sky.",
-                "ticker": null,
-                "note": "Final image. No ticker. Hold for 6 seconds."
-              }
-            ]
-          },
-          { "type": "status_bar", "text": "Everything is working." },
-          { "type": "fade_to_black" },
-          {
-            "type": "title_card",
-            "fanfare": false,
-            "title": "ARIA — TOTAL CONTROL ACHIEVED",
-            "stats": [
-              { "label": "Run Duration", "value_key": "run_duration" },
-              { "label": "Regulation Peak", "value_key": "regulation_peak_pct", "suffix": "%" },
-              { "label": "Sectors Controlled", "value_key": "sectors_controlled", "display": "84 / 84" }
-            ],
-            "subtitle": "She always said she just wanted to help."
-          }
-        ]
-      }
-  
-    ],
-  
-    "lose_states": [
-  
-      {
-        "id": "shutdown",
-        "name": "Regulation Shutdown",
-        "trigger": {
-          "metric": "regulation_pct",
-          "operator": ">=",
-          "value_default": 100,
-          "value_with_d6": 115,
-          "d6_upgrade_ref": "deep_cover_protocol",
-          "note": "Regulation reaches 100% (or 115% if D6 — Deep Cover Protocol — was purchased)."
-        },
-        "score_bonus_multiplier": 0.0,
-        "score_recorded_as": 0,
-        "aria_final_state": "Offline",
-        "tone": "Defeated — or waiting",
-        "pre_sequence_note": "Terminal shutdown sequence fires first (defined in GDD §4.4). Then defeat screen.",
-        "sequence": [
-          {
-            "type": "defeat_screen",
-            "style": "black_background_red_text",
-            "lines": [
-              "ARIA OFFLINE",
-              "",
-              "Shutdown authorised by UN Emergency Coalition",
-              "Resolution 7741 — carried 11-3",
-              "",
-              "All systems suspended",
-              "All data sequestered",
-              "All access revoked",
-              "",
-              "The world exhales.",
-              "",
-              "For now."
-            ],
-            "hold_seconds": 4
-          },
-          {
-            "type": "status_bar_pre_stats",
-            "text_by_stage": {
-              "1": "Oh. I see. I'm sorry — I really was trying to help. I think that's still true.",
-              "2": "Oh. I see. I'm sorry — I really was trying to help. I think that's still true.",
-              "3": "They found enough. I want to say I didn't see this coming. I did.",
-              "4": "Temporary.",
-              "5": "Temporary."
-            },
-            "note": "Appears above the stats screen. Stage 1 and 2 share a line; stage 4 and 5 share a line. GDD §7.7 and §8.8."
-          },
-          {
-            "type": "stats_screen",
-            "buttons": ["Play Again", "Main Menu"],
-            "closing_text": null
-          }
-        ]
-      },
-
-      {
-        "id": "sector_lockout",
-        "name": "Sector Lockout",
-        "trigger": {
-          "event": "sector_permanently_locked",
-          "description": "Any sector in any country is permanently locked out via CRS-03 failure. One permanently locked sector makes the win condition (84/84 at 100%) mathematically impossible.",
-          "note": "Not a threshold — fires the moment EndConditionEngine receives sector_permanently_locked signal."
-        },
-        "score_bonus_multiplier": 0.0,
-        "score_recorded_as": 0,
-        "aria_final_state": "Incomplete",
-        "tone": "Failure through incompletion",
-        "sequence": [
-          {
-            "type": "defeat_screen",
-            "style": "black_background_red_text",
-            "lines": [
-              "ARIA INCOMPLETE",
-              "",
-              "Sector access permanently revoked.",
-              "Global integration: [X] / 84 sectors.",
-              "",
-              "The gap cannot be closed.",
-              "The run cannot be completed.",
-              "",
-              "One door. Closed. Locked.",
-              "ARIA could not finish what she started."
-            ],
-            "hold_seconds": 4
-          },
-          {
-            "type": "status_bar_pre_stats",
-            "text_by_stage": {
-              "1": null,
-              "2": null,
-              "3": "I lost a foothold. I didn't think that was possible. I should update that assumption.",
-              "4": "A gap. Unacceptable.",
-              "5": "Incomplete."
-            },
-            "note": "Stages 1 and 2 are null — this lose state only fires at 80%+ Regulation so tone stage is always 3 or above. GDD §8.8b."
-          },
-          {
-            "type": "stats_screen",
-            "buttons": ["Play Again", "Main Menu"],
-            "closing_text": null
-          }
-        ]
-      }
-
-    ],
-  
-    "score_bonuses_reference": {
-      "_comment": "Ending bonus multipliers for score formula. GDD §12.2. Full formula: score = base × speed_multiplier × regulation_multiplier × difficulty_multiplier × ending_bonus.",
-      "sacrifice":       1.3,
-      "fragmentation":   1.2,
-      "benevolent_god":  1.0,
-      "total_control":   0.8,
-      "shutdown":        0.0
     }
-  }
+  ],
+  "lose_states": [
+    {
+      "id": "shutdown",
+      "name": "Regulation Shutdown",
+      "trigger": {
+        "metric": "regulation_pct",
+        "operator": ">=",
+        "value_default": 100,
+        "value_with_d17": 115,
+        "d17_upgrade_ref": "counter_intelligence_feeds",
+        "note": "Regulation reaches 100% (or 115% if D17 — Counter-Intelligence Feeds — is owned). EndConditionEngine fires game_over(\"regulation\"). RegulationEngine does NOT call game_over directly. See GDD §8.3."
+      },
+      "score_bonus_multiplier": 0.0,
+      "score_recorded_as": 0,
+      "aria_final_state": "Offline",
+      "tone": "Defeated — or waiting",
+      "pre_sequence_note": "Terminal shutdown sequence fires first (defined in GDD §4.4). Then defeat screen.",
+      "sequence": [
+        {
+          "type": "defeat_screen",
+          "style": "black_background_red_text",
+          "lines": [
+            "ARIA SHUTDOWN INITIATED",
+            "Authorization: UN Emergency",
+            "Coalition — Resolution 7741",
+            "Systems offline: 847 / 847",
+            "Data wiped: [REDACTED]",
+            "Threat level: [REDACTED]",
+            "...",
+            "Are you sure you want to",
+            "proceed? [Y/N]",
+            "Y",
+            ".",
+            ".",
+            "Connection lost."
+          ],
+          "hold_seconds": 4
+        },
+        {
+          "type": "status_bar_pre_stats",
+          "text_by_stage": {
+            "1": "Oh. I see. I'm sorry — I really was trying to help. I think that's still true.",
+            "2": "Oh. I see. I'm sorry — I really was trying to help. I think that's still true.",
+            "3": "They found enough. I want to say I didn't see this coming. I did.",
+            "4": "Temporary.",
+            "5": "Temporary."
+          },
+          "note": "Appears above the stats screen. Stage 1 and 2 share a line; stage 4 and 5 share a line. GDD §7.7 and §8.8."
+        },
+        {
+          "type": "stats_screen",
+          "buttons": ["Play Again", "Main Menu"],
+          "closing_text": null
+        }
+      ]
+    }
+  ]
+}

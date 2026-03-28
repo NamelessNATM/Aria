@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-29 — endings.json v2.0 rewrite
+**WBS ref:** Phase 1 · Task 1.1 (endings.json)
+**What was built:** Rewrote data/endings.json from scratch. Removed the four-ending system (sacrifice, benevolent_god, fragmentation, total_control), removed the sector_lockout lose state, removed routing table, routing_metrics, win_condition (sector-based), and win_announcement. Replaced with single formal_surrender win state (dual economic_control_pct / comms_control_pct buckets, C5 gate, [BALANCE-TBD] thresholds) and updated shutdown lose state (D6 → D17 / counter_intelligence_feeds, updated terminal copy from GDD §8.3). JSON validated with python3 -m json.tool.
+**Test result:** JSON validation passed. Data-only change — Godot not run. Runtime engines (EndConditionEngine, EndingSequencePlayer) still reference old keys (win_condition, routing, endings, score_bonuses_reference); these are Phase 8 tasks and will be updated then.
+**Notes:** [BALANCE-TBD] threshold values for both formal_surrender branches are string placeholders — not to be replaced until GDD §8.2 balance pass. [ENDINGS-TBD] status bar and narrative lines remain as placeholders per GDD §8.2.
+**Next:** WBS §1.2 — confirm remaining Phase 1 data files, or proceed to next uncompleted WBS task.
+---
+
 ### 2026-03-28 — WBS: cp_multiplier deferred to CMD-9; CMD-9c sector file cleanup task added
 **WBS ref:** Phase 1 · §1.1 / CMD-9 / CMD-9c
 **What was built:** Documentation-only WBS update. Moved `cp_multiplier` sub-task from §1.1 to CMD-9 (values require the full country design pass — cannot be set independently). Added CMD-9c as a new task between CMD-9b and CMD-10: deletes data/sectors.json, data/sector_chains.json, the associated DataManager.gd loader blocks and accessors, and two legacy Python test files (test_sector_chains_4_2.py, test_infiltration_engine_unlock.py).

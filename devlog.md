@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Sunday Mar 29, 2026 — endings.json v2.0 rewrite
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Phase 1 · Task 1.1 (endings.json)
+**What was built:** Rewrote data/endings.json from scratch. Removed the four-ending system (sacrifice, benevolent_god, fragmentation, total_control), removed the sector_lockout lose state, removed routing table, routing_metrics, win_condition (sector-based), and win_announcement. Replaced with single formal_surrender win state (dual economic_control_pct / comms_control_pct buckets, C5 gate, [BALANCE-TBD] thresholds) and updated shutdown lose state (D6 → D17 / counter_intelligence_feeds, updated terminal copy from GDD §8.3). JSON validated with python3 -m json.tool.
+**Test result:** JSON validation passed. Data-only change — Godot not run. Runtime engines (EndConditionEngine, EndingSequencePlayer) still reference old keys (win_condition, routing, endings, score_bonuses_reference); these are Phase 8 tasks and will be updated then.
+**Notes:** [BALANCE-TBD] threshold values for both formal_surrender branches are string placeholders — not to be replaced until GDD §8.2 balance pass. [ENDINGS-TBD] status bar and narrative lines remain as placeholders per GDD §8.2.
+**Next:** WBS §1.2 — confirm remaining Phase 1 data files, or proceed to next uncompleted WBS task.
+
 ### Saturday Mar 28, 2026 — data/upgrades.json: legacy cleared; WBS line updated
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** `upgrades.json` task line
