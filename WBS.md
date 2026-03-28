@@ -116,7 +116,7 @@
 - [x] Define and document naming conventions (snake_case for files, PascalCase for nodes)
 - [x] Create placeholder scene files for every major system (map, HUD, upgrades, events, etc.)
 - [x] Create `/data/` folder for all JSON config files
-- [ ] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`, `RegulationEngine`, `InfiltrationEngine`, `AdversaryEngine`, `CPEngine`, `ResourceEngine`, `BurstNodeManager`
+- [x] Create autoload singletons scaffold: `DataManager`, `GameState`, `EventManager`, `EventBus`, `UIThemeManager`, `SaveManager`, `AudioManager`, `RegulationEngine`, `InfiltrationEngine`, `AdversaryEngine`, `CPEngine`, `ResourceEngine`, `BurstNodeManager`
 
 ### 0.3 Dev Tooling
 - [x] Set up debug overlay (show CP/sec, GI, Regulation, game speed)

@@ -7725,7 +7725,7 @@ Autoloads (in order):
   5. RegulationEngine → res://scripts/autoloads/RegulationEngine.gd
   6. InfiltrationEngine → res://scripts/autoloads/InfiltrationEngine.gd
   7. AdversaryEngine → res://scripts/autoloads/AdversaryEngine.gd
-  8. CPEngine → res://scripts/autoloads/CPEngine.gd
+  8. CPEngine → res://scripts/systems/CPEngine.gd
   9. ResourceEngine → res://scripts/autoloads/ResourceEngine.gd
   10. BurstNodeManager → res://scripts/autoloads/BurstNodeManager.gd
   11. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd

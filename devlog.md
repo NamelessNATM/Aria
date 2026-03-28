@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — Autoload singleton scaffold complete (WBS Phase 0.2)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** Phase 0.2 · Create autoload singletons scaffold
+**What was changed:** WBS task marked complete. GDD §11 autoload tree: CPEngine path corrected to `res://scripts/systems/CPEngine.gd`. DEVLOG entry added for scaffold milestone (ResourceEngine stub, all 13 autoloads present and registered).
+**Test result:** As per DEVLOG — file/autoload checks only for stub.
+**Next:** Review WBS for next unblocked task.
+
+### Saturday Mar 28, 2026 — ResourceEngine autoload stub (GDD §11 PHASE 4 scaffold)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** GDD §11 PHASE 4
+**What was changed:** Added `scripts/autoloads/ResourceEngine.gd` — scaffold only: `extends Node`, constants placeholder TODO, `_ready()` connects `GameState.state_reset` → `_on_state_reset`, stub `tick(delta)` with `scaled_delta` and Phase 4 TODO, empty `_on_state_reset`. `project.godot` — autoload `ResourceEngine` immediately after `CPEngine`.
+**Test result:** Not run (stub only).
+**Next:** Implement Phase 4 per GDD §11.
+
 ### Saturday Mar 28, 2026 — Remove seed bubble system (GDD §11.3 / §2.5 [REMOVED])
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** GDD seed bubble removal

@@ -1,6 +1,14 @@
 # Devlog — ARIA changelog
 
 ---
+### 2026-03-28 — Autoload singleton scaffold complete
+**WBS ref:** Phase 0.2 · Create autoload singletons scaffold
+**What was built:** Created ResourceEngine.gd stub (extends Node, _ready wires state_reset, tick() stub awaiting Phase 4 implementation). Registered ResourceEngine in project.godot immediately after CPEngine. All 13 required autoload scripts now exist on disk and are registered.
+**Test result:** File existence confirmed via ls scripts/autoloads/. project.godot autoload entry confirmed. No engine logic present in stub — no runtime test required.
+**Notes:** CPEngine lives at scripts/systems/CPEngine.gd, not scripts/autoloads/ as originally specified in GDD §11. Path corrected in GDD to match reality. File not moved — it is already implemented and tested (7/7 formula tests).
+**Next:** WBS Phase 0.2 complete. Review WBS for next unblocked task.
+---
+
 ### 2026-03-28 — SYN-5: Remove active_synergies reads from all engine files + seed bubble system deletion
 **WBS ref:** Synergy removal · SYN-5
 **What was built:** Removed all active_synergies reads from InfiltrationEngine.gd (autonomous_expansion, full_spectrum_dominance, information_warfare, the_panopticon), RegulationEngine.gd (regulatory_capture), and confirmed CPEngine.gd was already clean. Deleted the entire seed bubble system: SeedBubbleManager.gd, SeedBubble.gd, SeedBubbleTest.gd, seed_bubble.tscn, SeedBubbleSection UI nodes in country_detail_panel.tscn, all seed bubble references in country_detail_panel.gd, SeedBubbleTest node from world_map.tscn, and SeedBubbleManager autoload from project.godot. Also removed stale regulatory_capture synergy comments from UpgradeEngine.gd.
