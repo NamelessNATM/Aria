@@ -169,7 +169,7 @@
 ALL Controlled% changes in ALL engines go through `GameState.transfer_controlled()`. No exceptions outside of `reset_state()` and `deserialise()`.  
 Code review checklist item: search for `set_controlled_pct` calls in any engine file — there should be zero.
 
-- [x] CMD-1 `data/countries.json` — apply all Part 1 changes: Remove land/sea/air connections. Remove `type`, `starting_sector`, `starting_bonus` fields. Add `detection_sensitivity`, `infrastructure_quality`, `institutional_coherence_base` with placeholder 1.0 values. Update `_meta`. Verify all 14 countries updated.
+- [x] CMD-1 `data/countries.json` — apply all Part 1 changes: Remove land/sea/air connections. Remove `type`, `starting_sector`, `starting_bonus` fields. Add `detection_sensitivity`, `infrastructure_quality`, `institutional_coherence_base` with placeholder 1.0 values. Update `_meta`. Verify all 14 countries updated. **Follow-up pass:** difficulty values, difficulty labels, and region names/IDs were corrected to match GDD §2.4.
 
 - [x] CMD-2 `GameState.gd` — apply all Part 3 changes: Update `CountryState` class. Update signals. Update accessors/mutators. Update `reset_state()`. Update `serialise()` / `deserialise()`. Add `COUNTRY_IDS` TODO comment.
 

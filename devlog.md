@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — WBS: CMD-1 note (GDD §2.4 follow-up)
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** CMD-1 `data/countries.json`
+**What was changed:** `WBS.md` — appended **Follow-up pass** note on CMD-1 that difficulty values, difficulty labels, and region names/IDs were corrected to match GDD §2.4. Checkbox unchanged.
+**Test result:** N/A (documentation only).
+**Next:** As needed.
+
+### Saturday Mar 28, 2026 — data/countries.json: difficulty and region taxonomy refresh
+**Version bump:** patch (0.x.x+1)
+**WBS ref:** (data)
+**What was changed:** `data/countries.json` — updated `difficulty_label` / `difficulty_value` for usa, canada, france, germany, saudi_arabia, brazil, south_africa, singapore; set `region_id` / `region_name` for all 14 countries to the new regional scheme (North America through Southeast Asia); `_meta.regions` 7 → 10. No other fields modified.
+**Test result:** `python3 -m json.tool data/countries.json`.
+**Next:** As needed if game code assumes old region ids or region count.
+
 ### Saturday Mar 28, 2026 — Autoload singleton scaffold complete (WBS Phase 0.2)
 **Version bump:** patch (0.x.x+1)
 **WBS ref:** Phase 0.2 · Create autoload singletons scaffold
