@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:golden_age
+ scen_title:Golden Age
+ scen_description:A global growth surge brings huge economic gains that primarily benefit the people at the bottom of the pyramid, improving the quality of life for billions. Healthcare and research is significantly improved worldwide.\nCan humanity be stopped?
+ scen_icon:scenario_develop_this
+ scen_created_date:41579
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Golden Age scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:0
+ scen_score_multiplier:0.1
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

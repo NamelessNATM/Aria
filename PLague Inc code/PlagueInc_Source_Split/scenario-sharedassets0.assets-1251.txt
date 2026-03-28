@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:artificial_organs
+ scen_title:Artificial Organs
+ scen_description:Rapid advances in medical science allow for the production of advanced artificial organs. As production ramps up, it is hoped that the ability to replace organs will significantly improve life expectancy. \nIs humanity on the brink of immortality?
+ scen_icon:scenario_artificial_organs
+ scen_created_date:41730
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:!special
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Artificial Organs scenario
+ scen_init_popup1_text:Advanced artificial organs have been developed which can significantly reduce the lethality of advanced diseases.
+ scen_init_popup2_title:Artificial organs adored by the world
+ scen_init_popup2_text:Nobel Prize for Medicine awarded to creator of cheap and safe artificial organs. The whole world is about to change with this radical invention…
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

@@ -1,0 +1,10 @@
+
+// German strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "Freude";
+"Total anarchy" = "Ewige Freude";
+"Close to anarchy" = "Meist glücklich";
+"Widespread disorder" = "Freude fast überall";
+"General disruption" = "Verbreitete Freude";
+"Business as usual" = "Dunkel und traurig";
+"Humanity close to extinction" = "Die Menschheit ist der ewigen Glückseligkeit nah.";
+"Plague threatens the world" = "Freude verbreitet sich auf der Welt.";

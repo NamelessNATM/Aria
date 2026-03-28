@@ -148,6 +148,31 @@ signal status_bar_text_requested(text: String, duration_seconds: float)
 signal pushback_predicted(country_id: String, sector_id: String, seconds_remaining: float)
 signal pushback_triggered(country_id: String, sector_id: String, reduce_amount: float, reg_spike: float)
 
+## route_timer_fired
+## Emitted by: InfiltrationEngine
+## Listened to by: WorldMap (visual pulse along connection line)
+## When: Route timer successfully seeds a previously unseeded neighbour (§2.3)
+## Payload:
+##   source_country_id: String — seeded source
+##   destination_country_id: String — newly seeded destination
+signal route_timer_fired(source_country_id: String, destination_country_id: String)
+
+## threat_node_countered
+## Emitted by: BurstNodeManager
+## Listened to by: AdversaryEngine (halve pending spike), HUD
+## When: Player clicks a THREAT burst node
+signal threat_node_countered(country_id: String, action_id: String)
+
+## adversary_action_fired
+## Emitted by: AdversaryEngine.notify_adversary_action
+## Listened to by: BurstNodeManager (spawn THREAT node), HUD / WorldMap ticker
+## When: An adversary action is registered; spike applies next Phase 8 unless THREAT halves it
+signal adversary_action_fired(country_id: String, action_id: String)
+
+## burst_node_expired
+## Emitted by: BurstNodeManager when a node times out uncollected
+signal burst_node_expired(burst_type: int)
+
 ## world_data_toggle_requested
 ## Emitted by: HUD (World Data bottom-bar button) — optional; HUD now toggles `WorldDataPanel` directly.
 ## Listened to by: legacy hooks / analytics (GDD §12.5)

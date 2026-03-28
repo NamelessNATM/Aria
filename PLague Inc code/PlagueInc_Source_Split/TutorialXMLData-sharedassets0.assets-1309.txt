@@ -1,0 +1,1134 @@
+<Tutorials>						
+						
+	<Module>						
+		<ModuleType>Popup</ModuleType>				
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>Next</Link>
+		<Name>1A</Name>
+		<SectionName>Introduction</SectionName>
+		<Popup>
+			<Title>Welcome to Plague Inc.!</Title>
+			<Description>Are you ready to infect the world? In this tutorial, we’ll learn the basics of Plague Inc. and infect the world together – think of it as Infectious Disease School…</Description>
+			<PopupType>Major</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>	
+				<Description>Tutorial_Button_Next</Description>		
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>				
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>1B</Name>
+		<SectionName>Introduction</SectionName>
+		<Popup>
+			<Description>Tutorial_1B_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>2A</Name>
+		<SectionName>Introduction</SectionName>
+		<Popup>
+			<PopupType>MinorRed</PopupType>
+			<Description>Now pop the bubble to infect Patient Zero and start the game!</Description>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>3A</Name>
+		<SectionName>Introduction</SectionName>
+		<Popup>
+			<PopupType>MinorRed</PopupType>
+			<Description>Your plague has been unleashed! Below you can see how many people are infected with your disease</Description>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+	
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>Next</Link>
+		<Name>3B</Name>
+		<SectionName>Introduction</SectionName>
+		<Popup>
+			<PopupType>MinorRed</PopupType>
+			<Description>Red bubbles appear when you infect a new country – pop the bubble to get some DNA points!</Description>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>Next</Link>
+		<Name>4A</Name>
+		<SectionName>Getting DNA</SectionName>
+		<Popup>
+			<!---<Title>4A_Title</Title>-->
+			<Description>DNA Points are very important. You can spend them to evolve your disease and make it stronger</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>4B</Name>
+		<SectionName>Getting DNA</SectionName>
+		<Popup>
+			<!---<Title>4B_Title</Title>-->
+			<Description>You will get more DNA as you infect and kill people across the world</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>5A</Name>
+		<SectionName>Getting DNA</SectionName>
+		<Popup>
+			<Description>You also get DNA by popping orange bubbles when they appear. Pop the bubble now!</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Sequential</ModuleOrder>
+		<Link>None</Link>
+		<Name>6A</Name>
+		<SectionName>Getting DNA</SectionName>
+		<Popup>
+			<Description>Nice - see how many DNA points you have here</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>7A</Name>
+		<SectionName>Controlling Time/Pausing</SectionName>
+		<Popup>
+			<Description>Tutorial_7A_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>7B</Name>
+		<SectionName>Controlling Time/Pausing</SectionName>
+		<Popup>
+			<Description>Tutorial_7B_Description</Description>
+			<SCDescription>Tutorial_7B_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_set_speed_1</ControllerDigitalAction1>
+			<ControllerDigitalAction2>main_increase_speed</ControllerDigitalAction2>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>8A</Name>
+		<SectionName>Controlling Time/Pausing</SectionName>
+		<Popup>
+			<Description>Tutorial_8A_Description</Description>
+			<SCDescription>Tutorial_8A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_set_speed_2</ControllerDigitalAction1>
+			<ControllerDigitalAction2>main_increase_speed</ControllerDigitalAction2>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>9A</Name>
+		<SectionName>Controlling Time/Pausing</SectionName>
+		<Popup>
+			<Description>Tutorial_9A_Description</Description>
+			<SCDescription>Tutorial_9A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_set_speed_3</ControllerDigitalAction1>
+			<ControllerDigitalAction2>main_increase_speed</ControllerDigitalAction2>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<!--<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>10A</Name>
+		<SectionName>Controlling Time/Pausing</SectionName>
+		<Popup>
+			<Description>10A_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>-->
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>11A</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<!---<Title>11A_Title</Title>-->
+			<Description>It's time to evolve your plague to make it stronger and help it spread</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>11B</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Tutorial_11B_Description</Description>
+			<SCDescription>Tutorial_11B_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_open_disease</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>12A</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>This is the disease menu. Here, you can evolve new traits to make your disease stronger</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>12B</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Your plague needs to spread faster - let's go to the Transmission tab</Description>
+			<SCDescription>Your plague needs to spread faster - let's go to the Transmission tab (use input below)</SCDescription>
+			<ControllerDigitalAction1>disease_tab_right</ControllerDigitalAction1>
+			<ControllerDigitalAction2>disease_transmission</ControllerDigitalAction2>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>13A</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>It costs DNA points to evolve your disease</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+	
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>13B</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Tutorial_Livestock_Button_Description</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+	
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>13C</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Tutorial_13C_Description</Description>
+			<SCDescription>Tutorial_13C_SC_Description</SCDescription>
+			<ControllerDigitalAction1>disease_evolve</ControllerDigitalAction1>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+	
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>14A</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Nice – your infectivity has increased! That should help your plague infect a few more people…</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+	
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>14B</Name>
+		<SectionName>Evolving a Tech</SectionName>
+		<Popup>
+			<Description>Tutorial_14B_Description</Description>
+			<SCDescription>Tutorial_14B_SC_Description</SCDescription>
+			<ControllerDigitalAction1>disease_close</ControllerDigitalAction1>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>15A</Name>
+		<SectionName>Infecting New Country</SectionName>
+		<Popup>
+			<Description>Your disease has infected another country. %s is really starting to spread!</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>16A</Name>
+		<SectionName>Infecting New Country</SectionName>
+		<Popup>
+			<Description>Pop the red bubble to get more DNA!</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>17A</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>Tutorial_17A_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<!--<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>17B</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>17B_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>-->
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18A</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>The Country Screen shows how individual countries are responding to your disease</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18B</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>This shows if the country's borders are open or not. If a country has shut its borders, your disease will struggle to get in…</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18C</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>Here are actions that the government is carrying out to try and prevent your disease from spreading</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18D</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>Here you can see how much money the country is spending to research a cure for your disease</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18E</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>Tutorial_18E_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>18F</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>Tutorial_18F_Description</Description>
+			<SCDescription>Tutorial_18F_SC_Description</SCDescription>
+			<ControllerDigitalAction1>world_close</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>-->
+
+	<!---<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18G</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>18G_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>18H</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>18H_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>18I</Name>
+		<SectionName>Country Info</SectionName>
+		<Popup>
+			<Description>18I_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>-->
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>19A</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<!--<Title>19A_Title</Title>-->
+			<Description>Let's check if humans are trying to cure your disease yet…</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>19B</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>Tutorial_19B_Description</Description>
+			<SCDescription>Tutorial_19B_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_open_world</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>20A</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>The World Menu shows how your disease is doing on a global level, and tracks any human cure research</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>20B</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>Here you can see how many people are healthy, infected or dead worldwide</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>21A</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>Tutorial_21A_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>21B</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>Tutorial_21B_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>21C</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>If the cure reaches 100%, then your disease will be cured and you will lose the game!</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>21D</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>Tutorial_21D_Description</Description>
+			<SCDescription>Tutorial_21D_SC_Description</SCDescription>
+			<ControllerDigitalAction1>world_close</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<!--<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>21E</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>21E_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>21F</Name>
+		<SectionName>World/Cure</SectionName>
+		<Popup>
+			<Description>21F_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>-->
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>22A</Name>
+		<SectionName>ZoomIn/Out</SectionName>
+		<Popup>
+			<Description>Tutorial_22A_Description</Description>
+			<SCDescription>Tutorial_22A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_zoom_in</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>23A</Name>
+		<SectionName>ZoomIn/Out</SectionName>
+		<Popup>
+			<Description>Tutorial_23A_Description</Description>
+			<SCDescription>Tutorial_23A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_pan_up</ControllerDigitalAction1>
+			<ControllerDigitalAction2>main_pan_down</ControllerDigitalAction2>
+			<ControllerDigitalAction3>main_pan_left</ControllerDigitalAction3>
+			<ControllerDigitalAction4>main_pan_right</ControllerDigitalAction4>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>24A</Name>
+		<SectionName>ZoomIn/Out</SectionName>
+		<Popup>
+			<Description>Tutorial_24A_Description</Description>
+			<SCDescription>Tutorial_24A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_zoom_out</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<!--<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>24B</Name>
+		<SectionName>ZoomIn/Out</SectionName>
+		<Popup>
+			<Description>24B_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>-->
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>25A</Name>
+		<SectionName>News Screen</SectionName>
+		<Popup>
+			<Description>Tutorial_25A_Description</Description>
+			<SCDescription>Tutorial_25A_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_toggle_news_feed</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>26A</Name>
+		<SectionName>News Screen</SectionName>
+		<Popup>
+			<Description>Make sure you keep an eye on the news so you know what's going on in the world, and can react accordingly</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>26B</Name>
+		<SectionName>News Screen</SectionName>
+		<Popup>
+			<Description>Tutorial_26B_Description</Description>
+			<SCDescription>Tutorial_26B_SC_Description</SCDescription>
+			<ControllerDigitalAction1>main_toggle_news_feed</ControllerDigitalAction1>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>27A</Name>
+		<SectionName>Free Play</SectionName>
+		<Popup>
+			<Title>Tutorial complete!</Title>
+			<Description>We've covered the basics of Plague Inc. and your disease is now ready to go global</Description>
+			<PopupType>Major</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>			
+		</Popup>
+		
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>27B</Name>
+		<SectionName>Free Play</SectionName>
+		<Popup>
+			<Title>Can you infect the world?</Title>
+			<Description>To win, you must infect and kill the entire world without being cured. Good luck!</Description>
+			<PopupType>Major</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+		<Achievement>A_TutorialComplete</Achievement>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>29A</Name>
+		<SectionName>End-Win</SectionName>
+		<Popup>
+			<Description>Great job – your disease has successfully eliminated all life on Earth!</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>29B</Name>
+		<SectionName>End-Win</SectionName>
+		<Popup>
+			<Description>You’re ready to take on the main game – I’d recommend trying Normal difficulty</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>29C</Name>
+		<SectionName>End-Win</SectionName>
+		<Popup>
+			<Description>Tutorial_29C_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>31A</Name>
+		<SectionName>End-Lose</SectionName>
+		<Popup>
+			<Description>Bad luck – your disease didn’t manage to infect and kill the entire world</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>31B</Name>
+		<SectionName>End-Lose</SectionName>
+		<Popup>
+			<Description>Practice makes perfect – maybe try the main game on Casual difficulty until you get the hang of it</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>31C</Name>
+		<SectionName>End-Lose</SectionName>
+		<Popup>
+			<Description>Tutorial_31C_Description</Description>
+			<PopupType>MinorRed</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>32A</Name>
+		<SectionName>GameDifficultyScreen</SectionName>
+		<Popup>
+			<Description>You might want to try playing on Normal difficulty now that you’ve beat the tutorial</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>32B</Name>
+		<SectionName>GameDifficultyScreen</SectionName>
+		<Popup>
+			<Description>Beating each main disease type on Normal difficulty or higher will unlock the next one. Good luck!</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>33A</Name>
+		<SectionName>GameDifficultyScreen</SectionName>
+		<Popup>
+			<Description>You might want to try playing on Casual difficulty until you get the hang of the game, or dive straight into Normal for more of a challenge</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>None</Link>
+		<Name>33B</Name>
+		<SectionName>GameDifficultyScreen</SectionName>
+		<Popup>
+			<Description>Beating each main disease type on Normal difficulty or higher will unlock the next one. Good luck!</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>34A</Name>
+		<SectionName>Genes</SectionName>
+		<Popup>
+			<Description>You can use genes to add special bonuses to your diseases</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>34B</Name>
+		<SectionName>Genes</SectionName>
+		<Popup>
+			<Description>You can have up to five genes active at any time. Experiment with different combinations</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>34C</Name>
+		<SectionName>Genes</SectionName>
+		<Popup>
+			<Description>Each time you complete a game you will unlock a new gene – try and unlock the full set!</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Next</Description>
+				<ButtonType>Next</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+
+	<Module>
+		<ModuleType>Popup</ModuleType>
+		<ModuleOrder>Dynamic</ModuleOrder>
+		<Link>Next</Link>
+		<Name>34D</Name>
+		<SectionName>Genes</SectionName>
+		<Popup>
+			<Description>Tutorial_34D_Description</Description>
+			<PopupType>MinorBlue</PopupType>
+			<DismissTimeout>-1</DismissTimeout>
+			<Button>
+				<Description>Tutorial_Button_Ok</Description>
+				<ButtonType>Confirm</ButtonType>
+			</Button>
+		</Popup>
+	</Module>
+	
+</Tutorials>

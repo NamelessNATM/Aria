@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:shut_down_everything
+ scen_title:Shut Down Everything
+ scen_description:Recent health scares from SARS, H5N1 and H1N1 raised awareness of how quickly disease can spread. Governments are extremely concerned about the international spread of disease and people around the world are demanding that countries take pre-emptive action.\nCan the world be infected before countries shut down everything?
+ scen_icon:scenario_shut_down
+ scen_created_date:41579
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Shut Down Everything scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:0
+ scen_score_multiplier:0.35
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

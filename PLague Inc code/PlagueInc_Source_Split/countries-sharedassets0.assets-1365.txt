@@ -1,0 +1,1392 @@
+# Country Data Export : 17/10/17 at 12:12 
+usa:
+ name:USA
+ airport:1
+ original_population:8300
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rich, urban country. Typically has a balanced climate
+ country_description_extended:IG_USA_Factbook_Text
+ base_population_density:0.75
+ airport_pos:1,0
+ fort_pos:0,0
+ special_building_location:-71,2
+ ape_original_population:4153
+ ape_perc_captivity:1
+ land_area:8134.68
+
+canada:
+ name:Canada
+ airport:1
+ original_population:8077
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:0
+ rural:0
+ hot:0
+ cold:1
+ humid:0
+ arid:0
+ country_description:A rich country. Typically has a cold climate
+ country_description_extended:IG_Canada_Factbook_Text
+ base_population_density:0.75
+ airport_pos:94,66
+ fort_pos:0,0
+ special_building_location:105,49
+ ape_original_population:458
+ ape_perc_captivity:1
+ land_area:25924.00
+
+greenland:
+ name:Greenland
+ airport:0
+ original_population:1282
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:0
+ cold:1
+ humid:0
+ arid:0
+ country_description:A cold and very sparsely populated country
+ country_description_extended:IG_Greenland_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-30,19
+ fort_pos:0,0
+ special_building_location:-21,56
+ ape_original_population:3
+ ape_perc_captivity:1
+ land_area:10131.06
+
+mexico:
+ name:Mexico
+ airport:1
+ original_population:440
+ medical_budget:5000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:1
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:An urban country. Typically has a hot, arid climate.
+ country_description_extended:IG_Mexico_Factbook_Text
+ base_population_density:0.75
+ airport_pos:1,0
+ fort_pos:0,0
+ special_building_location:5,16
+ ape_original_population:1524
+ ape_perc_captivity:1
+ land_area:1511.02
+
+brazil:
+ name:Brazil
+ airport:1
+ original_population:5305
+ medical_budget:7000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a hot, humid climate.
+ country_description_extended:IG_Brazil_Factbook_Text
+ base_population_density:0.75
+ airport_pos:30,0
+ fort_pos:0,0
+ special_building_location:41,-21
+ ape_original_population:2752
+ ape_perc_captivity:1
+ land_area:5916.75
+
+argentina:
+ name:Argentina
+ airport:0
+ original_population:7128
+ medical_budget:6000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rural country. Typically has a balanced climate.
+ country_description_extended:IG_Argentina_Factbook_Text
+ base_population_density:0.75
+ airport_pos:13,-13
+ fort_pos:0,0
+ special_building_location:-12,5
+ ape_original_population:773
+ ape_perc_captivity:1
+ land_area:3580.41
+
+caribbean:
+ name:Caribbean
+ airport:0
+ original_population:9541
+ medical_budget:4000
+ importance:1
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot, humid climate.
+ country_description_extended:IG_Caribbean_Factbook_Text
+ base_population_density:0.75
+ airport_pos:21,11
+ fort_pos:0,0
+ special_building_location:23,8
+ ape_original_population:337
+ ape_perc_captivity:1
+ land_area:163.33
+
+central_america_upper:
+ name:C. America
+ airport:0
+ original_population:2770
+ medical_budget:5000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot climate.
+ country_description_extended:IG_C_America_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-2,-1
+ fort_pos:0,0
+ special_building_location:-2,-1
+ ape_original_population:483
+ ape_perc_captivity:1
+ land_area:352.92
+
+south_america_upper:
+ name:Colombia
+ airport:0
+ original_population:8486
+ medical_budget:4000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot, humid climate.
+ country_description_extended:IG_Columbia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-20,-1
+ fort_pos:0,0
+ special_building_location:-18,0
+ ape_original_population:1203
+ ape_perc_captivity:1
+ land_area:1728.95
+
+bolivia:
+ name:Bolivia
+ airport:0
+ original_population:8907
+ medical_budget:2000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:0
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor, rural country. Typically has a humid climate.
+ country_description_extended:IG_Bolivia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-6,3
+ fort_pos:0,0
+ special_building_location:-3,3
+ ape_original_population:133
+ ape_perc_captivity:1
+ land_area:728.27
+
+peru:
+ name:Peru
+ airport:0
+ original_population:3723
+ medical_budget:4000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:0
+ arid:1
+ country_description:A poor, rural country. Typically has a cold, arid climate.
+ country_description_extended:IG_Peru_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-6,5
+ fort_pos:0,0
+ special_building_location:-4,8
+ ape_original_population:391
+ ape_perc_captivity:1
+ land_area:836.37
+
+iceland:
+ name:Iceland
+ airport:1
+ original_population:4484
+ medical_budget:9000
+ importance:1.25
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:0
+ cold:1
+ humid:0
+ arid:0
+ country_description:Typically has a cold climate.
+ country_description_extended:IG_Iceland_Factbook_Text
+ base_population_density:0.75
+ airport_pos:3,0
+ fort_pos:0,0
+ special_building_location:9,1
+ ape_original_population:4
+ ape_perc_captivity:1
+ land_area:370.03
+
+spain:
+ name:Spain
+ airport:1
+ original_population:3620
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A rich country. Typically has a hot, arid climate.
+ country_description_extended:IG_Spain_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-6,0
+ fort_pos:0,0
+ special_building_location:2,-3
+ ape_original_population:762
+ ape_perc_captivity:1
+ land_area:614.86
+
+united_kingdom:
+ name:UK
+ airport:1
+ original_population:8298
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich, urban country. Typically has a cold, humid climate.
+ country_description_extended:IG_UK_Factbook_Text
+ base_population_density:0.75
+ airport_pos:4,14
+ fort_pos:-3.89,-10.30
+ special_building_location:-2,-8
+ ape_original_population:836
+ ape_perc_captivity:1
+ land_area:535.04
+
+france:
+ name:France
+ airport:1
+ original_population:8176
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rich, urban country. Typically has a balanced climate. 
+ country_description_extended:IG_France_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-18,-18
+ fort_pos:-15.45,-9.14
+ special_building_location:-15,-26
+ ape_original_population:1025
+ ape_perc_captivity:1
+ land_area:737.03
+
+germany:
+ name:Germany
+ airport:1
+ original_population:4897
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich, urban country. Typically has a cold, humid climate. 
+ country_description_extended:IG_Germany_Factbook_Text
+ base_population_density:0.75
+ airport_pos:7,5
+ fort_pos:0,0
+ special_building_location:1,12
+ ape_original_population:1396
+ ape_perc_captivity:1
+ land_area:649.46
+
+italy:
+ name:Italy
+ airport:1
+ original_population:5798
+ medical_budget:9000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rich, urban country. Typically has a balanced climate. 
+ country_description_extended:IG_Italy_Factbook_Text
+ base_population_density:0.75
+ airport_pos:1,2
+ fort_pos:-4.52,-6.68
+ special_building_location:8,8
+ ape_original_population:813
+ ape_perc_captivity:1
+ land_area:353.98
+
+poland:
+ name:Poland
+ airport:0
+ original_population:6284
+ medical_budget:5000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a cold, humid climate.
+ country_description_extended:IG_Poland_Factbook_Text
+ base_population_density:0.75
+ airport_pos:5,1
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:513
+ ape_perc_captivity:1
+ land_area:506.73
+
+ukraine:
+ name:Ukraine
+ airport:0
+ original_population:3966
+ medical_budget:4000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a cold, humid climate.
+ country_description_extended:IG_Ukraine_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,-4
+ fort_pos:0,0
+ special_building_location:4,-2
+ ape_original_population:616
+ ape_perc_captivity:1
+ land_area:867.51
+
+norway:
+ name:Norway
+ airport:0
+ original_population:3567
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich, urban country. Typically has a cold, humid climate. 
+ country_description_extended:IG_Norway_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-20,32
+ fort_pos:-22.78,27.44
+ special_building_location:-23,21
+ ape_original_population:66
+ ape_perc_captivity:1
+ land_area:1006.64
+
+sweden:
+ name:Sweden
+ airport:0
+ original_population:1301
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich, urban country. Typically has a cold, humid climate. 
+ country_description_extended:IG_Sweden_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-2,18
+ fort_pos:0,0
+ special_building_location:-5,20
+ ape_original_population:126
+ ape_perc_captivity:1
+ land_area:1299.83
+
+finland:
+ name:Finland
+ airport:0
+ original_population:3600
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich, rural country. Typically has a cold, humid climate.
+ country_description_extended:IG_Finland_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,28
+ fort_pos:1.82,20.86
+ special_building_location:-7,27
+ ape_original_population:72
+ ape_perc_captivity:1
+ land_area:1117.83
+
+russia:
+ name:Russia
+ airport:1
+ original_population:1541
+ medical_budget:6000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a cold, humid climate.
+ country_description_extended:IG_Russia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-195,40
+ fort_pos:0,0
+ special_building_location:-150,40
+ ape_original_population:1905
+ ape_perc_captivity:1
+ land_area:47510.06
+
+turkey:
+ name:Turkey
+ airport:0
+ original_population:7289
+ medical_budget:5000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rural country. Typically has a balanced climate.
+ country_description_extended:IG_Turkey_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-9,0
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:978
+ ape_perc_captivity:1
+ land_area:811.56
+
+balcan_states:
+ name:Balkan States
+ airport:0
+ original_population:743
+ medical_budget:5000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rural group of countries. Typically has a cold, humid climate.
+ country_description_extended:IG_Balkan_States_Factbook_Text
+ base_population_density:0.75
+ airport_pos:1,0
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:872
+ ape_perc_captivity:1
+ land_area:586.18
+
+baltic_states:
+ name:Baltic States
+ airport:0
+ original_population:7721
+ medical_budget:5000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rural group of countries. Typically has a cold, humid climate.
+ country_description_extended:IG_Baltic_States_Factbook_Text
+ base_population_density:0.75
+ airport_pos:4,9
+ fort_pos:0,0
+ special_building_location:-2,2
+ ape_original_population:221
+ ape_perc_captivity:1
+ land_area:770.16
+
+madagascar:
+ name:Madagascar
+ airport:0
+ original_population:9515
+ medical_budget:4000
+ importance:1.5
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor, rural country. Typically has a balanced climate.
+ country_description_extended:IG_Madagascar_Factbook_Text
+ base_population_density:0.75
+ airport_pos:4,-1
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:278
+ ape_perc_captivity:1
+ land_area:414.01
+
+egypt:
+ name:Egypt
+ airport:1
+ original_population:8700
+ medical_budget:4000
+ importance:1
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor country. Typically has a hot, arid climate.
+ country_description_extended:IG_Egypt_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,-1
+ fort_pos:0,0
+ special_building_location:-5,6
+ ape_original_population:1090
+ ape_perc_captivity:1
+ land_area:758.85
+
+east_africa:
+ name:East Africa
+ airport:0
+ original_population:6520
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot climate.
+ country_description_extended:IG_East_Africa_Factbook_Text
+ base_population_density:0.75
+ airport_pos:6,3
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:32978
+ ape_perc_captivity:0.16
+ land_area:3306.47
+
+western_africa:
+ name:West Africa
+ airport:0
+ original_population:7156
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot climate.
+ country_description_extended:IG_West_Africa_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-17,5
+ fort_pos:0,0
+ special_building_location:-17,19
+ ape_original_population:31014
+ ape_perc_captivity:0.17
+ land_area:3975.85
+
+central_africa:
+ name:Central Africa
+ airport:0
+ original_population:2184
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot climate.
+ country_description_extended:IG_Central_Africa_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-24,11
+ fort_pos:0,0
+ special_building_location:-7,19
+ ape_original_population:408738
+ ape_perc_captivity:0.05
+ land_area:3429.52
+
+morroco:
+ name:Morocco
+ airport:0
+ original_population:4422
+ medical_budget:6000
+ importance:1
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor, rural country. Typically has a hot, arid climate.
+ country_description_extended:IG_Morocco_Factbook_Text
+ base_population_density:0.75
+ airport_pos:2,-9
+ fort_pos:0,0
+ special_building_location:3,-9
+ ape_original_population:429
+ ape_perc_captivity:1
+ land_area:538.42
+
+libya:
+ name:Libya
+ airport:0
+ original_population:2389
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:0
+ urban:1
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:An urban country. Typically has a hot, arid climate.
+ country_description_extended:IG_Libya_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-8,-16
+ fort_pos:0,0
+ special_building_location:0,-13
+ ape_original_population:85
+ ape_perc_captivity:1
+ land_area:1252.69
+
+sudan:
+ name:Sudan
+ airport:0
+ original_population:7213
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor, rural country. Typically has a hot, arid climate.
+ country_description_extended:IG_Sudan_Factbook_Text
+ base_population_density:0.75
+ airport_pos:3,-4
+ fort_pos:0,0
+ special_building_location:5,-2
+ ape_original_population:21585
+ ape_perc_captivity:0.07
+ land_area:1632.59
+
+south_africa:
+ name:South Africa
+ airport:1
+ original_population:5566
+ medical_budget:8000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:Typically has a hot, arid climate.
+ country_description_extended:IG_South_Africa_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,10
+ fort_pos:0,0
+ special_building_location:16,18
+ ape_original_population:719
+ ape_perc_captivity:1
+ land_area:1611.59
+
+indonesia:
+ name:Indonesia
+ airport:1
+ original_population:8700
+ medical_budget:4000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a hot, humid climate.
+ country_description_extended:IG_Indonesia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,6
+ fort_pos:-5.24,9.38
+ special_building_location:4,12
+ ape_original_population:70738
+ ape_perc_captivity:0.09
+ land_area:1076.51
+
+new_zealand:
+ name:New Zealand
+ airport:1
+ original_population:3807
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rich, urban country. Typically has a balanced climate. 
+ country_description_extended:IG_New_Zealand_Factbook_Text
+ base_population_density:0.75
+ airport_pos:10,-16
+ fort_pos:0,0
+ special_building_location:5,-6
+ ape_original_population:59
+ ape_perc_captivity:1
+ land_area:330.46
+
+philipines:
+ name:Philippines
+ airport:0
+ original_population:7965
+ medical_budget:4000
+ importance:1
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor country. Typically has a hot, humid climate.
+ country_description_extended:IG_Philippines_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-6,-7
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:1253
+ ape_perc_captivity:1
+ land_area:277.83
+
+south_east_asia:
+ name:S. E Asia
+ airport:0
+ original_population:4380
+ medical_budget:4000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor, rural group of countries. Typically has a hot, humid climate.
+ country_description_extended:IG_S_E_Asia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:20,17
+ fort_pos:0,0
+ special_building_location:16,12
+ ape_original_population:3397
+ ape_perc_captivity:1
+ land_area:1314.61
+
+australia:
+ name:Australia
+ airport:1
+ original_population:4237
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A rich, urban country. Typically has a hot, arid climate. 
+ country_description_extended:IG_Australia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:40,14
+ fort_pos:0,0
+ special_building_location:21,27
+ ape_original_population:300
+ ape_perc_captivity:1
+ land_area:4752.38
+
+china:
+ name:China
+ airport:1
+ original_population:8069
+ medical_budget:10000
+ importance:1.25
+ wealthy:0
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:An urban country. Typically has a balanced climate.
+ country_description_extended:IG_China_Factbook_Text
+ base_population_density:0.75
+ airport_pos:16,50
+ fort_pos:0,0
+ special_building_location:26,29
+ ape_original_population:18021
+ ape_perc_captivity:1
+ land_area:11110.05
+
+india:
+ name:India
+ airport:1
+ original_population:2985
+ medical_budget:6000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:1
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A rural country. Typically has a hot, humid climate.
+ country_description_extended:IG_India_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-1,0
+ fort_pos:0,0
+ special_building_location:-18,1
+ ape_original_population:18416
+ ape_perc_captivity:1
+ land_area:2577.22
+
+japan:
+ name:Japan
+ airport:1
+ original_population:3128
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:1
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:A rich, urban country. Typically has a balanced climate.
+ country_description_extended:IG_Japan_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-1,0
+ fort_pos:13.85,-8.54
+ special_building_location:13,-8
+ ape_original_population:1713
+ ape_perc_captivity:1
+ land_area:396.80
+
+koreas:
+ name:Korea
+ airport:0
+ original_population:746
+ medical_budget:8000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:1
+ rural:1
+ hot:0
+ cold:0
+ humid:0
+ arid:0
+ country_description:Urban in the South, Rural in the North. Typically has a balanced climate.
+ country_description_extended:IG_Korea_Factbook_Text
+ base_population_density:0.75
+ airport_pos:1,7
+ fort_pos:0,0
+ special_building_location:2,10
+ ape_original_population:984
+ ape_perc_captivity:1
+ land_area:223.65
+
+central_asia:
+ name:Central Asia
+ airport:0
+ original_population:4160
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor group of countries. Typically has an arid climate.
+ country_description_extended:IG_Central_Asia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-15,1
+ fort_pos:0,0
+ special_building_location:-17,2
+ ape_original_population:610
+ ape_perc_captivity:1
+ land_area:1342.63
+
+middle_east:
+ name:Middle east
+ airport:0
+ original_population:6893
+ medical_budget:6000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A group of countries that have a hot, arid climate.
+ country_description_extended:IG_Middle_East_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-7,6
+ fort_pos:0,0
+ special_building_location:-1,-4
+ ape_original_population:515
+ ape_perc_captivity:1
+ land_area:280.39
+
+pakistan:
+ name:Pakistan
+ airport:0
+ original_population:5574
+ medical_budget:4000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor country. Typically has a hot, arid climate.
+ country_description_extended:IG_Pakistan_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-9,17
+ fort_pos:0,0
+ special_building_location:-10,10
+ ape_original_population:2333
+ ape_perc_captivity:1
+ land_area:749.78
+
+afghanistan:
+ name:Afghanistan
+ airport:0
+ original_population:7073
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor country. Typically has an arid climate.
+ country_description_extended:IG_Afghanistan_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,-1
+ fort_pos:0,0
+ special_building_location:-7,3
+ ape_original_population:462
+ ape_perc_captivity:1
+ land_area:567.32
+
+iran:
+ name:Iran
+ airport:0
+ original_population:3378
+ medical_budget:4000
+ importance:0.75
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:Typically has a hot, arid climate.
+ country_description_extended:IG_Iran_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-5,-8
+ fort_pos:0,0
+ special_building_location:7,9
+ ape_original_population:994
+ ape_perc_captivity:1
+ land_area:1411.48
+
+papua:
+ name:New Guinea
+ airport:0
+ original_population:3229
+ medical_budget:3000
+ importance:1
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:1
+ arid:0
+ country_description:A poor country. Typically has a hot, humid climate.
+ country_description_extended:IG_New_Guinea_Factbook_Text
+ base_population_density:0.75
+ airport_pos:10,0
+ fort_pos:0,0
+ special_building_location:3,-2
+ ape_original_population:92
+ ape_perc_captivity:1
+ land_area:497.33
+
+central_european_states:
+ name:Central Europe
+ airport:0
+ original_population:635
+ medical_budget:10000
+ importance:1.25
+ wealthy:1
+ poverty:0
+ urban:0
+ rural:0
+ hot:0
+ cold:1
+ humid:1
+ arid:0
+ country_description:A rich group of countries. Typically has a cold, humid climate.
+ country_description_extended:IG_Central_Europe_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-4,0
+ fort_pos:-7.93,0.97
+ special_building_location:19,8
+ ape_original_population:594
+ ape_perc_captivity:1
+ land_area:845.28
+
+soudi_arabia:
+ name:Saudi Arabia
+ airport:1
+ original_population:8379
+ medical_budget:8000
+ importance:1
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:Typically has a hot, arid climate.
+ country_description_extended:IG_Saudi_Arabia_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-1,0
+ fort_pos:0,0
+ special_building_location:-15,-10
+ ape_original_population:830
+ ape_perc_captivity:1
+ land_area:2034.61
+
+kazakhstan:
+ name:Kazakhstan
+ airport:0
+ original_population:7001
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:0
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor country. Typically has an arid climate.
+ country_description_extended:IG_Kazakhstan_Factbook_Text
+ base_population_density:0.75
+ airport_pos:20,1
+ fort_pos:0,0
+ special_building_location:6,3
+ ape_original_population:219
+ ape_perc_captivity:1
+ land_area:3707.54
+
+iraq:
+ name:Iraq
+ airport:0
+ original_population:9878
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:0
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:Typically has a hot, arid climate.
+ country_description_extended:IG_Iraq_Factbook_Text
+ base_population_density:0.75
+ airport_pos:0,2
+ fort_pos:0,0
+ special_building_location:0,3
+ ape_original_population:430
+ ape_perc_captivity:1
+ land_area:382.87
+
+botswana:
+ name:Botswana
+ airport:0
+ original_population:5859
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor country. Typically has a hot climate.
+ country_description_extended:IG_Botswana_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-1,3
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:27
+ ape_perc_captivity:1
+ land_area:412.18
+
+zimbabwe:
+ name:Zimbabwe
+ airport:0
+ original_population:6044
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor country. Typically has a hot climate.
+ country_description_extended:IG_Zimbabwe_Factbook_Text
+ base_population_density:0.75
+ airport_pos:6,-1
+ fort_pos:0,0
+ special_building_location:2,0
+ ape_original_population:169
+ ape_perc_captivity:1
+ land_area:269.16
+
+angola:
+ name:Angola
+ airport:0
+ original_population:5904
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:0
+ country_description:A poor country. Typically has a hot climate.
+ country_description_extended:IG_Angola_Factbook_Text
+ base_population_density:0.75
+ airport_pos:-8,-5
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:2356
+ ape_perc_captivity:0.15
+ land_area:785.48
+
+algeria:
+ name:Algeria
+ airport:0
+ original_population:5358
+ medical_budget:3000
+ importance:0.75
+ wealthy:0
+ poverty:1
+ urban:0
+ rural:0
+ hot:1
+ cold:0
+ humid:0
+ arid:1
+ country_description:A poor country. Typically has a hot, arid climate.
+ country_description_extended:IG_Algeria_Factbook_Text
+ base_population_density:0.75
+ airport_pos:9,-21
+ fort_pos:0,0
+ special_building_location:0,0
+ ape_original_population:619
+ ape_perc_captivity:1
+ land_area:1972.55

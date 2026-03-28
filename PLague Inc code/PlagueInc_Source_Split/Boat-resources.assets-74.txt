@@ -1,0 +1,26 @@
+<Generator>
+	<Components>
+		<Component name="Purpose">
+			<Options>
+				<Option text="Fishing" />
+				<Option text="Cargo" />
+				<Option text="Transport" />
+			</Options>
+		</Component>
+		<Component name="Type">
+			<Options>
+				<Option text="Lugger" />
+				<Option text="Steamer" />
+				<Option text="Trawler" />
+			</Options>
+		</Component>
+	</Components>
+	<Patterns>
+		<Pattern>
+			<Elements>
+				<Element component="Purpose" />
+				<Element component="Type" />
+			</Elements>
+		</Pattern>
+	</Patterns>
+</Generator>

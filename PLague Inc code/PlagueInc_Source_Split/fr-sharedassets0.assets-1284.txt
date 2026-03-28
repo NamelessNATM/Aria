@@ -1,0 +1,10 @@
+
+// french strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "bonheur";
+"Total anarchy" = "Bonheur éternel";
+"Close to anarchy" = "Majorité heureuse";
+"Widespread disorder" = "Bonheur généralisé";
+"General disruption" = "Bonheur en diffusion";
+"Business as usual" = "Sombre et lugubre";
+"Humanity close to extinction" = "L'humanité est proche du bonheur éternel";
+"Plague threatens the world" = "La joie se répand dans la monde";

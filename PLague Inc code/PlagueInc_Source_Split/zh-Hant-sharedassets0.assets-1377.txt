@@ -1,0 +1,9 @@
+// Chinese (traditional) strings Export for Xmas Scenario: 11/12/14 at 19:11 
+"Severity" = "快樂";
+"Total anarchy" = "永遠的快樂";
+"Close to anarchy" = "多數群眾都很快樂";
+"Widespread disorder" = "散播的快樂";
+"General disruption" = "快樂擴散中";
+"Business as usual" = "黑暗又悲慘";
+"Humanity close to extinction" = "人類非常接近永遠的快樂";
+"Plague threatens the world" = "歡樂散播到全世界";

@@ -99,7 +99,11 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 func _confirm_seed() -> void:
 	GameState.set_sector_unlocked(target_country_id, source_sector_id, true)
-	GameState.set_sector_infiltration(target_country_id, source_sector_id, PLANT_VALUE)
+	GameState.transfer_controlled(
+		target_country_id,
+		PLANT_VALUE - GameState.get_controlled_pct(target_country_id),
+		GameState.TRANSFER_SOURCE_INFILTRATION
+	)
 	if GameState.has_method("set_country_seeded"):
 		GameState.set_country_seeded(target_country_id, true)
 	else:

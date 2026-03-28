@@ -1,0 +1,10 @@
+
+// korean strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "행복";
+"Total anarchy" = "영원히 행복";
+"Close to anarchy" = "대부분의 사람들 행복";
+"Widespread disorder" = "널리 퍼진 행복";
+"General disruption" = "행복 확산 중";
+"Business as usual" = "어둡고 불행";
+"Humanity close to extinction" = "인간이 영원한 행복에 가까워 짐";
+"Plague threatens the world" = "세계 곳곳에 기쁨이 확산되고 있는 중";

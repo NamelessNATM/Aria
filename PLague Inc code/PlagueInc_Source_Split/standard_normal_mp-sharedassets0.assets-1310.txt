@@ -1,0 +1,1190 @@
+<Data>
+<GameEvents>
+
+	<GameEvent Name="intro_1" RecentEventCounter="0"> 
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_vs_small</PopupIcon>
+				<PopupTitle>MP_Start_Game_Popup1_Title</PopupTitle>
+	      		<PopupMessage>MP_Start_Game_Popup1_Text</PopupMessage>   
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="intro_2" RecentEventCounter="0"> 
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_nexus_small</PopupIcon>
+				<PopupTitle>MP_Start_Game_Popup2_Title</PopupTitle>
+	      		<PopupMessage>MP_Start_Game_Popup2_Text</PopupMessage>   
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+	<GameEvent Name="intro_country_timeout" RecentEventCounter="0">
+  		<DiseaseCondition>
+			<Conditions>
+	  			<Cond Field="timeoutRandomPick" Comp="EQUALS" Val="true" />					
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_news</PopupIcon>
+				<PopupTitle>MP_Random_Nexus</PopupTitle>
+	      		<PopupMessage>MP_Random_Nexus_Used_Text</PopupMessage>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+
+  	<GameEvent Name="intro_country_random" RecentEventCounter="0">
+  		<DiseaseCondition>
+			<Conditions>
+	  			<Cond Field="randomStartLocation" Comp="EQUALS" Val="true" />					
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_news</PopupIcon>
+				<PopupTitle>MP_Random_Nexus</PopupTitle>
+	      		<PopupMessage>MP_Country_Selection_Text_Same_To_Random</PopupMessage>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="intro_country_select" RecentEventCounter="0">
+  		<LocalCondition>
+        	<Conditions>
+        		<Cond MapOp="SELF" Field="isNexus" Comp="EQUALS" Val="true"/>
+        	</Conditions>
+        </LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_disease</PopupIcon>
+				<PopupTitle>MP_Nexus_Chosen</PopupTitle>
+	      		<PopupMessage>MP_Starting_Country<Parameter Field="disease.name"/><Parameter Field="country.name"/><Parameter Field="country.dna"/></PopupMessage>
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="intro_country_select" RecentEventCounter="0">
+  		<LocalCondition>
+        	<Conditions>
+        		<Cond MapOp="SELF" Field="isNexus" Comp="EQUALS" Val="true"/>
+        	</Conditions>
+        </LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_disease</PopupIcon>
+				<PopupTitle>MP_Nexus_Chosen</PopupTitle>
+	      		<PopupMessage>MP_Starting_Country<Parameter Field="disease.name"/><Parameter Field="country.name"/><Parameter Field="country.dna"/></PopupMessage>
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="nexus_lost" RecentEventCounter="0"> 
+  		<LocalCondition>
+        	<Conditions>
+        		<Cond Field="isNexus" Comp="EQUALS" Val="true" />
+        		<Cond MapOp="SELF" Field="infectedPopulation" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+  		<DiseaseCondition>
+        	<Conditions>
+        		<Cond MapOp="SELF" Field="NexusSmashedFlag" Comp="EQUALS" Val="1" />
+        	</Conditions>
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_disease</PopupIcon>
+				<PopupTitle>MP_Event_Your_Nexus_Lost_Title</PopupTitle>
+	      		<PopupMessage>MP_Event_Your_Nexus_Lost_Text<Parameter Field="country.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="nexus_smashed" RecentEventCounter="0">
+  		<LocalCondition>
+        	<Conditions>
+        		<Cond MapOp="ONE_OTHER" MapReference="enemy">
+        			<Cond Field="isNexus" Comp="EQUALS" Val="true" />
+        		</Cond>
+        		<Cond MapOp="SELF" Field="infectedPopulation" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_disease</PopupIcon>
+				<PopupTitle>MP_Event_Nexus_Infected_Title</PopupTitle>
+	      		<PopupMessage>MP_Event_Nexus_Infected_Text<Parameter Field="country.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="cure_started" RecentEventCounter="0">
+  		<DiseaseCondition>
+			<Conditions>
+	  			<Cond Field="cureCompletePerc" Comp="GREATER_THAN" Val="0" />					
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_cure</PopupIcon>
+				<PopupTitle>MP_Event_Cure_Started_Title</PopupTitle>
+	      		<PopupMessage>MP_Event_Cure_Started_Text<Parameter Field="disease.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+
+	<GameEvent Name="nuclear_1" RecentEventCounter="0">
+  		<DiseaseCondition>
+			<Conditions>
+				<Cond MapOp="ONE_OTHER">
+					<Cond Field="nuclearCountryChosen" Comp="EQUALS" Val="false" />
+				</Cond>
+    			<Cond CombineOp="GREATER_THAN">
+					<Cond><FieldVal Field="turnNumber"/></Cond>
+					<Cond><RandomVal Min="40" Max="80"/></Cond>
+	 			</Cond>
+			</Conditions>
+      	</DiseaseCondition>
+		<CountryCondition>
+        	<Conditions>
+        		<Cond Field="isAnyNexus" Comp="EQUALS" Val="false" />
+				<Cond Field="infectedPercent" Comp="EQUALS" Val="0" />
+				<Cond Field="healthyPercent" Comp="GREATER_THAN" Val="0.8" />
+        	</Conditions>
+      	</CountryCondition>
+      	<Outcomes>
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_1<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_2<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_3<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_4<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_5<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_6<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+      		<Outcome Chance="1">  
+				<CountryEffect>
+		  			<Effects><Effect Field="isNuclear" Op="SET" Val="true" /></Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects><Effect Field="nuclearCountryChosen" Op="SET" Val="true" /></Effects>
+			    </DiseaseEffect>
+			    <NewsPriority>2</NewsPriority><NewsVisibility>Public</NewsVisibility><NewsMessage>MP_Event_Nuclear_1_7<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome> 
+		</Outcomes>
+  	</GameEvent>
+
+	<GameEvent Name="nuclear_2" RecentEventCounter="0">
+  		<DiseaseCondition>
+			<Conditions>
+				<Cond MapOp="ONE_OTHER">
+					<Cond Field="nukeArmed" Comp="EQUALS" Val="false" />
+				</Cond>
+			</Conditions>
+      	</DiseaseCondition>
+		<CountryCondition>
+        	<Conditions>
+        		<Cond Field="isNuclear" Comp="EQUALS" Val="true" />
+        	</Conditions>
+      	</CountryCondition>
+		<LocalCondition>
+        	<Conditions>
+        		<Cond Field="immuneShockCounter" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+ 			<Outcome LogicalOp="IF"> 
+				<DiseaseCondition>
+			      	<TechResearched>
+			      		<Tech>paranoia</Tech>
+			      		<Tech>insanity</Tech>
+			      		<Tech>air_2</Tech>
+			      	</TechResearched>
+		      	</DiseaseCondition>
+				<LocalCondition> 
+		        	<Conditions>
+						<Cond CombineOp="GREATER_THAN_OR_EQUAL">
+		 					<Cond CombineOp="PLUS">
+								<Cond><FieldVal Field="infectedPercent" /></Cond>
+								<Cond><FieldVal Field="deadPercent" /></Cond>
+			 				</Cond>
+			 				<Cond><LiteralVal DataType="float" Val="0.998"/></Cond>	
+			 			</Cond>
+			 			<Cond CombineOp="LESS_THAN_OR_EQUAL">
+							<Cond><FieldVal Field="deadPercent" /></Cond>
+			 				<Cond><LiteralVal DataType="float" Val="0.95"/></Cond>	
+			 			</Cond>
+		        	</Conditions>
+		      	</LocalCondition>
+			    <DiseaseEffect>
+			    	<Effects>
+			        	<Effect Field="nukeTimer" Op="SET" Val="-1" />
+			        	<Effect Field="nukeArmed" Op="SET" Val="true" />
+			    	</Effects>
+			    </DiseaseEffect>
+				<NewsPriority>2</NewsPriority>
+				<NewsVisibility>Public</NewsVisibility>
+				<NewsMessage>MP_Event_Nuclear_2_Succeed<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome>
+ 			<Outcome LogicalOp="ELSE"> 		 			 
+				<NewsPriority>2</NewsPriority>
+				<NewsVisibility>Public</NewsVisibility>
+				<NewsMessage>MP_Event_Nuclear_2_Fail<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome>
+	   </Outcomes>
+  	</GameEvent>
+
+	<GameEvent Name="nuclear_3" RecentEventCounter="0">
+  		<DiseaseCondition>
+    		<EventsFired>
+        		<Event>nuclear_2</Event>
+			</EventsFired>
+			<Conditions>
+				<Cond Field="nukeTimer" Comp="GREATER_THAN" Val="0" />
+			</Conditions>
+      	</DiseaseCondition>
+		<CountryCondition>
+        	<Conditions>
+        		<Cond Field="isNuclear" Comp="EQUALS" Val="true" />
+	 			<Cond CombineOp="GREATER_THAN">
+					<Cond><FieldVal Field="deadPercent" /></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="0.95"/></Cond>	
+	 			</Cond>
+        	</Conditions>
+      	</CountryCondition>
+      	<Outcomes>
+ 			<Outcome>
+				<CountryEffect>
+		  			<Effects>
+		  				<Effect Field="isNuclear" Op="SET" Val="false" />
+		  			</Effects>					
+	      		</CountryEffect>
+			    <DiseaseEffect>
+			    	<Effects>
+			        	<Effect Field="nukeArmed" Op="SET" Val="false" />
+			        	<Effect Field="nukeTimer" Op="SET" Val="0" />
+			    	</Effects>
+			    </DiseaseEffect>
+				<NewsPriority>2</NewsPriority>
+				<NewsVisibility>Public</NewsVisibility>
+				<NewsMessage>MP_Event_Nuclear_3<Parameter Field="country.name"/></NewsMessage>
+ 			</Outcome>
+	   </Outcomes>
+  	</GameEvent>
+
+	<GameEvent Name="nuclear_4" RecentEventCounter="0">
+  		<DiseaseCondition>
+    		<EventsFired>
+        		<Event>nuclear_2</Event>
+			</EventsFired>
+			<Conditions>
+				<Cond Field="nukeArmed" Comp="EQUALS" Val="true" />
+			</Conditions>
+      	</DiseaseCondition>
+		<CountryCondition>
+        	<Conditions>
+        		<Cond Field="nuked" Comp="EQUALS" Val="true" />
+        	</Conditions>
+      	</CountryCondition>
+      	<Outcomes>
+ 			<Outcome>
+	      		<NewsVisibility>Public</NewsVisibility>
+				<PopupIcon>nuclear_explosion</PopupIcon>
+				<PopupTitle>MP_Event_Nuclear_4_Title<Parameter Field="country.name"/></PopupTitle>
+	      		<PopupMessage>MP_Event_Nuclear_4_Text<Parameter Field="country.nukedBy"/><Parameter Field="country.name"/><Parameter Field="country.nukedBy"/><Parameter Field="country.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>  
+ 			</Outcome>
+	   </Outcomes>
+  	</GameEvent>
+  	
+
+	<GameEvent Name="world_focused_on_player" RecentEventCounter="0">
+  		<DiseaseCondition>
+    		<EventsNotFired>
+        		<Event>world_focused_on_opponent</Event>
+			</EventsNotFired>
+			<Conditions>
+				<Cond Field="diseaseNoticed" Comp="EQUALS" Val="true" />
+				<Cond Field="totalInfected" Comp="GREATER_THAN" Val="0" />
+				<Cond MapOp="ONE_OTHER" MapReference="enemy">
+					<Cond CombineOp="GREATER_THAN">		
+						<Cond><FieldVal Field="researchFocusPriority" Reference="ACTING_DISEASE"/></Cond>			
+						<Cond><FieldVal Field="researchFocusPriority"/></Cond>														
+					</Cond>
+				</Cond>
+	 			<Cond CombineOp="GREATER_THAN">
+					<Cond><FieldVal Field="researchFocusMod" /></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="0.0"/></Cond>	
+	 			</Cond>
+			</Conditions>
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_news</PopupIcon>
+				<PopupTitle>MP_Event_World_Focused_Player1_Title<Parameter Field="disease.name"/></PopupTitle>
+	      		<PopupMessage>MP_Event_World_Focused_Player1_Text<Parameter Field="disease.name"/><Parameter Field="disease.name"/><Parameter Reference="enemy" Field="disease.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="world_focused_on_opponent" RecentEventCounter="0">
+  		<DiseaseCondition>
+    		<EventsNotFired>
+        		<Event>world_focused_on_player</Event>
+			</EventsNotFired>
+			<Conditions>
+				<Cond MapOp="ONE_OTHER" MapReference="enemy">
+					<Cond Field="diseaseNoticed" Comp="EQUALS" Val="true" />
+					<Cond Field="totalInfected" Comp="GREATER_THAN" Val="0" />
+					<Cond CombineOp="GREATER_THAN">
+						<Cond><FieldVal Field="researchFocusPriority"/></Cond>
+						<Cond><FieldVal Field="researchFocusPriority" Reference="ACTING_DISEASE"/></Cond>												
+					</Cond>
+		 			<Cond CombineOp="GREATER_THAN">
+						<Cond><FieldVal Field="researchFocusMod" /></Cond>
+		 				<Cond><LiteralVal DataType="float" Val="0.0"/></Cond>	
+		 			</Cond>		
+				</Cond>
+			</Conditions>
+      	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<NewsVisibility>Private</NewsVisibility>
+				<PopupIcon>Mp_popup_news</PopupIcon>
+				<PopupTitle>MP_Event_World_Focused_Player2_Title<Parameter Reference="enemy" Field="disease.name"/></PopupTitle>
+	      		<PopupMessage>MP_Event_World_Focused_Player2_Text<Parameter Reference="enemy" Field="disease.name"/><Parameter Reference="enemy" Field="disease.name"/><Parameter Field="disease.name"/></PopupMessage>
+	      		<PopupType>Warning</PopupType>      
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+
+	<!-- Original Events -->
+
+	<GameEvent Name="good_spot_s" RecentEventCounter="0">
+    	<DiseaseCondition>	
+    		<EventsNotFired>
+        		<Event>good_spot_m</Event>
+        		<Event>bad_spot_m</Event>
+        		<Event>bad_spot_s</Event>
+			</EventsNotFired>
+			<Conditions>
+	  			<Cond Field="globalSeverity" Comp="LESS_THAN" Val="15" />
+	  			<Cond Field="infectedCountryCount" Comp="LESS_THAN" Val="2" />
+	  			<Cond Field="priorityCounter" Comp="EQUALS" Val="1" />
+	  			<Cond Field="diseaseNoticed" Comp="EQUALS" Val="false" />					
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<LocalCondition>
+        	<Conditions>
+	  			<Cond Field="localPriority" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<DiseaseEffect>
+	        		<Effects>
+					 	<Effect Field="diseaseNoticed" Op="SET" Val="true" />
+					</Effects>
+	      		</DiseaseEffect>
+	      		<PopupIcon>Mp_popup_disease</PopupIcon>
+	      		<PopupTitle>New minor disease spotted in %s<Parameter Field="country.name"/></PopupTitle>
+	      		<PopupMessage>In a normal check-up, a doctor in %s found a new disease which has been named %s.  It appears to be mostly harmless but must be investigated further. No other countries have reported this disease<Parameter Field="country.name"/><Parameter Field="disease.name"/></PopupMessage>
+	      		<NewsMessage>New disease spotted in %s<Parameter Field="country.name"/></NewsMessage>   
+	      		<NewsPriority>3</NewsPriority>
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+ 
+	<GameEvent Name="good_spot_m" RecentEventCounter="0">
+    	<DiseaseCondition>	
+    		<EventsNotFired>
+        		<Event>good_spot_s</Event>
+        		<Event>bad_spot_m</Event>
+        		<Event>bad_spot_s</Event>
+			</EventsNotFired>
+			<Conditions> 
+	  			<Cond Field="globalSeverity" Comp="LESS_THAN" Val="15" />
+	  			<Cond Field="infectedCountryCount" Comp="GREATER_THAN_OR_EQUAL" Val="2" />
+	  			<Cond Field="priorityCounter" Comp="EQUALS" Val="1" />
+	  			<Cond Field="diseaseNoticed" Comp="EQUALS" Val="false" />			  		
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<LocalCondition>
+        	<Conditions>
+	  			<Cond Field="localPriority" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<DiseaseEffect>
+	        		<Effects>
+					 	<Effect Field="diseaseNoticed" Op="SET" Val="true" />		  				
+					</Effects>
+	      		</DiseaseEffect>
+	      		<PopupIcon>Mp_popup_disease</PopupIcon>
+	      		<PopupTitle>New minor disease spreading</PopupTitle>
+	      		<PopupMessage>In a normal check-up, a doctor in %s found a new disease which has been named %s.  It appears to be mostly harmless but must be investigated further. Other countries are also reporting this disease<Parameter Field="country.name"/><Parameter Field="disease.name"/></PopupMessage>
+	      		<NewsMessage>New disease spotted in %s<Parameter Field="country.name"/></NewsMessage>  
+	      		<NewsPriority>3</NewsPriority> 
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  
+  	<GameEvent Name="bad_spot_s" RecentEventCounter="0">
+    	<DiseaseCondition>	
+    		<EventsNotFired>
+        		<Event>good_spot_s</Event>
+        		<Event>good_spot_m</Event>
+        		<Event>bad_spot_m</Event>
+			</EventsNotFired>
+			<Conditions> 
+	  			<Cond Field="globalSeverity" Comp="GREATER_THAN_OR_EQUAL" Val="15" />
+	  			<Cond Field="infectedCountryCount" Comp="LESS_THAN" Val="2" />
+	  			<Cond Field="priorityCounter" Comp="EQUALS" Val="1" />
+	  			<Cond Field="diseaseNoticed" Comp="EQUALS" Val="false" />		
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<LocalCondition>
+        	<Conditions>
+	  			<Cond Field="localPriority" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<DiseaseEffect>
+	        		<Effects>
+					 	<Effect Field="diseaseNoticed" Op="SET" Val="true" />
+					</Effects>
+	      		</DiseaseEffect>
+	      		<PopupIcon>Mp_popup_disease</PopupIcon>
+	      		<PopupTitle>New worrying disease spotted in %s<Parameter Field="country.name"/></PopupTitle>
+	      		<PopupMessage>A diagnostic team in %s has identified a new disease which has been named %s.  It is quite severe and must be investigated further. No other countries are reporting this disease<Parameter Field="country.name"/><Parameter Field="disease.name"/></PopupMessage>
+	      		<NewsMessage>New disease spotted in %s<Parameter Field="country.name"/></NewsMessage> 
+	      		<NewsPriority>3</NewsPriority>  
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="bad_spot_m" RecentEventCounter="0">
+    	<DiseaseCondition>	
+    		<EventsNotFired>
+        		<Event>good_spot_s</Event>
+        		<Event>good_spot_m</Event>
+        		<Event>bad_spot_s</Event>
+			</EventsNotFired>
+			<Conditions> 
+	  			<Cond Field="globalSeverity" Comp="GREATER_THAN_OR_EQUAL" Val="15" />
+	  			<Cond Field="infectedCountryCount" Comp="GREATER_THAN_OR_EQUAL" Val="2" />
+	  			<Cond Field="priorityCounter" Comp="EQUALS" Val="1" />
+	  			<Cond Field="diseaseNoticed" Comp="EQUALS" Val="false" />	 	
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<LocalCondition>
+        	<Conditions>
+	  			<Cond Field="localPriority" Comp="GREATER_THAN" Val="0" />
+        	</Conditions>
+      	</LocalCondition>
+      	<Outcomes>
+	      	<Outcome>
+	      		<DiseaseEffect>
+	        		<Effects>
+					 	<Effect Field="diseaseNoticed" Op="SET" Val="true" />
+					</Effects>
+	      		</DiseaseEffect>
+	      		<PopupIcon>Mp_popup_disease</PopupIcon>
+	      		<PopupTitle>New worrying disease spreading</PopupTitle>
+	      		<PopupMessage>A diagnostic team in %s has identified a new disease which has been named %s.  It is quite severe and must be investigated further. Other countries are also reporting this disease<Parameter Field="country.name"/><Parameter Field="disease.name"/></PopupMessage>
+	      		<NewsMessage>New disease spotted in %s<Parameter Field="country.name"/></NewsMessage> 
+	      		<NewsPriority>3</NewsPriority>  
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+    <GameEvent Name="global_aware" RecentEventCounter="4"> 
+  		 <DiseaseCondition>
+ 			<Conditions> 
+ 				
+ 				<Cond CombineOp="LESS_THAN">
+ 					<Cond><RandomVal Min="0" Max="150"/></Cond>
+	 				<Cond CombineOp="PLUS">
+	 					<Cond><FieldVal Field="difficultyVariable"/></Cond>
+	 					<Cond><LiteralVal DataType="float" Val="2"/></Cond>
+	 				</Cond>	 				
+	 			</Cond> 				
+ 				<Cond Field="diseaseNoticed" Comp="EQUALS" Val="true" /> 				
+ 				<Cond CombineOp="GREATER_THAN">
+ 					<Cond CombineOp="MULTIPLY">
+		 				<Cond><FieldVal Field="globalPriority" /></Cond>
+ 						<Cond CombineOp="DIVIDE">
+ 							<Cond><FieldVal Field="infectedCountryCount" /></Cond>	
+	 						<Cond><LiteralVal DataType="float" Val="5"/></Cond>		
+		 				</Cond>
+		 				<Cond><RandomVal Min="0" Max="1"/></Cond>
+	 				</Cond>
+	 				<Cond><LiteralVal DataType="float" Val="5"/></Cond>	
+	 			</Cond>
+	 			<Cond Field="publicOrderAverage" Comp="GREATER_THAN" Val="0.3" />
+ 			</Conditions> 			 			
+ 		</DiseaseCondition> 
+ 		<Outcomes>
+ 			<Outcome LogicalOp="ALWAYS"> 
+ 				<DiseaseEffect>
+ 					<Effects>
+	 					<Effect Field="globalAwareness" Op="SET" Val="1" /> 
+ 						<Effect Field="bonusPriority" Op="PLUS" Val="2" />
+ 					</Effects> 
+ 				</DiseaseEffect>	 			 
+ 				<NewsMessage>%s placed on watchlist<Parameter Field="disease.name"/></NewsMessage>
+ 				<NewsPriority>3</NewsPriority>
+ 				<Achievement>A_RMSWatchList</Achievement>
+ 			</Outcome>
+ 			<Outcome LogicalOp="IF"> 
+ 				<DiseaseCondition>
+ 					<Conditions>
+ 						<Cond Field="globalSeverity" Comp="LESS_THAN" Val="15" />
+ 						<Cond Field="globalLethality" Comp="LESS_THAN" Val="1" />
+ 					</Conditions>
+ 				</DiseaseCondition>
+ 				<PopupIcon>watch_list</PopupIcon>
+ 				<PopupTitle>%s placed on watchlist<Parameter Field="disease.name"/></PopupTitle>
+ 				<PopupMessage>%s has been placed on the WHO watch list. Although not very dangerous, governments warned that a more deadly strain could appear<Parameter Field="disease.name"/></PopupMessage>
+ 			</Outcome>
+ 			<Outcome LogicalOp="ELSE"> 		 			 
+ 				<PopupIcon>watch_list</PopupIcon>
+ 				<PopupTitle>%s placed on watchlist<Parameter Field="disease.name"/></PopupTitle>
+ 				<PopupMessage>%s has been placed on the WHO watch list. Already dangerous, governments are warned that it could become unstoppable<Parameter Field="disease.name"/></PopupMessage>
+ 			</Outcome>
+ 		</Outcomes>
+ 	</GameEvent> 
+
+	<GameEvent Name="mutation" RecentEventCounter="0" Limit="-1">
+ 		<DiseaseCondition>
+ 			<Conditions>
+ 				<Cond CombineOp="GREATER_THAN">
+ 					<Cond><FieldVal Field="mutationCounter"/></Cond>
+ 					<Cond><FieldVal Field="mutationTrigger"/></Cond>
+ 				</Cond>
+ 			</Conditions> 			 			
+ 		</DiseaseCondition>
+ 		<Outcomes>
+	      	<Outcome LogicalOp="IF">
+	      		<DiseaseCondition>
+		 			<Conditions>
+		 				<Cond Field="diseaseType" Comp="EQUALS" Val="VIRUS" /> 		
+		 			</Conditions> 			 			
+		 		</DiseaseCondition>
+	      		<DiseaseEffect> 
+	        		<Effects>
+					 	<Effect Field="mutationTrigger" Op="TIMES" Val="1.08" />	  				
+					</Effects>
+	      		</DiseaseEffect>         		
+	    	</Outcome>
+	    	<Outcome LogicalOp="ELSE">	
+	      		<DiseaseEffect>  		
+	        		<Effects>
+					 	<Effect Field="mutationTrigger" Op="TIMES" Val="1.5" />
+					</Effects>					
+	      		</DiseaseEffect>	      			      		  		
+	    	</Outcome>
+	    	<Outcome LogicalOp="IF">
+	    		<DiseaseCondition>
+		 			<Conditions>
+		 				<Cond Field="diseaseType" Comp="EQUALS" Val="VIRUS" /> 
+		 				<Cond Field="canDevolveAnyTech" Comp="EQUALS"  Val="true"/>
+	    				<Cond CombineOp="LESS_THAN">
+		 					<Cond><RandomVal Min="0" Max="100"/></Cond>
+			 				<Cond><LiteralVal DataType="float" Val="12"/></Cond>
+			 			</Cond> 
+		 			</Conditions>		 			
+		 		</DiseaseCondition>
+	    		<DiseaseEffect>
+	      			<DeEvolveRandomTech>true</DeEvolveRandomTech>
+	      		</DiseaseEffect>
+	    	</Outcome>
+	    	<Outcome LogicalOp="ELSE">
+	    		<DiseaseEffect>
+	      			<EvolveRandomTech>true</EvolveRandomTech>
+	      		</DiseaseEffect>
+	    	</Outcome>
+	    	<Outcome LogicalOp="ALWAYS">
+	      		<DiseaseEffect> 
+	        		<Effects>
+		  				<Effect Field="mutationCounter" Op="SET" Val="0" />		  				
+					</Effects>
+	      		</DiseaseEffect>         		
+	    	</Outcome>
+	   </Outcomes>
+ 	</GameEvent>
+ 	
+ 	<GameEvent Name="super_cure_start" RecentEventCounter="-1">
+ 		<DiseaseCondition>
+ 			<Conditions>
+ 				<Cond Field="globalAwareness" Comp="GREATER_THAN" Val="0.5" />  					
+ 			</Conditions> 			 			
+ 		</DiseaseCondition>
+ 		<LocalCondition>
+ 			<Conditions>
+ 				<Cond Field="isSuperCureCountry" Comp="EQUALS" Val="true" />  				
+ 				<Cond Field="turnsSinceBluePlane" Comp="EQUALS" Val="0" />  		
+ 			</Conditions> 			 			
+ 		</LocalCondition>
+ 		<Outcomes>
+ 			<Outcome LogicalOp="ALWAYS">
+	      		<LocalEffect>	      			 	
+	        		<Effects>
+		  				<Effect Field="localBonusPriority" Op="PLUS" Val="20" />
+		  			</Effects>
+		  		</LocalEffect>
+		  		<CountryEffect>
+		  			<Effects>
+		  				<Effect Field="govLocalInfectiousness" Op="MINUS" Val="10" />
+		  				<Effect Field="govLocalSeverity" Op="MINUS" Val="10" />		  				
+		  				<Effect Field="govPublicOrder" Op="PLUS" Val="0.1" />		  						  				
+					</Effects>					
+	      		</CountryEffect>
+ 				<PopupIcon>popup_cure</PopupIcon>	   
+	      		<PopupTitle>%s leading global cure effort<Parameter Field="country.name"/></PopupTitle>
+	      		<PopupMessage>%s has started to send research teams to infected countries - hoping to speed up development of a cure for %s. Pop blue bubbles to destroy their research<Parameter Field="country.name"/><Parameter Field="disease.name"/></PopupMessage>	      	   			      		  		
+	    	</Outcome>
+	   </Outcomes>	 	 	
+ 	</GameEvent>
+
+	<GameEvent Name="research_progress" Limit="-1" ResetRecentEventCounter="false"> 		
+		<DiseaseCondition>				      	
+			<Conditions> 
+				<Cond CombineOp="LESS_THAN">
+						<Cond><RandomVal Min="0" Max="85"/></Cond>
+						<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+	 			</Cond> 				
+	  			<Cond Field="difficulty" Comp="GREATER_THAN_OR_EQUAL" Val ="3" />
+	  			<Cond Field="turnNumber" Comp="GREATER_THAN" Val="45" />		  			
+			</Conditions>	  	  		   
+      	</DiseaseCondition>
+      	<Outcomes>
+      		 <Outcome Chance="1">        		 
+      	 		<DiseaseEffect>
+	        		<Effects>					 	
+					 	<Effect Field="cureRequirementBase" Op="TIMES" Val="0.95" />
+					</Effects>
+	      		</DiseaseEffect>
+      		 </Outcome>	 
+      		 <Outcome Chance="9">        		 
+      	 		<DiseaseEffect>
+	        		<Effects>					 	
+					 	<Effect Field="cureRequirementBase" Op="TIMES" Val="0.995" />					 	  
+					</Effects>
+	      		</DiseaseEffect> 
+      		 </Outcome>
+      	</Outcomes>
+	</GameEvent>	
+  	
+  	<GameEvent Name="warn_emergence" RecentEventCounter="0">   
+		<DiseaseCondition>	 	
+			<Conditions>
+				<Cond MapOp="ONE_OTHER" MapReference="enemy">
+					<Cond CombineOp="GREATER_THAN">
+	  					<Cond><TechVal tech="emergence" isTriggered="true"/></Cond>
+	  					<Cond><LiteralVal DataType="float" Val="0.01"/></Cond>
+	  				</Cond>	  			
+	  			</Cond>	  		
+	  		</Conditions>
+	  	</DiseaseCondition>
+      	<Outcomes>
+	      	<Outcome>
+				<NewsVisibility>Public</NewsVisibility>
+				<PopupIcon>watch_list</PopupIcon>
+				<PopupTitle>WARNING: %s evolved Emergence<Parameter Reference="enemy" Field="disease.name"/></PopupTitle>
+	      		<PopupMessage>%s will spontaneously infect people infected with other diseases<Parameter Reference="enemy" Field="disease.name"/></PopupMessage>	      
+	      		<NewsMessage>WARNING: %s evolved Emergence<Parameter Reference="enemy" Field="disease.name"/></NewsMessage>   
+	      		<NewsPriority>3</NewsPriority>	
+	    	</Outcome>   
+	   </Outcomes>
+  	</GameEvent>
+  	
+  	<GameEvent Name="start_news_headlines_1" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="7" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>			
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Computer games industry growing in UK</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Global recession to end 'soon'</NewsMessage></Outcome> 
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Nurse wages soar due to global shortage</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Mystery woman donates billions to charity</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Cotton shortage inspires nudity boom</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Old car tires 'a key ingredient in childrens sweets'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Budget airlines plan to remove seats for passengers</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Riots in Mexico city 'caused by parking fine'</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent> 
+	
+	<GameEvent Name="start_news_headlines_2" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="22" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>	
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Spain announces austerity measures</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major oil field discovered in Arctic</NewsMessage></Outcome> 
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Justin Bibble trampled by fans</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major terrorist plot foiled</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Yoyo attacks becoming more common</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Safety expert says paper cuts 'can kill'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Lemur fur toilet paper 'inhumane'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Largest ancient cave drawing discovered in Syria</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent>
+	
+	 <GameEvent Name="start_news_headlines_3" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="32" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Euro at 3 month low against dollar</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Famine feared in South Asia</NewsMessage></Outcome> 
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Millions of pre-orders for latest smartphones</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>First 4D film released</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Far Right party wins seats in European election</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Woman catches Man Flu</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Typewriting monkeys produce copy of Shakespeare</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>First public chicken crossing declared in Peru</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_4" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="42" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Insurgency continues in Middle East</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major Oil discovery in Africa</NewsMessage></Outcome> 
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New leader of WHO 'elected'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major filesharing website banned</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Experts concerned that children not reading enough</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Miniature black hole 'not a concern', say scientists</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Priests claim 'asteroid to destroy earth in 4024'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Llama collecting is 'the new craze'</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent>   
+	
+	<GameEvent Name="start_news_headlines_5" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="52" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Expect storms and freak weather more often says WHO</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Cure for cancer could bankrupt pension funds warns WHO</NewsMessage></Outcome> 
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO study shows world’s obesity epidemic increasing</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Global recession will boost obesity rates says WHO report</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Anti-aging drug not expected this century says WHO</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Stem cell treatments for all 'a decade away' says WHO</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO report shows happiness a key to longevity</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>'Natural catastrophes posing ever-increasing threats' - WHO</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO study shows global warming increasing catastrophes</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO expects increases in life expectancy for next 50 years</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Warmer oceans means more hurricanes says WHO report</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>5 times as many people over 100 by 2030 says WHO study</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO shows terrorism risk is declining around the world</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>WHO study says 'Million-death earthquake is possible'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Coastal cities face rapid increase in flood risk warns WHO</NewsMessage></Outcome>			
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_6" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="62" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />				
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>China trade deficit narrows</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New Malaria drug in testing</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Blockbuster FPS 'will not be controversial'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Water shortages causing conflict</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Warcrimes trial launched in The Hague</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Minor gold rush near Istanbul</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Tropical storm Shakira 'less intense than expected'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Utah man accidentally sues himself, claims harassment</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_7" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="72" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />			
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Historic space mission planned</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Latest zombie movie 'based on truth'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Sanctions on Burma lifted</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New island found in Pacific</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Brazil investigating new aircraft carrier</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Hi tech camouflaged tank 'lost' by army</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Largest ever Paella made in Spain</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>'Aliens not interested in Earth' says writer</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_8" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="82" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />				
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Large Social Network IPO doesn't meet expectations</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Music legend marries film star</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Fracking legal in UK</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Harry Potter reboot 'considered'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Doubts raised over War on Drugs</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>'Earth not a planet', science body claims</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Spanish galleon found off Ecuadorian coast</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Space shuttle Atlantis to be sold at auction</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_9" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="92" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="10"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />				
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Greece may exit eurozone</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Giant whale sinks fishing boat</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Chaucer's work being digitally remastered</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Profit warning in US retail sector</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>France considers banning employment</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major earthquake in Siberia caused minor damage</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Leaning tower of Pisa 'leaning the wrong way'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Man freed after 12 years stuck in hole</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent> 
+	 
+	<GameEvent Name="start_news_headlines_10" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="102" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="10"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Strange space debris found</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Global protests against GM crops</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Falkland islands consider name change</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Most expensive movie ever 'cost too much'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>India Current Account surplus grows</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>European union plans new 'federal' anthem</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Mankini not funny, says Kazakh professor</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Child reinvents wheel. Engineers baffled</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_11" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="17" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="150"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New round of nuclear tests considered</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Australia sacks the Queen</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Scotland 'should become part of France'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Texas votes to ban guns</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Research on Birdflu not published</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>British MP wins right to wear sword in parliament</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Dictator demands solar eclipse on birthday</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Excessive TV watching linked to brain cancer</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent> 
+	
+	<GameEvent Name="start_news_headlines_12" RecentEventCounter="6" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="122" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="7"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Rusty Rake declared a deadly weapon</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New 3D TV sets may 'enhance brain power'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>'Crazy Dave' convicted of Garden Centre robbery</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Expert warns invisible horse riding can cause hair loss</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Phone maker asks trendy singer to be CEO</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Police frame politician</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Script approved for 'Episode 7 - Taking the Mickey'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Creeper executed for destruction of virtual property</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>  
+	
+	<GameEvent Name="start_news_headlines_13" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="82" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="100"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="15" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Man runs with scissors, twelve hospitalised</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Higgs Boson found behind sofa. Owner baffled</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Penguin spontaneously combusts in zoo</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Melting glaciers are 'major tourist opportunity'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Politician makes polygraph machine explode</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Developer signs pledge to never add zombies into game</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>President accused of miming inaugural address</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major Chinese leadership shuffle</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>
+	
+	<GameEvent Name="start_news_headlines_14_cdc" RecentEventCounter="1" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="130" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>	
+		<Outcomes>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: swine flu doesn't come from eating pork</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC pioneers new anti-malarial strategies</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC warns of drug resistant 'nightmare' bacteria</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC finds 'frequent' fecal contamination in pools</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: Avoid exposure to Ricin - no antidote exists</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC preparedness funds hit by proposed 2014 budget</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC protocols 'halve dialysis bloodstream infections'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: suicide rates in middle-aged increased:1999-2010</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: Save $521m a year - smoke-free subsidized housing</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: West Nile virus disease cases surge in 2012</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>NASA / CDC discuss benefits of space science research</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: 20%% of teen births are repeat births in the US</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC releases 'Solve the Outbreak' education iPad app</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: 1/5 adults in the US have some mental illness</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: Female binge drinking 'under-recognized problem'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: don't recommend oral drug for Gonorrhea treatment</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: 38%% of US adults don't walk >10mins per week</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC approves new diagnostic test for Dengue virus</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: smartphone key for future disease surveillance</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: 9/10 U.S. adults get too much sodium every day'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>4</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>CDC: zombie spoof increased emergency preparedness</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent>   
+	
+	<GameEvent Name="start_news_headlines_15_dev" RecentEventCounter="1" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="140" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>AC-130 'safest place in event of zombie attack'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Temple bans Running over incident with monkey</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Evidence 'shows that Julius Caesar played Outwitters'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Teacher sacked for 'teaching Castle Raid' in history</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Ridiculous' fisherman arrested on firearm charges</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>FTL developer sued over 'permadeath' emotional trauma</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>New console admits to 'always on' power requirement</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Machine-gun powered jetpack banned over safety concern</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Driver in hospital after 'Zombie Highway' incident</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Historian identifies 3 Ages of Wonders</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Egypt 'in danger of wasting a generation'</NewsMessage></Outcome>	
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Botoshel solves NAZG mystery</NewsMessage></Outcome>					
+		</Outcomes>			
+	</GameEvent> 
+	
+	<GameEvent Name="start_news_headlines_16" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="150" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Major intelligence leak stuns world</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Democracy decides all humans 'are equal'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Turkish protests 'could be turning point'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Zynga 'looking to buy Clash of Clans'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Australia and Japan in court over whaling</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Report says Japan 'must go nuclear'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Japan avoids fiscal meltdown</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Senkaku islands sink - diplomats relieved</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Ecuador offer to rehouse Statue of Liberty</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Cyber attacks 'increasingly concerning'</NewsMessage></Outcome>					
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>PRISM reveals interest in Plague Inc. players</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent>
+	
+	<GameEvent Name="start_news_headlines_17" RecentEventCounter="5" ResetRecentEventCounter="false">
+		<DiseaseCondition>
+			<Conditions>
+				<Cond Field="turnNumber" Comp="GREATER_THAN" Val="160" />
+				<Cond CombineOp="LESS_THAN">
+	 				<Cond><RandomVal Min="0" Max="5"/></Cond>
+	 				<Cond><LiteralVal DataType="float" Val="1"/></Cond>
+ 				</Cond>
+				<Cond Field="globalPriority" Comp="LESS_THAN" Val="20" />
+			</Conditions> 
+		</DiseaseCondition>		
+		<Outcomes>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Missing woman 'entered police box with strange man'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Gangnam Style rewritten as major Broadway musical</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Jogger smiles at camera, becomes popular</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Connection issues disrupt virtual reality wedding</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Mobile game developer trademarks the word 'The'</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Miami police establish hotline to find killer</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Footballer given anti-biotics after Suarez bite</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Goat demands royalties from game dev</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Gamers worldwide begin worshipping helix fossil</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Tensions in Ukraine reach critical levels</NewsMessage></Outcome>					
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Jack Bauer takes a nap</NewsMessage></Outcome>
+			<Outcome><NewsPriority>1</NewsPriority><NewsVisibility>Private</NewsVisibility><NewsMessage>Girl returns from valley of monuments inside out</NewsMessage></Outcome>
+		</Outcomes>			
+	</GameEvent>	
+  	
+  </GameEvents>
+</Data>

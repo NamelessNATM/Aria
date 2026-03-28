@@ -64,7 +64,13 @@ func _on_command_submitted(text: String) -> void:
 	match cmd:
 		"infil":
 			if parts.size() == 4:
-				GameState.set_sector_infiltration(parts[1], parts[2], parts[3].to_float())
+				var cid: String = parts[1]
+				var target: float = parts[3].to_float()
+				GameState.transfer_controlled(
+					cid,
+					target - GameState.get_controlled_pct(cid),
+					GameState.TRANSFER_SOURCE_DEBUG
+				)
 				print("[CONSOLE] Set ", parts[1], " ", parts[2], " infiltration to ", parts[3])
 			else:
 				print("[CONSOLE] Error: Usage -> infil <country_id> <sector_id> <value>")
@@ -72,8 +78,11 @@ func _on_command_submitted(text: String) -> void:
 		"infil_all":
 			var val := 100.0 if parts.size() < 2 else parts[1].to_float()
 			for cid in GameState.COUNTRY_IDS:
-				for sid in GameState.SECTOR_IDS:
-					GameState.set_sector_infiltration(cid, sid, val)
+				GameState.transfer_controlled(
+					cid,
+					val - GameState.get_controlled_pct(cid),
+					GameState.TRANSFER_SOURCE_DEBUG
+				)
 			print("[CONSOLE] Set ALL sectors to ", val)
 
 		"cp":

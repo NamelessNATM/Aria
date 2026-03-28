@@ -1,0 +1,10 @@
+
+// jap strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "幸福";
+"Total anarchy" = "永遠の幸福";
+"Close to anarchy" = "大多数の人間が幸福";
+"Widespread disorder" = "広範囲で幸福";
+"General disruption" = "幸福が拡散中";
+"Business as usual" = "暗く悲惨";
+"Humanity close to extinction" = "人類の永遠の幸福までまもなく";
+"Plague threatens the world" = "世界は歓喜に満たされた";

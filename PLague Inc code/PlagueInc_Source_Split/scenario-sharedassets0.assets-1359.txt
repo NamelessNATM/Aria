@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:ice_age
+ scen_title:Ice Age
+ scen_description:Solar variation reduces the amount of radiation emitted by the sun, triggering a minor ice age and lowering the global surface temperature by more than 5°C as well as triggering other climate change events.\nIs hell freezing over?
+ scen_icon:scenario_global_cooling
+ scen_created_date:41579
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Ice Age scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:Remember that the world has changed! Use the country information screen to see country climate and demographics
+ scen_event_restriction:0
+ scen_score_multiplier:0.05
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

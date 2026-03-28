@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:xenophobia
+ scen_title:Xenophobia
+ scen_description:Anger over immigration, globalisation and exploitations trigger a rapid increase in hostility towards foreigners worldwide. Countries heavily fortify their borders - significantly reducing the amount of cross border traffic worldwide.\nOn a positive note, border guards get to shout 'You Shall Not Pass'...
+ scen_icon:scenario_xenophobia
+ scen_created_date:41579
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Xenophobia scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:0
+ scen_score_multiplier:0.1
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

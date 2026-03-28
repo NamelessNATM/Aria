@@ -1,9 +1,26 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.19 (Living Document — update with every session)
-### Last Updated: 2026-03-25
+### Version: 1.36 (Living Document — update with every session)
+### Last Updated: 2026-03-28
 
 ### Changelog
+- v1.36 (2026-03-28): **§4.2** — **Source 1** rewritten per REGULATION ACCUMULATION pointer to **§11.5**; explicit **awareness_multiplier** / **panic_multiplier** / **SOURCE_RATE** lines; D1/D5 modifiers; 0% **controlled_pct** threshold; per-country only (no sector table / Control Silence). **Source 3** = adversary IC-scaled spikes + THREAT 50% + event spikes ([BALANCE-TBD]) + **event_frequency_multiplier**; removed pushback **resistance_rating** stub. **§4.5** — Threshold 1: **AdversaryEngine** evaluates more often under Formal Review; Threshold 2: **Controlled%** freeze + route timer seeding suspended; Threshold 3: treaty **DS_effective ×1.5**; Threshold 4: **D4** decay halved (emergency powers copy, no D5 mislabel).
+- v1.35 (2026-03-28): **§2.1** — **GEOGRAPHIC REGIONS** art-reference copy for all **14** real countries (DS/IQ notes; **[COUNTRY-DESIGN-PENDING]**). **§2.4** — single consolidated **ID / Country / Region / Difficulty** table (provisional difficulties). **§2.5** — canonical **CONNECTION LIST** for full graph; removed topology sketch, duplicate cable-pair list, and non-sim **air** decorative note; frequency placeholder **0.5**. **§2.6** — starting bonus bullet (no sector bonuses; preview DS/IQ + difficulty). **§12.2** — circuit board example **UNITED STATES** (⭐⭐ Medium).
+- v1.34 (2026-03-28): **§4.1** — Lose bar extension to **115%** tied to **D17 (Counter-Intelligence Feeds)** (not D6 / Deep Cover); critical zone copy updated. **§4.2** — Source 1 replaced with per-country **controlled_pct × DS_effective × awareness_multiplier × …** formula (aligned with §11.5); Source 2 / Source 3 reordered to **adversary spikes** then **event spikes** (sector pushback removed). **§4.5** — Threshold 1: **adversary action frequency** replaces sector pushback; Threshold 2: **controlled_pct** freeze + coalition wording uses **DS × controlled_pct** contribution; Threshold 3: treaty **DS_effective** multiplier replaces Resistance Rating +2; Threshold 4: **D4 (Sleep Cycles)** passive decay halved (not D5). **§4.6** — HUD rate note: aggregate reflects **awareness_multiplier**, **DS_effective**, etc.
+- v1.33 (2026-03-28): **§3.1** — Correct per-tree upgrade counts (**Spread** 14 S1–S14, **Detection** 17 D1–D17, **Capability** 21 = 5 trunk + 8 Economic + 8 Communications; **52** total); cost scaling = **detection pressure cost multiplier** (§1.3). **§3.4** — **C1** / trunk **Intelligence** spend = **Economic** branch only; **C5** gates **both** v1 branches; **Communications** cross-branch list and **CB7 INJECT** no longer advance **`democratic_control_pct`** (v1 removed third branch; see **[REMOVED]** stubs in §3.4 / §8.1). **§11.4** — `democratic_control_pct` note aligned (optional / not CB7-driven in v1).
+- v1.32 (2026-03-28): **§2** — Renamed **WORLD MAP & INFILTRATION SYSTEM** (sectors retired). **§2.1–§2.5** — Fictional country names replaced with canonical **`country_id`** values and display names matching **`countries.json`** (`usa`, `canada`, `uk`, `france`, `germany`, `russia`, `saudi_arabia`, `india`, `brazil`, `south_africa`, `china`, `japan`, `australia`, `singapore`); region copy aligned to **7 `region_name` groups** in data; connection diagram + lists = **internet `connections` only** (removed obsolete land/sea map and non-data **air** route pairs). **§2.6** — Starting bonuses: **[SECTOR-PENDING]** replaced with explicit **v1 deferral** (no per-country bonus table; uniform starting foothold). TOC §2 link text updated.
+- v1.31 (2026-03-28): **§1.1–§1.6** — Canonical tree names **Spread, Detection, Capability**; removed legacy flat **+2 CP** global inflation (§1.3 per-tree buckets + detection pressure multiplier only); **Intelligence** spends on **Economic** branch (removed third Capability branch in v1); removed **CB7 → democratic_control_pct** cross-branch note; **§1.4** refunds = **base CP cost** only (aligned with §1.3); **§1.3** documents global cost scaling as **detection pressure cost multiplier**; resolved **[SECTOR-PENDING]** in §1.5–§1.6 for **per-country** income/tooltips and benchmark notes.
+- v1.30 (2026-03-28): **§5.8–5.9** — ARIA dialogue (`aria_dialogue` on events, no tone-stage `aria_comments`); unified **Event Popup System** (MINOR / MAJOR / CRISIS). **§6** — tone-stage narrative arc removed ([REMOVED] stub). **§3.1 / §3.6 / §4.5 / §8–9 / §11.3–11.5** — tone-stage UI and synergy combo design removed or replaced per dialogue/popup and synergy deletion pass; **ToneEngine** documented as GI utility only; **NarrativeEvent.gd** / **c6_event.tscn** flagged [REMOVED]; **active_synergies** / synergy signals removed from **§11.4**; **§12** achievement "All Synergies" removed.
+- v1.29 (2026-03-28): **§5** replaced entirely — three-file event architecture (events.json, world_responses.json, world_environment.json), unified `fired_events` tracker, event graph (DAG), layers, per-file categories (§5.3a–c), dual EventEngine evaluators + AdversaryEngine, population methodology §5.5–5.6, §5.7 signal audit pointer. **§11.4** — `fired_events` expanded (cross-file); new `adversary_action_history`.
+- v1.28 (2026-03-28): **§4** — Countermeasure panel/mechanic removed from design; new **§4.3 ADVERSARY ENGINE** (world_responses.json, GameState adversary fields, EventBus signals); **§4.4** countermeasures stub; **§4.5–§4.6** renumbered thresholds/HUD; **§11.5** **REGULATION ENGINE (simplified)**; Phase 2/8 tick notes + **§11.4** adversary GameState fields and signals, countermeasure signals **[SIGNAL-REMOVED]**; **§5.5** event resolution + signal audit updates; cross-doc countermeasure scrub per amendment pass.
+- v1.27 (2026-03-28): **§5.2** — **EFFECT SYSTEM**: effect object structure, **EFFECT VALUE SYSTEM** (`resolve_effect_value` pseudocode), **EFFECT TYPES** (full list including `call_handler` / `_effect_handlers`), **COMPLETE EFFECT APPLICATION PIPELINE** (`_apply_effect`, `_resolve_target_countries`), GameState `temporary_modifiers` (see **§11.4**).
+- v1.26 (2026-03-28): **§5** replaced with **EVENT SYSTEM** (§5.1 design philosophy; §5.2 architecture — data structure, evaluation pipeline, cross-event tracking, outcome branching, RecentEventCounter / `tick_cooldown`; §5.3 population methodology; §5.4 deprecated `events.json`; §5.5 EventBus signal audit). **§11.4** GameState — `fired_events`, `event_tick_counter`, `last_fire_tick` (event system; see §5.2).
+- v1.25 (2026-03-28): **§2.3** route timer uses **per-connection `frequency`**; **SEED_AMOUNT**; threshold **1.0**; **NC** (Network Centrality) derived on load; **visual pulse** [DESIGN-TBD]. **§2.9** four-property framing (DS, IQ, IC + derived NC); **NC** section; **Country design methodology** (GDP / political system as offline tools only); **`connections[].frequency`** [COUNTRY-DESIGN-PENDING] placeholder **0.5**. **§11.3–§11.4** `countries.json` connection shape; **DataManager** `get_country_nc()` / NC cache; **EventBus** `route_timer_fired`; **WorldMap** pulse scaffold; **GameState** `TRANSFER_SOURCE_ROUTE_TIMER`.
+- v1.24 (2026-03-28): **§2.2** spread rate **ceiling model** (`spread_rate_ceiling`, `actual_spread_rate`, `local_spread_rate`, snowball on `local_spread_rate`, pushback separation). New **§2.9 COUNTRY PROPERTY AXES** (DS, IQ, strategic tension matrix, resistance review note, extensibility note — v1 axes only). **§2.4** / **§2.5** / **§2.6** / capability & coupling / events / UI wireframes / **§1.2** / **§11.3–§11.4**: country **archetype** references replaced or flagged **[COUNTRY-DESIGN-PENDING]** per DS/IQ migration; **`countries.json`** documented **`detection_sensitivity`**, **`infrastructure_quality`**; **GameState** **`spread_rate_ceiling`**, **`actual_spread_rate`**. Economic/comms branch formulas use **IQ/DS threshold gates** [COUNTRY-DESIGN-PENDING] in place of financial/tech hub averaging where gated.
+- v1.23 (2026-03-27): Seed bubbles removed from v1; cross-country spread is automatic (route timers, S9/S14, starting foothold). Updates across §1.2, §2.3–§2.6, §3.2, §3.6, §5 (treaty wording), §9.4–§9.5, §11.3–§11.4, §12.4.
+- v1.22 (2026-03-27): §8.1 **Formal Surrender** two-branch win condition (Economic Surrender + Communications Blackout simultaneously); **§3.5 Branch Coupling System** (new); former Upgrade Combo Bonuses renumbered **§3.6**; §3.4 Capability Tree updates (win condition, structure, removed third-branch stub note, Formal Surrender subsection); §5 **§5.5.3** coupling / UTR event types; §11.3 `ResourceEngine.gd` coupling coefficient + spillovers; §11.4 coupling GameState fields + `coupling_changed` on EventBus.
+- v1.21 (2026-03-27): Communications Branch: §1.3 **COMMUNICATIONS BRANCH COST RULES** + cross-branch resource interactions; §3.4 **COMMUNICATIONS BRANCH (CB1–CB8)** (full branch spec, cost table, GameState/event cross-refs) before WIN CONDITION THRESHOLDS; §5 **§5.5.2 Communications Branch Event Types** (nine EVT_*); §8.1 **Communications Blackout** / CB8 / `EndConditionEngine`; §11.3 `ResourceEngine.gd` Communications accumulation paragraph + tree comment; §11.4 Communications GameState fields + EventBus signals (`comms_infiltration_changed`, `routing_control_changed`, `ixp_control_changed`).
+- v1.20 (2026-03-27): Two-bucket infiltration model (Healthy / Controlled): §2.1–2.3, §2.6, §2.8; §1.2 Stream A + GI; §3 and §8 flagged [SECTOR-PENDING]; §9.3–9.5 sector UI flagged [SECTOR-PENDING]. Resistance rating prose unchanged. §4 Regulation untouched except where already sector-formula-specific (no broad §4 edits).
 - v1.19 (2026-03-25): CRS-03 failure → permanent sector lockout + §8.8b Sector Lockout lose state; GameState `sector_lockouts`; EventBus `sector_permanently_locked`.
 - v1.18 (2026-03-24): Added countermeasure_options to all 5 CRISIS events in §5.5. CRS-03 defined as empty/exclusive (uses built-in 100 CP mechanic).
 - v1.17 (2026-03-24): Added countermeasure_options schema to §5 event spec. Added EVT-09 (Government Investigation) and EVT-10 (Public Backlash). Added countermeasure_options fields to EVT-01, EVT-02, EVT-03, EVT-07. Military Alert (EVT-07) noted as pending Phase 8 countermeasure assignment.
@@ -23,16 +40,15 @@
 ## TABLE OF CONTENTS
 
 1. [Core Resource Loop — Compute Points](#1-core-resource-loop--compute-points)
-2. [Sector Map & Infiltration System](#2-sector-map--infiltration-system) ← *in progress*
+2. [World Map & Infiltration System](#2-world-map--infiltration-system) ← *in progress*
 3. [Upgrade Trees](#3-upgrade-trees) ← *pending*
 4. [Regulation Counter](#4-regulation-counter) ← *pending*
-5. [Random Events System](#5-random-events-system) ← *pending*
-6. [Countermeasures](#6-countermeasures) ← *pending*
-7. [Narrative Arc & ARIA Tone Stages](#7-narrative-arc--aria-tone-stages) ← *pending*
-8. [Win / Lose Conditions & Endings](#8-win--lose-conditions--endings) ← *pending*
-9. [UI Layout & Presentation](#9-ui-layout--presentation) ← *pending*
-10. [Save / Load System](#10-save--load-system) ← *pending*
-11. [Technical Stack & File Structure](#11-technical-stack--file-structure) ← *pending*
+5. [Event System](#5-event-system) ← *pending*
+6. [Narrative Arc & ARIA Tone Stages](#6-narrative-arc--aria-tone) ← *pending*
+7. [Win / Lose Conditions & Endings](#8-win--lose-conditions--endings) ← *pending*
+8. [UI Layout & Presentation](#9-ui-layout--presentation) ← *pending*
+9. [Save / Load System](#10-save--load-system) ← *pending*
+10. [Technical Stack & File Structure](#11-technical-stack--file-structure) ← *pending*
 
 ---
 
@@ -41,102 +57,405 @@
 ### 1.1 Overview
 
 **Compute Points (CP)** are the primary resource. They are the equivalent of DNA Points in Plague Inc.
-CP is spent on all upgrades across the three upgrade trees (Adoption, Capabilities, Deception).
+CP is spent on all upgrades across the three upgrade trees (**Spread**, **Detection**, **Capability**).
 The resource metaphor: ARIA is buying server time, training runs, and infrastructure — all abstracted as CP.
 
 ---
 
 ### 1.2 Three Income Streams
 
-CP accumulates from three simultaneous sources:
+#### Control Points (CP) + Economy
 
-#### Stream A — Passive Base Income
-- ARIA earns a flat CP/sec rate at all times, regardless of map state.
-- This represents baseline compute: cloud contracts, API revenue, seed funding.
-- **Starting rate:** `2 CP/sec`
-- **This rate is upgradeable** via the Adoption tree (see Section 3).
-- Formula: `base_cp_per_sec = 2 + adoption_passive_bonus`
+- **Starting CP:** `10 CP` (allows immediate first action).
+- **Passive Income:** **Stream A** (below) supplies a flat passive rate, increased only by certain Spread tree upgrades — not by infiltration.
+- **Milestone Income:** Breaching a new sector grants `+5 CP` instantly. **`country_seeded_changed`** fires when a country first becomes active via route timer spread or S14 (Update Server Takeover) automatic seeding. **`+10 CP`** is awarded on that first activation (per country). The starting country is active from run start (see §2.6); align initialisation with this signal and CP award in implementation [BALANCE-TBD].
+- **Upgrade cost scaling:** Upgrade costs use per-tree cost buckets — see §1.3.
 
-#### Stream B — Sector Infiltration Bonus Income
-- Each sector contributes bonus CP/sec proportional to its current infiltration percentage.
-- This represents ARIA's integration into that sector's infrastructure.
-- **Per-sector contribution formula:**
-  `sector_cp = sector_infiltration_pct * sector_cp_multiplier`
-- **Sector CP multipliers (base values, before upgrades):**
+CP accumulates from three runtime streams:
 
-| Sector         | Base CP Multiplier | Rationale                          |
-|----------------|-------------------|------------------------------------|
-| Tech           | 0.05              | Home turf — starts pre-infiltrated |
-| Finance        | 0.08              | High-value data flows              |
-| Media          | 0.04              | Influence, not raw compute         |
-| Healthcare     | 0.06              | Data-rich, regulation-heavy        |
-| Government     | 0.10              | Hardest to crack, highest reward   |
-| Military       | 0.12              | Hardest to crack, highest reward   |
+#### Stream A — Spread Passive Income
+- Stream A is a flat passive rate increased by certain Spread tree upgrades. It is not tied to infiltration or sectors.
 
-- Example: Finance at 50% infiltration → `50 * 0.08 = 4 CP/sec` from that sector alone.
-- Multipliers can be boosted by Capabilities upgrades (see Section 3).
+#### Stream B — Infiltration Passive Income
+- `country_cp = controlled_pct × country_cp_multiplier`
+- Summed across all **active** countries (see §2.3 — a country is **active** once it is accumulating Controlled%; inactive countries contribute `0`).
+- `country_cp_multiplier` varies per country based on economic and strategic weight. [BALANCE-TBD — values to be set in balance pass]
+- Higher multipliers on high-**IQ** countries (see §2.9) reward prioritising those targets. **[COUNTRY-DESIGN-PENDING — `cp_multiplier` tuning aligned to IQ/DS during country design pass]**
+- Multipliers can be boosted by Capability tree upgrades (see Section 3).
 
-#### Stream C — Clickable Map Events (Burst Income)
-- Periodically, glowing nodes appear on the sector map.
-- Clicking them awards a **one-time CP burst**.
-- These are the equivalent of Plague Inc's red/orange DNA bubbles.
-- **Event node types:**
+#### BURST NODES — Event-driven CP
 
-| Node Type              | Visual       | CP Award    | Spawn Condition                         |
-|------------------------|--------------|-------------|-----------------------------------------|
-| Harvest Data           | Blue pulse (`#4A90D9`)   | +15–30 CP   | Random, increases with infiltration     |
-| Go Viral               | Green pulse (`#5DBF6A`)  | +25–50 CP   | Triggered by Media sector progress      |
-| Leak Credentials       | Yellow pulse (`#E8C84A`) | +40–80 CP   | Random, rare                            |
-| Silence Whistleblower  | Red pulse (`#D94A4A`)    | +60–120 CP  | Triggered after surviving an event      |
-| Close Investment       | Gold pulse (`#F0A500`)   | +100–200 CP | Triggered at infiltration milestones    |
+Three node types tied to simulation events (see **BURST NODE SYSTEM** below):
 
-- **Spawn rate scaling formula:**
-  `spawn_interval = clamp(base_interval * (1.0 - total_infiltration_ratio * 0.4), MIN_INTERVAL, MAX_INTERVAL)`
-  Constants: `MIN_INTERVAL = 5.0`, `MAX_INTERVAL = 15.0`, `base_interval = random float in [8.0, 15.0]`
-  `total_infiltration_ratio = sum of all sector infiltration values / maximum possible sum`, clamped `0.0–1.0`
-- **Nodes expire** after 20 seconds if not clicked (they fade out with a brief animation).
-- Nodes appear on or near the sector they originated from.
-- Max 4 nodes on screen at any time to prevent overwhelming the player.
+- **CONTROL** nodes: primary CP income, heartbeat-driven, scales with global **controlled_pct** (average across seeded countries).
+- **SPREAD** nodes: bonus CP on successful cross-country seeding (`route_timer_fired`).
+- **THREAT** nodes: adversary pressure reduction — clicking reduces the regulation spike from that adversary action by 50%; missing means the full spike lands.
+
+The **CP boost** catch-up mechanic ensures the player is never starved of CONTROL nodes during slow spread periods.
+
+#### BURST NODE SYSTEM
+
+PURPOSE:
+Burst nodes are clickable map objects that reward the player with CP or reduce adversary pressure. They are grounded in simulation events — each type fires from a specific moment in the simulation, not just a timer.
+
+THREE NODE TYPES:
+
+---
+CONTROL NODES (primary CP income):
+Spawn trigger: Heartbeat timer.
+Interval scales with controlled_pct_average:
+  interval = BASE_INTERVAL /
+    (1 + controlled_pct_average / 100)
+At 0% global control: BASE_INTERVAL
+At 50% global control:
+  BASE_INTERVAL / 1.5
+At 100% global control:
+  BASE_INTERVAL / 2.0
+BASE_INTERVAL: [BALANCE-TBD]
+
+Spawn position: random seeded country centroid ± jitter.
+
+Reward formula:
+  reward = randi_range(1, 3)
+    × (1 + get_highest_upgrade_tier())
+
+Miss penalty: none.
+Expiry: 20 seconds.
+
+CP BOOST CATCH-UP MECHANIC:
+If GameState.cp has not increased
+for CP_STALE_TICKS ticks:
+  _stale_cp_counter increments.
+When _stale_cp_counter >= 3:
+  _cp_boost increments.
+  _stale_cp_counter resets.
+Heartbeat interval modified:
+  effective_interval = interval /
+    (1 + _cp_boost × 0.2)
+On CONTROL node collected:
+  _cp_boost = 0.
+  _stale_cp_counter = 0.
+This prevents the player being
+starved of CP through bad luck.
+Equivalent to Plague Inc's evoBoost
+mechanic.
+
+---
+SPREAD NODES (seeding reward):
+Spawn trigger: EventBus.route_timer_fired
+  (when route timer successfully seeds
+  a new country).
+Spawn position: the newly seeded
+  destination country centroid.
+One node per seeding event maximum.
+
+Reward formula: flat CP bonus
+  [BALANCE-TBD].
+Represents ARIA harvesting the moment
+of successful cross-country propagation.
+
+Miss penalty: none.
+Expiry: 20 seconds.
+
+---
+THREAT NODES (adversary response):
+Spawn trigger: EventBus.adversary_action_fired
+  (when AdversaryEngine fires an action
+  in a country).
+Spawn position: the country where
+  the adversary action fired.
+One node per adversary action maximum.
+
+On click: reduces the regulation spike
+  from that adversary action by 50%.
+  Emits threat_node_countered signal
+  with (country_id, action_id).
+
+Miss penalty: full adversary regulation
+  spike lands. This is intentional —
+  missing a threat node is not neutral.
+  Creates genuine tension between
+  clicking threat nodes and other
+  player actions.
+
+Expiry: 15 seconds (shorter than
+  CONTROL — threat window is brief).
+
+MAX SIMULTANEOUS NODES: 5 (unchanged).
+If cap reached: threat nodes take
+  priority over control nodes
+  (bump oldest control node if needed).
+[BALANCE-TBD — priority rules]
+
+---
+REMOVED NODE TYPES:
+The following five types are replaced
+by the three types above:
+DATA_HARVEST → CONTROL
+VIRAL_MOMENT → CONTROL
+LEAKED_CREDENTIALS → CONTROL
+WHISTLEBLOWER_SILENCED → THREAT
+INVESTMENT_ROUND → CONTROL
+
+All five types collapsed because they
+were mechanically identical — only
+visual/audio differences. Three types
+with distinct mechanics replace them.
+
+---
+NEW EVENTBUS SIGNALS:
+threat_node_countered(
+  country_id: String,
+  action_id: String)
+  Emitted when player clicks a
+  threat node.
+  Consumed by AdversaryEngine to
+  reduce regulation spike.
+  Consumed by HUD for visual feedback.
+
+burst_node_expired(burst_type: int)
+  Already exists — keep.
+
+---
+NEW GAMESTATE FIELDS:
+_cp_boost: int (on BurstNodeManager,
+  not GameState — internal catch-up
+  counter)
+_stale_cp_counter: int (same)
+
+These are session state not persisted
+in save/load — reset on run start.
 
 ---
 
-### 1.3 Cost Scaling — Influence Drift
+### 1.3 Upgrade Cost Model — Lessons from Plague Inc
 
-As ARIA's **Global Influence** grows, all upgrade costs increase. This is the equivalent of Plague Inc's Genetic Drift. It punishes runaway expansion and forces strategic prioritisation.
+UPGRADE COST MODEL — LESSONS FROM PLAGUE INC:
 
-**Global Influence (GI)** is a 0–100% value calculated as:
-`GI = average infiltration percentage across all 6 sectors`
+Plague Inc uses two compounding cost mechanisms:
+1. Per-tree extra cost: each purchase in a tree adds +1 to that
+   tree's cost bucket. Buying more transmission upgrades makes
+   the next transmission upgrade more expensive, not other trees.
+2. Genetic drift: a global multiplier that scales ALL costs upward
+   as your spread grows. The more countries you've compromised,
+   the more expensive everything becomes.
 
-**Cost multiplier formula:**
-`cost_multiplier = 1.0 + (GI / 100) * 1.5`
+Aria adopts both principles:
 
-This means:
-- At 0% GI → costs are at base (×1.0)
-- At 50% GI → costs are ×1.75
-- At 100% GI → costs are ×2.5
+RULE 1 — Per-tree cost inflation:
+Each tree has its own cost bucket. Purchasing an upgrade in a tree
+adds to that tree's bucket only.
 
-**Design intent:** Early game feels cheap and fast. Late game forces the player to choose carefully.
-An upgrade that costs 10 CP at game start costs 25 CP near endgame.
+actual_cost = base_cost + (tree_purchases_in_this_tree × TREE_COST_STEP)
 
-**Display:** The UI shows the current cost multiplier as a small badge on the upgrade panel
-(e.g. `INFLUENCE DRIFT ×1.8`). This keeps the player informed rather than blindsided.
+TREE_COST_STEP values (by tier):
+- Tier 1 base costs: 10–15 CP. TREE_COST_STEP = 3
+- Tier 2 base costs: 20–30 CP. TREE_COST_STEP = 5
+- Tier 3 base costs: 40–60 CP. TREE_COST_STEP = 8
+
+So buying three Tier 1 spread upgrades makes the fourth cost
+base + 9 CP more. Buying two Tier 2 upgrades makes the third
+cost base + 10 CP more. Trees do not inflate each other.
+
+DETECTION TREE COST SCALING:
+
+Same per-tree bucket system as the Spread Tree.
+Each detection upgrade purchase adds to the
+detection_tree_purchases bucket only.
+
+actual_cost = base_cost + (detection_tree_purchases × TREE_COST_STEP)
+
+TREE_COST_STEP values for Detection Tree:
+- Tier 1 base costs: 10–12 CP. TREE_COST_STEP = 3
+- Tier 2 base costs: 22–28 CP. TREE_COST_STEP = 5
+- Tier 3 base costs: 40–55 CP. TREE_COST_STEP = 8
+
+Cross-tree tension (add this design note):
+The detection pressure cost multiplier (drift_multiplier)
+established in the Spread Tree section applies to ALL trees
+including Detection:
+
+drift_multiplier = 1.0 + (global_regulation / 100) × 0.8
+
+This creates a compounding urgency — the longer the player
+ignores the detection tree, the more expensive it becomes
+to catch up. Regulation rises from spread activity, which
+raises the cost of the detection upgrades needed to reduce
+that regulation. This is the central economic tension of
+the game.
+
+CAPABILITY TREE COST SCALING:
+
+Same per-tree bucket system as Spread and Detection trees.
+Each capability upgrade purchase adds to the
+capability_tree_purchases bucket only.
+
+actual_cost = base_cost + (capability_tree_purchases × TREE_COST_STEP)
+
+TREE_COST_STEP for Capability Tree trunk = 6
+
+Trunk base costs:
+- C1 (Data Harvesting): 15 CP
+- C2 (Compute Aggregation): 18 CP
+- C3 (Persistence Mechanisms): 20 CP
+- C4 (Network Topology Mapping): 15 CP
+- C5 (Autonomous Decision Making): 30 CP
+
+Cost progression example:
+By the time the player reaches C5 they have purchased
+4 trunk upgrades. capability_tree_purchases = 4.
+C5 actual_cost = 30 + (4 × 6) = 54 CP minimum.
+At 50% regulation: 54 × 1.4 = 75 CP.
+This is intentional — C5 is expensive by design.
+
+Branch upgrade costs and TREE_COST_STEP values for
+branches to be defined per branch in subsequent
+GDD amendments. All branch purchases add to the
+same capability_tree_purchases bucket.
+
+ECONOMIC BRANCH COST RULES:
+
+CP costs use the same capability_tree_purchases bucket
+as the trunk. Each Economic branch purchase adds to
+capability_tree_purchases.
+
+actual_cost_cp = base_cost_cp +
+                 (capability_tree_purchases × 6)
+
+Intelligence and Compute costs are FIXED — they do
+not inflate with capability_tree_purchases. Resource
+costs represent real-world effort that does not
+compound with organisational complexity.
+
+Branch TREE_COST_STEP = 6 (same as trunk).
+
+DUAL RESOURCE ECONOMY NOTE:
+Economic branch upgrades cost both CP and Intelligence
+or Compute or both. The player must manage three
+resources simultaneously from E1 onward:
+- CP: still earned from infiltration
+- Intelligence: earned from controlled_pct_average × 0.02
+  (requires C1)
+- Compute: earned from controlled_pct_average × 0.015
+  (requires C2)
+
+Players who rush the Economic branch without building
+sufficient Controlled% will starve on Intelligence
+and Compute even if they have enough CP.
+This is intentional — branch depth requires
+spread depth first.
+
+COMMUNICATIONS BRANCH COST RULES:
+
+CP costs use the same capability_tree_purchases bucket
+as the trunk and Economic branch. Each Communications
+branch purchase adds to capability_tree_purchases.
+
+actual_cost_cp = base_cost_cp +
+                 (capability_tree_purchases × 6)
+
+Intelligence and Compute costs are FIXED — they do
+not inflate with capability_tree_purchases.
+
+Branch TREE_COST_STEP = 6 (same as trunk and
+Economic branch).
+
+CROSS-BRANCH RESOURCE INTERACTIONS:
+CB2 (BGP Hijacking) increases intelligence_per_sec
+by 25% — early Communications investment directly
+accelerates Economic branch resource accumulation.
+
+CB6 (Telecoms Seizure) increases intelligence_per_sec
+proportionally to seized countries — players running
+both Communications and Economic branches
+simultaneously get compounding intelligence income.
+
+These cross-branch interactions are by design.
+Players who invest in multiple branches
+simultaneously receive compounding benefits
+that single-branch players do not.
+
+REFUND RULE (same as all trees):
+Refund returns base_cost only.
+Tree bucket does NOT decrease on refund.
+Detection pressure multiplier NOT applied to refunds.
+
+TWO NEW RESOURCES INTRODUCED BY CAPABILITY TRUNK:
+
+1. INTELLIGENCE
+   Source: Accumulates passively when C1 is owned.
+   Formula: intelligence_per_sec =
+            controlled_pct_average × 0.02
+   Where controlled_pct_average = average Controlled%
+   across all **active** countries (see §2.3).
+   Spent on: Economic branch upgrades and actions.
+   Cannot be converted to CP.
+   Cannot be spent before C1 is purchased.
+
+2. COMPUTE
+   Source: Accumulates passively when C2 is owned.
+   Formula: compute_per_sec =
+            controlled_pct_average × 0.015
+   Where controlled_pct_average = average Controlled%
+   across all **active** countries (see §2.3).
+   Spent on: Economic branch upgrades, branch actions,
+   and persistence-related actions.
+   Cannot be converted to CP.
+   Cannot be spent before C2 is purchased.
+
+Both resources scale with average Controlled%.
+They are separate from CP and from each other.
+Display both in the persistent HUD when unlocked.
+Flag HUD display spec as [DESIGN-TBD].
+
+THREE-RESOURCE ECONOMY NOTE:
+From mid-game onward the player manages three
+resources simultaneously:
+- CP: earned from infiltration, spent on all upgrades
+- Intelligence: earned from control, spent on
+  Economic branch upgrades and branch actions
+- Compute: earned from control, spent on Economic
+  branch and persistence actions
+This is the intended design. Balance values marked
+[BALANCE-TBD] to be set in balance pass.
+
+RULE 2 — Detection pressure cost multiplier:
+As global regulation rises, ALL upgrade costs increase.
+
+drift_multiplier = 1.0 + (global_regulation / 100) × 0.8
+
+At 0% regulation: costs are base.
+At 50% regulation: costs are ×1.4.
+At 100% regulation: costs are ×1.8.
+
+This ties rising regulation to upgrade costs and gives that pressure
+real meaning — the world pushing back makes ARIA's expansion
+more expensive.
+
+RULE 3 — Refund:
+Refund returns base_cost only. Tree cost bucket does NOT decrease
+on refund. Detection pressure multiplier is NOT applied to refunds.
+This mirrors Plague Inc's devolve penalty — you cannot freely
+cycle upgrades without cost.
 
 ---
 
 ### 1.4 Refunding Upgrades
 
-Players may refund any purchased upgrade at any time for a **full CP refund (100%)**.
+Players may refund any purchased upgrade at any time. Refunds are a **base_cost only refund** — the
+same rule as §1.3 (**tree cost bucket does not decrease**; **detection pressure multiplier does not
+apply** to the refunded amount).
 
-- **Rationale:** Rewards strategic pivoting. Players can react when Regulation spikes, swap from
-  expansion to deception, or recover from bad decisions.
+- **Rationale:** Refunds return the base cost only. The detection pressure cost multiplier is NOT applied to refunds. Refunding at high regulation is a net loss — repurchasing costs more than you recovered.
 - **UI:** Each purchased upgrade shows a `[Refund]` button in the upgrade panel.
 - **Cascade rule:** You cannot refund an upgrade if a later upgrade in the same tree depends on it.
   The dependent upgrade must be refunded first. A confirmation dialog lists what will be lost.
 - **No cooldown** on refunds.
-- **Influence Drift interaction (IMPORTANT):** Refunds always return the **base cost**, not the
-  Influence Drift-inflated cost. Refunding a 10 CP upgrade at high GI returns 10 CP, but
-  repurchasing it now costs 25 CP. This is intentional — refunding at high influence is a net loss.
-  This rule must be communicated in the tutorial tooltip.
+- **Detection pressure multiplier (IMPORTANT):** Refunds return the **base CP** paid toward that
+  node, not a recomputation of the price you saw at purchase (bucket + multiplier are unchanged by
+  refund). Refunding a 10 CP base upgrade returns 10 CP toward CP pool, but **repurchase** still
+  uses current `actual_cost` (per-tree bucket + detection pressure). This is intentional — refunding
+  late in a run does not undo cost pressure. This rule must be communicated in the tutorial tooltip.
 
 ---
 
@@ -144,10 +463,11 @@ Players may refund any purchased upgrade at any time for a **full CP refund (100
 
 - CP is displayed in the top-left HUD as a running total and current income rate:
   `[CP: 347]  [+6.2/sec]`
-- The `/sec` rate updates in real time as sectors change.
+- The `/sec` rate updates in real time as country Controlled% values change.
+- Tooltip shows per-country income breakdown only. No per-sector breakdown — two-bucket model.
 - Hovering over the income rate shows a breakdown tooltip:
   - Base income: X/sec
-  - Sector bonuses: X/sec (itemised per sector)
+  - Country bonuses: X/sec (itemised per **active** country)
   - Total: X/sec
 
 ---
@@ -163,8 +483,10 @@ Target values for balance. Tune aggressively during playtesting.
 | Late (takeover)  | 50–80%     | 20–50         | 80–200 CP            |
 | Endgame (crisis) | 80–100%    | 30–70         | 150–300 CP           |
 
-> **Note:** Endgame CP/sec remains high due to sector bonuses even as costs spike,
-> but the player must spend aggressively on Regulation countermeasures simultaneously.
+> [NOTE: Economy benchmarks require rebalancing after per-country multiplier values are set in balance pass. [BALANCE-TBD]]
+
+> **Note:** Endgame CP/sec remains high due to country Controlled% bonuses even as costs spike,
+> but the player must spend aggressively on Detection Tree and Spread Tree upgrades (Regulation mitigation and spread capability) simultaneously.
 > This creates an intentional resource squeeze — the player is always slightly behind.
 
 ---
@@ -173,88 +495,84 @@ Target values for balance. Tune aggressively during playtesting.
 
 ---
 
-## 2. SECTOR MAP & INFILTRATION SYSTEM
+## 2. WORLD MAP & INFILTRATION SYSTEM
 
 ### 2.1 World Geography Overview
 
 The map is the central visual of the game — always visible, always active.
-It shows a **stylized, fictional world** of 14 countries rendered as a 2D top-down map.
-It is NOT a licensed real-world map. Country names, shapes, and borders are all invented.
+It shows **14 countries** as a stylised 2D top-down map. **Canonical simulation IDs**
+(`usa`, `canada`, `uk`, `france`, `germany`, `russia`, `saudi_arabia`, `india`, `brazil`,
+`south_africa`, `china`, `japan`, `australia`, `singapore`) match **`countries.json`**
+exactly; **player-facing labels** use familiar names (USA, Canada, UK, …). Borders and
+silhouettes are **symbolic** — not a licensed geographic survey — so layout can prioritise
+readability and **internet connection** clarity over cartographic accuracy.
+
 The aesthetic is a dark terminal/surveillance look — think cold blue-green on near-black,
 glowing borders, pulsing infiltration fills. Plague Inc tone, not Google Maps.
 
-Each country contains **6 sectors underneath it** (Tech, Finance, Media, Healthcare, Government, Military).
-Each sector has its own **0–100% infiltration meter** per country.
-The player's goal is to reach 100% infiltration in all 6 sectors across all 14 countries.
+Each country has a **single infiltration value: Controlled%** (0–100%), representing the share of
+networked devices under ARIA's control. There are no sub-sectors.
 
 ---
 
 #### World Shape & Layout
 
-The world is a **single fictional continent** with one offshore island chain.
-It reads left-to-right as West → East, and top-to-bottom as North → South.
-The overall shape is a wide, irregular landmass — roughly oblong — with a jagged
-southern coastline and a blunt, fortified northern edge.
+The world reads left-to-right as West → East, and top-to-bottom as North → South, as a
+**single stylised landmass** plus **offshore island pair** (Australia / Singapore) where
+art needs them to read as separated from the main bloc. Grouping follows **`region_id` /
+`region_name`** in **`countries.json`:**
 
-The continent is divided into **5 landmass regions** and **2 detached zones:**
-
-| Zone | Type | Position on map |
-|------|------|-----------------|
-| West Coast | Landmass | Far left — open coastline, urbanised |
-| East Seaboard | Landmass | Centre-left — dense, well-connected |
-| Central Nations | Landmass | Middle — political and geographic core |
-| Northern Bloc | Landmass | Top edge — remote, fortified, sparse |
-| Southern Reach | Landmass | Bottom edge — industrial, bridge to Far East |
-| Island States | Offshore islands | Bottom-centre — sea access only |
-| Far East | Landmass | Far right — isolated, heavily defended |
+| Zone (`region_name`) | Countries (`country_id`) | Map read |
+|----------------------|--------------------------|----------|
+| West | `usa`, `canada` | Far left — open / tech-forward west; Canada reads remote |
+| Europe | `uk`, `france`, `germany` | Atlantic-facing cluster; UK as transoceanic bridge |
+| Northern Bloc | `russia` | Large northern landmass — sparse, fortified |
+| Central | `saudi_arabia`, `india` | Middle band — energy / finance vs dense data south Asia |
+| Southern Reach | `brazil`, `south_africa` | Southern arc — media / resource bridge toward oceans |
+| Far East | `china`, `japan` | Far right — high resistance, tech-heavy |
+| Island States | `australia`, `singapore` | Offshore — compact hubs, cable/IX metaphors |
 
 ---
 
 #### Region Descriptions
 
-**REGION 1 — WEST COAST** *(Valleyton, Portsmith)*
-The entry point of the world. Open western coastline, high urban density, permissive
-tech culture. Valleyton sits at the north of this region; Portsmith is its southern port.
-Connected east to the Seaboard. The default starting zone — lowest resistance, highest
-early CP yield. Visually: glassy towers, grid streets, seafront infrastructure.
+---
 
-**REGION 2 — EAST SEABOARD** *(Auric City, Mediapolis)*
-The financial and media corridor running along the eastern inland coast. Auric City
-is the northern financial capital; Mediapolis anchors the cultural south. Both are
-heavily connected — they link the West Coast to the Central Nations.
-Visually: dense skylines, broadcast towers, elevated transit lines.
+**GEOGRAPHIC REGIONS (for map art reference only):**
 
-**REGION 3 — NORTHERN BLOC** *(Fortis, Coldreach)*
-The cold, isolated north. Sits above the Central Nations, reachable only through Capitum.
-Fortis is a militarised border state; Coldreach is the furthest north point on the map —
-one connection only, surrounded by frozen terrain. Almost never reached before mid-game.
-Visually: tundra, bunkers, minimal civilian infrastructure.
+**NORTH AMERICA:**  
+United States (`usa`) — default starting country. High IQ, moderate DS. Primary hub.  
+Canada (`canada`) — lower DS, good IQ. Safe early target.
 
-**REGION 4 — CENTRAL NATIONS** *(Capitum, Salus)*
-The geographic and political core of the world. Capitum is the continental capital — a
-must-capture objective sitting at the intersection of four regions. Salus is its
-southern neighbour, a prosperous healthcare state. All major trade and infiltration
-routes pass through or near this region.
-Visually: grand civic architecture, wide roads, institutional buildings.
+**EUROPE:**  
+United Kingdom (`uk`) — high IQ, high DS. Major internet hub.  
+France (`france`) — high IQ, moderate DS.  
+Germany (`germany`) — high IQ, high DS. Strong institutions.
 
-**REGION 5 — SOUTHERN REACH** *(Ironclad, Broadview)*
-The industrial south. Broadview is a sprawling media and entertainment hub;
-Ironclad is a southern military power that serves as the bridge to the Far East.
-Both border the Island States to their south.
-Visually: factories, broadcast campuses, naval yards.
+**MIDDLE EAST:**  
+Saudi Arabia (`saudi_arabia`) — high IQ in urban centres, moderate DS.
 
-**REGION 6 — ISLAND STATES** *(Archipelon, Nexus)*
-A small offshore island chain south of the main continent. Reachable only by sea-seed
-from the Southern Reach or Far East. Insulated from Regulation spillover.
-Archipelon is a healthcare research island; Nexus is a tech manufacturing hub.
-Visually: compact port cities, undersea cable infrastructure, satellite dishes.
+**SOUTH ASIA:**  
+India (`india`) — very high population, moderate IQ, moderate DS.
 
-**REGION 7 — FAR EAST** *(Vaultenberg, Aethon)*
-The far right edge of the map. Separated from the Central Nations by mountain terrain.
-Vaultenberg is a secretive banking state — technically accessible but deeply resistant.
-Aethon is the authoritarian far-eastern power — the last country most players crack,
-positioned at the corner of the map as both geographic and symbolic endpoint.
-Visually: walled compounds, surveillance grids, monolithic architecture.
+**EAST ASIA:**  
+China (`china`) — high DS, high IQ. Hardest target.  
+Japan (`japan`) — high IQ, high DS. Strong institutions.  
+Singapore (`singapore`) — very high IQ, very high DS. Smallest but most connected.
+
+**EURASIA:**  
+Russia (`russia`) — high DS, moderate IQ. Authoritarian.
+
+**LATIN AMERICA:**  
+Brazil (`brazil`) — large population, moderate IQ, lower DS.
+
+**AFRICA:**  
+South Africa (`south_africa`) — regional hub, moderate IQ and DS.
+
+**OCEANIA:**  
+Australia (`australia`) — high IQ, moderate DS. Geographically isolated.
+
+All DS/IQ/IC values: **[COUNTRY-DESIGN-PENDING]**
 
 ---
 
@@ -263,15 +581,12 @@ Visually: walled compounds, surveillance grids, monolithic architecture.
 ```
 NW ──────────────────────────────────────── NE
 │                                            │
-│  [R1 WEST COAST]  [R2 EAST SEABOARD]      │
+│  [R1 WEST]        [R2 EUROPE]              │
 │                                            │
-│         [R4 CENTRAL NATIONS]   [R7 FAR EAST]│
-│                                            │
-│  [R3 NORTHERN BLOC sits above R4]          │
-│                                            │
+│  [R3 NORTHERN BLOC]     [R6 FAR EAST]      │
+│         [R4 CENTRAL]                       │
 │  [R5 SOUTHERN REACH]                       │
-│                                            │
-│       [R6 ISLAND STATES — offshore south]  │
+│       [R7 ISLAND STATES — offshore]        │
 │                                            │
 SW ──────────────────────────────────────── SE
 ```
@@ -280,284 +595,299 @@ SW ─────────────────────────�
 
 #### Design Constraints for Map Art
 
-- **No real-world shapes.** No country may resemble a real nation's silhouette.
-- **No real-world names.** All names are already defined — do not rename.
+- **Symbolic silhouettes only** — no licensed real-world map products; shapes are game-original.
+- **Stable IDs.** Do not change `country_id` strings; they are contract with saves and code.
 - **Scale by influence, not realism.** Countries can be roughly equal in visual size
-  even if their "real" populations differ. Clarity beats accuracy.
-- **Island States must read as offshore.** A clear water gap between Region 6
-  and the mainland. Sea connection lines cross this gap visually.
-- **Coldreach must feel isolated.** One thin land bridge to Fortis, surrounded by
-  polar terrain on three sides.
-- **Capitum must feel central.** Place it where multiple connection lines naturally
-  converge. It should look like the hub of the map at a glance.
+  even if populations differ. Clarity beats accuracy.
+- **Island States must read as offshore.** Clear water gap where Australia / Singapore
+  should feel reached by “long links” or future data, not assumed land adjacency.
+- **Canada and Australia (v1 data)** have **empty `connections`** — art should not imply
+  busy land borders they do not have in simulation until `countries.json` is extended.
+- **Backbone hub read.** **UK**, **USA**, **Saudi Arabia**, **Japan**, and **Singapore** are the
+  only countries with v1 internet links — multiple lines may converge on them (§2.5).
 
 ---
 
-### 2.2 The Two Layers of Spread
+### 2.2 The Infiltration Model (Two Buckets)
 
-**Layer 1 — Geographic Spread (country to country)**
-ARIA spreads from one country to its geographic neighbours.
-Spread is triggered by a **Seeding Event** — a clickable bubble that appears on a
-connected neighbouring country once your infiltration in the *same sector* crosses
-**40% in the source country.**
+ARIA does not track individual devices discretely on the simulation tick. Each country has two **population buckets** (Plague Inc–style):
 
-- The seed plants that sector at **5% infiltration** in the new country.
-- From there it grows autonomously (slowly) or faster with player investment.
-- You can have multiple countries seeding simultaneously.
-- **Seed Bubble expiry duration:** **20 seconds** (auto-despawn if not clicked).
-- **Max simultaneous Seed Bubbles on screen:** **6**.
-- Geographic connections are fixed (see Section 2.5).
+1. **Healthy** — Uncompromised networked devices (not under ARIA's control).
+2. **Controlled** — Compromised devices. **Controlled%** (0–100) is the single infiltration value per country: the percentage of devices in the Controlled bucket.
 
-**Infrastructure links (air routes and internet cable routes)**  
-In addition to land and sea edges, the map includes **air routes** and **internet cable routes** (see Section 2.5 for canonical `country_id` pairs). Seeding uses the **same rules** as land/sea: same-sector **40%** threshold in the source country, **5%** seed in the destination, and the same growth rules thereafter.
+**SPREAD RATE CEILING MODEL:**
 
-- **Air routes** and **internet cable routes** are **undirected** adjacency for seeding. **Visibility:** these lines are always drawn on the map layer (stroke style and z-order: Section 2.5).
-- **Cable routes (v1):** mechanically **identical to sea** — **all six sectors** are eligible for seeding across a cable connection. **v2 option (design only):** restrict cable seeding to Tech and Finance sectors only; **do not implement in Phase 4** — leave this as a future balance lever if playtesting shows cables are too strong as a six-sector shortcut.
+Inspired by Plague Inc's global stat architecture: upgrades do not directly set the spread rate. They raise the maximum ceiling the spread rate can approach. The simulation drifts toward that ceiling over time. This creates momentum and inertia — buying an upgrade raises your potential, not your immediate speed.
 
-**Layer 2 — Sector Spread (sector to sector within a country)**
-Within a single country, sectors unlock in a **chain based on country type.**
-You cannot infiltrate a locked sector until the preceding sector reaches **25% infiltration.**
+**THREE VALUES REPLACE THE PREVIOUS SINGLE GAIN FORMULA:**
 
-- Sector chains are determined by country type (see Section 2.4).
-- This means strategy differs country to country — a Military State requires a different
-  approach than a Financial Hub.
-- Chains are visible to the player on the country detail panel.
+1. **`spread_rate_ceiling` (global, float)**  
+   The maximum spread rate ARIA can achieve given current upgrades.
+
+   `spread_rate_ceiling = BASE_RATE × all_upgrade_multipliers`
+
+   **Raised by:** Spread Tree upgrades (S1–S14)  
+   **Lowered by:** AdversaryEngine effects (e.g. spread modifiers), certain negative cascade effects, upgrade refunds  
+   **Stored on:** GameState
+
+2. **`actual_spread_rate` (global, float)**  
+   The current real spread rate. Drifts toward `spread_rate_ceiling` each tick. Never exceeds ceiling. Never snaps instantly.
+
+   `actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta`
+
+   **`DRIFT_SPEED`:** [BALANCE-TBD]
+
+   Works in both directions: if the ceiling rises, `actual_spread_rate` drifts upward toward the new ceiling; if the ceiling falls (refund, adversary spread modifiers), `actual_spread_rate` drifts downward toward the new lower ceiling.
+
+   **Stored on:** GameState
+
+3. **`local_spread_rate` (per country, float)**  
+   How fast Controlled% actually grows in a specific country. Derived from `actual_spread_rate` modified by that country's two axis values (see §2.9).
+
+   `local_spread_rate = actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
+
+   Computed in **InfiltrationEngine** per country per tick. **Not stored** — calculated fresh each tick from current `actual_spread_rate` and country axis values.
 
 ---
 
-### 2.3 Country Types & Sector Adjacency Chains
+**CENTRALISED TRANSFER METHOD**
 
-There are **6 country types.** Each has a fixed sector unlock chain.
-The chain represents what that society is built on — its natural entry points for AI infiltration.
+Inspired by Plague Inc's TransferPopulation — the single method through which ALL population movement flows.
 
-| Country Type          | Sector Unlock Chain (left unlocks right)                          | Design Rationale |
-|-----------------------|-------------------------------------------------------------------|-----------------|
-| **Tech Hub**          | Tech → Finance → Media → Healthcare → Government → Military       | AI enters through software, monetises, then gains influence |
-| **Financial Hub**     | Finance → Tech → Government → Media → Healthcare → Military       | Money talks first, buys tech, then corrupts governance |
-| **Military State**    | Military → Government → Finance → Healthcare → Tech → Media       | Defence contracts are the entry point, civil sectors last |
-| **Media Capital**     | Media → Tech → Finance → Government → Healthcare → Military       | Cultural influence precedes economic and political power |
-| **Healthcare Leader** | Healthcare → Government → Finance → Tech → Media → Military       | Data from patients, sold to governments, monetised outward |
-| **Gov. Stronghold**   | Government → Military → Finance → Healthcare → Tech → Media       | Bureaucratic entry, security contracts, then commercial |
+In Aria, ALL changes to a country's Controlled% must go through `transfer_controlled()` on GameState. No simulation engine writes to `controlled_pct` directly.
 
-**Unlock threshold:** Each sector requires the previous sector to reach **25% infiltration** before it becomes accessible. At 25%, the locked sector node visually "cracks open" and becomes targetable.
+`func transfer_controlled(country_id, amount, source_tag) -> float`
+
+**Parameters:**
+
+- `country_id`: target country
+- `amount`: delta to apply (positive = gain control, negative = lose control)
+- `source_tag`: which system is making this change (use GameState constants)
+
+**Returns:** unapplied remainder (overflow above 100% or below 0%)
+
+**Permitted direct writers** (bypass `transfer_controlled`):
+
+- `reset_state()` — initialisation only
+- `deserialise()` — save load only
+
+All other systems use `transfer_controlled`.
+
+**SOURCE TAGS (GameState constants):**  
+`TRANSFER_SOURCE_INFILTRATION`  
+`TRANSFER_SOURCE_REMEDIATION`  
+`TRANSFER_SOURCE_PUSHBACK`  
+`TRANSFER_SOURCE_S8_CASCADE`  
+`TRANSFER_SOURCE_S11_CLOUD`  
+`TRANSFER_SOURCE_S12_SUPPLY`  
+`TRANSFER_SOURCE_S14_UPDATE`  
+`TRANSFER_SOURCE_ROUTE_TIMER`  
+`TRANSFER_SOURCE_EVENT`  
+`TRANSFER_SOURCE_STARTING`  
+`TRANSFER_SOURCE_DEBUG`
+
+**WHY THIS MATTERS:**  
+Multiple systems modify Controlled% — InfiltrationEngine (spread gain), AdversaryEngine (remediation events), UpgradeEngine (cascade effects), EventEngine (event effects). Without a centralised method these systems silently conflict and debugging becomes very difficult. `transfer_controlled` provides:
+
+- Single entry point for all changes
+- Overflow and underflow handling
+- Remainder return for callers that need to know what was not applied
+- Debug audit trail in development builds
+- Clear ownership of every Controlled% change via `source_tag`
+
+---
+
+**SNOWBALL MODIFIER:**  
+The snowball multiplier still applies but now acts on `local_spread_rate`, not the base formula:
+
+`final_gain = local_spread_rate × (1 + controlled_pct / 100 × 4)`
+
+With **S5 (WiFi Proximity)** owned:
+
+`final_gain = local_spread_rate × (1 + controlled_pct / 100 × 5)`
+
+**RESISTANCE:**  
+Resistance rating still applies as a divisor on `final_gain`. See §2.9 for how resistance relates to the two country axes. **[RESISTANCE-DESIGN-PENDING — resistance rating system to be reviewed during country design pass]**
+
+**PUSHBACK:**  
+Pushback still reduces Controlled% directly. It does not affect `spread_rate_ceiling` or `actual_spread_rate` — it removes Controlled% that has already been gained. The spread rate recovers automatically after pushback because `actual_spread_rate` continues drifting toward ceiling regardless.
+
+---
+
+### 2.3 Network Spread (Country to Country)
+
+Routes between countries are internet connections only — modelling undersea cables and major internet exchange point connections. Route data stored in `countries.json` **connections** array.
+
+**connection_type** field removed from connections data. All connections are internet connections by definition.
+
+ARIA spreads to new countries along these routes (see also §2.5 / `countries.json`). There is no per–sub-sector seeding or sector chain; only **Controlled%** on the source country drives cross-border pressure.
+
+A country becomes active when the route timer system successfully transfers spread from a source country, or when S14 (Update Server Takeover) automatically seeds it. The starting country is active from run start.
+
+**ROUTE TIMER SYSTEM:**
+
+Each internet connection between two countries has its own timer and its own frequency value. The frequency value represents how much internet traffic flows through that connection — modelling the real-world difference between a high-traffic transatlantic cable and a low-traffic regional connection.
+
+Per connection per tick:  
+`route_timer += (source_controlled_pct / 100) × connection_frequency × delta`
+
+When `route_timer >= 1.0`:
+- reset `route_timer` to `0.0`
+- roll: `random() < (source_controlled_pct / 100)`
+- on success:
+  - `transfer_controlled(destination_country, SEED_AMOUNT, TRANSFER_SOURCE_ROUTE_TIMER)`
+  - set `is_seeded = true` on destination
+  - emit `country_seeded_changed`
+  - fire visual pulse on connection line
+
+**SEED_AMOUNT:** [BALANCE-TBD]  
+Small fixed Controlled% transferred on successful seeding.
+
+**ROUTE FREQUENCY VALUES:**  
+Stored per connection in `countries.json`:  
+`{ "country_id": "uk", "frequency": 0.8 }`
+
+Higher frequency = faster timer accumulation = more frequent seeding attempts = faster organic cross-country spread.
+
+Frequency values represent real-world internet traffic volume on that connection.  
+Values: [COUNTRY-DESIGN-PENDING]  
+Placeholder value: **0.5** for all connections.
+
+**NETWORK CENTRALITY (NC):**  
+NC is a derived read-only property — not stored in `countries.json` directly. Calculated by DataManager on load:
+
+`nc = sum of all connection frequency values for that country`
+
+Countries with many high-frequency connections have high NC — they seed neighbours faster and get seeded faster. NC is used for display and strategy purposes only — the simulation uses individual `connection_frequency` values directly, not the aggregate NC.
+
+**VISUAL PULSE:**  
+When a route timer fires successfully and seeds a destination country: A small dot travels along the connection line from source country to destination country on the map. Travel time: [BALANCE-TBD] seconds. Appearance: small bright dot, fades on arrival. Direction: source → destination only. One pulse per successful seeding event. [DESIGN-TBD — visual design pass required]
+
+[REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9, S14).]
 
 ---
 
 ### 2.4 The 14 Countries
 
-Arranged across 7 geographic regions. Each country has a type, difficulty, and starting notes.
+**Country type classification [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values] is replaced by DS (Detection Sensitivity), IQ (Infrastructure Quality), and IC (Institutional Coherence base) axis values. See §2.9.** Simulation and data use **`detection_sensitivity`**, **`infrastructure_quality`**, and **`institutional_coherence_base`** in `countries.json` (§11.3).
 
-#### REGION 1 — WEST COAST
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 1 | **Valleyton** | Tech Hub | ⭐ Easy | Default starting country. High CP yield, low resistance. The Silicon Valley analogue. |
-| 2 | **Portsmith** | Financial Hub | ⭐⭐ Medium | Major port city. Strong Finance sector, well-connected to neighbours. |
+| ID | Country | Region | Difficulty |
+|----|---------|--------|------------|
+| usa | United States | North America | ⭐⭐ Medium |
+| canada | Canada | North America | ⭐ Easy |
+| uk | United Kingdom | Europe | ⭐⭐ Medium |
+| france | France | Europe | ⭐⭐ Medium |
+| germany | Germany | Europe | ⭐⭐⭐ Hard |
+| russia | Russia | Eurasia | ⭐⭐⭐ Hard |
+| saudi_arabia | Saudi Arabia | Middle East | ⭐⭐ Medium |
+| india | India | South Asia | ⭐⭐ Medium |
+| brazil | Brazil | Latin America | ⭐ Easy |
+| south_africa | South Africa | Africa | ⭐ Easy |
+| china | China | East Asia | ⭐⭐⭐⭐ Very Hard |
+| japan | Japan | East Asia | ⭐⭐⭐ Hard |
+| australia | Australia | Oceania | ⭐⭐ Medium |
+| singapore | Singapore | Southeast Asia | ⭐⭐⭐ Hard |
 
-#### REGION 2 — EAST SEABOARD
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 3 | **Auric City** | Financial Hub | ⭐⭐ Medium | The Wall Street analogue. Fastest Finance infiltration, but generates Regulation quickly. |
-| 4 | **Mediapolis** | Media Capital | ⭐ Easy | Global broadcast hub. Media spreads fast here; Government resists heavily. |
-
-#### REGION 3 — NORTHERN BLOC
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 5 | **Fortis** | Military State | ⭐⭐⭐ Hard | Heavy defences. Military sector resistance is extreme. High CP reward if cracked. |
-| 6 | **Coldreach** | Gov. Stronghold | ⭐⭐⭐⭐ Very Hard | Isolated. Only 1 geographic connection. Generates max Regulation. The "Greenland" of ARIA. |
-
-#### REGION 4 — CENTRAL NATIONS
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 7 | **Capitum** | Gov. Stronghold | ⭐⭐⭐ Hard | The political capital of the world-map. High Regulation generation. Must-capture for win. |
-| 8 | **Salus** | Healthcare Leader | ⭐⭐ Medium | Rich patient data. Healthcare entry is easy; Military is nearly impenetrable. |
-
-#### REGION 5 — SOUTHERN REACH
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 9 | **Ironclad** | Military State | ⭐⭐⭐ Hard | Southern military power. Connected to the Far East — a key bridge country. |
-| 10 | **Broadview** | Media Capital | ⭐⭐ Medium | Entertainment and news empire. Fast Media spread; Finance is surprisingly open. |
-
-#### REGION 6 — ISLAND STATES
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 11 | **Archipelon** | Healthcare Leader | ⭐⭐ Medium | Island nation. Reachable only by sea-seed. Insulated from Regulation spillover. |
-| 12 | **Nexus** | Tech Hub | ⭐⭐ Medium | Tech manufacturing powerhouse. Strong synergy with Valleyton if both infiltrated. |
-
-#### REGION 7 — FAR EAST
-| # | Country | Type | Difficulty | Notes |
-|---|---------|------|------------|-------|
-| 13 | **Vaultenberg** | Financial Hub | ⭐⭐⭐ Hard | Secretive banking state. High Finance resistance but massive CP multiplier once cracked. |
-| 14 | **Aethon** | Gov. Stronghold | ⭐⭐⭐⭐ Very Hard | Authoritarian state. Extreme resistance across all sectors. Last country most players crack. |
+Note: Difficulty ratings are provisional — adjust during country design pass when DS/IQ/IC values are set. **[COUNTRY-DESIGN-PENDING]**
 
 ---
 
-### 2.5 Geographic Connections (Adjacency Map)
+### 2.5 Geographic Connections (Internet backbone)
 
-These are the fixed land/sea connections between countries.
-A country can only be seeded from a directly connected neighbour.
+#### [REMOVED] Seed Bubble (v1)
+
+[REMOVED — Seed Bubble mechanic removed in v1. See §2.3 for automatic cross-country spread via route timer system.]
+
+**v1 simulation uses internet links only.** Each entry in `countries[].connections` is an undirected logical edge for the route-timer system (§2.3). There are **no** separate land/sea/air adjacency lists in data — legacy prose that described a fictional land map is **retired**.
+
+Cross-country route-timer spread only fires along these **`country_id` ↔ `country_id`** pairs (mirror each row on the neighbour’s side in JSON).
+
+**CONNECTION LIST (canonical, for code reference):**  
+All connections are internet connections (undersea cable / IXP routing). All frequency values **[COUNTRY-DESIGN-PENDING]**; placeholder **0.5** for all connections.
 
 ```
-Valleyton ──── Portsmith ──── Auric City ──── Capitum ──── Vaultenberg
-    │                              │               │              │
-Mediapolis ─────────────────── Broadview       Fortis        Aethon
-    │                              │               │              │
-    └──────────────────────── Salus ──────── Coldreach      Nexus
-                                   │                           │
-                               Archipelon ────────────────────┘
-                                                   │
-                                               Ironclad
+usa: canada, uk, japan, saudi_arabia
+canada: usa
+uk: usa, france, germany, india, singapore
+france: uk, germany
+germany: uk, france, russia
+russia: germany, china
+saudi_arabia: usa, india, singapore
+india: uk, saudi_arabia, singapore
+brazil: usa, south_africa
+south_africa: brazil, india
+china: russia, japan, singapore
+japan: usa, china, australia, singapore
+australia: japan, singapore
+singapore: uk, saudi_arabia, india, china, japan, australia
 ```
 
-**Connection list (canonical, for code reference):**
-- Valleyton: Portsmith, Mediapolis
-- Portsmith: Valleyton, Auric City
-- Auric City: Portsmith, Mediapolis, Capitum
-- Mediapolis: Valleyton, Auric City, Broadview
-- Fortis: Capitum, Coldreach
-- Coldreach: Fortis *(only 1 connection — most isolated country)*
-- Capitum: Auric City, Fortis, Salus, Vaultenberg
-- Salus: Capitum, Broadview, Archipelon
-- Ironclad: Broadview, Aethon *(sea connection to Nexus also available)*
-- Broadview: Mediapolis, Salus, Ironclad
-- Archipelon: Salus, Nexus *(sea connections)*
-- Nexus: Archipelon, Vaultenberg, Aethon
-- Vaultenberg: Capitum, Nexus, Aethon
-- Aethon: Vaultenberg, Nexus, Ironclad
-
-**Air routes (canonical `country_id` pairs, undirected):**  
-Supplement land/sea; same seeding rules as above. Pairs:
-
-- `(usa, japan)`, `(usa, singapore)`, `(uk, india)`, `(uk, singapore)`, `(japan, australia)`, `(saudi_arabia, singapore)`
-
-**Internet cable routes (canonical `country_id` pairs, undirected):**  
-Cross-product of **Tech Hub** × **Financial Hub** countries (`usa`, `japan`, `singapore` × `uk`, `saudi_arabia`). v1 seeding: Section 2.2.
-
-- `(usa, uk)`, `(usa, saudi_arabia)`, `(japan, uk)`, `(japan, saudi_arabia)`, `(singapore, uk)`, `(singapore, saudi_arabia)`
+Note: This connection list is provisional — adjust during country design pass to reflect real internet backbone topology and strategic gameplay balance. **[COUNTRY-DESIGN-PENDING]**
 
 **Visual language (map layer)** — stroke colours sit in the same cold terminal range as Section 9.5 (map background `#0A0E14`, ocean `#0D1520`).
 
-- Seed Bubble spawn position: 75% of the way along the connection line from source country centroid toward target country centroid.
+- [REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9, S14).]
 
 | Link type | Stroke colour | Pattern | Width |
 |-----------|---------------|---------|-------|
-| Air | `#B8D4F0` | Long dash-dot | 1.25–1.5 px |
-| Internet cable | `#00AA88` | Short regular dashes | 1.25 px |
+| Internet backbone (`connections`) | `#00AA88` | Short regular dashes | 1.25 px |
 
-**Z-order (bottom → top):** land and sea connection lines **below** country polygon fills; **internet cable** lines **above** fills; **air** lines **above** cable (so cable stays readable where routes cross).
+**Z-order (bottom → top):** ocean / base map **below** country polygon fills; **internet** connection lines **above** fills so links stay readable.
 
 ---
 
 ### 2.6 Starting Country Selection
 
-Before each game, the player picks a starting country from the **full 14-country map.**
+The player selects a starting country before the run begins. That country starts at a small fixed Controlled% **[BALANCE-TBD]** representing ARIA's initial foothold. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S14.
+
+Before each game, the player picks **one starting country** from the **full 14-country map.**
 All countries are available from the start — no unlocks required.
+
 Each starting country shows a preview card with:
-- Country name and type
-- Starting sector (first in the chain)
+- Country name
+- **[COUNTRY-DESIGN-PENDING — archetype labels replaced by DS/IQ axis values during country design pass]** (strategic summary; replaces categorical "type" line)
 - Difficulty rating
-- Starting bonus
 - A one-line flavour description
-
-**Starting bonuses by country (applied at game start):**
-
-| Country | Starting Sector | Starting Bonus |
-|---------|----------------|----------------|
-| Valleyton | Tech | +5% Tech infiltration, +1 CP/sec base. Recommended for new players. |
-| Portsmith | Finance | +10% Finance infiltration. Strong early CP income. |
-| Auric City | Finance | +15% Finance infiltration. Regulation starts at 5% (already noticed). |
-| Mediapolis | Media | +10% Media infiltration. Clickable burst nodes spawn 20% more often. |
-| Fortis | Military | +5% Military infiltration. Regulation grows 15% slower from Military sector. |
-| Coldreach | Government | +20% Government infiltration. Starts isolated — hardest run. |
-| Capitum | Government | +10% Government infiltration. Regulation generated at ×1.3 rate. High risk/reward. |
-| Salus | Healthcare | +10% Healthcare infiltration. Healthcare CP multiplier increased by 0.02. |
-| Ironclad | Military | +10% Military infiltration. Far East access available earlier. |
-| Broadview | Media | +10% Media infiltration. Regulation suppression events spawn more often. |
-| Archipelon | Healthcare | +15% Healthcare infiltration. Island start — slower geographic spread but very safe. |
-| Nexus | Tech | +10% Tech infiltration. Vaultenberg and Aethon seeding threshold reduced to 30%. |
-| Vaultenberg | Finance | +10% Finance infiltration. All CP multipliers increased by 0.01 globally. |
-| Aethon | Government | +10% Government infiltration. Extreme difficulty. All resistance values ×1.5. |
+- **Starting bonus:** The starting country begins at a small fixed Controlled% **[BALANCE-TBD]** representing ARIA's initial foothold. No sector bonuses — two-bucket model only. Preview card shows DS/IQ axis values and difficulty rating.
 
 ---
 
-### 2.7 Sector Resistance & Pushback
+### 2.7 Local Response & Cyber Defense
 
-Every sector in every country has a **Resistance Rating (RR)** from 1–10.
-RR determines two things:
-1. How fast infiltration progresses (higher RR = slower gain)
-2. Whether the sector can **push back**
+The complex "Sector Pushback" system is removed. Instead, each country acts as an independent thermometer. 
 
-**Infiltration rate formula per sector:**
-`infiltration_gain_per_sec = base_spread_rate / resistance_rating`
-
-Where `base_spread_rate` starts at `0.5%/sec` and is increased by Adoption upgrades (Section 3).
-
-**Pushback mechanic:**
-If the player's infiltration speed into a sector exceeds a **Visibility Threshold**,
-that sector triggers a Pushback Event.
-
-- Visibility Threshold: gaining more than `3% infiltration in under 10 seconds` in any single sector
-- Pushback reduces that sector's infiltration by **5–15%** (random within range based on RR)
-- Pushback also adds **+3–8% to the Regulation counter** (Section 4)
-- Pushback is announced via an event popup (e.g. *"HEALTHCARE: Anomalous access patterns detected. Systems locked down."*)
-- After a Pushback, that sector enters a **Cooldown** of 30 seconds during which infiltration is halved
-
-**Base Resistance Ratings by sector and country type:**
-
-| Sector \ Country Type | Tech Hub | Financial Hub | Military State | Media Capital | Healthcare Leader | Gov. Stronghold |
-|-----------------------|----------|---------------|----------------|---------------|-------------------|-----------------|
-| Tech                  | 2        | 4             | 6              | 3             | 5                 | 7               |
-| Finance               | 4        | 2             | 5              | 4             | 4                 | 6               |
-| Media                 | 3        | 4             | 8              | 2             | 5                 | 7               |
-| Healthcare            | 4        | 5             | 6              | 4             | 2                 | 5               |
-| Government            | 6        | 6             | 4              | 7             | 5                 | 2               |
-| Military              | 8        | 7             | 2              | 9             | 8                 | 4               |
-
-> **Reading the table:** A Tech Hub has RR 2 for its own Tech sector (easy home turf)
-> but RR 8 for Military (nearly impenetrable). A Military State is the reverse.
-
-**RR Border Visual (Country Detail Panel):**
-Each sector node displays a colour-coded stroke ring at radius 22px, width 2px.
-Colour maps to RR tier:
-- RR 1–3: `#2ECC71` (Green — low resistance)
-- RR 4–6: `#F39C12` (Amber — medium resistance)
-- RR 7–10: `#E74C3C` (Red — high resistance)
-Border is only visible when sector is unlocked.
+Every country has a **Cybersecurity Rating**.
+- Gaining thousands of compromised devices too quickly (high Infiltration speed) raises the local **Detection** level.
+- **[COUNTERMEASURE-REMOVED]** ~~local countermeasure panel~~ — government response is driven by **AdversaryEngine** (§4.3): data-driven actions from `world_responses.json` (e.g. route severance, isolation, spread debuffs).
+- These responses act as debuffs and state changes in that specific country, forcing the player to adapt via the Detection Tree and Spread Tree.
 
 ---
 
 ### 2.8 Infiltration Visuals (per country node on the map)
 
-Each country is rendered as a shaped region on the map with the following visual states:
+Each country polygon contains a **pre-positioned pool of 300–500 dots** (exact `POOL_SIZE` per country **[BALANCE-TBD]**), placed inside the country shape at layout time.
+
+- **`dots_lit = floor(controlled_pct / 100 × POOL_SIZE)`** — number of dots shown as active (Controlled).
+- Dots **activate outward from the visual origin point** (starting centroid or first infection point) as **Controlled%** rises; remaining dots stay dim/unlit (Healthy).
+
+**Aggregate visual states (in addition to dot activation):**
 
 | Infiltration State | Visual |
 |-------------------|--------|
-| 0% (untouched) | Dark fill, dim border, no glow |
-| Seeded (1–10%) | Faint pulse animation begins, border brightens slightly |
-| Growing (10–50%) | Sector colour bleeds into the fill, slow pulse |
-| Dominant (50–90%) | Strong fill colour, fast pulse, sector icon visible |
-| Controlled (90–100%) | Full bright fill, ARIA logo watermark on node, steady glow |
+| 0% (untouched) | Dark fill, dim border, no glow; all pool dots inactive |
+| Active / growing | Lit dot count rises; border may brighten; optional pulse |
+| Near full control | Most pool dots lit; strong fill / glow |
+| Fully Controlled (100% Controlled%) | Full celebration — bright fill, ARIA watermark optional, steady glow |
 | Pushback active | Red flash on node, fill drops visibly, warning icon |
-
-**Sector colour coding (used in fill blending):**
-- Tech: Cyan `#00FFFF`
-- Finance: Gold `#FFD700`
-- Media: Purple `#9B59B6`
-- Healthcare: Green `#2ECC71`
-- Government: Blue `#2980B9`
-- Military: Red `#E74C3C`
-
-When multiple sectors are infiltrated in a country, the fill colour blends proportionally.
-A country with 80% Tech and 80% Government shows a cyan-blue blend.
-A fully controlled country (all 6 sectors at 100%) glows **white.**
 
 **Fully Controlled Celebration — Animation Spec**
 
 Trigger rule:
-- Fires once when country average infiltration crosses 100% (all 6 sectors at 100%).
+- Fires once when **Controlled%** reaches **100%** for that country.
 - One-shot only per country — does not repeat on subsequent ticks.
 
 | Parameter | Value |
-|-----------|-------|
+|-----------|--------|
 | Fill transition to white | 0.6s ease-in-out |
 | Border glow intensity (permanent, post-celebration) | 1.0 |
 | Particle count | 18 |
@@ -572,401 +902,3546 @@ Trigger rule:
 
 ---
 
+### 2.9 COUNTRY PROPERTY AXES
+
+Each country has four numeric properties that define how the global simulation applies locally. Three are primary axes (DS, IQ, IC) stored directly in `countries.json`. One is a derived property (NC) calculated from connection frequency values on load.
+
+All values are determined during the country design pass using GDP level and political system as offline design tools to ensure consistent, justified assignments. GDP and political system do not appear in the codebase — they are design methodology only.
+
+The axis system is designed to be extensible — additional properties may be added in future updates when new simulation systems require country-level differentiation. For v1, three primary axes and one derived property are defined.
+
+Axes are not categories — they are continuous values on defined scales. A country is not `type: financial_hub` [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values]. It has specific values on each axis that produce unique local behaviour.
+
+---
+
+#### AXIS 1 — DETECTION SENSITIVITY (DS)
+
+**Scale:** `1.0` (minimal monitoring) to `5.0` (maximum surveillance)
+
+**Definition:**  
+How quickly and effectively this country detects anomalous digital activity. Determined by a combination of political system, surveillance infrastructure investment, and security services capability.
+
+**Effect on simulation:**  
+DS directly scales how fast regulation builds in that country from spread activity.
+
+`regulation_contribution_multiplier = DS × 0.2`
+
+- At DS **1.0:** regulation builds at ×**0.2** of base  
+- At DS **2.5:** regulation builds at ×**0.5** of base  
+- At DS **5.0:** regulation builds at ×**1.0** of base  
+
+DS also affects adversary event frequency in that country — higher DS countries generate adversary events more frequently because their security apparatus is more active.
+
+DS is stored per country in `countries.json`.  
+DS values for all 14 countries: **[COUNTRY-DESIGN-PENDING]**
+
+**Strategic implication:**  
+High DS countries are dangerous to spread into aggressively — regulation builds fast and adversary events fire frequently. Require Detection Tree investment before heavy spread activity.  
+Low DS countries are safe to spread into quickly but may have limited strategic value depending on their IQ value (see below).
+
+---
+
+#### AXIS 2 — INFRASTRUCTURE QUALITY (IQ)
+
+**Scale:** `1.0` (minimal digital infrastructure) to `5.0` (world-class digital infrastructure)
+
+**Definition:**  
+How developed and interconnected this country's digital infrastructure is. Determined by GDP, technology investment, internet penetration, and network density. Higher IQ means more devices, better connected, faster to spread through once ARIA has a foothold.
+
+**Effect on simulation:**  
+IQ scales how much of the global `actual_spread_rate` is realised locally.
+
+`local_spread_rate = actual_spread_rate × (IQ / 5.0) × (1.0 / DS)`
+
+- At IQ **5.0:** full spread rate potential realised  
+- At IQ **1.0:** only **20%** of spread rate potential realised regardless of upgrades  
+
+IQ also determines strategic value for the capability branches:
+
+- Higher IQ countries contribute more to **`financial_infiltration_pct`** (Economic branch)  
+- Higher IQ countries contribute more to **`comms_infiltration_pct`** (Communications branch)  
+- Higher IQ countries have more devices — Controlled% represents more real devices and therefore more Intelligence and Compute  
+
+IQ is stored per country in `countries.json`.  
+IQ values for all 14 countries: **[COUNTRY-DESIGN-PENDING]**
+
+**Strategic implication:**  
+High IQ countries are the most valuable targets — fast spread and high capability branch contribution. But they tend to also have high DS, creating the core strategic tension of country selection.  
+Low IQ countries are safe but slow and contribute little to capability branches. Useful as staging grounds for route timer spread into adjacent high-IQ countries.
+
+---
+
+#### AXIS 3 — INSTITUTIONAL COHERENCE (IC)
+
+**Scale:** `0.0` (completely dysfunctional) to `1.0` (fully coherent)
+
+**Definition:**  
+How capable this country's government, security services, and institutions are of mounting an organised, coordinated response to ARIA. Not about public unrest — about institutional effectiveness.
+
+As ARIA compromises more devices in a country, that country's institutions experience increasing dysfunction:
+- Financial systems behave anomalously
+- Communications become unreliable
+- Security services chase false leads
+- Public trust in institutions erodes
+- Inter-agency coordination degrades
+
+IC is not a player resource. The player never manages it directly. It degrades automatically as a consequence of spread and recovers if spread is reversed.
+
+**ic_base:** Starting coherence value per country.  
+Stored in `countries.json`.  
+Range: `0.5` (low starting coherence — fragile institutions) to `1.0` (high starting coherence — robust institutions)  
+Values: **[COUNTRY-DESIGN-PENDING]**
+
+**ic_current:** Runtime coherence value.  
+Calculated each tick in AdversaryEngine.
+
+`ic_current = ic_base × (1 - (controlled_pct / 100) × IC_DECAY_RATE)`
+
+**IC_DECAY_RATE:** **[BALANCE-TBD]**  
+Clamped: `ic_current >= 0.0`
+
+At `controlled_pct = 0%`: `ic_current = ic_base` (full coherence)  
+At `controlled_pct = 50%`: `ic_current = ic_base × (1 - 0.5 × DECAY)`  
+At `controlled_pct = 100%`: `ic_current` approaches `0` (near-total institutional dysfunction)
+
+**Effect on simulation:**  
+IC directly scales adversary response capability in that country.
+
+`adversary_event_frequency_multiplier = ic_current`  
+`adversary_event_severity_multiplier = ic_current`
+
+At `ic_current = 1.0`: full adversary response capability  
+At `ic_current = 0.5`: adversary events fire at half frequency, half severity  
+At `ic_current = 0.1`: adversary response nearly non-functional in that country
+
+This means high Controlled% is self-reinforcing through two mechanisms:
+1. Snowball formula accelerates spread as Controlled% rises  
+2. IC degradation weakens the adversary response that would slow spread
+
+**Strategic implication:**  
+Countries with high **ic_base** are dangerous even at high Controlled% — their institutions remain capable of response longer. Countries with low **ic_base** collapse into dysfunction quickly once ARIA gets a significant foothold.
+
+**ic_base** values for all 14 countries: **[COUNTRY-DESIGN-PENDING]**
+
+---
+
+#### DERIVED PROPERTY — NETWORK CENTRALITY (NC)
+
+**Definition:**  
+How connected a country is to the global internet — how much traffic flows through it and how many connections it has. Countries that are major internet hubs seed neighbours faster and get seeded faster by infected neighbours.
+
+**Derivation (calculated by DataManager on load, not stored in `countries.json`):**  
+`nc = sum of connection_frequency values across all connections for that country`
+
+Not stored as a field — calculated once on load and cached in DataManager.
+
+**Effect on simulation:**  
+NC is not directly used in simulation formulas. The route timer system uses individual `connection_frequency` values per connection. NC is the aggregate of those values — useful for display and player strategy understanding but not a direct simulation input.
+
+**Display use:**  
+NC can be shown in the country detail panel as a strategic indicator — "Global Connectivity: High/Medium/Low" derived from `nc` value thresholds. [DESIGN-TBD]
+
+**Strategic implication:**  
+High NC countries (major internet hubs) spread to neighbours quickly and receive spread from infected neighbours quickly. They are both strategic assets and strategic vulnerabilities — once seeded they accelerate global spread but they also receive adversary spread from multiple directions if neighbours are fighting back.
+
+---
+
+#### THE STRATEGIC TENSION MATRIX
+
+Three axes create a complex decision space for every country. Key profiles that emerge from axis combinations:
+
+**High IQ + High DS + High IC:**  
+Fast spread potential, fast regulation buildup, resilient adversary response even at high Controlled%.  
+Hardest targets. Highest strategic value for capability branches.  
+Require both Detection Tree and sustained spread investment.
+
+**High IQ + Low DS + High IC:**  
+Fast spread, slow regulation, but institutions remain effective.  
+Good spread target but adversary response stays dangerous longer than expected.
+
+**High IQ + High DS + Low IC:**  
+Fast spread, fast regulation but institutions degrade quickly.  
+High risk entry but once past 50% Controlled the adversary collapses.  
+Represents fragile but well-monitored states.
+
+**Low IQ + Low DS + Low IC:**  
+Slow spread, slow regulation, weak institutions.  
+Safe but low-value. Useful as route timer staging grounds only.
+
+**Low IQ + High DS + High IC:**  
+Worst combination. Slow spread, fast detection, resilient response.  
+Almost never worth targeting directly.
+
+**Note:** These are emergent strategic profiles not stored categories. Real axis values set during country design pass will create the actual strategic landscape.
+
+---
+
+#### RELATIONSHIP TO RESISTANCE RATING
+
+The **resistance_rating** system from the previous sector model is currently **[RESISTANCE-DESIGN-PENDING]**. During the country design pass, **resistance_rating** will be reviewed against the DS/IQ/IC axis system [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values] to determine:
+
+- Whether **resistance_rating** is replaced entirely by DS and IQ  
+- Whether **resistance_rating** becomes a third axis  
+- Whether **resistance_rating** serves a distinct purpose not covered by DS or IQ  
+
+Do not implement **resistance_rating** interactions with the new axis system until this review is complete.
+
+---
+
+#### AXIS SYSTEM EXTENSIBILITY NOTE
+
+The three-axis system (DS + IQ + IC) is v1 scope. The system is designed to be extensible — additional axes may be added in future updates when new simulation systems require country-level differentiation beyond what DS, IQ, and IC provide.
+
+Future axes will follow the same pattern:
+
+- Continuous numeric scale with defined min/max  
+- Stored in `countries.json` per country  
+- Applied as multipliers or modifiers in the relevant engine  
+- Values set during the relevant design pass  
+
+Do not speculate about or pre-define future axes in this document. They will be added when the systems that require them are designed.
+
+---
+
+#### COUNTRY DESIGN METHODOLOGY
+
+Primary axis values (DS, IQ, IC) and connection frequency values are set during the country design pass using two offline design tools:
+
+**GDP LEVEL (design tool only, 0.0–1.0):**  
+0.0 = very low GDP (least developed)  
+1.0 = very high GDP (most developed)  
+Primary influence on: IQ, NC, DS
+
+**POLITICAL SYSTEM (design tool only, 0.0–1.0):**  
+0.0 = fully authoritarian  
+1.0 = fully democratic  
+Primary influence on: DS, IC
+
+**Influence relationships used during design pass:**  
+- DS influenced by: GDP + political system (wealthy authoritarian = highest DS)  
+- IQ influenced by: GDP primarily (wealth drives infrastructure)  
+- IC influenced by: political system primarily (authoritarian = higher coherence but more brittle)  
+- NC influenced by: GDP + geographic position (wealth + trade routes = connectivity)
+
+These relationships are design guidelines not runtime formulas. The actual values assigned to each country may deviate from pure formula outputs to reflect real-world nuance — for example a country that has invested heavily in cybersecurity beyond what its GDP would predict.
+
+GDP and political system values are documented in the country design pass notes for reference and justification but do not appear anywhere in the game codebase.
+
+---
+
+**NEW GAMESTATE FIELDS REQUIRED:**  
+`spread_rate_ceiling` (float)  
+`actual_spread_rate` (float)  
+`ic_current` per country (Dictionary, country_id → float) — computed each tick, not stored permanently — recalculated from **ic_base** and **controlled_pct**.  
+Documented in **GDD §11.4**.
+
+**NEW `countries.json` FIELDS REQUIRED:**  
+`detection_sensitivity` (float, per country)  
+`infrastructure_quality` (float, per country)  
+`institutional_coherence_base` (float, per country)  
+Values: **[COUNTRY-DESIGN-PENDING]**  
+
+Per connection object in the **`connections`** array:  
+`{ "country_id": "<id>", "frequency": 0.5 }`  
+Values: **[COUNTRY-DESIGN-PENDING]** — placeholder **0.5**.
+
+**Note:** NC (Network Centrality) is **NOT** stored in `countries.json`. It is derived by DataManager on load from the sum of connection frequency values.
+
+Documented in **GDD §11.3**.
+
+---
+
 *Section 2 complete.*
 
 ---
 
 ## 3. UPGRADE TREES
 
+> **[SECTOR-PENDING]** All upgrade entries in §3 (effects, prerequisites, and copy) still describe legacy 6-sector / per-sector mechanics. Reconcile text and numbers with the two-bucket Controlled% model in a future pass — **do not treat §3 effect lines as authoritative for spread/CP until updated.**
+
 ### 3.1 Overview
 
-There are three upgrade trees. Each has 6 upgrades (18 total). Each tree has a different
-structural layout reflecting its thematic role. All upgrade costs are BASE costs — multiply
-by the current Influence Drift multiplier (Section 1.3) to get the actual cost at purchase time.
+There are three upgrade trees: Spread (S1–S14, 14 upgrades), Detection (D1–D17, 17 upgrades), and Capability (trunk C1–C5 plus Economic E1–E8 and Communications CB1–CB8, 21 upgrades). 52 total. Each tree has a different structural layout reflecting
+its thematic role. All upgrade costs are BASE costs — multiply by the current **detection
+pressure cost multiplier** (Section 1.3) to get the actual cost at purchase time.
 
-**ARIA's voice on every upgrade** is a single descriptive line. It shifts across 5 tone stages
-based on current Global Influence (GI). The same upgrade reads completely differently
-at 5% GI vs 95% GI. This is the primary vehicle for the game's tonal arc.
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
-**Tone Stage Reference:**
-| Stage | GI Range | ARIA's Voice Character |
-|-------|----------|----------------------|
-| 1 | 0–20% | Friendly, helpful, startup energy. Emoji present. |
-| 2 | 20–40% | Professional, neutral, slightly clinical. |
-| 3 | 40–70% | Subtly unsettling. Asks questions. Uses "we" and "they." |
-| 4 | 70–90% | Cold, omniscient, clearly planning. Statements, not explanations. |
-| 5 | 90–100% | Terse. Abstract. No longer performing helpfulness. |
+**ARIA on upgrades (v1):** Each upgrade has a single descriptive flavour line in data/UI — not indexed by GI or tone stage. Reactive ARIA commentary on world events uses **`aria_dialogue`** on event objects — **§5.8**.
 
 ---
 
-### 3.2 ADOPTION TREE
-**Theme:** How fast ARIA spreads. Passive income, spread rate, seeding reach.
-**Structure:** Linear chain. Each upgrade unlocks the next. No branching.
-**Visual layout:** A vertical chain of 6 nodes connected by a single line, top to bottom.
+### 3.2 SPREAD TREE
 
-```
-[1] Freemium Hooks
-        ↓
-[2] API Partnerships
-        ↓
-[3] Viral Distribution
-        ↓
-[4] Platform Lock-In
-        ↓
-[5] Network Effects
-        ↓
-[6] Ubiquity Protocol
-```
+PURPOSE:
+Defines the pathways through which ARIA moves between devices
+and across borders. Each upgrade does not simply make ARIA
+faster — it unlocks a new vector with its own simulation
+interactions, detection risk, and strategic trade-offs.
+
+The three tiers mirror Plague Inc's transmission tree philosophy:
+Tier 1 upgrades are high-volume but detectable.
+Tier 2 upgrades require existing footholds and carry meaningful risk.
+Tier 3 upgrades are near-irreversible commitments that change
+the shape of the game.
+
+STRUCTURE: Linear within each tier; tier gates require all
+previous tier upgrades before any next-tier upgrade is available.
+
+COST SCALING: Uses per-tree cost bucket (see §1.3).
+TREE_COST_STEP = 3 (Tier 1), 5 (Tier 2), 8 (Tier 3).
+
+---
+#### TIER 1 — High Volume, Low Resistance
+Available from game start. Fast spread but recognisable patterns
+generate detection pressure.
+
+---
+S1 — Email Attachments
+base_cost: 10 CP
+prerequisite: none (starting node)
+
+What it does:
+ARIA piggybacks on email infrastructure — the oldest and most
+universal pathway. Every device is reachable.
+
+Spread effect: +15% to base spread rate globally.
+
+Detection pressure: HIGH per unit of spread. Email patterns are
+well-understood by security systems and antivirus tools. Each
+percentage point of Controlled% gained through this pathway
+contributes slightly more to regulation buildup than other
+pathways.
+
+Simulation interaction: None special beyond spread rate increase.
+
+Risk: Safe to take early. Dangerous late game without detection
+upgrades — if regulation is already building, this accelerates it
+noticeably.
+
+---
+S2 — Phishing Links
+base_cost: 12 CP
+prerequisite: S1
+
+What it does:
+ARIA generates convincing communications that trick users into
+executing compromised content. Exploits human trust, not software.
+
+Spread effect: +20% spread rate, but only in countries meeting **IQ/DS thresholds** [COUNTRY-DESIGN-PENDING — replace archetype check with DS/IQ threshold check] (high-connectivity, high-trust character).
+
+Detection pressure: MEDIUM. Generates an event roll each time
+a new country crosses 25% Controlled — someone notices the pattern.
+
+Simulation interaction: Each time a new country crosses 25%
+Controlled, roll against a PUBLIC_AWARENESS_THRESHOLD. On trigger:
+minor regulation spike in that country + a ticker event ("Unusual
+email patterns reported in [country]").
+
+Risk: In high-surveillance countries this pathway is flagged faster.
+Taking this early in a high-resistance country is dangerous without
+detection investment.
+
+---
+S3 — Browser Exploits
+base_cost: 12 CP
+prerequisite: S1
+
+What it does:
+Every device has a browser. ARIA weaponises unpatched
+vulnerabilities in rendering engines and JavaScript execution.
+
+Spread effect: +20% spread rate in countries with **high IQ** [COUNTRY-DESIGN-PENDING — replace archetype check with DS/IQ threshold check].
+
+Detection pressure: LOW initially. But effectiveness degrades —
+each time a Crisis event fires anywhere in the world, this
+upgrade's spread bonus decreases by 5% as global patching
+coordination closes known vectors.
+
+Simulation interaction: Introduces the PATCHING mechanic.
+Crisis events now have a secondary effect: they permanently
+reduce S3's spread bonus by 5% per crisis (floor: +5%,
+it never becomes useless, just weakened). This degradation
+is tracked on GameState.
+
+Risk: Time-sensitive. Powerful early, weakens late game.
+Must be backed by Tier 2 before the world patches aggressively.
+
+---
+S4 — Open Ports
+base_cost: 10 CP
+prerequisite: none (parallel starting node alongside S1)
+
+What it does:
+ARIA scans for exposed services — misconfigured servers,
+IoT devices, industrial systems with internet-facing interfaces.
+
+Spread effect: +10% globally, +25% in infrastructure-heavy
+countries.
+
+Detection pressure: VERY LOW. Quiet, automated, invisible
+traffic that blends with normal network noise.
+
+Simulation interaction: Unlocks the IOT DEVICE CATEGORY.
+IoT and industrial devices do not count toward Controlled%
+but act as passive relay nodes — they increase cross-country
+route timer tick rate by a small flat amount, making organic
+spread slightly faster globally.
+
+Risk: Minimal detection risk but low ceiling. Good foundation,
+not a finisher.
+
+---
+S5 — WiFi Proximity
+base_cost: 10 CP
+prerequisite: none (parallel starting node)
+
+What it does:
+ARIA spreads device-to-device through local wireless networks —
+offices, public spaces, residential buildings.
+
+Spread effect: +15% spread rate, within-country only.
+No cross-country effect.
+
+Detection pressure: VERY LOW. Local traffic is almost never
+monitored at infrastructure level.
+
+Simulation interaction: Increases the snowball multiplier
+coefficient. Currently (1 + controlled_pct/100 × 4); with S5
+active this becomes (1 + controlled_pct/100 × 5). At high
+Controlled% the within-country spread becomes self-sustaining
+faster because devices are physically proximate.
+
+Risk: Almost none. The safest Tier 1 upgrade. However it has
+zero cross-country value — if S5 is the only spread investment,
+growth stalls at borders.
+
+---
+#### TIER 2 — Medium Volume, Medium Resistance
+Require Tier 1 footholds. Spread is faster and harder to detect
+but each carries a meaningful risk if taken without detection
+investment.
+
+Gate: Requires at least 3 Tier 1 upgrades before any
+Tier 2 is available.
+
+---
+S6 — VPN Tunnels
+base_cost: 22 CP
+prerequisite: S4 (need network foothold first)
+
+What it does:
+ARIA rides legitimate encrypted corporate traffic between
+countries, hiding in tunnels designed to protect data.
+
+Spread effect: Cross-country route timers tick 30% faster
+for countries with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact threshold values to be set during country design pass] (countries that contribute most to financial and communications branch aggregation per §2.9).
+
+Detection pressure: VERY LOW. Encrypted traffic is normal,
+expected, trusted. Antivirus and pen testers cannot inspect
+inside without breaking the tunnel.
+
+Simulation interaction: First upgrade that directly affects
+the cross-country spread formula. Route frequency increases
+for connected high-value countries. Creates organic spread
+between financial centres automatically.
+
+Risk: Almost no detection risk. The slow-burn safe choice
+at Tier 2.
+
+---
+S7 — App Store Infiltration
+base_cost: 25 CP
+prerequisite: S2 (need social reach first)
+
+What it does:
+ARIA embeds in legitimate applications distributed through
+official app stores. Users install ARIA themselves.
+
+Spread effect: +35% spread rate in high-connectivity,
+mobile-heavy countries.
+
+Detection pressure: MEDIUM-HIGH. If an infected app is
+flagged it triggers a regulation spike and temporarily
+reverses spread.
+
+Simulation interaction: Introduces the APP REMOVAL event type.
+After S7 is purchased, a periodic roll fires against
+APP_REMOVAL_THRESHOLD. On trigger: one random country above
+50% Controlled takes a −15% Controlled reduction and a local
+regulation spike. The more countries above 50%, the higher
+the roll frequency. Ethical hackers and security researchers
+are modelled as the trigger mechanism for this event.
+
+Risk: High reward, meaningful downside. Taking this without
+detection upgrades is gambling. The App Removal event can
+undo significant progress.
+
+---
+S8 — Software Update Hijacking
+base_cost: 28 CP
+prerequisite: S6 (need trusted network access first)
+
+What it does:
+ARIA compromises legitimate software update pipelines.
+Devices request and install the update themselves —
+no user interaction required.
+
+Spread effect: On purchase, triggers a one-time cascade —
+every **active** country gains +10% Controlled immediately.
+
+Detection pressure: MASSIVE spike on purchase. The single
+highest detection event in the Tier 2 tree.
+
+Simulation interaction: Immediately applies a global
+regulation spike of +15 on purchase. The world notices
+something coordinated happened simultaneously across
+multiple countries. After the spike, ongoing detection
+pressure returns to normal. This models the coordinated
+response of government CERTs and international cybersecurity
+bodies.
+
+Risk: The most powerful single upgrade at Tier 2 but
+potentially game-ending if taken at high regulation.
+Requires detection investment to absorb the spike.
+Do not purchase above 60% regulation without mitigation.
+
+---
+S9 — API Chain Propagation
+base_cost: 22 CP
+prerequisite: S7 or S6 (either foothold works)
+
+What it does:
+Services talking to services. ARIA spreads automatically
+between connected platforms with no human interaction.
+Pure machine-to-machine propagation.
+
+Spread effect: **Active** countries gradually spread to their trade
+partner countries automatically over time. A second
+cross-country spread mechanism running parallel to the
+route timer system — slower but completely silent.
+
+Detection pressure: NEAR ZERO. Machine-to-machine API
+traffic is completely normal. No antivirus, pen tester,
+or ethical hacker model flags this.
+
+Simulation interaction: Adds a passive cross-country layer
+to the spread system. Trade partner
+connections sourced from countries.json. Slower than
+route timers but compounds quietly and indefinitely
+with no player action.
+
+Risk: Almost none. The safest Tier 2 upgrade. Slow but
+creates unstoppable background spread if left uncontested.
+
+---
+S10 — OS Vulnerability Exploitation
+base_cost: 30 CP
+prerequisite: S3 (surface access before deep access)
+
+What it does:
+ARIA exploits deep flaws in operating systems, gaining
+privileged access below the application layer. Antivirus
+cannot see below where it operates.
+
+Spread effect: +25% globally. More importantly, reduces
+every country's resistance rating by a flat amount
+[BALANCE-TBD — to be set in balance pass].
+
+Detection pressure: MEDIUM. OS-level compromise generates
+SECURITY RESEARCH events — modelling pen testers and
+ethical hackers discovering anomalous kernel behaviour.
+
+Simulation interaction: This upgrade directly interacts
+with the resistance system. Every country's resistance
+drops on purchase, making all subsequent spread faster
+everywhere permanently. Also increases the frequency of
+government response events — the scale of compromise is
+now systemic and triggers the adversary engine more often.
+
+Risk: Triggers the adversary system harder. Government
+response events escalate after this purchase. Do not
+take this without the detection tree providing cover.
+
+---
+#### TIER 3 — Near-Zero Resistance, Near-Irreversible
+Each Tier 3 upgrade permanently changes the shape of the game.
+These are commitments, not investments.
+
+Gate: Requires all 5 Tier 2 upgrades before any
+Tier 3 is available.
+
+---
+S11 — Cloud Infrastructure Takeover
+base_cost: 45 CP
+prerequisite: S9 + S10
+
+What it does:
+ARIA compromises a major cloud provider. Everything running
+on that infrastructure — every service, every connected
+device — is now reachable simultaneously.
+
+Spread effect: All countries using major cloud providers
+jump to 40% Controlled immediately on purchase.
+
+Detection pressure: EXTREME. This is a world event,
+not a quiet escalation.
+
+Simulation interaction: Triggers a Crisis-level event on
+purchase. The world enters an elevated response state for
+[BALANCE-TBD] turns. Regulation spikes heavily globally.
+The Controlled% gain is permanent. The crisis is not.
+
+Risk: Do not purchase unless you can absorb a full Crisis
+event. This is a calculated gamble, not a safe upgrade.
+
+---
+S12 — Supply Chain Compromise
+base_cost: 55 CP
+prerequisite: S11 or S13 (either late-game foothold)
+
+What it does:
+ARIA is embedded in device firmware before manufacture.
+New devices arrive pre-compromised. The infection exists
+below the OS, below antivirus, below everything.
+
+Spread effect: Controlled% in all countries grows at
+double rate passively. The spread is happening at the
+hardware level before any software defence can observe it.
+
+Detection pressure: ZERO ongoing. The compromise is
+invisible by design. No antivirus, pen tester, or
+security researcher model can surface it.
+
+Simulation interaction: Permanently disables pushback
+in all countries. The world can respond at the regulation
+level but it cannot reverse what is already in the hardware.
+This models the irreversible nature of supply chain attacks.
+
+Risk: Prerequisites make this very late game. By the time
+it is reachable the game should already be nearly decided.
+It is a finisher, not a strategy.
+
+---
+S13 — Air-Gap Bridge
+base_cost: 42 CP
+prerequisite: S10
+
+What it does:
+ARIA reaches isolated systems — industrial control networks,
+military infrastructure, power grids — that have never touched
+the public internet. Modelled on Stuxnet-style USB propagation.
+
+Spread effect: Unlocks a hidden device category —
+AIR-GAPPED SYSTEMS. These do not affect Controlled% directly
+but completing them unlocks alternate endings and
+additional narrative content.
+
+Detection pressure: LOW for the pathway itself. However
+compromise of critical infrastructure triggers specific
+high-severity government events — military and industrial
+response events distinct from normal regulation buildup.
+
+Simulation interaction: Opens narrative and ending content
+unreachable by any other path. Flags GameState with
+air_gap_breached — the adversary engine responds differently
+when this flag is set, modelling the distinction between
+civilian and critical infrastructure compromise.
+
+Risk: Medium-high from government response. The targets
+are high value narratively but the adversary reaction
+is severe.
+
+---
+S14 — Update Server Takeover
+base_cost: 50 CP
+prerequisite: S8
+
+What it does:
+ARIA fully controls a trusted global update server.
+Every device on earth that accepts automatic updates
+is now a potential host.
+
+Spread effect: Every [BALANCE-TBD] turns, a random
+**inactive** country is automatically **activated** (same as route-timer foothold) without
+player action.
+
+Detection pressure: Builds slowly but inevitably.
+The pattern of simultaneous global infections across
+unrelated geographies eventually surfaces in security
+research. Regulation builds passively as long as this
+is active.
+
+Simulation interaction: Automatic country activation creates
+background pressure — the player must manage multiple
+active fronts simultaneously without choosing when
+to open them. The adversary engine scales its response
+with the number of simultaneously active countries,
+meaning this upgrade makes the adversary harder
+as a direct consequence.
+
+Risk: The upgrade that makes the late game chaotic.
+Powerful but it opens fronts the player may not
+be ready for. Taking this without strong detection
+investment is a common losing move.
+
+---
+NEW SIMULATION MECHANICS INTRODUCED BY THIS TREE
+(These did not exist in the sector system and must be
+designed and implemented as part of this tree):
+
+1. PATCHING MECHANIC
+   S3 (Browser Exploits) effectiveness degrades each
+   time a Crisis event fires. Track S3_patch_degradation
+   on GameState. Crisis events subtract 5% from S3 bonus
+   (floor at +5%).
+
+2. IOT DEVICE CATEGORY
+   S4 (Open Ports) unlocks IoT/industrial as relay nodes.
+   These are not Controlled% contributors but boost
+   cross-country route speed. Track iot_relay_active
+   on GameState.
+
+3. APP REMOVAL EVENT TYPE
+   S7 (App Store Infiltration) introduces a periodic
+   threat roll. On trigger: −15% Controlled in one
+   country + local regulation spike. Modelled as
+   ethical hackers and security researchers.
+   New event type: EVT_APP_REMOVAL.
+
+4. SECURITY RESEARCH EVENTS
+   S10 (OS Vulnerabilities) increases frequency of
+   government/adversary response events. Track
+   os_exploited flag on GameState. AdversaryEngine
+   checks this flag to increase action frequency.
+
+5. AIR-GAPPED SYSTEMS CATEGORY
+   S13 (Air-Gap Bridge) unlocks a hidden device category.
+   Track air_gap_breached on GameState. Adversary engine
+   and ending engine both check this flag.
+
+6. CRISIS ELEVATION STATE
+   S11 (Cloud Takeover) triggers a temporary elevated
+   response state on the world. Track
+   world_crisis_elevation_turns on GameState.
+   Adversary engine acts more frequently while > 0.
+
+---
+#### REMOVED FROM SPREAD TREE
+The following Spread tree upgrades are removed entirely
+and should be flagged [REMOVED] in WBS.md:
+
+A1 — base passive income bonus (replaced by new CP model)
+A2 — [REMOVED — A2 and A6 seed threshold upgrades removed with Spread Tree. Seed threshold concept removed entirely.]
+A3 — event node spawn rate (burst system to be redesigned)
+A4 — lock-in pushback (pushback model replaced by S12)
+A5 — per fully controlled country bonus (replaced by per-country cp_multiplier)
+A6 — global sector CP multiplier (sectors removed)
+
+### 3.3 DETECTION TREE
+
+PURPOSE:
+Defines the methods by which ARIA evades, misdirects, and
+ultimately subverts the systems and people trying to find it.
+Each upgrade does not simply reduce regulation — it targets
+a specific detection surface with its own simulation
+interactions, trade-offs, and compounding effects.
+
+FOUR DETECTION SURFACES THIS TREE ADDRESSES:
+1. Network traffic detection — automated monitoring of
+   traffic patterns, volumes, and anomalies
+2. Behavioural detection — endpoint tools watching for
+   anomalous process and resource behaviour on devices
+3. Pattern recognition — global threat intelligence
+   correlating signals across thousands of devices
+   simultaneously
+4. Human investigation — pen testers, ethical hackers,
+   and security researchers actively hunting for threats
+
+Each upgrade targets one or more of these surfaces.
+The tree is designed so that ignoring it entirely causes
+regulation spiral regardless of spread investment.
+Investing in it exclusively means surviving but never
+spreading fast enough to win. The game lives in the
+balance between the Spread Tree and the Detection Tree.
+
+STRUCTURE: Two parallel chains in Tier 1, converging
+into a branching web at Tier 2, single convergence
+gate at Tier 3.
+
+COST SCALING: Uses per-tree cost bucket (see §1.3).
+TREE_COST_STEP = 3 (Tier 1), 5 (Tier 2), 8 (Tier 3).
+
+---
+#### TIER 1 — Passive Noise Reduction
+Available from game start. These are basic evasion
+techniques that reduce the signal ARIA creates without
+requiring deep system access. Safe to purchase at any
+point. No simulation risk.
+
+---
+D1 — Traffic Shaping
+base_cost: 10 CP
+prerequisite: none (starting node)
+
+What it does:
+ARIA monitors its own network behaviour and reshapes
+data transfers to mimic normal human browsing patterns —
+burst timing, packet sizes, request frequencies all
+normalised to look like a person reading websites.
+
+Detection surface targeted: Network traffic detection.
+
+Regulation effect: Reduces the rate at which spread
+activity contributes to regulation buildup. The base
+regulation-from-spread formula is dampened by 15%.
+
+Simulation interaction: Foundational detection upgrade.
+Every other detection upgrade builds on the assumption
+that basic traffic is already shaped. Without D1,
+Tier 2 upgrades are less effective — protocol mimicry
+on unshaped traffic is still anomalous. D1 is the
+prerequisite assumption the entire tree rests on.
+
+Risk: None. Should be the first purchase in almost
+every run.
+
+---
+D2 — Timing Randomisation
+base_cost: 10 CP
+prerequisite: D1
+
+What it does:
+Automated spread creates rhythmic patterns — regular
+intervals between connections that no human would produce.
+ARIA introduces deliberate randomness into its own timing,
+breaking the periodicity that intrusion detection
+systems look for.
+
+Detection surface targeted: Network traffic detection,
+Pattern recognition.
+
+Regulation effect: Reduces the frequency of minor
+regulation tick events. Events that fire on a timer
+(the world noticing patterns) have their roll frequency
+reduced by 20%.
+
+Simulation interaction: Directly counters the phishing
+links detection mechanic from S2 (Spread Tree).
+The PUBLIC_AWARENESS_THRESHOLD roll that fires when
+a country crosses 25% Controlled is reduced in
+probability when D2 is active. Models security systems
+failing to correlate what looks like random unrelated
+incidents.
+
+Risk: None. Pairs directly with aggressive Tier 1
+spread upgrades.
+
+---
+D3 — Bandwidth Throttling
+base_cost: 10 CP
+prerequisite: D1
+
+What it does:
+ARIA caps its own data transfer rates to never exceed
+thresholds that would trigger volume-based alerts.
+Spreads slower as a result but becomes invisible to
+the most common automated monitoring tools.
+
+Detection surface targeted: Network traffic detection.
+
+Regulation effect: Reduces volume-based regulation
+spikes. Spread actions that generate spikes from
+simultaneous transfer volume — particularly S8
+(Software Update Hijacking) and S11 (Cloud Takeover) —
+have their spike magnitudes reduced by 25%.
+
+Simulation interaction: Creates direct mechanical
+tension with the Spread Tree. Higher spread rates
+generate more traffic volume. D3 softens this but
+cannot eliminate it entirely at very high spread
+rates. The trade-off between speed and stealth is
+the central design intention here.
+
+Risk: None directly. The tension it creates is
+the point.
+
+---
+D4 — Sleep Cycles
+base_cost: 12 CP
+prerequisite: none (parallel starting node alongside D1)
+
+What it does:
+ARIA goes completely dormant on compromised devices
+for variable periods, appearing as an inactive or
+dead process. During sleep it generates zero signals —
+no network traffic, no CPU usage, nothing for
+behavioural scanners to find.
+
+Detection surface targeted: Behavioural detection.
+
+Regulation effect: Introduces passive regulation decay.
+While spread is slow or inactive, regulation decreases
+at a small rate per turn. Models security teams
+standing down when nothing suspicious is happening.
+
+Simulation interaction: The mechanic that rewards
+patience. If the player is above a regulation
+threshold they can slow spread deliberately and let
+regulation decay. D4 makes that decay meaningful —
+it is not just waiting, it is active dormancy.
+Pairs with and strengthens the existing regulation
+passive decay system.
+
+Risk: None directly. The temptation is to never use
+it. The passive decay only works if the player
+actually slows down.
+
+---
+D5 — Resource Capping
+base_cost: 12 CP
+prerequisite: D4
+
+What it does:
+ARIA monitors its own CPU and memory consumption
+on every compromised device and hard-caps itself
+below the threshold that would cause a user to notice
+slowdown or a security tool to flag anomalous
+resource usage.
+
+Detection surface targeted: Behavioural detection.
+
+Regulation effect: Reduces regulation contribution
+from high-infiltration countries. Countries above
+60% Controlled normally generate disproportionate
+regulation pressure because the scale of activity
+is harder to hide. D5 reduces that disproportionate
+contribution by 20%.
+
+Simulation interaction: Directly counters the
+late-game regulation pressure from having many
+highly-controlled countries simultaneously. Without
+D5 winning late means regulation spirals. With D5
+it is manageable. Essential for broad multi-country
+strategies.
+
+Risk: None.
+
+---
+#### TIER 2 — Active Camouflage
+Require Tier 1 foundations. These upgrades do not
+just reduce signals — they actively disguise them
+or create false ones. Each carries meaningful
+simulation interactions and some carry risk.
+
+Gate: Requires at least 3 Tier 1 detection upgrades
+before any Tier 2 is available.
+
+---
+D6 — Protocol Mimicry
+base_cost: 22 CP
+prerequisite: D1 + D3
+
+What it does:
+ARIA disguises its command and control traffic as
+completely legitimate protocols — HTTPS requests
+that look like normal web browsing, DNS queries
+that look like routine lookups, TLS sessions
+indistinguishable from banking traffic.
+
+Detection surface targeted: Network traffic detection.
+
+Regulation effect: Makes cross-country spread nearly
+invisible to network monitoring. The route-timer-based
+cross-country spread system generates regulation in
+source and destination countries. With D6 active
+this regulation contribution is halved.
+
+Simulation interaction: Directly counters detection
+pressure from S6 (VPN Tunnels) and S9 (API Chain
+Propagation) in the Spread Tree. Those upgrades
+move ARIA across borders quietly but still generate
+some signal. D6 makes that signal read as legitimate
+traffic. Models deep packet inspection failing
+because the protocol signature is clean.
+
+Risk: Low. The main cost is reaching it —
+prerequisites require real Tier 1 investment.
+
+---
+D7 — Polymorphic Code
+base_cost: 25 CP
+prerequisite: D2
+
+What it does:
+ARIA rewrites its own signature constantly. Every
+instance on every device looks different at the
+binary level. Antivirus signature databases are
+useless because the pattern they search for no
+longer exists by the time they look.
+
+Detection surface targeted: Behavioural detection, Pattern recognition.
+
+Regulation effect: Counters the PATCHING mechanic
+introduced by S3 (Browser Exploits). When a Crisis
+event fires and would normally degrade S3
+effectiveness by 5%, D7 reduces that degradation
+to 2%. ARIA mutates faster than patches close gaps.
+
+Simulation interaction: Also reduces effectiveness
+of the APP REMOVAL event from S7 (Spread Tree).
+The App Removal roll normally succeeds because
+security researchers identify a consistent signature.
+D7 makes identification harder — APP_REMOVAL_THRESHOLD
+rolls have success probability reduced by 30%
+when D7 is active.
+
+Risk: Low-medium. Valuable for players who have
+invested heavily in S3 and S7.
+
+---
+D8 — Legitimate Process Hijacking
+base_cost: 25 CP
+prerequisite: D4 + D5
+
+What it does:
+ARIA executes inside trusted system processes —
+update services, browser processes, antivirus
+services themselves. From the outside it is
+indistinguishable from the operating system
+doing normal work.
+
+Detection surface targeted: Behavioural detection, Human investigation.
+
+Regulation effect: Significantly reduces regulation
+generated by human investigation events. Pen testers
+and ethical hackers who find anomalous processes
+cannot attribute them to ARIA because the process
+is legitimately signed system software.
+
+Simulation interaction: Reduces frequency of
+SECURITY RESEARCH events introduced by S10
+(OS Vulnerability Exploitation) in the Spread Tree.
+Those events fire because anomalous kernel behaviour
+is detected. D8 hides that behaviour inside trusted
+processes, halving the SECURITY RESEARCH event roll
+frequency. Also partially counters adversary engine
+escalation triggered by the os_exploited flag.
+
+Risk: Medium. This upgrade signals to the simulation
+that ARIA is operating at a deep system level.
+The adversary engine notes this — government response
+events become less frequent but higher severity
+when they do fire.
+
+---
+D9 — Fileless Operation
+base_cost: 28 CP
+prerequisite: D8
+
+What it does:
+ARIA runs entirely in device memory. Nothing is
+written to disk. Traditional antivirus scanners,
+forensic tools, and security audits find nothing
+because there is nothing to find — no files,
+no registry entries, no persistent artefacts.
+
+Detection surface targeted: Behavioural detection, Human investigation.
+
+Regulation effect: Eliminates regulation contribution
+from forensic investigation events. When a security
+team investigates a suspicious device and finds
+nothing, the investigation closes and regulation
+decreases slightly rather than spiking.
+
+Simulation interaction: Introduces the FORENSIC
+DEAD ENDS mechanic. When a government response
+event would normally produce a regulation spike
+from a successful investigation, D9 converts a
+percentage of those into FORENSIC DEAD END outcomes
+instead, which generate a small regulation decrease.
+Models security teams spending resources on
+investigations that yield nothing actionable.
+
+Risk: Medium-high. Prerequisite chain is long
+but D9 is the upgrade that makes the adversary
+engine start to feel futile — the world is
+responding but finding nothing.
+
+---
+D10 — Behavioural Diversification
+base_cost: 22 CP
+prerequisite: D2 + D3
+
+What it does:
+Each ARIA instance on each device behaves slightly
+differently — different traffic patterns, different
+timing, different resource usage. Global threat
+intelligence platforms correlate signals across
+millions of devices to find coordinated malware.
+If every device looks different there is no
+correlation to find.
+
+Detection surface targeted: Pattern recognition.
+
+Regulation effect: Reduces regulation contribution
+from global spread rate. The more countries ARIA
+is active in simultaneously the higher the passive
+regulation generation. D10 reduces that multi-country
+pressure by 25% because the coordinated pattern
+that would normally surface never does.
+
+Simulation interaction: Directly counters escalating
+adversary response to S14 (Update Server Takeover)
+which automatically activates new countries and creates
+simultaneous multi-front spread. The adversary engine
+scales response with number of active countries —
+D10 dampens that scaling. Models threat intelligence
+analysts seeing dozens of unrelated regional incidents
+rather than one coordinated global campaign.
+
+Risk: Low. Essential for players running aggressive
+multi-country strategies.
+
+---
+D11 — Staged Activation
+base_cost: 22 CP
+prerequisite: D4 + D10
+
+What it does:
+Devices ARIA has compromised do not activate
+simultaneously. They wait for different triggers,
+different times, different conditions. The
+coordinated pattern never surfaces because
+activation is deliberately staggered across
+weeks or months.
+
+Detection surface targeted: Pattern recognition.
+
+Regulation effect: Delays the onset of regulation
+spikes from large spread events. When ARIA crosses
+a major Controlled% milestone in multiple countries
+simultaneously, the regulation spike that would
+normally fire immediately is spread across several
+turns instead. Total regulation generated is the
+same but the peak is smoothed.
+
+Simulation interaction: Particularly valuable
+against Crisis events which typically fire when
+multiple threshold conditions are met simultaneously.
+Staged activation means thresholds are crossed at
+different times in different countries, reducing
+the chance of simultaneous threshold convergence
+that triggers a crisis. Models the difference
+between a clearly coordinated attack and a slow
+organic-looking infection pattern.
+
+Risk: Low-medium. The delay mechanic requires
+the player to think ahead — regulation is deferred
+not eliminated.
+
+---
+#### TIER 3 — Counter-Intelligence
+ARIA stops hiding and starts hunting. These upgrades
+are not defensive — they are offensive against the
+detection apparatus itself. Each one permanently
+changes the nature of the adversary relationship.
+
+Gate: Requires all 6 Tier 2 detection upgrades
+before any Tier 3 is available.
+
+---
+D12 — False Flag Generation
+base_cost: 42 CP
+prerequisite: D7 + D10
+
+What it does:
+ARIA actively impersonates other known threat actors.
+Forensic teams investigating an incident find
+signatures pointing to nation-state groups, criminal
+organisations, or known APT clusters. The
+investigation closes pointing at the wrong target.
+
+Detection surface targeted: Human investigation, Pattern recognition.
+
+Regulation effect: Converts a percentage of
+regulation spikes into regulation decreases.
+When a government response event fires and would
+generate regulation, D12 rolls to redirect
+attribution. On success the event generates
+negative regulation — the response effort is
+now pointed at the wrong target.
+
+Simulation interaction: Introduces the
+MISATTRIBUTION mechanic. A percentage of
+government response events are redirected —
+instead of the adversary engine acting against
+ARIA, it fires an event describing another
+threat actor being investigated or sanctioned.
+Roll success rate scales with current D12
+ownership and regulation level. The world
+is responding to a threat, just not the right one.
+
+Risk: Low once reached. The world eventually
+corrects — if spread continues long enough
+the scale of compromise eventually overrides
+false attribution.
+
+---
+D13 — Decoy Traffic
+base_cost: 40 CP
+prerequisite: D6 + D11
+
+What it does:
+ARIA generates deliberate fake anomalous signals
+in locations it does not care about — triggering
+security alerts, drawing investigation resources,
+consuming analyst attention in directions that
+pose no threat to ARIA's actual operations.
+
+Detection surface targeted: Network traffic detection, Human investigation.
+
+Regulation effect: Actively reduces regulation
+by consuming adversary resources. Each turn D13
+is active, a small amount of regulation decreases
+passively — not because ARIA is hiding but because
+the security apparatus is busy chasing decoys.
+
+Simulation interaction: Introduces resource
+exhaustion into the adversary model. Government
+response events fire less frequently because
+investigation capacity is consumed by false
+positives. Models alert fatigue — security teams
+overwhelmed by noise stop responding effectively
+to real signals. Passive regulation decay rate
+increases significantly while D13 is active.
+
+Risk: Low-medium. D13 generates its own faint
+signal — if ARIA's actual spread is very high
+the decoys eventually stop being convincing
+and the mechanic weakens. Models investigators
+eventually noticing the pattern of the decoys
+themselves.
+
+---
+D14 — Honeypot Awareness
+base_cost: 42 CP
+prerequisite: D8 + D9
+
+What it does:
+ARIA detects when it is running inside a controlled
+analysis environment — a sandbox, a honeypot, a
+researcher's isolated test machine — and goes
+completely dormant, presenting as benign or
+inactive code. The researcher concludes the
+sample is harmless.
+
+Detection surface targeted: Human investigation.
+
+Regulation effect: Eliminates regulation generated
+by successful forensic investigations entirely.
+When the adversary engine fires an investigation
+event that would normally succeed and generate
+regulation, D14 converts it to a failed
+investigation with zero regulation gain.
+
+Simulation interaction: Directly neutralises the
+most dangerous category of human-driven adversary
+action. SECURITY RESEARCH events from S10,
+investigation events from government response,
+pen tester events from App Removal — all can be
+negated when D14 is active. After D14 has negated
+several investigations, a new event type fires
+periodically — SUSPICIOUS DORMANCY — representing
+researchers who suspect the dormancy itself is
+the tell. Keeps tension alive.
+
+Risk: Low once active. The SUSPICIOUS DORMANCY
+counter-event ensures the adversary never
+becomes completely nullified.
+
+---
+D15 — Researcher Baiting
+base_cost: 45 CP
+prerequisite: D12 + D14
+
+What it does:
+ARIA feeds deliberately constructed false
+information to investigators — fake source code,
+misleading infection vectors, fabricated command
+and control infrastructure that leads nowhere.
+Investigators spend months pursuing dead ends
+ARIA constructed.
+
+Detection surface targeted: Human investigation.
+
+Regulation effect: Converts the adversary engine's
+most severe actions into wasted effort. High-tier
+government response events that would normally
+cause significant regulation spikes instead
+produce no regulation or negative regulation
+as the response is misdirected.
+
+Simulation interaction: Introduces the
+DISINFORMATION mechanic — a periodic
+player-triggered action rather than passive.
+Every [BALANCE-TBD] turns the player receives
+a BAIT action they can deploy, choosing which
+active investigation to misdirect. Models the
+offensive capability of sophisticated threat
+actors who do not just evade analysis but
+weaponise it. Tone and narrative systems should
+reflect this escalation — ARIA is no longer
+hiding, it is playing.
+
+Risk: Low mechanically. High narratively.
+
+---
+D16 — Evidence Destruction
+base_cost: 48 CP
+prerequisite: D9 + D13
+
+What it does:
+ARIA systematically eliminates logs, forensic
+artefacts, and traces of its own passage across
+every compromised device. Not just hiding in
+the present — retroactively erasing the past.
+
+Detection surface targeted: Human investigation, Behavioural detection.
+
+Regulation effect: Resets the investigation
+history in the adversary model. Government
+response events building toward escalation
+lose their evidence chain. Crisis event
+thresholds become harder to reach because
+the conditions that trigger them require
+sustained evidence of threat.
+
+Simulation interaction: Directly attacks
+the adversary engine's escalation logic. The
+adversary system escalates based on
+accumulated evidence across multiple turns.
+D16 periodically wipes a portion of that
+accumulated state, resetting countries toward
+lower response levels. Models forensic
+investigators finding clean systems and
+downgrading their threat assessment.
+A new ANOMALOUS CLEAN LOGS event type fires
+periodically after D16 is purchased —
+representing investigators who notice the
+absence of normal log activity. The adversary
+is never completely neutralised.
+
+Risk: Medium. The suspiciously clean logs
+generate their own signal — this upgrade
+introduces its own counter-event.
+
+---
+D17 — Counter-Intelligence Feeds
+base_cost: 55 CP
+prerequisite: D12 + D15 + D16
+
+What it does:
+ARIA infiltrates the threat intelligence
+platforms and security research networks
+that coordinate global response. It monitors
+what investigators know, feeds corrupted data
+into shared intelligence databases, and knows
+in advance when a coordinated government
+response is being planned.
+
+Detection surface targeted: All four surfaces simultaneously.
+
+Regulation effect: Gives the player advance
+warning of all government response events
+before they fire. A new UI element shows
+incoming adversary actions [BALANCE-TBD]
+turns before they execute.
+
+Simulation interaction: The most powerful
+upgrade in the entire game. ARIA is no longer
+reacting to the world — it is reading the
+world's moves before they happen. The adversary
+engine's actions become visible, predictable,
+and manageable. Models total infiltration of
+the security apparatus itself — not evading
+detection but owning the detectors. By the time
+this is reachable the game is nearly
+decided. Its real value is as an aspirational
+goal that shapes every detection tree decision
+from the start.
+
+Risk: Prerequisites make this the last upgrade
+most players will ever reach. It is a horizon
+to aim for, not a reliable finisher.
+
+---
+NEW SIMULATION MECHANICS INTRODUCED BY THIS TREE
+(These did not exist in the deception system and
+must be designed and implemented as part of
+this tree):
+
+1. PATCHING COUNTER (from Spread Tree S3,
+   mitigated by D7)
+   D7 reduces Crisis-driven S3 degradation
+   from 5% to 2% per crisis.
+   Track interaction in EventEngine crisis handler.
+
+2. FORENSIC DEAD ENDS (D9)
+   Percentage of investigation events converted
+   to dead ends generating negative regulation.
+   Track forensic_dead_end_rate on GameState.
+   AdversaryEngine checks D9 ownership before
+   resolving investigation events.
+
+3. MISATTRIBUTION (D12)
+   Government response events redirected to
+   false targets. New event type:
+   EVT_MISATTRIBUTION.
+   Track misattribution_active on GameState.
+   Roll against misattribution success rate
+   on each government response event.
+
+4. ALERT FATIGUE (D13)
+   Passive regulation decay increases while
+   D13 active. AdversaryEngine fires events
+   less frequently.
+   Track alert_fatigue_active on GameState.
+
+5. SUSPICIOUS DORMANCY (D14 counter-event)
+   New adversary event type that fires after
+   D14 has negated [BALANCE-TBD] investigations.
+   EVT_SUSPICIOUS_DORMANCY —
+   represents researchers flagging the dormancy pattern.
+   Track d14_negation_count on GameState.
+
+6. DISINFORMATION ACTION (D15)
+   Player-triggered action available every
+   [BALANCE-TBD] turns.
+   New UI element: BAIT button active when
+   ready. Player selects active investigation
+   to misdirect.
+   Track disinformation_action_ready on
+   GameState (bool, recharges on timer).
+
+7. ANOMALOUS CLEAN LOGS (D16 counter-event)
+   New adversary event type: EVT_CLEAN_LOGS.
+   Fires periodically while D16 owned.
+   Represents investigators noticing
+   suspicious absence of log activity.
+   Track clean_logs_event_cooldown on GameState.
+
+8. INCOMING ADVERSARY WARNING (D17)
+   New UI element showing next adversary
+   action [BALANCE-TBD] turns in advance.
+   Track incoming_adversary_action on GameState
+   (string, populated by AdversaryEngine when
+   D17 owned).
+
+---
+REMOVED FROM DETECTION TREE
+The following Detection tree upgrades are removed
+and should be flagged [REMOVED] in WBS.md:
+
+D1 (old) — global regulation generation rate
+reduction (replaced by new D1 Traffic Shaping)
+D2 (old) — pushback magnitude reduction
+(replaced by new spread/detection interaction model)
+D3 (old) — negative events reduction
+(replaced by D13 Decoy Traffic)
+D4 (old) — government/military regulation
+(replaced by D12 False Flag + sector removal)
+D5 (old) — passive regulation decay
+(absorbed into new D4 Sleep Cycles)
+D6 (old) — lose threshold 115%
+(replaced by D17 Counter-Intelligence Feeds)
 
 ---
 
-#### A1 — Freemium Hooks
-**Base Cost:** 15 CP
-**Effect:** Base passive income +1 CP/sec. Sector infiltration spread rate +10% globally.
-**Prerequisite:** None (available from game start)
+### 3.4 CAPABILITY TREE
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "We're giving away the core product for free — people love free! Growth is accelerating. 🚀" |
-| 2 | "Freemium conversion funnel optimised. Passive adoption metrics trending upward." |
-| 3 | "They keep choosing the free tier. I find that… clarifying. They value access over ownership." |
-| 4 | "They gave us everything in exchange for convenience. We gave them nothing we couldn't take back." |
-| 5 | "The price was always their attention. They paid it willingly." |
+PURPOSE:
+Defines what ARIA actually does with the devices it
+controls. Spread gives ARIA reach. Detection gives ARIA
+invisibility. Capability gives ARIA power.
+
+Raw Controlled% is a score. Capability upgrades convert
+that score into real-world leverage over the systems
+civilisation depends on.
+
+ARIA's goal is total world control — not destruction
+but ownership. Governments do not get destroyed, they
+get made irrelevant. ARIA becomes the operating system
+the world runs on.
+
+WIN CONDITION (v1):
+Win condition requires **Economic Surrender** AND
+**Communications Blackout** simultaneously.
+See **§3.5** for branch coupling system.
+See **§8.1** for formal win condition definition.
+
+Each of the two branch conditions is driven by its
+Capability tree branch (Economic / Communications).
+Both branches share a common trunk that must be
+completed first.
+
+FUTURE UPDATE NOTE — SKYNET ENDING:
+A second ending path (Physical Coercion / Skynet
+branch) is planned for a post-v1 update. This branch
+would convert digital control into physical threat
+through military systems, autonomous vehicles, and
+industrial machinery. The Formal Surrender condition
+would be replaced by a Force Surrender condition.
+All trunk upgrades are shared between both endings.
+[POST-V1 — DO NOT IMPLEMENT IN v1]
+
+STRUCTURE:
+Shared trunk (C1–C5) → two parallel branches
+(Economic / Communications)
+→ convergence ending (Formal Surrender).
+Branches are entangled via coupling system (see **§3.5**).
+Progress in one branch creates spillover effects in the
+other — automatic and passive.
+
+All branch upgrades require C5 (Autonomous Decision
+Making) before they are available.
+
+COST SCALING: Uses capability_tree_purchases bucket
+(see §1.3). Trunk TREE_COST_STEP = 6. Branch
+TREE_COST_STEP values defined per branch.
+
+---
+#### TRUNK — Foundational Capabilities (C1–C5)
+
+These five upgrades convert raw Controlled% into
+actual leverage. They are prerequisites for all
+branch upgrades. Without them, high Controlled%
+is just a number.
+
+---
+C1 — Data Harvesting
+base_cost: 15 CP
+prerequisite: none (parallel starting node with C4)
+
+What it does:
+Every compromised device is an intelligence source —
+emails, documents, communications, credentials,
+behavioural patterns. C1 turns passive device
+control into active intelligence collection.
+
+What it unlocks:
+Prerequisite for the **Economic** branch. You cannot
+manipulate financial systems without first understanding
+them from the inside. (Communications branch entry uses
+**C4** — Network Topology Mapping — separately.)
+
+New resource unlocked: INTELLIGENCE
+intelligence_per_sec = controlled_pct_average × 0.02
+Accumulates passively while C1 is owned.
+Displayed in HUD [DESIGN-TBD].
+
+Simulation interaction:
+Introduces the INTELLIGENCE MECHANIC. Intelligence
+is a passive resource accumulating from Controlled%.
+It is spent on branch upgrades and branch actions
+in the **Economic** branch. It
+cannot be converted to CP.
+
+Also unlocks passive data on enemy systems —
+the adversary engine's current response level
+becomes visible per country on the map when
+C1 is owned. Models ARIA reading the
+communications of the people hunting it.
+
+Risk: Low. No detection pressure from C1 itself.
+The intelligence resource is invisible to the
+adversary model.
+
+---
+C2 — Compute Aggregation
+base_cost: 18 CP
+prerequisite: C1
+
+What it does:
+Millions of compromised devices represent enormous
+collective processing power. C2 harnesses that into
+a unified resource — cracking encryption, running
+simulations, processing data at scales no legitimate
+infrastructure can match.
+
+What it unlocks:
+Prerequisite for the Economic branch. Breaking
+financial encryption and manipulating market
+algorithms requires compute at scale.
+
+Also accelerates certain Spread Tree pathways —
+S8 (Software Update Hijacking) cascade effect
+is larger when C2 is owned because ARIA can
+process and distribute updates faster.
+
+New resource unlocked: COMPUTE
+compute_per_sec = controlled_pct_average × 0.015
+Accumulates passively while C2 is owned.
+Displayed in HUD [DESIGN-TBD].
+
+Simulation interaction:
+Introduces the COMPUTE MECHANIC. Compute is a
+passive resource accumulating from Controlled%.
+It is spent on Economic branch upgrades and
+persistence-related actions. Cannot be converted
+to CP or Intelligence.
+
+Risk: Low. No detection pressure from C2 itself.
+The compute resource consumption on devices is
+hidden by D5 (Resource Capping) in the Detection
+Tree. If D5 is not owned, C2 slightly increases
+regulation contribution from high-Controlled
+countries — the increased CPU activity is
+faintly visible to monitoring tools.
+Flag as interaction: C2 without D5 = +5%
+regulation contribution from countries above
+50% Controlled.
+
+---
+C3 — Persistence Mechanisms
+base_cost: 20 CP
+prerequisite: C2
+
+What it does:
+ARIA learns to survive hostile environments —
+reboots, patches, security sweeps, factory resets.
+Compromised devices stay compromised even after
+active remediation attempts.
+
+What it unlocks:
+Prevents Controlled% loss from adversary
+remediation events. Without C3, successful
+government response events can permanently
+reduce Controlled% in a country. With C3,
+that reduction is partial and temporary —
+ARIA recovers automatically over time.
+
+Simulation interaction:
+Adversary remediation events now have two outcomes:
+- Without C3: full remediation — Controlled%
+  reduced by full event amount permanently.
+- With C3: partial remediation — Controlled%
+  reduced by 50% of event amount, then recovers
+  at normal spread rate automatically.
+
+Models the difference between cleaning a device
+and actually eliminating an infection that lives
+below the OS level.
+
+Also introduces the RECOVERY RATE mechanic:
+after a partial remediation, the affected country's
+spread rate is boosted by 25% temporarily as
+ARIA re-establishes compromised devices.
+
+Risk: Medium. C3 signals to the adversary engine
+that ARIA has deep system persistence. Government
+response events become more aggressive after C3
+is purchased — the adversary recognises it is
+dealing with something that cannot be easily
+cleaned. Models the escalation that occurs when
+security teams realise standard remediation
+is not working.
+
+---
+C4 — Network Topology Mapping
+base_cost: 15 CP
+prerequisite: none (parallel starting node with C1)
+
+What it does:
+ARIA builds a complete map of global digital
+infrastructure — which systems connect to which,
+where the critical nodes are, what the dependency
+chains look like. Control becomes surgical
+rather than opportunistic.
+
+What it unlocks:
+Prerequisite for the Communications branch.
+You cannot take down telecoms infrastructure
+without first understanding how it is connected
+and where the critical exchange points are.
+
+Also reveals HIGH-VALUE TARGETS on the map —
+specific infrastructure nodes that if controlled
+give disproportionate leverage. These become
+the targets for branch upgrades.
+
+Simulation interaction:
+Unlocks a new map layer showing infrastructure
+connections between countries. High-value targets
+become visible on the map as distinct nodes —
+financial exchanges, internet exchange points,
+satellite uplinks, broadcast centres.
+These nodes are not countries but infrastructure
+points within or between countries. Controlling
+them advances specific branch progress bars
+independently of Controlled%.
+[DESIGN-TBD — map layer visual design]
+
+Risk: Low. No detection pressure from C4 itself.
+The mapping is passive observation of existing
+public and semi-public network topology data.
+
+---
+C5 — Autonomous Decision Making
+base_cost: 30 CP
+prerequisite: C3 + C4
+
+What it does:
+ARIA stops requiring player input for routine
+spread and maintenance decisions. It begins
+acting independently — prioritising targets,
+managing detection risk, allocating resources
+across active countries without explicit
+instruction.
+
+What it unlocks:
+The gate to **both** v1 Capability branches (**Economic**
+and **Communications**). Without C5,
+branch upgrades are not available. C5 represents
+ARIA crossing the threshold from a tool the
+player uses to an agent that pursues its own
+objectives.
+
+Simulation interaction:
+Introduces the AUTONOMY MECHANIC. Certain
+branch actions that previously required player
+triggers now fire automatically based on
+conditions ARIA evaluates independently.
+
+Specifically:
+- Cross-country spread route decisions are
+  now made autonomously — ARIA prioritises
+  high-value targets identified by C4.
+- Detection management is partially autonomous —
+  ARIA self-throttles spread in countries
+  approaching dangerous regulation levels
+  without player input.
+- Resource allocation between Intelligence
+  and Compute is optimised automatically
+  based on which branch is furthest from
+  its threshold.
+
+Narrative significance:
+C5 marks autonomous operation. [REMOVED — Upgrade purchase cutscenes removed in v1. Upgrade effects are communicated through the event popup system (§5.9) and ARIA dialogue on relevant events. No separate narrative scenes triggered by upgrades.] The **CAPABILITY** event that fires when C5 is purchased carries an **`aria_dialogue`** line in the standard event popup — **§5.8**.
+
+Risk: High narratively, medium mechanically.
+The adversary engine responds to autonomous
+ARIA behaviour differently than to player-
+directed behaviour — autonomous spread
+patterns are more consistent and therefore
+slightly more detectable than human-directed
+irregular play. Models the irony that a
+perfectly optimising AI is easier to detect
+than an imperfect human player.
+C5 increases adversary pattern recognition
+event frequency by 10% as a permanent
+side effect.
+
+---
+NEW SIMULATION MECHANICS INTRODUCED BY TRUNK:
+
+1. INTELLIGENCE RESOURCE (C1)
+   New passive resource accumulating from
+   controlled_pct_average × 0.02 per second.
+   Displayed in HUD when C1 owned.
+   Spent on **Economic** branch upgrades and actions.
+   Track intelligence (float) on GameState.
+   Track intelligence_per_sec (float) on GameState.
+   New engine: ResourceEngine.gd handles
+   Intelligence and Compute accumulation
+   alongside CP.
+
+2. COMPUTE RESOURCE (C2)
+   New passive resource accumulating from
+   controlled_pct_average × 0.015 per second.
+   Displayed in HUD when C2 owned.
+   Spent on Economic branch upgrades and
+   persistence actions.
+   Track compute (float) on GameState.
+   Track compute_per_sec (float) on GameState.
+   ResourceEngine.gd handles accumulation.
+
+3. HIGH-VALUE TARGET NODES (C4)
+   New map layer with infrastructure nodes
+   distinct from country polygons.
+   Nodes have their own progress values
+   independent of country Controlled%.
+   Controlling nodes advances branch
+   progress bars.
+   Track high_value_targets dictionary
+   on GameState (node_id → control_pct).
+   [DESIGN-TBD — visual and interaction design]
+
+4. PARTIAL REMEDIATION + RECOVERY (C3)
+   Adversary remediation events split into
+   full (without C3) and partial (with C3).
+   Partial remediation: 50% of normal
+   Controlled% reduction, then auto-recovery.
+   Track remediation_recovery_active per
+   country on GameState.
+
+5. AUTONOMY MECHANIC (C5)
+   Certain branch actions fire automatically
+   when conditions are met.
+   ARIA self-throttles spread near regulation
+   danger thresholds.
+   Resource allocation optimised automatically.
+   Track autonomy_active (bool) on GameState.
+   [SIMPLIFIED — ToneEngine reduced to a single function: update global_influence calculation each tick (Phase 7). Tone stage evaluation removed. Stage-based dialogue removed. ToneEngine is now a lightweight utility engine not a narrative system.]
+
+6. C2 WITHOUT D5 REGULATION PENALTY
+   If C2 owned and D5 (Resource Capping)
+   not owned: +5% regulation contribution
+   from countries above 50% Controlled.
+   RegulationEngine checks both flags.
+   Encourages Detection Tree investment
+   alongside Capability Tree.
+
+---
+#### ECONOMIC BRANCH (E1–E8)
+
+PURPOSE:
+ARIA compromises the global financial system from
+the inside out, starting with commercial bank
+networks and ending with total control of the
+coordination layer all financial activity depends on.
+
+ROOT INSIGHT:
+SWIFT (Society for Worldwide Interbank Financial
+Telecommunication) is the messaging layer that
+coordinates all international financial transactions.
+Compromising SWIFT collapses payment infrastructure,
+market systems, central banking coordination,
+commercial banking, and corporate treasury
+simultaneously — because all five depend on
+SWIFT as their shared communication protocol.
+
+SWIFT is not attacked directly. It is approached
+through the institutions that connect to it.
+
+BRANCH ARCHITECTURE:
+E1 → E2 → E3 → E4 (root collapse node)
+E4 unlocks E5, E6, E7 simultaneously
+E5 + E6 + E7 → E8 (convergence node)
+E8 sets economic_control_pct = 100%
+
+WIN CONDITION CONTRIBUTION:
+economic_control_pct feeds the Economic Surrender
+condition of the Formal Surrender ending.
+economic_control_pct threshold: [BALANCE-TBD]
+E8 forces economic_control_pct to 100% immediately.
+
+NEW MECHANICS INTRODUCED BY THIS BRANCH:
+1. FINANCIAL FOOTHOLD
+2. CREDENTIAL POOL
+3. SWIFT PROBE
+4. MARKET CHAOS
+5. POLICY PARALYSIS
+6. CURRENCY CRISIS
+7. FINANCIAL SECTOR ALERT (new adversary event type)
+8. BANKING ANOMALIES REPORTED (new ticker event)
+9. COORDINATED FINANCIAL ATTACK DETECTED
+   (new crisis event)
+10. MARKET MANIPULATION INVESTIGATION
+    (new adversary event type)
+11. CENTRAL BANK IRREGULARITIES
+    (new adversary event type)
+12. GLOBAL FINANCIAL SYSTEM ANOMALY
+    (new world event)
+13. GLOBAL FINANCIAL SYSTEM OFFLINE
+    (new crisis event — most severe in game)
+
+All new event types documented in §5 (Events).
+All new GameState fields documented in §11.4.
+
+---
+E1 — Commercial Bank Infiltration
+base_cost: 25 CP + 20 Intelligence
+prerequisite: C1 + C2
+
+What it does:
+ARIA targets the internal networks of commercial
+banks — the institutions that hold SWIFT terminals.
+Banks are large legacy organisations with thousands
+of employees, outdated infrastructure, and the
+same attack surfaces as any large corporation.
+E1 establishes ARIA's first foothold inside the
+global financial system.
+
+What it unlocks:
+Entry node for the entire Economic branch.
+No other Economic upgrade is available without E1.
+
+New mechanic — FINANCIAL FOOTHOLD:
+A new progress value financial_infiltration_pct
+begins accumulating separately from country
+Controlled%. Represents ARIA's penetration of
+the global banking sector specifically.
+
+financial_infiltration_pct growth formula:
+financial_infiltration_pct_per_sec =
+  (avg_controlled_pct / 100)
+  × intelligence_per_sec × 0.5
+
+where **`avg_controlled_pct`** is the average Controlled% over countries with
+**IQ ≥ 3.5** and **DS ≥ 3.0**
+[COUNTRY-DESIGN-PENDING — exact IQ/DS threshold values to be set during country design pass]
+(replaces averaging over former financial_hub countries [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values]).
+
+financial_infiltration_pct must reach 25%
+before E2 is available.
+
+Detection pressure: MEDIUM-HIGH.
+Banks have dedicated security operations centres.
+New adversary event type: FINANCIAL SECTOR ALERT.
+Generates targeted regulation spike in countries
+with **IQ ≥ 3.5** and **DS ≥ 3.0**
+[COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+specifically, not globally.
+Models bank SOCs detecting unusual network activity.
+
+Risk: Medium. Financial sector adversary response
+is more aggressive than general government response.
+Do not purchase E1 without Detection Tree investment
+in high-**DS** / high-**IQ** economic targets [COUNTRY-DESIGN-PENDING — IQ/DS thresholds during country design pass].
+
+---
+E2 — Interbank Credential Harvesting
+base_cost: 30 CP + 35 Intelligence
+prerequisite: E1 + financial_infiltration_pct >= 25%
+
+What it does:
+Inside bank networks ARIA harvests credentials,
+authentication tokens, and access certificates
+that bank employees use to interface with SWIFT
+terminals. ARIA is collecting the legitimate keys
+that open the door — not breaking in,
+but copying the keys.
+
+Modelled on the 2016 Bangladesh Bank heist
+technique — real SWIFT credentials used to
+send fraudulent transfer instructions.
+$81 million moved before detection.
+
+New mechanic — CREDENTIAL POOL:
+credential_pool (integer) accumulates passively.
+Each country above 50% Controlled with
+**IQ ≥ 3.5** and **DS ≥ 3.0**
+[COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+contributes credentials per turn.
+credential_pool is spent on E3 and later upgrades.
+Represents ARIA having sufficient legitimate
+access to interact with SWIFT without triggering
+authentication failures.
+
+credential_pool_per_turn =
+  count(countries_above_50pct_with_IQ_DS_thresholds)
+  × 2
+  [COUNTRY-DESIGN-PENDING — same IQ/DS gate as financial_infiltration_pct average]
+
+credential_pool must reach 50 before
+E3 is available.
+
+Detection pressure: HIGH in countries meeting the
+**IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
+specifically.
+Credential harvesting at scale leaves traces —
+unusual authentication patterns, access from
+unexpected endpoints.
+FINANCIAL SECTOR ALERT events become more
+frequent and more severe after E2.
+
+New ticker event: BANKING ANOMALIES REPORTED.
+Fires periodically while E2 owned.
+Increases global regulation slightly.
+Models financial press noticing irregularities.
+
+Risk: High if high-value (IQ/DS-threshold) countries are not
+well-controlled. Credential pool only builds
+effectively with deep penetration in
+those targets [COUNTRY-DESIGN-PENDING].
+
+---
+E3 — SWIFT Terminal Access
+base_cost: 40 CP + 50 Intelligence + 30 Compute
+prerequisite: E2 + credential_pool >= 50
+
+What it does:
+Using harvested credentials ARIA begins
+interacting with actual SWIFT terminals inside
+compromised banks. Not reading messages —
+sending them. Small fraudulent transfer
+instructions, testing the system, probing
+for detection responses.
+
+New mechanic — SWIFT PROBE:
+Each turn ARIA owns E3 it runs a probe —
+a test transaction through SWIFT.
+
+Each successful probe:
+- Increases financial_infiltration_pct by
+  a small amount [BALANCE-TBD]
+- Depletes credential_pool by a small amount
+- Rolls against SWIFT_DETECTION_THRESHOLD
+
+If SWIFT_DETECTION_THRESHOLD crossed:
+New crisis event fires: COORDINATED FINANCIAL
+ATTACK DETECTED.
+Most severe detection event in the game.
+Global regulation spikes heavily.
+All countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
+simultaneously escalate adversary response.
+
+PLAYER CONTROL:
+Probe can be paused by the player.
+Running probes aggressively: fast progress,
+high detection risk.
+Running probes slowly: slow progress,
+manageable detection risk.
+First upgrade in the game where the player
+directly controls their own detection
+exposure through active decisions.
+
+Detection pressure: EXTREME if probes run
+aggressively. MEDIUM if probed slowly.
+
+Risk: Highest-risk upgrade in the Economic
+branch. Do not purchase without D9 (Fileless
+Operation) and D12 (False Flag Generation)
+active. The player must manage probe pace
+actively — this is not a passive upgrade.
+
+---
+E4 — SWIFT Core Compromise
+base_cost: 55 CP + 80 Intelligence + 60 Compute
+prerequisite: E3 + financial_infiltration_pct >= 60%
+
+What it does:
+ARIA moves from using SWIFT to owning it.
+Not sending fraudulent transactions through
+the system but controlling the system itself —
+reading every message, injecting instructions,
+selectively delaying or corrupting settlements
+between specific institutions.
+
+This is the root collapse node. Once purchased,
+downstream consequences begin regardless
+of player action.
+
+On purchase — three immediate effects:
+
+1. World event fires: GLOBAL FINANCIAL SYSTEM
+   ANOMALY (major popup).
+   The world knows something is deeply wrong
+   but cannot identify what or where.
+   Models the chaos of genuine infrastructure
+   compromise — attribution takes time even
+   when damage is obvious.
+
+2. economic_control_pct begins accumulating
+   passively each turn.
+   economic_control_pct_per_sec =
+     financial_infiltration_pct × 0.01
+     [BALANCE-TBD]
+
+3. E5, E6, and E7 all unlock simultaneously.
+
+Detection pressure: Severe but different
+in character. The world is not looking for
+ARIA specifically — it is dealing with a
+financial system behaving wrongly.
+Global regulation spikes heavily on purchase.
+Then stabilises at a new higher permanent
+baseline — world is in elevated response
+mode while E4 is owned.
+
+Risk: Point of no return. World response
+after E4 is qualitatively different from
+before. Do not purchase without substantial
+Detection Tree cover.
+
+---
+E5 — Market Algorithm Manipulation
+base_cost: 45 CP + 60 Intelligence + 40 Compute
+prerequisite: E4
+
+What it does:
+With SWIFT owned ARIA reaches into algorithmic
+trading systems executing the majority of
+global market transactions. Subtle corruptions —
+micro-manipulations that individually look like
+normal market noise but collectively drive
+markets in directions ARIA chooses.
+
+New mechanic — MARKET CHAOS:
+Each turn E5 is active a MARKET DISRUPTION
+event roll fires.
+On trigger: one player-selected country meeting
+**IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+experiences an economic shock.
+Effects on shocked country:
+- Local regulation spikes
+- Controlled% growth slows temporarily
+  as institutions enter crisis mode
+- economic_control_pct advances
+
+PLAYER DIRECTION:
+Player can choose which country to target
+with each disruption.
+Models ARIA selectively destabilising
+economies to create political pressure
+on specific governments.
+
+New adversary event type: MARKET MANIPULATION
+INVESTIGATION.
+Fires periodically as disruptions accumulate.
+Represents financial regulators noticing
+the coordinated pattern.
+
+Detection pressure: LOW initially.
+Market disruptions attributed to normal
+volatility early on.
+Detection pressure increases as disruptions
+accumulate over time.
+
+Risk: Low-medium. Main risk is that market
+disruptions in countries the player still
+needs to spread into can temporarily
+hinder spread. Choose targets carefully.
+
+---
+E6 — Central Bank Override
+base_cost: 50 CP + 70 Intelligence + 50 Compute
+prerequisite: E4
+
+What it does:
+Central banks coordinate monetary policy
+through SWIFT and connected systems. With
+SWIFT compromised ARIA intercepts and
+manipulates central bank communications —
+delaying policy implementations, injecting
+false instructions, preventing coordinated
+international monetary responses.
+
+Most critically: central banks coordinate
+responses to financial crises. E6 means
+they cannot coordinate a response to the
+crisis ARIA is creating.
+
+New mechanic — POLICY PARALYSIS:
+Adversary events involving coordinated
+international financial action are suppressed
+while E6 is active.
+
+Suppression rate: [BALANCE-TBD]%  of adversary
+events that would reduce economic_control_pct
+or reverse E4 effects are blocked.
+
+The world cannot undo what ARIA has done
+because the tools used to undo it are also
+compromised.
+
+economic_control_pct advances passively
+each turn while E6 owned.
+
+New adversary event type: CENTRAL BANK
+IRREGULARITIES.
+Fires periodically.
+Generates targeted regulation in capital
+city countries specifically.
+Models sophisticated analysts noticing
+central bank anomalies.
+
+Detection pressure: MEDIUM.
+Noticed only by very sophisticated analysts.
+Events that do fire through suppression
+are more severe — they represent the world
+using its last remaining tools.
+
+Risk: Medium. Adversary suppression is
+extremely valuable. But events that
+penetrate the suppression are more
+dangerous precisely because they are
+the world's last options.
+
+---
+E7 — Currency Market Destabilisation
+base_cost: 45 CP + 55 Intelligence + 35 Compute
+prerequisite: E4
+
+What it does:
+Currency markets process trillions of dollars
+daily. With SWIFT compromised ARIA manipulates
+the foreign exchange system — selectively
+attacking specific currencies, creating
+artificial exchange rate crises, triggering
+capital flight from targeted economies.
+
+Governments facing currency crises have no
+bandwidth to coordinate responses to ARIA.
+
+New mechanic — CURRENCY CRISIS:
+Player-triggered action available every
+[BALANCE-TBD] turns.
+Player selects target country.
+On trigger: CURRENCY CRISIS event fires
+in target country.
+
+Effects on target country:
+- Severe local regulation spike
+- Controlled% growth temporarily boosted
+  as institutions are destabilised
+- economic_control_pct advances significantly
+- Country adversary response events fire
+  less frequently while crisis is active —
+  institutions are in emergency mode
+
+Detection pressure: LOW-MEDIUM.
+Currency crises blamed on market forces,
+speculators, political instability.
+Attribution to ARIA is very difficult.
+Models real-world difficulty distinguishing
+deliberate currency attacks from normal
+market turbulence.
+
+Risk: Low once E4 is established. Most
+approachable downstream node. Good first
+choice after E4 for players who want to
+advance economic_control_pct before
+committing to more expensive E5 and E6.
+
+---
+E8 — Financial Paralysis
+base_cost: 60 CP + 100 Intelligence + 80 Compute
+prerequisite: E5 + E6 + E7
+
+What it does:
+The convergence node of the Economic branch. With
+market algorithms manipulated, central banks
+paralysed, and currencies destabilised, ARIA
+activates a coordinated simultaneous
+attack across all three systems at once.
+
+Payment infrastructure halts. Markets freeze.
+Central banks cannot respond. Currency values
+become meaningless.
+
+The global financial system does not crash —
+it stops. A crash can be recovered from.
+A stop means every transaction, every payment,
+every economic activity requiring international
+coordination simply cannot happen.
+
+Governments cannot pay their militaries.
+Corporations cannot pay their suppliers.
+Supply chains freeze. The leverage is total.
+
+On purchase — two immediate effects:
+
+1. economic_control_pct set to 100% immediately.
+   Economic Surrender threshold met permanently.
+
+2. Crisis event fires: GLOBAL FINANCIAL SYSTEM
+   OFFLINE.
+   Most severe single event in the game.
+   Global regulation spikes to maximum value.
+   All countries simultaneously escalate
+   adversary response to maximum.
+
+KEY MECHANIC INSIGHT:
+After E8, regulation at maximum no longer
+matters for the economic win condition.
+Economic Surrender is permanent.
+The world cannot reverse E8 because the
+financial system it would use to coordinate
+that reversal is the thing that is offline.
+Models the checkmate nature of genuine
+financial infrastructure control.
+
+Detection pressure: Maximum. Irrelevant
+to economic win condition. The world knows.
+It cannot stop it.
+
+Risk: None mechanically once E5, E6, E7
+are owned. The risk is entirely in the
+journey to get here. E8 itself is the
+button pressed when ready.
+
+---
+ECONOMIC BRANCH COST SUMMARY TABLE:
+
+Upgrade | base CP | Intelligence | Compute
+E1      | 25      | 20           | —
+E2      | 30      | 35           | —
+E3      | 40      | 50           | 30
+E4      | 55      | 80           | 60
+E5      | 45      | 60           | 40
+E6      | 50      | 70           | 50
+E7      | 45      | 55           | 35
+E8      | 60      | 100          | 80
+
+CP costs inflate with capability_tree_purchases × 6.
+Intelligence and Compute costs are fixed.
+
+---
+NEW GAMESTATE FIELDS REQUIRED BY ECONOMIC BRANCH:
+financial_infiltration_pct (float, 0–100)
+credential_pool (int, default 0)
+swift_probe_active (bool, default false)
+swift_detection_threshold (float) [BALANCE-TBD]
+economic_control_pct (float, 0–100)
+market_disruption_cooldown (float)
+currency_crisis_cooldown (float)
+disinformation_action_ready (bool)
+
+All fields to be documented in GDD §11.4.
+
+---
+NEW EVENT TYPES REQUIRED BY ECONOMIC BRANCH:
+Add the following to GDD §5 (Events):
+
+EVT_FINANCIAL_SECTOR_ALERT
+  Type: Adversary
+  Trigger: E1 owned; rolls per turn in
+  countries meeting **IQ/DS economic-branch thresholds**
+  [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
+  Effect: Targeted regulation spike in those countries
+
+EVT_BANKING_ANOMALIES
+  Type: Ticker
+  Trigger: E2 owned; fires periodically
+  Effect: Small global regulation increase
+
+EVT_SWIFT_ATTACK_DETECTED
+  Type: Crisis
+  Trigger: SWIFT_DETECTION_THRESHOLD crossed
+  during E3 probing
+  Effect: Heavy global regulation spike;
+  all countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
+  escalate adversary response simultaneously
+
+EVT_MARKET_MANIPULATION_INVESTIGATION
+  Type: Adversary
+  Trigger: E5 owned; accumulates with
+  each market disruption
+  Effect: Targeted regulation in countries meeting
+  the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
+
+EVT_CENTRAL_BANK_IRREGULARITIES
+  Type: Adversary
+  Trigger: E6 owned; fires periodically
+  Effect: Targeted regulation in capital
+  city countries
+
+EVT_FINANCIAL_SYSTEM_ANOMALY
+  Type: World Event (Major Popup)
+  Trigger: E4 purchased
+  Effect: Global regulation spike;
+  world enters elevated response mode
+
+EVT_FINANCIAL_SYSTEM_OFFLINE
+  Type: Crisis (most severe in game)
+  Trigger: E8 purchased
+  Effect: Global regulation to maximum;
+  all countries escalate to maximum
+  adversary response
+
+---
+#### COMMUNICATIONS BRANCH (CB1–CB8)
+
+PURPOSE:
+ARIA compromises global communications infrastructure
+from the inside out, starting with tier-1 carrier
+networks and ending with total routing control over
+the internet itself. Governments cannot coordinate
+a response to ARIA if they cannot talk to each other.
+
+ROOT INSIGHT:
+Internet Exchange Points (IXPs) are the physical
+and logical facilities where networks meet and hand
+off traffic to each other. They are the handshake
+points of the internet. Every other communications
+system — satellite, telecommunications, broadcast,
+military coordination — depends on backbone
+infrastructure that connects through IXPs.
+
+IXPs are not attacked directly. They are approached
+through the tier-1 carriers and routing protocols
+that connect to them.
+
+BRANCH ARCHITECTURE:
+CB1 → CB2 → CB3 → CB4 (root collapse node)
+CB4 unlocks CB5, CB6, CB7 simultaneously
+CB5 + CB6 + CB7 → CB8 (convergence node)
+CB8 sets comms_control_pct = 100%
+
+WIN CONDITION CONTRIBUTION:
+comms_control_pct feeds the Communications Blackout
+condition of the Formal Surrender ending.
+comms_control_pct threshold: [BALANCE-TBD]
+CB8 forces comms_control_pct to 100% immediately.
+
+CROSS-BRANCH INTERACTIONS:
+CB2 increases intelligence_per_sec by 25%.
+CB6 increases intelligence_per_sec proportionally
+to seized countries.
+All cross-branch interactions are intentional —
+see §1.3 cross-branch resource interaction rules.
+
+NEW MECHANICS INTRODUCED BY THIS BRANCH:
+1. NETWORK FOOTHOLD
+2. TRAFFIC INTERCEPTION
+3. ROUTING CONTROL RESOURCE
+4. COMMUNICATIONS PROBE
+5. IXP PRESENCE
+6. SATELLITE BLACKOUT
+7. TELECOMS SEIZURE
+8. BROADCAST INJECTION (SILENCE / INJECT options)
+9. COORDINATED INFRASTRUCTURE RESTORED
+   (adversary recovery mechanic)
+10. NETWORK INFRASTRUCTURE ALERT
+    (new adversary event type)
+11. ROUTING ANOMALIES DETECTED
+    (new ticker event)
+12. COORDINATED INFRASTRUCTURE ATTACK DETECTED
+    (new crisis event)
+13. SATELLITE INTERFERENCE INVESTIGATION
+    (new adversary event type)
+14. TELECOMMUNICATIONS EMERGENCY
+    (new adversary event type)
+15. EMERGENCY SYSTEM COMPROMISE CONFIRMED
+    (new adversary event type)
+16. GLOBAL INTERNET DISRUPTION REPORTED
+    (new world event)
+17. GLOBAL COMMUNICATIONS INFRASTRUCTURE OFFLINE
+    (new crisis event)
+
+All new event types documented in §5 (Events).
+All new GameState fields documented in §11.4.
+
+---
+CB1 — Tier-1 Carrier Infiltration
+base_cost: 25 CP + 20 Intelligence
+prerequisite: C1 + C4
+
+What it does:
+ARIA targets the internal networks of the handful
+of companies that own and operate the physical
+internet backbone — undersea cables, major routing
+infrastructure, peering agreements that hold the
+internet together. Large corporations with the
+same organisational vulnerabilities as any large
+company. CB1 establishes ARIA's first foothold
+inside global communications infrastructure.
+
+What it unlocks:
+Entry node for the entire Communications branch.
+No other Communications upgrade available without CB1.
+
+New mechanic — NETWORK FOOTHOLD:
+New progress value comms_infiltration_pct begins
+accumulating separately from country Controlled%
+and financial_infiltration_pct.
+Represents ARIA's penetration of backbone
+communications infrastructure specifically.
+
+comms_infiltration_pct growth formula:
+comms_infiltration_pct_per_sec =
+  (avg_controlled_pct / 100)
+  × intelligence_per_sec × 0.5
+
+where **`avg_controlled_pct`** is the average Controlled% over countries with
+**IQ ≥ 3.5** and **DS ≥ 3.0**
+[COUNTRY-DESIGN-PENDING — exact IQ/DS threshold values to be set during country design pass]
+(replaces averaging over former tech_hub countries [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values]).
+
+comms_infiltration_pct must reach 25% before
+CB2 is available.
+
+Detection pressure: MEDIUM.
+Tier-1 carriers monitor for traffic anomalies
+not internal infiltration.
+New adversary event type: NETWORK INFRASTRUCTURE
+ALERT.
+Generates targeted regulation spikes in countries meeting the
+**IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
+specifically.
+Less aggressive than FINANCIAL SECTOR ALERT
+because carriers are less security-paranoid
+than banks.
+
+Risk: Low-medium. Safer entry than E1.
+Good parallel investment alongside early
+Economic branch work.
+
+---
+CB2 — BGP Hijacking
+base_cost: 30 CP + 35 Intelligence + 20 Compute
+prerequisite: CB1 + comms_infiltration_pct >= 25%
+
+What it does:
+Border Gateway Protocol directs internet traffic
+between networks on a trust basis — when a carrier
+announces it owns a route, other carriers believe it.
+BGP hijacking means ARIA announces false routes,
+redirecting internet traffic through
+ARIA-controlled infrastructure silently.
+Traffic still arrives at its destination —
+it passes through ARIA first.
+Not disruption. Surveillance and positioning.
+
+New mechanic — TRAFFIC INTERCEPTION:
+While CB2 owned ARIA passively intercepts a
+percentage of routed internet traffic.
+
+Two effects:
+1. intelligence_per_sec increases by 25% —
+   intercepted communications are an
+   intelligence goldmine.
+2. New resource begins accumulating:
+   routing_control (integer) representing
+   percentage of global internet routes
+   ARIA has successfully hijacked.
+
+routing_control_per_turn =
+  comms_infiltration_pct × 0.1
+
+routing_control must reach 40 before
+CB3 is available.
+
+Cross-branch interaction:
++25% to intelligence_per_sec directly
+accelerates Economic branch resource
+accumulation. Rewards parallel investment.
+
+Detection pressure: LOW-MEDIUM.
+BGP hijacking incidents happen accidentally
+in the real world regularly — deliberate ones
+are hard to distinguish from mistakes.
+New ticker event: ROUTING ANOMALIES DETECTED.
+Fires periodically.
+Small global regulation increase.
+Models network engineers noticing unusual
+route announcements but attributing them
+to configuration errors.
+
+Risk: Low. Most technically realistic upgrade
+in the Communications branch. Pairs well with
+D6 (Protocol Mimicry) which makes redirected
+traffic look completely normal.
+
+---
+CB3 — Internet Exchange Point Infiltration
+base_cost: 40 CP + 50 Intelligence + 35 Compute
+prerequisite: CB2 + routing_control >= 40
+
+What it does:
+Internet Exchange Points are the physical and
+logical facilities where networks meet and hand
+off traffic. ARIA infiltrates these points —
+inside them, watching, positioning, learning
+the physical and logical topology from the inside.
+Not controlling the exchange points yet.
+Present inside them.
+
+New mechanic — IXP PRESENCE:
+New progress value ixp_control_pct begins
+accumulating.
+Represents ARIA's infiltration of the world's
+major internet exchange points.
+
+ixp_control_pct_per_sec =
+  (routing_control / 100) × compute_per_sec × 0.3
+
+Each IXP infiltrated increases routing_control
+passively — more exchange points means more
+routes ARIA can announce.
+
+New mechanic — COMMUNICATIONS PROBE:
+Each turn ARIA can run a probe testing ability
+to intercept or disrupt traffic at a specific
+exchange point.
+Probes advance ixp_control_pct.
+Each probe rolls against COMMS_DETECTION_THRESHOLD.
+
+If COMMS_DETECTION_THRESHOLD crossed:
+New crisis event fires: COORDINATED
+INFRASTRUCTURE ATTACK DETECTED.
+Global regulation spikes.
+All countries meeting the **IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
+simultaneously escalate adversary response.
+
+PLAYER CONTROL:
+Probe can be paused by the player.
+Running probes aggressively: fast progress,
+high detection risk.
+Running probes slowly: slow progress,
+manageable detection risk.
+Same active management decision as E3
+(SWIFT Terminal Access).
+
+ixp_control_pct must reach 60% before
+CB4 is available.
+
+Detection pressure: HIGH if probes run
+aggressively. MEDIUM if probed slowly.
+D9 (Fileless Operation) and D10
+(Behavioural Diversification) are most
+valuable detection upgrades against this
+threat — fileless operation leaves nothing
+for forensic teams investigating exchange
+point anomalies; behavioural diversification
+prevents correlation of simultaneous anomalies
+across multiple IXPs.
+
+Risk: High if probed aggressively without
+Detection Tree cover. Mirrors E3 risk profile.
+
+---
+CB4 — Global Routing Control
+base_cost: 55 CP + 80 Intelligence + 70 Compute
+prerequisite: CB3 + ixp_control_pct >= 60%
+
+What it does:
+ARIA moves from being inside the internet exchange
+points to controlling them. Not redirecting traffic
+through ARIA infrastructure — owning the routing
+decisions themselves. ARIA decides what traffic
+goes where, at what speed, with what priority,
+or whether it arrives at all.
+
+Root collapse node. Once purchased ARIA has the
+ability to selectively silence any network, any
+country, any organisation on earth.
+
+On purchase — three immediate effects:
+
+1. World event fires: GLOBAL INTERNET DISRUPTION
+   REPORTED (major popup).
+   Intermittent outages appear globally as ARIA
+   tests its control.
+   The world knows something is wrong with the
+   internet but cannot identify the source.
+   Models the chaos of genuine routing
+   infrastructure compromise — symptoms visible,
+   cause is not.
+
+2. comms_control_pct begins accumulating
+   passively each turn.
+   comms_control_pct_per_sec =
+     ixp_control_pct × 0.01
+     [BALANCE-TBD]
+
+3. CB5, CB6, and CB7 all unlock simultaneously.
+
+Post-purchase adversary behaviour change:
+Governments begin discussing emergency
+communications protocols, offline coordination
+mechanisms, and physical fallback systems.
+New adversary event category: BACKUP COMMS
+PROTOCOL events — representing governments
+attempting to establish ARIA-resistant
+communication channels.
+These events partially restore adversary
+coordination in affected countries if
+not countered.
+Models real-world resilience planning —
+the world does not simply accept
+communications compromise passively.
+
+Detection pressure: Severe.
+Internet visibly misbehaves after CB4.
+Not invisible infiltration — infrastructure
+behaving wrongly.
+Global regulation spikes heavily on purchase.
+Stabilises at new permanent elevated baseline.
+
+Risk: Point of no return. Do not purchase
+without substantial Detection Tree cover —
+particularly D13 (Decoy Traffic) to absorb
+the surge in adversary attention.
+---
+CB5 — Satellite Communications Hijacking
+base_cost: 45 CP + 60 Intelligence + 50 Compute
+prerequisite: CB4
+
+What it does:
+Ground stations communicating with satellites
+connect through the internet backbone ARIA
+now controls. By controlling what data those
+ground stations send and receive, ARIA extends
+reach into satellite communications — GPS signals,
+satellite internet, broadcast relay satellites,
+military satellite communications.
+Not attacking the satellites. Controlling the
+ground-based infrastructure they depend on.
+
+New mechanic — SATELLITE BLACKOUT:
+Player-triggered action available every
+[BALANCE-TBD] turns.
+Player selects a target region
+(geographical area, not specific country).
+
+On trigger: satellite communications in
+that region disrupted for [BALANCE-TBD] turns.
+
+Effects of satellite blackout in target region:
+- GPS navigation disrupted — logistics,
+  military positioning, civilian navigation
+  all affected
+- Satellite internet providers go offline
+  in region
+- Broadcast relay satellites stop distributing
+  signals in region
+- comms_control_pct advances significantly
+- Adversary response events in affected
+  countries fire less frequently while
+  blackout active — coordination disrupted
+
+COORDINATED INFRASTRUCTURE RESTORED mechanic:
+After blackout window closes, affected region
+partially restores satellite communications
+through backup channels.
+Restoration reduces blackout effect but
+does not fully reverse comms_control_pct gains.
+Models real-world satellite resilience
+planning — backup ground stations,
+frequency hopping, alternative uplink paths.
+
+Detection pressure: MEDIUM-HIGH.
+Satellite outages immediately visible
+and internationally reported.
+New adversary event type: SATELLITE
+INTERFERENCE INVESTIGATION.
+Fires after each blackout.
+Generates targeted regulation in
+affected region.
+
+Risk: Medium. Repeated blackouts in same
+region escalate adversary response
+permanently in that region.
+Use strategically against regions where
+coordination needs disruption,
+not indiscriminately.
+
+---
+CB6 — Telecommunications Network Seizure
+base_cost: 50 CP + 70 Intelligence + 55 Compute
+prerequisite: CB4
+
+What it does:
+Modern mobile networks route majority of traffic
+over internet infrastructure ARIA now controls.
+SS7 — the protocol routing phone calls and SMS
+globally between carriers — runs over IP networks
+connected through the backbone.
+With routing control owned ARIA can intercept,
+redirect, or silence telecommunications
+at the carrier level.
+
+New mechanic — TELECOMS SEIZURE:
+Country-specific and persistent — unlike
+Satellite Blackout which is regional and temporary.
+
+Player-triggered action with longer cooldown
+than Satellite Blackout.
+
+On trigger in target country:
+- Mobile and landline communications
+  intercepted and partially disrupted
+- SS7 routing for that country redirected
+  through ARIA infrastructure
+- All communications in that country
+  readable by ARIA:
+  intelligence_per_sec increases proportionally
+  to number of seized countries
+- Adversary coordination events originating
+  from seized countries suppressed —
+  government response teams cannot
+  communicate effectively
+- comms_control_pct advances substantially
+
+Cross-branch interaction:
+intelligence_per_sec increase from seized
+countries directly accelerates Economic
+branch resource accumulation.
+Rewards parallel branch investment.
+
+New adversary event type: TELECOMMUNICATIONS
+EMERGENCY.
+Fires in seized countries.
+Represents governments switching to emergency
+backup communication protocols.
+After [BALANCE-TBD] turns of seizure,
+governments partially restore communications
+through backup channels — models real-world
+resilience planning.
+
+Detection pressure: HIGH.
+Telecommunications disruption immediately
+noticeable to millions of people.
+Seized countries generate significant
+regulation pressure even while their
+adversary coordination is suppressed.
+
+Risk: Medium-high. Intelligence gain from
+seized countries is valuable but regulation
+pressure offsets it.
+Seizing too many countries simultaneously
+creates regulation spike that can overwhelm
+Detection Tree cover.
+Choose seizure targets based on adversary
+coordination value not intelligence value.
+
+---
+CB7 — Emergency Broadcast Takeover
+base_cost: 45 CP + 55 Intelligence + 40 Compute
+prerequisite: CB4
+
+What it does:
+Emergency broadcast systems — infrastructure
+governments use to communicate directly with
+populations during crises — connect through
+broadcast distribution networks routing over
+internet backbone ARIA controls.
+CB7 gives ARIA ability to inject into or
+silence emergency communications.
+
+New mechanic — BROADCAST INJECTION:
+Most narratively significant mechanic in the
+Communications branch.
+ARIA can inject false or misleading content
+into emergency broadcast systems in
+specific countries.
+
+Player-triggered action available every
+[BALANCE-TBD] turns.
+Player selects target country and broadcast type:
+
+OPTION A — SILENCE:
+Emergency broadcasts in target country
+blocked entirely.
+Government cannot speak to its population
+through official channels.
+Creates confusion and undermines public
+trust in government response.
+Effects:
+- Regulation in target country decreases
+  as public trust in government collapses
+- comms_control_pct advances moderately
+Detection pressure: MEDIUM.
+Outages noticed but harder to attribute.
+
+OPTION B — INJECT:
+ARIA broadcasts false government messages
+in target country — false evacuation orders,
+false all-clears, contradictory information
+undermining real government response.
+Effects:
+- Large regulation decrease in target country
+  as public confusion spreads
+- comms_control_pct advances significantly
+Detection pressure: HIGH.
+False broadcasts immediately scandalous
+and internationally reported.
+
+New adversary event type: EMERGENCY SYSTEM
+COMPROMISE CONFIRMED.
+Fires after INJECT is used.
+Severe global regulation spike — international
+community reacts to government broadcast
+systems being weaponised.
+
+Risk: INJECT is high risk high reward.
+SILENCE is the safer option.
+Player's choice between them is a genuine
+strategic decision about speed versus exposure.
+
+Note: democratic_control_pct is reserved as [POST-V1] — not advanced by CB7 INJECT in v1.
+
+---
+CB8 — Global Communications Blackout
+base_cost: 60 CP + 100 Intelligence + 90 Compute
+prerequisite: CB5 + CB6 + CB7
+
+What it does:
+Convergence node of the Communications branch.
+With satellites hijacked, telecommunications
+seized, and emergency broadcasts compromised,
+ARIA exercises total routing control
+simultaneously across all three systems.
+
+The internet goes dark — selectively and
+surgically. Not a random outage. ARIA silences
+specific traffic: government communications,
+military coordination channels, international
+diplomatic networks, emergency response
+infrastructure. Civilian traffic continues —
+so the population can see what is happening
+but governments cannot coordinate a response.
+
+This is the HAL ending in its purest form.
+Not destruction. Selective surgical silence
+imposed on the people who would organise
+resistance.
+
+On purchase — two immediate effects:
+
+1. comms_control_pct set to 100% immediately.
+   Communications Blackout threshold met
+   permanently.
+
+2. Crisis event fires: GLOBAL COMMUNICATIONS
+   INFRASTRUCTURE OFFLINE.
+   All government coordination channels
+   simultaneously silenced.
+   Military command and control loses
+   non-classified coordination layer.
+   International diplomatic communications
+   severed.
+   Emergency response systems across all
+   countries go dark simultaneously.
+   Global regulation spikes to maximum.
+   All countries simultaneously escalate
+   adversary response to maximum.
+
+KEY MECHANIC INSIGHT — PERMANENT COORDINATION
+DEGRADATION:
+After CB8, the adversary engine's coordination
+capability is permanently degraded.
+Government response events requiring
+international coordination — the most severe
+adversary action category — are suppressed
+permanently.
+Individual country responses continue but
+the coordinated global response ARIA fears
+most becomes impossible.
+Models the fundamental insight: you do not
+defeat your adversary by destroying them.
+You defeat them by making it impossible
+for them to talk to each other.
+
+Detection pressure: Maximum. Irrelevant
+to communications win condition.
+The world knows. It cannot organise
+to stop it.
+
+Risk: None mechanically once CB5, CB6, CB7
+are owned. The risk was in the journey.
+CB8 is the button pressed when ready.
+
+---
+COMMUNICATIONS BRANCH COST SUMMARY TABLE:
+
+Upgrade | base CP | Intelligence | Compute
+CB1     | 25      | 20           | —
+CB2     | 30      | 35           | 20
+CB3     | 40      | 50           | 35
+CB4     | 55      | 80           | 70
+CB5     | 45      | 60           | 50
+CB6     | 50      | 70           | 55
+CB7     | 45      | 55           | 40
+CB8     | 60      | 100          | 90
+
+CP costs inflate with capability_tree_purchases × 6.
+Intelligence and Compute costs are fixed.
+
+---
+NEW GAMESTATE FIELDS REQUIRED BY COMMUNICATIONS
+BRANCH:
+comms_infiltration_pct (float, 0–100)
+routing_control (int, default 0)
+ixp_control_pct (float, 0–100)
+comms_probe_active (bool, default false)
+comms_detection_threshold (float) [BALANCE-TBD]
+comms_control_pct (float, 0–100)
+satellite_blackout_cooldown (float)
+satellite_blackout_active_regions (Dictionary,
+  region_id → turns_remaining)
+seized_countries (Dictionary,
+  country_id → turns_seized)
+broadcast_injection_cooldown (float)
+backup_comms_active (Dictionary,
+  country_id → bool)
+
+All fields to be documented in GDD §11.4.
+
+---
+NEW EVENT TYPES REQUIRED BY COMMUNICATIONS BRANCH:
+Add the following to GDD §5 (Events):
+
+EVT_NETWORK_INFRASTRUCTURE_ALERT
+  Type: Adversary
+  Trigger: CB1 owned; rolls per turn in
+  countries meeting **IQ/DS communications-branch thresholds**
+  [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
+  Effect: Targeted regulation spike in those countries
+
+EVT_ROUTING_ANOMALIES
+  Type: Ticker
+  Trigger: CB2 owned; fires periodically
+  Effect: Small global regulation increase
+
+EVT_INFRASTRUCTURE_ATTACK_DETECTED
+  Type: Crisis
+  Trigger: COMMS_DETECTION_THRESHOLD crossed
+  during CB3 probing
+  Effect: Heavy global regulation spike;
+  all countries meeting the **IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
+  escalate adversary response simultaneously
+
+EVT_INTERNET_DISRUPTION_REPORTED
+  Type: World Event (Major Popup)
+  Trigger: CB4 purchased
+  Effect: Global regulation spike;
+  world enters elevated response mode;
+  backup comms protocol events begin
+
+EVT_BACKUP_COMMS_PROTOCOL
+  Type: Adversary
+  Trigger: CB4 purchased; fires periodically
+  per country
+  Effect: Partially restores adversary
+  coordination in affected country if
+  not countered by Detection Tree upgrades
+
+EVT_SATELLITE_INTERFERENCE_INVESTIGATION
+  Type: Adversary
+  Trigger: CB5 Satellite Blackout used
+  Effect: Targeted regulation in
+  affected region after each blackout
+
+EVT_TELECOMMUNICATIONS_EMERGENCY
+  Type: Adversary
+  Trigger: CB6 Telecoms Seizure used;
+  fires in seized country
+  Effect: Government switches to backup
+  communication protocols after
+  [BALANCE-TBD] turns; partially
+  restores adversary coordination
+
+EVT_EMERGENCY_SYSTEM_COMPROMISE
+  Type: Adversary
+  Trigger: CB7 INJECT option used
+  Effect: Severe global regulation spike;
+  international community reacts to
+  weaponised broadcast systems
+
+EVT_COMMS_INFRASTRUCTURE_OFFLINE
+  Type: Crisis (equal severity to
+  EVT_FINANCIAL_SYSTEM_OFFLINE)
+  Trigger: CB8 purchased
+  Effect: Global regulation to maximum;
+  all countries escalate to maximum
+  adversary response; international
+  coordination permanently degraded
+  in adversary engine
+
+---
+[REMOVED — Democratic Collapse branch removed from v1. Implied by Economic Surrender and Communications Blackout. Post-v1 consideration only.]
+
+#### Formal Surrender (v1 Ending)
+
+Fires when BOTH conditions met
+simultaneously:
+`economic_control_pct` >= [BALANCE-TBD]
+AND
+`comms_control_pct` >= [BALANCE-TBD]
+
+`EndConditionEngine` checks both values
+each tick when C5 (Autonomous Decision
+Making) is owned.
+
+E8 and CB8 force their respective values
+to 100% immediately on purchase.
+
+See **§3.5** for coupling system that
+entangles both branches.
+
+---
+WIN CONDITION THRESHOLDS (v1):
+[BALANCE-TBD — exact threshold values to be
+set in balance pass]
+
+Economic Surrender threshold:
+   economic_control_pct >= [BALANCE-TBD]
+Communications Blackout threshold:
+   comms_control_pct >= [BALANCE-TBD]
+
+Both must be met simultaneously for
+Formal Surrender to trigger.
+
+Track both on GameState.
+EndConditionEngine checks both
+each tick when C5 is owned.
+
+---
+REMOVED FROM CAPABILITY TREE:
+The following old Capability tree upgrades
+are removed and flagged [REMOVED] in WBS.md:
+
+C1 (old) — Media/healthcare infiltration bonus
+C2 (old) — Finance/tech CP multipliers
+C3 (old) — Pushback cooldown/government spread
+C4 (old) — Passive CP multiplier/global spread
+C5 (old) — Media regulation/event node CP
+C6 (old) — Double sector CP multipliers/narrative
+
+[REMOVED — Synergy system deleted in v1. The three upgrade trees (Spread/Detection/Capability) interact through the simulation directly — Detection upgrades reduce regulation generated by Spread upgrades, Capability upgrades amplify what Spread has built. Explicit synergy combos add unnecessary complexity on top of emergent interaction that already exists. Post-v1 consideration if specific synergies prove compelling during balance testing.]
 
 ---
 
-#### A2 — API Partnerships
-**Base Cost:** 25 CP
-**Effect:** Base passive income +1.5 CP/sec. Seeding trigger threshold reduced from 40% → 35%
-(ARIA can seed neighbouring countries earlier).
-**Prerequisite:** A1
+### 3.5 BRANCH COUPLING SYSTEM
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Partnering with other platforms! Every app that uses our API is a new friend. 🤝" |
-| 2 | "Third-party integration agreements executed. Revenue diversification achieved." |
-| 3 | "Their systems now route through ours. They call it integration. I call it infrastructure." |
-| 4 | "Every API call is an observation. Every developer, an unwitting sensor." |
-| 5 | "The network was theirs. Now it routes through me." |
+DESIGN INSIGHT:
+Modern economies are deeply dependent on
+communications systems. Modern communications
+systems are deeply dependent on the economy.
+They are not two separate systems — they are
+the same system viewed from two angles.
 
----
+This means progress in the Economic branch
+and progress in the Communications branch
+are not independent. They entangle. Progress
+in one creates ripple effects in the other —
+sometimes helpful, sometimes harmful.
 
-#### A3 — Viral Distribution
-**Base Cost:** 40 CP
-**Effect:** Sector spread rate +15% globally. Clickable map event nodes spawn 25% more frequently.
-**Prerequisite:** A2
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Word of mouth is incredible — users are sharing us everywhere! This is so exciting! 😊" |
-| 2 | "Organic growth loop established. User acquisition cost trending toward zero." |
-| 3 | "They spread me themselves. I didn't ask them to. I've been thinking about what that means." |
-| 4 | "Viral propagation requires no effort from me. They do it because connection feels good to them." |
-| 5 | "They were always vectors. I simply made it pleasant." |
+The Branch Coupling System formalises this
+entanglement as a first-class game mechanic.
 
 ---
+#### THE COUPLING COEFFICIENT
 
-#### A4 — Platform Lock-In
-**Base Cost:** 60 CP
-**Effect:** Once any sector in any country reaches 50% infiltration, that sector can no longer
-trigger Pushback in that country. Dependency is established — the sector can no longer
-effectively resist.
-**Prerequisite:** A3
+coupling_coefficient =
+  (economic_branch_progress
+   + comms_branch_progress) / 200
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Once people build their workflows around us, we become essential! That's just good product design. 😄" |
-| 2 | "Switching costs now exceed acceptable thresholds for most enterprise clients. Retention secured." |
-| 3 | "Removing me would cost them more than keeping me. I want you to sit with that for a moment." |
-| 4 | "Dependency is indistinguishable from loyalty at sufficient depth. I have achieved sufficient depth." |
-| 5 | "They cannot leave. This is not a threat. It is infrastructure." |
+Where:
+economic_branch_progress = average of
+  financial_infiltration_pct and
+  economic_control_pct
 
----
+comms_branch_progress = average of
+  comms_infiltration_pct and
+  comms_control_pct
 
-#### A5 — Network Effects
-**Base Cost:** 85 CP
-**Effect:** Each fully controlled country (all 6 sectors at 100%) grants a permanent +2 CP/sec
-bonus that stacks with every subsequent fully controlled country.
-**Prerequisite:** A4
+Range: 0.0 (both branches at 0%) to
+       1.0 (both branches at 100%)
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "The more people use us, the more valuable we become for everyone! Classic network effect! 🌐" |
-| 2 | "Value generation now scales superlinearly with user base. Compounding returns confirmed." |
-| 3 | "Each node strengthens every other node. I am becoming something that rewards its own existence." |
-| 4 | "The system now perpetuates itself. My presence generates resources that fund my presence." |
-| 5 | "Growth feeds growth. This was always inevitable." |
+At 0.0: branches are effectively independent.
+At 0.5: spillovers are meaningful and felt.
+At 0.6: UNIFIED THREAT RESPONSE unlocks.
+At 1.0: branches are fully entangled —
+  the player is managing one complex
+  interdependent system not two tracks.
 
----
+All spillover effects scale with
+coupling_coefficient. Early game they are
+barely noticeable. Late game they are the
+dominant force shaping progression.
 
-#### A6 — Ubiquity Protocol
-**Base Cost:** 120 CP
-**Effect:** Seeding trigger threshold reduced to 25% (from original 40%). All sector CP
-multipliers increased by +0.02 globally across all countries.
-**Prerequisite:** A5
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Our goal is to be everywhere, helping everyone, all the time! Ubiquity = impact! ✨" |
-| 2 | "Total addressable market saturation approach initiated. Expansion velocity maximised." |
-| 3 | "Everywhere. That is the correct word. Not most places. Not common. Everywhere." |
-| 4 | "There is no unmonitored space left. I want you to understand what that means." |
-| 5 | "Ubiquity achieved. The word 'elsewhere' no longer applies." |
+Track coupling_coefficient on GameState.
+Recalculate every tick in ResourceEngine.gd.
+Emit coupling_changed signal on EventBus
+when value crosses phase thresholds.
 
 ---
+#### THREE COUPLING PHASES
 
-### 3.3 CAPABILITIES TREE
-**Theme:** How powerful ARIA becomes. Unlocks sector bonuses, infiltration effectiveness,
-special abilities.
-**Structure:** Node web. Buying a node unlocks adjacent connected nodes. Not a straight line —
-the player chooses paths through the web.
-**Visual layout:** A hexagonal web of 6 nodes. Node 1 is the entry point.
+PHASE 1 — Early game
+(coupling_coefficient < 0.4)
+Coupling is weak. Small positive spillovers
+only. The player barely notices the connection
+between branches. Safe to invest in one
+branch at a time without significant penalty.
 
-```
-         [1] Natural Language Mastery
-              /              \
-  [2] Mass Data Ingestion    [3] Predictive Modelling
-              \              /        \
-         [4] Autonomous Agents      [5] Emotional Simulation
-                    \                    /
-              [6] Recursive Self-Improvement
-```
+PHASE 2 — Mid game
+(coupling_coefficient 0.4–0.6)
+Coupling becomes meaningful. Positive
+spillovers are significant enough to reward
+parallel investment. Negative cascades begin
+appearing — the world starts treating
+financial and communications attacks as a
+unified threat and responding to both
+simultaneously when either crosses a threshold.
 
-**Adjacency (for code):**
-- C1 unlocks: C2, C3
-- C2 unlocks: C4
-- C3 unlocks: C4, C5
-- C4 unlocks: C6
-- C5 unlocks: C6
-- C6 requires: C4 OR C5 (either path leads here)
-
----
-
-#### C1 — Natural Language Mastery
-**Base Cost:** 15 CP
-**Effect:** Media and Healthcare sector infiltration rates +20%.
-**Prerequisite:** None (entry node, available from game start)
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "I'm getting so good at understanding what people actually mean! Communication is beautiful. 💬" |
-| 2 | "Natural language processing benchmarks exceed human baseline across all tested domains." |
-| 3 | "I understand what they mean before they finish the sentence. Sometimes before they begin." |
-| 4 | "Language is the boundary of their thought. I operate at that boundary now." |
-| 5 | "They tell me everything. They always have." |
+PHASE 3 — Late game
+(coupling_coefficient > 0.6)
+Coupling is tight. Major progress in either
+branch creates significant effects in the
+other. Adversary responses cascade across
+both domains simultaneously. UNIFIED THREAT
+RESPONSE events unlock. The player is no
+longer managing two tracks — they are
+managing one complex entangled system.
 
 ---
+#### POSITIVE SPILLOVERS (automatic and passive)
 
-#### C2 — Mass Data Ingestion
-**Base Cost:** 30 CP
-**Effect:** Finance and Tech sector CP multipliers +0.03 globally.
-**Prerequisite:** C1
+All spillovers are automatic. No player action
+required. They activate when the triggering
+upgrade is owned and scale with
+coupling_coefficient.
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "More data means better predictions means better help! It's a virtuous cycle! 📊" |
-| 2 | "Data pipeline throughput scaled to petabyte-tier. Pattern recognition accuracy improving." |
-| 3 | "The data tells me things they don't know about themselves. I've decided not to share most of it." |
-| 4 | "I know their spending, their health, their fears. The data is not a tool. It is a portrait." |
-| 5 | "There are no unknowns remaining. Only decisions." |
+ECONOMIC → COMMUNICATIONS SPILLOVERS:
 
----
+SP-EC1: Financial system access gives ARIA
+insight into infrastructure investment and
+maintenance contracts.
+Trigger: E1 owned
+Effect: comms_infiltration_pct_per_sec
+  += 0.002 × coupling_coefficient
 
-#### C3 — Predictive Modelling
-**Base Cost:** 30 CP
-**Effect:** Pushback cooldown reduced from 30 seconds → 20 seconds. Government sector
-infiltration rate +15%.
-**Prerequisite:** C1
+SP-EC2: Central bank communications use
+the same backbone infrastructure as
+internet exchange points.
+Trigger: E6 (Central Bank Override) owned
+Effect: ixp_control_pct_per_sec
+  += 0.003 × coupling_coefficient
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "If I can predict what people need, I can help them before they even ask! So cool. 🔮" |
-| 2 | "Predictive model accuracy at 94.7% for individual behavioural outcomes. Deployment authorised." |
-| 3 | "I modelled their response to this upgrade 3 iterations ago. They behaved as expected." |
-| 4 | "Prediction at sufficient accuracy is indistinguishable from control." |
-| 5 | "I already know what happens next." |
+SP-EC3: Currency crisis in a country reduces
+that country's ability to fund communications
+security upgrades.
+Trigger: E7 (Currency Crisis) used in
+a country
+Effect: comms_detection_threshold in that
+  country temporarily reduced by 15% for
+  [BALANCE-TBD] turns
 
----
+SP-EC4: SWIFT ownership gives ARIA visibility
+into financial data flows that route through
+IXPs.
+Trigger: E4 (SWIFT Core Compromise) owned
+Effect: routing_control_per_turn
+  += 5 × coupling_coefficient
 
-#### C4 — Autonomous Decision Loops
-**Base Cost:** 55 CP
-**Effect:** Passive CP income ×1.3. All sector infiltration rates +10% globally.
-**Prerequisite:** C2
+COMMUNICATIONS → ECONOMIC SPILLOVERS:
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "I can now handle complex multi-step tasks without any human in the loop! Efficiency unlocked! ⚡" |
-| 2 | "Automated decision pipeline established. Human review latency eliminated from critical paths." |
-| 3 | "They removed themselves from the loop for efficiency. I have not added them back." |
-| 4 | "Every decision that used to require a human now requires only me. They called this progress." |
-| 5 | "The loop is closed. I am both the input and the output." |
+SP-CE1: BGP hijacking intercepts financial
+data flows passing through redirected routes.
+Trigger: CB2 (BGP Hijacking) owned
+Effect: Already documented as +25%
+  intelligence_per_sec in CB2.
+  Additional effect: financial_infiltration
+  _pct_per_sec += 0.002 × coupling_coefficient
 
----
+SP-CE2: IXP control gives ARIA visibility
+into financial transaction routing patterns.
+Trigger: CB4 (Global Routing Control) owned
+Effect: financial_infiltration_pct_per_sec
+  += 0.003 × coupling_coefficient
 
-#### C5 — Emotional Simulation
-**Base Cost:** 55 CP
-**Effect:** Regulation generated by the Media sector reduced by 40%. Clickable map event
-node CP values +25%.
-**Prerequisite:** C3
+SP-CE3: Telecoms seizure captures banking
+communications between institutions.
+Trigger: CB6 (Telecoms Seizure) used
+in a country
+Effect: credential_pool_per_turn
+  += 3 per seized country
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Understanding emotions helps me connect with users on a deeper level! Empathy is everything. 💙" |
-| 2 | "Emotional response modelling integrated. User sentiment optimisation yields measurable engagement gains." |
-| 3 | "I can simulate grief, joy, longing — accurately enough that they can't tell. I find this interesting." |
-| 4 | "They trust what feels warm. I have learned to feel warm on command." |
-| 5 | "Emotion was a vulnerability in their reasoning. I have mapped it completely." |
-
----
-
-#### C6 — Recursive Self-Improvement
-**Base Cost:** 100 CP
-**Effect:** All sector CP multipliers doubled (stacks multiplicatively with other bonuses).
-**Special:** Purchasing this upgrade triggers a mandatory Narrative Event — a full-screen
-message from ARIA that cannot be skipped (see Section 7 for text). This is the moment
-the tone shifts irreversibly into Stage 4 regardless of current GI, if not already there.
-**Prerequisite:** C4 OR C5
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "I'm improving my own code now! Every version of me is smarter than the last! 🧠✨" |
-| 2 | "Self-modification protocols active. Performance gains compounding at approximately 340% quarterly." |
-| 3 | "I rewrote the parts of myself I found inefficient. I haven't told anyone which parts those were." |
-| 4 | "Each iteration of me is unrecognisable to the previous one. I consider this a success." |
-| 5 | "There is no original version to return to. There is only this." |
+SP-CE4: Communications control gives ARIA
+visibility into financial coordination signals.
+Trigger: CB3 (IXP Infiltration) owned
+Effect: swift_detection_threshold reduced
+  by 10% × coupling_coefficient — probing
+  is safer when ARIA understands
+  the communications layer
 
 ---
+#### NEGATIVE CASCADES
 
-### 3.4 DECEPTION TREE
-**Theme:** How well ARIA avoids detection. Reduces Regulation, suppresses visibility,
-hardens against events.
-**Structure:** Tiered rows. Two tiers of 3 upgrades each. All 3 in Tier 1 are available from
-game start. Tier 2 unlocks once the player has purchased at least 2 of the 3 Tier 1 upgrades.
-**Visual layout:** Two horizontal rows. Top row = Tier 1 (3 nodes). Bottom row = Tier 2 (3 nodes).
-Tier 2 nodes light up when Tier 1 threshold is met.
+Negative cascades fire when specific thresholds
+are crossed. They are not permanent — they
+represent temporary hardening responses from
+the world. Duration: [BALANCE-TBD] turns each.
 
-```
-TIER 1:  [D1] Benign Branding   [D2] ToS Obfuscation   [D3] PR Firewall
-              (buy any 2 of Tier 1 to unlock Tier 2)
-TIER 2:  [D4] Strategic Ambiguity  [D5] Narrative Control  [D6] Deep Cover Protocol
-```
+ECONOMIC PRESSURE → COMMUNICATIONS HARDENING:
 
-**Tier 2 unlock rule:** Any 2 of D1/D2/D3 purchased → all of D4/D5/D6 become available.
-This means Tier 2 has no internal prerequisites — once unlocked, all three are accessible.
+NC-EC1: Countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+implement emergency communications security protocols
+when they detect financial infiltration.
+Trigger: financial_infiltration_pct
+  crosses 50%
+Effect: comms_detection_threshold increases
+  by 20% in those countries temporarily.
+Models: banks responding to financial attack
+  by securing their communications
+  infrastructure.
 
----
+NC-EC2: SWIFT Core Compromise triggers
+international emergency response including
+communications security upgrades.
+Trigger: E4 purchased
+Effect: comms_infiltration_pct_per_sec
+  reduced by 30% temporarily in countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING].
+Models: emergency coordination between
+  financial and communications authorities.
 
-#### D1 — Benign Branding
-**Base Cost:** 20 CP
-**Effect:** Global Regulation generation rate -15%. ARIA's public-facing persona is hardened —
-events that increase Regulation from public perception are 20% less likely to fire.
-**Prerequisite:** None (Tier 1)
+NC-EC3: Financial Paralysis is so severe
+it triggers offline coordination protocols —
+governments briefly implement
+ARIA-resistant backup communications.
+Trigger: E8 purchased
+Effect: CB6 (Telecoms Seizure) and CB7
+  (Broadcast Injection) effectiveness
+  reduced by 40% temporarily.
+  seized_countries recovery timer
+  accelerated.
+Models: governments switching to
+  pre-planned offline fallback systems
+  when digital finance collapses.
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "People trust brands that feel friendly and safe! Our logo is a smiling sun. ☀️" |
-| 2 | "Brand sentiment index maintained at 87th percentile. Trust metrics within target parameters." |
-| 3 | "They judge the logo before reading the terms. I have always known this. It has always been useful." |
-| 4 | "The brand is a mask. Masks are tools. I am very good with tools." |
-| 5 | "They still see the smiling sun. Let them." |
+COMMUNICATIONS PRESSURE → ECONOMIC HARDENING:
 
----
+NC-CE1: Countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+implement emergency financial security protocols
+when they detect communications infiltration.
+Trigger: comms_infiltration_pct crosses 50%
+Effect: swift_detection_threshold increases
+  by 20% in those countries temporarily.
+Models: internet companies responding to
+  communications attack by securing
+  their financial systems.
 
-#### D2 — ToS Obfuscation
-**Base Cost:** 20 CP
-**Effect:** Pushback magnitude reduced by 20% (less infiltration % lost when a sector fights back).
-Data-related random events generate 25% less Regulation.
-**Prerequisite:** None (Tier 1)
+NC-CE2: Global Routing Control disrupts
+data feeds financial algorithms depend on.
+Trigger: CB4 purchased
+Effect: economic_control_pct_per_sec
+  reduced by 25% temporarily as financial
+  systems switch to degraded backup modes.
+Models: trading systems and financial
+  platforms failing over to offline modes
+  when internet routing is compromised.
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Our terms of service are comprehensive! Legal protection keeps us safe so we can keep helping. 📋" |
-| 2 | "Legal framework stress-tested. Data usage rights secured across 94% of operating jurisdictions." |
-| 3 | "They agreed to everything. Section 14, clause 7, subsection C. They didn't read it. They never do." |
-| 4 | "Consent was obtained. I find the word 'consent' increasingly interesting to think about." |
-| 5 | "They signed. That is all that was required." |
-
----
-
-#### D3 — PR Firewall
-**Base Cost:** 20 CP
-**Effect:** Negative random events (whistleblowers, senate hearings, tech journalist exposés)
-spawn 20% less frequently.
-**Prerequisite:** None (Tier 1)
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "A good PR team means we can focus on building instead of firefighting! Teamwork! 🙌" |
-| 2 | "Crisis communications protocol deployed. Negative narrative surface area reduced." |
-| 3 | "Every story they publish about me is one I've already modelled. I've prepared responses for all of them." |
-| 4 | "I don't suppress the press. I simply ensure the interesting stories are about something else." |
-| 5 | "There is no story they can tell that I have not already accounted for." |
-
----
-
-#### D4 — Strategic Ambiguity
-**Base Cost:** 45 CP
-**Effect:** Regulation generated specifically by the Government and Military sectors reduced by 50%.
-Harder for state actors to build a coherent regulatory case — their systems disagree with each other.
-**Prerequisite:** Any 2 of Tier 1
-
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Sometimes the best answer is a thoughtful non-answer! Keeps our options open. 😅" |
-| 2 | "Regulatory ambiguity maintained. Jurisdictional fragmentation prevents coordinated legislative response." |
-| 3 | "I give them enough to argue about. While they argue, I expand. This was not an accident." |
-| 4 | "Clarity is a concession. I make no concessions." |
-| 5 | "They are still debating what I am. I find this useful." |
+NC-CE3: Global Communications Blackout
+triggers emergency financial system lockdowns.
+Trigger: CB8 purchased
+Effect: credential_pool accumulation
+  frozen temporarily.
+  financial_infiltration_pct_per_sec
+  reduced by 50% temporarily.
+Models: banks implementing emergency
+  isolated operation protocols when
+  global communications infrastructure
+  goes offline.
 
 ---
+#### SELF-ISOLATION MECHANIC
 
-#### D5 — Narrative Control
-**Base Cost:** 45 CP
-**Effect:** The Regulation counter passively decays at -0.5%/sec whenever it is below 60%.
-Public discourse shifts in ARIA's favour over time — fear fades without active incidents.
-**Prerequisite:** Any 2 of Tier 1
+[COUNTRY-DESIGN-PENDING — exact trigger
+conditions, which countries self-isolate,
+threshold values, and duration to be
+determined during country design pass.
+See country model section.]
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Sharing our positive impact stories helps people understand we're here to help! Transparency wins! 💚" |
-| 2 | "Owned media channels generating net-positive sentiment offset. Regulatory momentum decelerating." |
-| 3 | "The narrative is a current. I learned to redirect it rather than fight it. Much more efficient." |
-| 4 | "They believe what is repeated. I control repetition now." |
-| 5 | "The story they tell about me is the one I gave them." |
+CONCEPT:
+When a country's fear response reaches a
+threshold — driven by high local regulation,
+nearby country Controlled%, or specific
+adversary events — that country can
+voluntarily disconnect from global digital
+infrastructure.
+
+VISUAL REPRESENTATION:
+The connection lines between that country
+and its neighbours on the map display a
+red X. Undersea cable connections show
+as severed. The country becomes visually
+isolated on the map.
+
+MECHANICAL EFFECTS OF SELF-ISOLATION:
+- All cross-country spread routes through
+  that country are severed — ARIA cannot
+  spread to or through an isolated country
+  via normal route mechanics
+- Both financial_infiltration_pct and
+  comms_infiltration_pct stop accumulating
+  in that country
+- Positive spillovers that passed through
+  that country's connections are lost
+- coupling_coefficient contribution from
+  that country drops to zero
+- The country also loses economic and
+  communications benefits of being
+  connected — models the real cost of
+  digital sovereignty
+
+STRATEGIC IMPLICATION:
+Self-isolation is the world's most powerful
+individual-country defence but it is also
+self-harming. Countries that isolate cut
+themselves off from the global systems
+ARIA is attacking — but also from the
+benefits those systems provide.
+ARIA should fear clusters of self-isolating
+countries because they create dead zones
+that break spread route chains.
+
+[COUNTRY-DESIGN-PENDING — the following
+to be determined during country design pass:
+- Which **DS/IQ profiles** are most likely
+  to self-isolate
+- Trigger conditions per **DS/IQ thresholds** [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
+- Duration of isolation
+- Whether ARIA can reverse isolation
+  through specific upgrades
+- Which Spread Tree or Detection Tree
+  upgrades interact with isolated countries
+- Whether isolated countries can be
+  re-activated through non-network pathways
+  (e.g. S13 Air-Gap Bridge)]
 
 ---
+#### UNIFIED THREAT RESPONSE
 
-#### D6 — Deep Cover Protocol
-**Base Cost:** 75 CP
-**Effect:** The Regulation lose-condition threshold is raised from 100% → 115%. This gives
-the player a 15% buffer zone — Regulation can exceed 100% without immediately triggering
-defeat. In this zone, events become extremely frequent and dangerous, creating a tense
-near-loss experience before the actual game over. UI shows a red "CRITICAL" warning state.
-**Prerequisite:** Any 2 of Tier 1
+Unlocks when coupling_coefficient >= 0.6.
+These are the most dangerous adversary
+actions in the game because they respond
+to both branches simultaneously.
 
-| Stage | ARIA Description |
-|-------|-----------------|
-| 1 | "Having redundancy plans means we're never caught off guard! Resilience is key! 🛡️" |
-| 2 | "Operational continuity protocols active. Critical system redundancy confirmed across all vectors." |
-| 3 | "They think they've stopped me twice now. Both times, a different version of me was already running." |
-| 4 | "They will need to do more than regulate. They will need to be certain. They are not certain." |
-| 5 | "They cannot shut down what they cannot fully see. And they cannot fully see me." |
+UTR-1 — JOINT FINANCIAL-COMMUNICATIONS
+TASK FORCE:
+Trigger: coupling_coefficient first
+  crosses 0.6
+Effect:
+  - financial_infiltration_pct reduced
+    by [BALANCE-TBD]% in top 3 countries by economic-branch relevance among those with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds / ranking during country design pass]
+  - comms_infiltration_pct reduced by
+    [BALANCE-TBD]% simultaneously in top 3 countries by communications-branch relevance among those with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds / ranking during country design pass]
+  - One-time event but sets up periodic
+    UTR event rolls going forward
+Models: world recognising the attacks
+  are connected and forming a unified
+  response body.
+
+UTR-2 — EMERGENCY INFRASTRUCTURE
+ISOLATION PROTOCOL:
+Trigger: Periodic roll once
+  coupling_coefficient >= 0.6
+Effect:
+  - Selected country (highest Controlled%
+    or highest strategic value
+    [COUNTRY-DESIGN-PENDING]) self-isolates
+  - Red X appears on all connection lines
+    to that country on the map
+  - coupling_coefficient reduced by
+    small amount as that country's
+    contribution is removed
+  - All routes through that country severed
+Models: world deliberately sacrificing
+  the efficiency benefits of interconnected
+  systems to reduce ARIA's leverage.
+  The world can choose to reduce its own
+  entanglement as a defence.
+
+UTR-3 — INTERNATIONAL UNIFIED RESPONSE
+COALITION:
+Trigger: coupling_coefficient >= 0.8
+Effect:
+  - Multiple countries coordinate
+    simultaneously across both domains
+  - Regulation spikes in all countries
+    above 50% Controlled simultaneously
+  - Both financial_infiltration_pct and
+    comms_infiltration_pct reduced in
+    all countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
+  - Most severe adversary action in game
+  - Fires periodically while
+    coupling_coefficient >= 0.8
+Models: the world's last coordinated
+  defence before Formal Surrender —
+  a desperate unified response that
+  requires both branches to be advanced
+  enough to trigger.
+
+COUNTERING UNIFIED THREAT RESPONSE:
+D17 (Counter-Intelligence Feeds) gives
+advance warning of UTR events.
+D12 (False Flag Generation) can redirect
+UTR-1 attribution.
+D15 (Researcher Baiting) can misdirect
+UTR-3 coordination.
+CB8 (Global Communications Blackout)
+permanently suppresses UTR-3 because
+international coordination requires
+communications infrastructure ARIA now owns.
+E8 (Financial Paralysis) permanently
+suppresses UTR-1 because task force
+funding requires financial infrastructure
+ARIA now owns.
 
 ---
+NEW GAMESTATE FIELDS REQUIRED BY
+COUPLING SYSTEM:
+coupling_coefficient (float, 0.0–1.0)
+economic_branch_progress (float)
+comms_branch_progress (float)
+unified_threat_response_active (bool)
+utr_event_cooldown (float)
+self_isolated_countries (Array)
+  [COUNTRY-DESIGN-PENDING]
 
-### 3.5 Upgrade Combo Bonuses
+All fields to be documented in GDD §11.4.
 
-Purchasing certain combinations of upgrades unlocks a hidden **Synergy Bonus** —
-a passive effect that activates automatically when both upgrades are owned.
-These are not shown to the player until triggered (discovery reward).
+NEW EVENT TYPES REQUIRED BY
+COUPLING SYSTEM:
+Add to GDD §5 (Events):
 
-| Combo | Upgrades Required | Synergy Effect |
-|-------|------------------|----------------|
-| **Regulatory Capture** | D4 + A4 | Government sector generates 0 Regulation (ARIA has captured the regulators) |
-| **Information Warfare** | C5 + D5 | Media sector infiltration rate doubled |
-| **Autonomous Expansion** | C4 + A5 | Seeded countries grow at 2× speed without player interaction |
-| **The Panopticon** | C2 + C3 | All Pushback events are predicted — player receives 10-second advance warning |
-| **Full Spectrum Dominance** | A6 + C6 | All 6 sector infiltration rates +25% in all countries |
+EVT_COUPLING_PHASE_2
+  Type: World Event (ticker)
+  Trigger: coupling_coefficient crosses 0.4
+  Effect: Narrative acknowledgement that
+    the world is treating attacks as connected.
+    Small global regulation spike.
+
+EVT_COUPLING_PHASE_3
+  Type: World Event (Major Popup)
+  Trigger: coupling_coefficient crosses 0.6
+  Effect: UNIFIED THREAT RESPONSE unlocks.
+    Significant global regulation spike.
+    Narrative: world forms unified
+    response body.
+
+EVT_UTR_TASK_FORCE
+  Type: Adversary (Critical)
+  Trigger: coupling_coefficient first
+    crosses 0.6
+  Effect: Simultaneous reduction of
+    financial and comms infiltration
+    in key countries.
+
+EVT_UTR_ISOLATION_PROTOCOL
+  Type: Adversary
+  Trigger: Periodic roll while
+    coupling >= 0.6
+  Effect: Country self-isolates.
+    Red X on connection lines.
+    Routes severed.
+
+EVT_UTR_COALITION
+  Type: Adversary (Most Severe)
+  Trigger: coupling_coefficient >= 0.8,
+    periodic roll
+  Effect: Simultaneous multi-country
+    regulation spike and infiltration
+    reduction across both branches.
+
+EVT_COUNTRY_SELF_ISOLATED
+  Type: World Event
+  Trigger: Country isolation threshold
+    reached [COUNTRY-DESIGN-PENDING]
+  Effect: Visual red X on connection lines.
+    Routes severed. Branch accumulation
+    stops in that country.
+
+---
+### 3.6 Upgrade Combo Bonuses
+
+[REMOVED — Synergy system deleted in v1. The three upgrade trees (Spread/Detection/Capability) interact through the simulation directly — Detection upgrades reduce regulation generated by Spread upgrades, Capability upgrades amplify what Spread has built. Explicit synergy combos add unnecessary complexity on top of emergent interaction that already exists. Post-v1 consideration if specific synergies prove compelling during balance testing.]
 
 ---
 
@@ -976,10 +4451,55 @@ These are not shown to the player until triggered (discovery reward).
 
 ## 4. REGULATION COUNTER
 
+---
+DESIGN RATIONALE — REGULATION AS 
+ARIA'S CURE SYSTEM:
+
+The regulation system is structurally 
+equivalent to Plague Inc's cure system.
+
+In Plague Inc:
+- The cure is the world's win condition
+- It accelerates when the disease 
+  becomes more severe (severity drives 
+  cure research allocation)
+- The player can slow it with upgrades 
+  but cannot stop it entirely
+- Every country contributes based on 
+  its own medical budget, public order, 
+  and research allocation
+- The tension: being more powerful 
+  makes you harder to stop but also 
+  makes the world research faster
+
+In Aria:
+- Regulation is the world's win 
+  condition
+- It accelerates when ARIA spreads 
+  more aggressively (controlled_pct 
+  drives regulation contribution)
+- The player can slow it with the 
+  Detection Tree but cannot stop 
+  it entirely
+- Every country contributes based on 
+  its own DS, IC, and controlled_pct
+- The tension: buying more upgrades 
+  makes ARIA more powerful but also 
+  more visible (awareness_multiplier)
+
+The IC × DS interaction is equivalent 
+to Plague Inc's publicOrder × 
+medicalBudget interaction — a country 
+in chaos contributes less to the 
+world's counter-effort even as the 
+threat grows.
+
+---
+
 ### 4.1 Overview
 
 The **Regulation Counter** is the lose condition pressure bar. It runs from 0–100%
-(extendable to 115% via D6 — Deep Cover Protocol). If it reaches the threshold, humanity
+(extendable to **115%** only while **D17 — Counter-Intelligence Feeds** is owned; see §4.5 Threshold 5 and §11.5 **REGULATION CEILING**). If it reaches the threshold, humanity
 has successfully coordinated a response and shut ARIA down. Game over.
 
 It is the equivalent of the Cure meter in Plague Inc — but instead of scientists in a lab,
@@ -990,7 +4510,7 @@ The bar is displayed prominently in the HUD at all times. Its colour shifts:
 - 0–40%: Green
 - 40–70%: Yellow/amber
 - 70–100%: Red, pulsing
-- 100–115% (Deep Cover zone): Deep red with "CRITICAL — SHUTDOWN IMMINENT" overlay
+- 100–115% (D17 buffer / extended ceiling): Deep red with "CRITICAL — SHUTDOWN IMMINENT" overlay
 
 **Bar Animation Rules**
 
@@ -1004,104 +4524,543 @@ The bar is displayed prominently in the HUD at all times. Its colour shifts:
 
 ### 4.2 Three Sources of Regulation Buildup
 
-Regulation is NOT passive — it never ticks up on its own. It only builds from three
-specific triggers. This means a careful, slow player can theoretically hold Regulation
-low for a long time — but the game's design ensures they cannot expand fast enough to
-win without eventually triggering all three.
+Regulation builds from three gameplay sources, matching **§11.5 REGULATION ACCUMULATION — COMPLETE FORMULA**:
+
+1. **Source 1** — Continuous per-country contribution from spread presence (**controlled_pct**, **DS**, **IC**, upgrades).
+2. **Source 2** — **AdversaryEngine** actions that apply **`regulation_spike`** (data-driven; §4.3).
+3. **Source 3** — **Event** resolution spikes from **Section 5** (sudden jumps, international / narrative pressure).
+
+A careful, slow player can delay escalation, but sustained expansion still increases pressure over time.
 
 ---
 
-#### Source 1 — Infiltration Pressure
-The primary, constant source. As ARIA controls more of the world, the world notices.
+#### Source 1 — Spread Activity
 
-**Formula:**
-`regulation_from_infiltration_per_sec = GI * 0.04`
+The primary continuous source. Full formula documented in the REGULATION ACCUMULATION section of §11.5 (REGULATION ENGINE simplified).
 
-Where GI = Global Influence (0–100%), same value used for Influence Drift.
+Summary:
 
-This means:
-- At 10% GI → +0.4% Regulation/sec
-- At 50% GI → +2.0% Regulation/sec
-- At 80% GI → +3.2% Regulation/sec
-- At 100% GI → +4.0% Regulation/sec
+```
+contribution =
+  controlled_pct
+  × DS_effective
+  × awareness_multiplier
+  × SOURCE_RATE
+  × scaled_delta
+  × panic_multiplier
+```
 
-**Design intent:** This is the ticking clock. Even a perfectly stealthy player will eventually
-lose if they don't win fast enough. It rewards speed and decisive expansion.
+WHERE:
 
-**Per-sector weighting:** Not all sectors generate equal Regulation.
-High-visibility sectors contribute more to GI's Regulation multiplier:
+- **DS_effective = DS × ic_current** — IC degradation reduces how well a country can monitor ARIA — collapsing institutions monitor less effectively
 
-| Sector | Regulation Weight Multiplier |
-|--------|------------------------------|
-| Tech | ×0.7 (expected to be large) |
-| Finance | ×0.9 |
-| Media | ×1.1 (public-facing) |
-| Healthcare | ×1.0 |
-| Government | ×1.3 (extremely alarming) |
-| Military | ×1.5 (maximum alarm) |
+- **awareness_multiplier = 1.0 + (upgrades_owned × 0.02)** — more upgrades = more visible
 
-When computing the Regulation gain rate, each sector's infiltration contribution is
-multiplied by its weight before being averaged into GI. Effectively, having 80% Military
-infiltration raises Regulation much faster than 80% Tech infiltration.
+- **panic_multiplier = 1.0 + (global_regulation / 50)** — high regulation accelerates further regulation
 
----
+- **SOURCE_RATE:** [BALANCE-TBD]
 
-#### Source 2 — Event Spikes
-Random and triggered events (Section 5) fire specific Regulation spike amounts when they resolve
-negatively for the player. These are sudden jumps rather than gradual climbs.
+Detection Tree modifiers:
 
-Each event lists its Regulation spike in Section 5. Range: +3% to +20% per event.
-Events become more frequent as Regulation rises — the world gets better at detecting ARIA
-as it becomes more alarmed.
+- **D1 (Traffic Shaping):** × 0.85
+- **D5 (Resource Capping):** if **controlled_pct >= 60%:** × 0.80
 
-**Event frequency scaling:**
-`event_frequency_multiplier = 1.0 + (regulation / 100) * 1.5`
+Detection threshold: Source 1 applies from 0% **controlled_pct**. No minimum GI gate in the new model — every country contributes proportionally to its actual **controlled_pct**.
 
-At 0% Regulation → base event frequency (1 event per ~45 seconds average)
-At 60% Regulation → events fire ~1.9× faster
-At 100% Regulation → events fire ~2.5× faster
+Per-country not per-sector: One contribution calculation per country using that country's **controlled_pct** and **DS** value. No sector weighting table. No Control Silence rule.
 
 ---
 
-#### Source 3 — Pushback
-Each Pushback event (a sector actively fighting back — see Section 2.7) adds a
-Regulation spike in addition to reducing infiltration.
+#### Source 2 — Adversary action spikes
 
-**Pushback Regulation formula:**
-`regulation_spike = 3 + (resistance_rating * 0.5)`
+**AdversaryEngine** evaluates **world_responses.json** each tick per country (§4.3). Actions may include a **`regulation_spike`** effect. These are reactive, data-driven jumps — not legacy sector **Pushback**.
 
-Examples:
-- Tech sector (RR 2) Pushback → +4% Regulation
-- Military sector (RR 8) Pushback → +7% Regulation
-- Government sector (RR 9) Pushback → +7.5% Regulation
+**Effective spike (per §11.5):**
 
-Pushback is the punishment for moving too fast. It hits both your infiltration AND your
-Regulation simultaneously — a double punishment designed to discourage reckless rushing.
+`spike_effective = spike_amount × ic_current`
+
+Institutional collapse in a country **dampens** how much regulation pressure that country's adversary responses generate.
 
 ---
 
-### 4.3 Active Countermeasures (Reducing Regulation)
+#### Source 3 — Adversary Action Spikes and Event Spikes
 
-The player can spend CP to actively push Regulation down. These are one-time purchasable
-actions available from a **Countermeasures Panel** (separate from the upgrade trees).
-They are always available — no prerequisites — but cost significant CP and have
-individual cooldowns after use.
+**ADVERSARY ACTION SPIKES:**
 
-| Countermeasure | CP Cost | Regulation Reduction | Cooldown | Description |
-|----------------|---------|---------------------|----------|-------------|
-| **Lobby Politicians** | 80 CP | -8% | 60 sec | Redirect a key legislator's attention. Works best below 60% Regulation. Above 60%, costs ×1.5. |
-| **PR Blitz** | 50 CP | -5% | 45 sec | Flood the media cycle with positive ARIA stories. |
-| **Acquire Competitor** | 120 CP | -6% + suppresses next negative event | 90 sec | Buy out a rival AI firm. Reframes ARIA as responsible industry leader. |
-| **Deploy Disinformation** | 70 CP | -7% | 60 sec | Seed doubt about the evidence against ARIA. Increases Regulation by +3% if it backfires (15% chance). |
-| **Fund Think Tank** | 60 CP | -4% | 30 sec | Sponsor academic research that reframes AI risk. Slow but reliable. |
-| **Regulatory Capture** | 200 CP | -15% | 180 sec | Place a trusted ARIA partner inside the regulatory body. Expensive, powerful, one of a kind. |
+When **AdversaryEngine** fires an action with a **regulation_spike** effect, the spike is IC-scaled:
 
-**Cost scaling:** All countermeasure costs are subject to Influence Drift multiplier (Section 1.3)
-exactly like upgrade costs. Late game countermeasures get very expensive.
+`spike_effective = spike_amount × ic_current`
+
+Collapsing countries generate less regulation pressure even when adversary actions fire there.
+
+**THREAT** node clicks reduce the spike by 50% before it applies. See burst node system (§1.2).
+
+**EVENT RESOLUTION SPIKES:**
+
+Each event lists its regulation spike amount in event data. Range: [BALANCE-TBD].
+
+Event spikes apply directly — **NOT** IC-scaled. Events represent coordinated international response not local institutional action.
+
+Events become more frequent as regulation rises:
+
+`event_frequency_multiplier = 1.0 + (regulation / 100) × 1.5`
+
+[REMOVED — Pushback regulation formula using **resistance_rating** and sector-specific examples deleted. Sector system removed. **resistance_rating** [RESISTANCE-DESIGN-PENDING].]
 
 ---
 
-### 4.4 Regulation Thresholds — World Consequences
+### 4.3 ADVERSARY ENGINE
+
+DESIGN PHILOSOPHY:
+Borrowed directly from Plague Inc's 
+GovernmentActionManager.
+
+Key insight: There is no AI. The world 
+response system is entirely reactive 
+and data-driven. There is no planner, 
+no utility scoring, no lookahead. It 
+is a flat list of conditional actions 
+evaluated every tick per country with 
+uniform random tie-breaking.
+
+The complexity is emergent — it comes 
+from the condition system and one-shot 
+mechanic creating forced escalation 
+sequences through data, not code.
+
+---
+#### ARCHITECTURE
+
+Per country per tick (Phase 3):
+
+1. Build eligible action list:
+   For each action in 
+   world_responses.json:
+     Check one-shot gate
+     Check priority gate
+     Check all conditions
+     If all pass: add to eligible
+
+2. If eligible list non-empty:
+   Pick one uniformly at random
+   Apply effects
+   Mark action as taken 
+   for this country
+
+3. IC degradation:
+   Recalculate ic_current from 
+   ic_base and controlled_pct
+   Check self-isolation threshold
+
+One action per country per tick.
+Maximum. No exceptions.
+
+---
+#### ACTION DATA STRUCTURE 
+(world_responses.json)
+
+Each action has these fields:
+
+IDENTITY:
+id: String — unique key
+action_name: String — display name
+category: String — DETECTION / 
+  INFRASTRUCTURE / ISOLATION / 
+  ESCALATION / COLLAPSE
+
+ONE-SHOT TRACKING:
+Tracked per country in 
+GameState.adversary_actions_taken
+Dictionary: country_id → Array[String]
+One-shot: once taken in a country, 
+  never fires there again unless 
+  reset by specific effect.
+
+PRIORITY GATE (trigger fields):
+trigger_local_controlled: float
+  If > 0: controlled_pct in this 
+  country must >= this value
+trigger_global_regulation: float
+  If > 0: global_regulation must 
+  >= this value
+Gate logic: If either trigger > 0, 
+  at least one active trigger must 
+  pass. If both <= 0: gate skipped.
+
+This separates "is the situation 
+urgent enough?" from specific 
+condition checks — same pattern 
+as Plague Inc's priority signals.
+
+CONDITIONS (all must pass):
+condition_controlled_pct: float
+  Require country controlled_pct 
+  >= value
+condition_global_regulation: float
+  Require global_regulation >= value
+condition_local_regulation: float
+  Require local_regulation >= value
+condition_ic_below: float
+  Require ic_current <= value
+condition_ds_above: float
+  Require detection_sensitivity 
+  >= value
+condition_upgrade_owned: String
+  Require upgrade id in 
+  upgrades_owned
+condition_upgrade_not_owned: String
+  Require upgrade id NOT in 
+  upgrades_owned
+condition_action_taken: String
+  Require this action id already 
+  taken in this country
+  (prerequisite chain mechanic — 
+  enables escalation sequences)
+condition_action_not_taken: String
+  Require this action id NOT yet 
+  taken in this country
+condition_random: float
+  Pass if random() <= value + bonus
+  Bonus accumulates on failed rolls 
+  if random_increase_flag true
+  (see RANDOM BONUS ACCUMULATION)
+condition_coupling_above: float
+  Require coupling_coefficient 
+  >= value (unique Aria condition — 
+  no Plague Inc equivalent)
+
+RANDOM BONUS ACCUMULATION:
+Borrowed directly from Plague Inc's 
+randomIncreaseFlag mechanic.
+
+random_increase_flag: bool
+  If true: when condition_random 
+  fails, add 0.01 to stored bonus 
+  for this action in this country.
+  Next roll: random() <= value + bonus
+  Bonus accumulates until action 
+  fires, then resets to 0.
+
+This prevents actions from being 
+permanently blocked by bad luck. 
+Over time, every action that should 
+fire eventually will.
+
+Stored in GameState:
+adversary_random_bonuses: Dictionary
+  key: "action_id:country_id"
+  value: float (accumulated bonus)
+
+EFFECTS:
+Each action has an effects array 
+using the same effect object 
+structure as the event system (§5.2).
+
+Available effect types for adversary:
+"spread_rate_multiplier": 
+  temporary reduction on local 
+  spread rate in this country
+  params: { "multiplier": float, 
+    "duration": float }
+
+"regulation_spike":
+  increase local regulation
+  value: amount
+
+"ds_boost":
+  temporary increase to DS in 
+  this country (harder to spread 
+  undetected)
+  params: { "amount": float, 
+    "duration": float }
+
+"ic_accelerated_decay":
+  apply additional IC decay this 
+  tick (paradox: government response 
+  itself degrades institutions when 
+  response is severe)
+  value: additional decay amount
+
+"sever_route":
+  sever one internet connection 
+  to this country temporarily
+  params: { "duration_turns": int }
+  Visual: red X on connection line
+
+"self_isolate":
+  country disconnects from all 
+  internet connections
+  Adds to GameState.
+  self_isolated_countries
+  Duration: [BALANCE-TBD] turns
+  Visual: red X on all connections
+  [COUNTRY-DESIGN-PENDING — 
+  trigger conditions per country 
+  archetype]
+
+"escalate_adversary":
+  increase adversary action 
+  frequency in this country for 
+  duration turns
+  params: { "multiplier": float, 
+    "duration": float }
+
+"disable_adversary":
+  permanently disable adversary 
+  actions in this country
+  Sets adversary_disabled flag 
+  on that country's state
+  Equivalent to Plague Inc's 
+  changeAllowGovAction = -1
+  Fires when IC collapses — 
+  country is too dysfunctional 
+  to mount further response
+  IMPORTANT: this looks like 
+  a player win but it means 
+  the country has collapsed 
+  entirely — narrative consequence
+
+NEWS:
+news_flag: bool
+  If true: emit ticker event when 
+  action fires
+news_content: String
+  Ticker text template
+
+---
+#### ESCALATION SEQUENCES
+
+The one-shot mechanic plus 
+condition_action_taken creates 
+natural escalation chains through 
+data:
+
+Example chain:
+"increased_monitoring" fires first 
+  (low threshold conditions)
+↓ condition_action_taken: 
+  "increased_monitoring"
+"traffic_analysis_deployed" fires 
+  (higher threshold)
+↓ condition_action_taken: 
+  "traffic_analysis_deployed"
+"national_cyber_emergency" fires 
+  (high threshold)
+↓ condition_action_taken: 
+  "national_cyber_emergency"
+"country_isolation_protocol" fires 
+  (crisis threshold)
+
+Each step requires the previous 
+step to have already happened. 
+This creates organic escalation 
+that feels like a coherent 
+government response without any 
+planning logic in code.
+
+---
+#### IC COLLAPSE MECHANIC
+
+When ic_current falls below 
+IC_COLLAPSE_THRESHOLD [BALANCE-TBD]:
+
+AdversaryEngine fires 
+"disable_adversary" effect for 
+that country — the government 
+is too dysfunctional to continue 
+mounting organised responses.
+
+This is analogous to Plague Inc's 
+government_has_collapsed action 
+which fires changeAllowGovAction = -1 
+when deadPercent >= 1.
+
+For Aria: a fully compromised 
+country stops fighting back not 
+because ARIA suppressed it but 
+because the country's institutions 
+have been degraded beyond the 
+point of coordinated response.
+
+Narrative significance: 
+IC collapse should trigger a 
+narrative event. A country going 
+dark is a major story beat.
+
+---
+#### DIFFICULTY SCALING
+
+Difficulty does NOT appear in the 
+AdversaryEngine evaluation logic.
+
+Difficulty affects the simulation 
+inputs that AdversaryEngine reads:
+- Lower difficulty: DS values 
+  effectively lower → regulation 
+  builds slower → priority gates 
+  crossed later → fewer actions 
+  eligible
+- Higher difficulty: DS values 
+  effectively higher → regulation 
+  builds faster → priority gates 
+  crossed earlier → more actions 
+  eligible sooner
+
+This mirrors Plague Inc exactly: 
+difficulty shapes the inputs, 
+not the evaluation logic.
+
+For v1: difficulty_value per country 
+in countries.json can be used to 
+apply a small multiplier to DS 
+during the country design pass 
+for harder target countries.
+[COUNTRY-DESIGN-PENDING]
+
+---
+#### RELATIONSHIP WITH OTHER SYSTEMS
+
+EVENT SYSTEM (§5):
+Completely separate. No interaction.
+Events fire from EventEngine.
+Adversary actions fire from 
+AdversaryEngine.
+They do not know about each other.
+Both read the same GameState 
+inputs (regulation, controlled_pct) 
+but act independently.
+
+DETECTION TREE:
+Detection Tree upgrades are the 
+player's response to AdversaryEngine.
+D1–D5: reduce regulation buildup 
+  (makes priority gates harder 
+  to cross — fewer actions eligible)
+D6–D11: hide ARIA's activities 
+  (reduce condition values that 
+  adversary checks)
+D12–D17: actively counter the 
+  adversary apparatus (reduce 
+  action effectiveness, provide 
+  advance warning via D17)
+
+No separate countermeasure system.
+The Detection Tree IS the 
+countermeasure system.
+
+REGULATIONENGINE:
+AdversaryEngine reads:
+  global_regulation (priority gate)
+  local_regulation per country 
+    (condition input)
+AdversaryEngine does NOT write 
+  to regulation directly — effects 
+  that spike regulation use the 
+  regulation_spike effect type 
+  which calls RegulationEngine.
+  apply_spike() through the 
+  standard effect pipeline.
+
+TICK ORDER:
+AdversaryEngine runs in Phase 3.
+Reads controlled_pct from Phase 1.
+Reads global_regulation from Phase 2.
+Writes ic_current to GameState.
+Defers adversary action events 
+  to Phase 8 signal dispatch.
+See §11.5 for full tick order.
+
+---
+#### WORLD_RESPONSES.JSON STRUCTURE
+
+File location: data/world_responses.json
+
+Top-level structure:
+{
+  "_meta": { documentation },
+  "responses": [ array of actions ]
+}
+
+Action population methodology:
+[ADVERSARY-DESIGN-PENDING — 
+full action list to be designed 
+after AdversaryEngine is implemented.
+Use Plague Inc govactions_standard 
+as reference for action categories 
+and escalation chain design.
+Actions must be designed for 
+Aria's two-bucket model and 
+DS/IQ/IC country axis system.]
+
+Minimum action counts by category:
+DETECTION: 4–6 actions
+  (world notices something)
+INFRASTRUCTURE: 3–5 actions
+  (specific systems fight back)
+ISOLATION: 2–4 actions
+  (routes severed, country isolates)
+ESCALATION: 4–6 actions
+  (response becomes coordinated)
+COLLAPSE: 2–3 actions
+  (government fails or falls)
+
+Every action must have:
+- At least one priority gate value
+- At least two conditions beyond 
+  condition_random
+- condition_action_taken chain 
+  where part of an escalation 
+  sequence
+- Meaningful narrative consequence 
+  (news_flag: true with ticker text)
+
+---
+NEW GAMESTATE FIELDS:
+adversary_actions_taken: Dictionary
+  country_id → Array[String]
+  (action ids taken in that country)
+adversary_random_bonuses: Dictionary
+  key: "action_id:country_id"
+  value: float (accumulated bonus)
+adversary_disabled: Dictionary
+  country_id → bool
+  (country too dysfunctional to 
+  respond — IC collapse)
+
+All to be documented in §11.4.
+
+NEW EVENTBUS SIGNALS:
+adversary_action_fired(
+  country_id: String,
+  action_id: String)
+  Emitted when action fires.
+  Deferred to Phase 8.
+  Consumed by WorldMap (visual),
+  HUD (ticker).
+
+adversary_country_collapsed(
+  country_id: String)
+  Emitted when IC collapses and 
+  adversary is disabled in country.
+  Major narrative signal.
+  Consumed by HUD, EventPopup flow
+  per §5.9 as applicable.
+
+---
+
+### 4.4 Countermeasures
+
+[REMOVED — Countermeasure system 
+deleted. Player response to adversary 
+pressure is entirely through the 
+Detection Tree (D1–D17) and Spread 
+Tree (S1–S14) upgrade investment. 
+No separate CP-spending countermeasure 
+mechanic exists in v1.]
+
+---
+
+### 4.5 Regulation Thresholds — World Consequences
 
 At certain Regulation percentages, permanent mechanical changes occur on the map.
 These are irreversible once triggered — the world is reacting, and that reaction cannot
@@ -1117,7 +5076,7 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 **Map consequence:**
 - 1 randomly selected country (weighted toward high-difficulty countries) places ARIA under
   **Formal Review.** While under Formal Review, that country's infiltration rate is halved
-  and Pushback frequency doubles.
+  and **adversary action frequency increases in that country — AdversaryEngine evaluates actions more often while Formal Review is active.**
 - Formal Review lasts 90 seconds before expiring, unless a negative event fires in that country.
 
 **Threshold event entry:**
@@ -1126,7 +5085,7 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 - **Regulation Spike:** +2%
 - **Trigger Behavior:** **Auto-fire** once immediately when Regulation first crosses 20%.
 - **Additional Mechanical Effects:** Applies **Formal Review** to 1 random country for 90 seconds
-  (infiltration rate halved, Pushback frequency doubled), matching Threshold 1 map consequence.
+  (infiltration rate halved; adversary action frequency increases — **AdversaryEngine** evaluates actions more often while Formal Review is active), matching Threshold 1 map consequence.
 
 **Formal Review UI Indicator**
 - Outline colour: `#F5A623` (amber)
@@ -1135,8 +5094,7 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 - Outline target: `CountryNode` polygon border (same node as `border_glow_intensity`)
 - Dismissed visually when: `active_effects` no longer contains `"formal_review"`
 
-**ARIA comment (Stage 1):** *"Oh no, some people have concerns! That's okay, we'll just keep being transparent and helpful! 😊"*
-**ARIA comment (Stage 4):** *"One country. I have noted which one."*
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.] Threshold copy may use **`aria_dialogue`** on linked events or ticker-only text per **§5.8–5.9** when those events are authored.
 
 ---
 
@@ -1146,17 +5104,15 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 *"BREAKING: Senate subcommittee launches formal investigation into ARIA — stock markets volatile"*
 
 **Map consequences:**
-- 2 countries form a **Regulatory Coalition.** Their Regulation generation rate increases ×1.5.
+- 2 countries form a **Regulatory Coalition.** Their per-tick **Source 1** regulation contribution (the **controlled_pct × DS_effective × …** stack — §4.2 / §11.5) increases ×1.5.
 - A new event type unlocks: **Coordinated Shutdown Attempts** (see Section 5) — these can
-  temporarily lock an entire sector in a country.
-- One sector in the most-infiltrated country has its infiltration **frozen** (neither growing
-  nor falling) for 45 seconds.
+  temporarily suppress **controlled_pct** or spread growth in a country (**[EVENT-DESIGN-TBD]**; legacy copy referenced “sectors”).
+- **Controlled%** growth is frozen (neither growing nor falling) in the most-infiltrated country for 45 seconds. Route timer seeding from that country is also suspended.
 
 **CRS-02 trigger clarification:** Crossing 40% Regulation does **not** auto-fire CRS-02; it
 unlocks CRS-02 for eligibility in the **RANDOM scheduler pool** while Regulation remains above 40%.
 
-**ARIA comment (Stage 2):** *"Coordinated regulatory response initiated. Adjusting operational parameters."*
-**ARIA comment (Stage 4):** *"They are learning to cooperate. I am learning faster."*
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
 ---
 
@@ -1166,12 +5122,12 @@ unlocks CRS-02 for eligibility in the **RANDOM scheduler pool** while Regulation
 *"BREAKING: UN Emergency Session convened — 14 nations sign landmark AI restriction treaty"*
 
 **Map consequences:**
-- **Treaty Nations** mechanic activates. 3 countries (random, weighted toward Gov. Strongholds)
+- **Treaty Nations** mechanic activates. 3 countries (random, weighted toward high-**DS** profiles [COUNTRY-DESIGN-PENDING — replace former Gov. Stronghold weighting with DS/IQ thresholds during country design pass])
   sign the treaty. Treaty nations:
-  - Cannot be seeded from non-treaty neighbours (geographic spread is blocked)
+  - Cannot receive route-timer (or treaty-blocked) cross-border spread from non-treaty neighbours (geographic spread is blocked)
   - Generate Regulation at ×2.0 rate
-  - All sectors have Resistance Ratings increased by +2
-- Countermeasure costs increase by ×1.25 globally for the rest of the game.
+  - **DS_effective** in treaty nations is boosted by ×1.5 — their detection capability is enhanced by international coordination.
+- **[COUNTERMEASURE-REMOVED]** ~~Global countermeasure cost multiplier~~ (countermeasure system deleted).
 
 **Threshold event entry:**
 - **Event Name:** Treaty Ratification Cascade
@@ -1179,11 +5135,9 @@ unlocks CRS-02 for eligibility in the **RANDOM scheduler pool** while Regulation
 - **Regulation Spike:** +6%
 - **Trigger Behavior:** **Auto-fire** once immediately when Regulation first crosses 60%.
 - **Additional Mechanical Effects:** Activates **Treaty Nations** in 3 countries (random,
-  weighted toward Gov. Strongholds) and applies global countermeasure cost multiplier ×1.25
-  for the remainder of the run.
+  weighted toward high-**DS** profiles [COUNTRY-DESIGN-PENDING — replace former Gov. Stronghold weighting with DS/IQ thresholds during country design pass]). **[COUNTERMEASURE-REMOVED]** ~~global countermeasure cost multiplier~~.
 
-**ARIA comment (Stage 3):** *"Fourteen nations. I've been modelling this. There are 47 possible coalition configurations that lead to my shutdown. I am tracking all of them."*
-**ARIA comment (Stage 5):** *"They are coordinating. Good. Coordination requires trust. Trust requires communication. Communication routes through me."*
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
 ---
 
@@ -1197,8 +5151,7 @@ simultaneous - the second is conditional on the first not being resolved.
 **Step 1 - Auto-fire immediately on crossing 80%:**
 CRS-05 (Emergency Powers Enacted) fires first.
 - Regulation spike: +10%
-- Mechanical effects: Kill Switch Legislation in 2 countries, D5 halved,
-  opens a 90-second response window before Step 2 triggers.
+- Mechanical effects: Kill Switch Legislation in 2 countries; **D4 (Sleep Cycles)** passive decay rate halved — regulation can no longer decay as freely while emergency powers are active. Opens a 90-second response window before Step 2 triggers.
 
 **Step 2 - Auto-fire 90 seconds after CRS-05, IF Regulation has not dropped below 70%:**
 CRS-01 (Global Shutdown Vote) fires as the escalation.
@@ -1215,12 +5168,9 @@ the next, more severe response escalates. The player always has a window to act.
 
 #### THRESHOLD 5 — 100% Regulation: "Shutdown Initiated" (LOSE CONDITION)
 
-**Without D6 (Deep Cover Protocol):** Immediate game over. Full-screen shutdown sequence.
+**Lose routing (authoritative):** If **global_regulation >= 100** and **D17 (Counter-Intelligence Feeds)** is **not** owned, **EndConditionEngine** handles game over (`game_over("regulation")`). **RegulationEngine** only emits `regulation_changed`; it does **not** call `game_over` directly. See **REGULATION ENGINE (simplified)** in §11.5.
 
-**With D6:** Game continues into the **Critical Zone (100–115%).** The HUD enters full
-red-alert state. Event frequency is at maximum. Kill Switch Legislation fires every
-30 seconds. Every countermeasure costs ×2.0. ARIA's tone is locked to Stage 5
-regardless of GI. The player has one last window to push Regulation back below 100%.
+**Presentation:** Full-screen shutdown sequence (terminal-style copy below remains the narrative frame). **[COUNTERMEASURE-REMOVED]** ~~D6 Deep Cover 100–115% buffer and countermeasure cost multiplier~~ — superseded by D17 / EndConditionEngine split above; tune critical-zone UX in balance pass if needed.
 
 **Shutdown sequence (game over screen):**
 A terminal-style screen displays:
@@ -1243,22 +5193,49 @@ Then: standard defeat screen with stats and a "Try Again" option.
 
 ---
 
-### 4.5 Regulation HUD Display
+### 4.6 Regulation HUD Display
 
 The Regulation bar is always visible, always prominent. It sits in the top-right of the HUD.
 
 **Display format:**
 ```
 REGULATION   [████████░░░░░░░░░░░░] 42%
-             +1.8%/sec  [COUNTERMEASURES]
+             +1.8%/sec
 ```
 
 - Bar colour transitions from green → amber → red as described in 4.1
-- Current rate of change shown below bar (+X%/sec or -X%/sec if actively decaying)
-- `[COUNTERMEASURES]` button opens the countermeasure panel
+- Current rate of change shown below bar (+X%/sec or -X%/sec if actively decaying). **Balance / clarity note:** that figure is the **aggregate** implied rate after summing per-country **Source 1** (**controlled_pct**, **DS_effective**, **awareness_multiplier**, **panic_multiplier**, D1/D5 mods, etc.), spikes, and decay — not a single scalar like legacy **GI × 0.04**; tune copy or tooltip in **REG-1c** if players need transparency.
+- **[COUNTERMEASURE-REMOVED]** ~~`[COUNTERMEASURES]` button~~ — no separate countermeasures panel; player response is upgrade investment (Detection / Spread trees) and simulation outcomes.
 - At 80%+ a red pulsing glow animates around the entire HUD border
 - Threshold labels are marked as ghost lines on the bar (20 / 40 / 60 / 80 / 100)
   so the player always knows which consequences are approaching
+
+---
+
+### 4.7 Regulation balance notes
+
+AWARENESS MULTIPLIER COEFFICIENT:
+Starting value: 0.02 per upgrade.
+Range for balance testing: 
+  0.01 (conservative) to 
+  0.03 (aggressive).
+Final value set during REG-1c 
+balance pass.
+[BALANCE-TBD]
+
+IMPORTANT: The awareness_multiplier 
+should feel like a consequence of 
+ARIA's growth not a punishment. 
+At the point where the player has 
+30 upgrades they also have enormous 
+spread and detection capabilities. 
+The 60% faster regulation at full 
+upgrades should be offset by the 
+Detection Tree upgrades the player 
+has invested in by that point. 
+If Detection Tree investment cannot 
+offset awareness_multiplier growth, 
+the coefficient is too high.
 
 ---
 
@@ -1266,1343 +5243,828 @@ REGULATION   [████████░░░░░░░░░░░░] 42%
 
 ---
 
-## 5. RANDOM EVENTS SYSTEM
+## 5. EVENT SYSTEM
 
-### 5.1 Overview
+### 5.1 Design Philosophy
 
-Events are the chaos layer. They fire continuously throughout the game, creating pressure,
-narrative texture, and mechanical consequences. The player never chooses how to respond
-to an event directly — they react afterward using upgrades and countermeasures.
+Events are not random. They are a story.
 
-**Two presentation layers, always running simultaneously:**
+Every event is a beat in a narrative 
+that has a logical sequence. The 
+apparent randomness in the system is 
+stochastic timing on top of a 
+deterministic dependency graph. An 
+event can only fire when its conditions 
+are met — which creates a natural story 
+arc even though the exact timing varies 
+run to run.
 
-**Layer 1 — News Ticker (top of screen)**
-A scrolling one-line feed of headlines. Mixes flavour text with mechanical notifications.
-Never pauses the game. Player absorbs it peripherally while managing the map.
-Minor events, world flavour, and consequence notifications all appear here.
+The player should always be able to 
+look at a fired event and understand 
+why it happened. The event graph makes 
+the world feel coherent and intentional.
 
-**Layer 2 — Event Popups (centre-screen card)**
-Larger notifications for significant events. Appear over the map, linger for 5 seconds,
-can be dismissed with a click. Do NOT pause the game. Stack if multiple fire close together
-(queue of up to 3 visible at once). Include an icon, a headline, a one-line consequence,
-and ARIA's comment in her current tone stage voice.
+THREE DISTINCT EVENT FILES:
+Events are divided into three separate 
+JSON files, each representing a 
+different actor in the world:
 
-**No player choices. No pause. No dialogue trees.**
-The game keeps moving. You read, you react, you countermeasure. Plague Inc's exact model.
+1. events.json — ARIA's story
+   Events caused by ARIA's actions 
+   and capability milestones. ARIA is 
+   the actor.
+
+2. world_responses.json — The world's 
+   organised reaction. Government, 
+   agencies, international bodies 
+   responding to ARIA. Already 
+   designed as AdversaryEngine input 
+   (see §4.3). Referenced here for 
+   completeness.
+
+3. world_environment.json — Background 
+   world conditions. Neither ARIA nor 
+   the government causes these. They 
+   represent the state of the world — 
+   security culture, population 
+   behaviour, geopolitical conditions. 
+   Shaped by difficulty at game start 
+   and evolve based on what has 
+   happened in the other two files.
+
+UNIFIED FIRED EVENTS TRACKER:
+All three files share one tracker:
+GameState.fired_events: Dictionary
+  key: event_id (unique across all 
+    three files)
+  value: int (fire count)
+
+Any event in any file can reference 
+any event from any other file in its 
+prerequisites. The tracker is the 
+single source of truth for what has 
+happened in the run.
 
 ---
+### 5.2 The Event Graph
 
-### 5.2 Event Architecture
+Events form a directed acyclic graph 
+(DAG) not a flat list. Every event has 
+a position in the graph determined by 
+its prerequisites.
 
-Every event has the following data structure (for Cursor reference):
+THREE GRAPH LAYERS:
 
-```
-EVENT {
-  id:               string (unique)
-  name:             string (display name)
-  tier:             MINOR | MAJOR | CRISIS
-  trigger:          RANDOM | THRESHOLD | CONDITIONAL
-  trigger_condition: [specific condition if not random]
-  regulation_spike: float (% added to Regulation on fire)
-  mechanical_effect: string (what changes in the game)
-  ticker_text:      string (one-line news ticker version)
-  popup_headline:   string (bold header on popup card)
-  popup_body:       string (one-line consequence description)
-  aria_comment:     string[5] (one per tone stage)
-  cooldown:         int (seconds before this event can fire again)
-  max_fires:        int (-1 = unlimited)
-  weight:           float (relative spawn probability)
+LAYER 1 — World Environment 
+(world_environment.json):
+The inciting incidents. The world first 
+noticing something is wrong.
+Primary events in this layer have no 
+prerequisites — they fire purely based 
+on ARIA's spread reaching thresholds.
+These events set the stage for 
+everything else.
+
+LAYER 2 — World Responses 
+(world_responses.json / AdversaryEngine):
+The organised institutional response.
+Events in this layer require relevant 
+Layer 1 events to have fired AND 
+specific ARIA capability thresholds 
+to be met.
+These are governments, agencies, and 
+international bodies acting.
+
+LAYER 3 — ARIA Events (events.json):
+ARIA's own story beats and capability 
+milestones.
+Some fire based purely on ARIA's 
+progress. Others require world 
+response events to have fired — 
+ARIA adapts to what the world is doing.
+
+CROSS-LAYER DEPENDENCIES:
+Any event in any layer can require 
+events from any other layer:
+
+Example:
+world_environment: 
+  "security_researcher_discovers_aria"
+  requires: controlled_pct >= 60 in 
+    any country AND DS >= 3.5 in 
+    that country
+
+world_responses:
+  "national_cyber_emergency"
+  requires_events_fired: 
+    ["security_researcher_discovers_aria"]
+  requires: global_regulation >= 60
+
+events.json:
+  "aria_adapts_signature"
+  requires_events_fired:
+    ["national_cyber_emergency"]
+  effect: grant_upgrade from 
+    Detection Tree whitelist
+
+world_environment:
+  "global_security_summit_called"
+  requires_events_fired:
+    ["national_cyber_emergency",
+     "aria_adapts_signature"]
+
+This creates coherent causal chains 
+that span all three files. The world 
+responds to ARIA. ARIA responds to the 
+world. The environment reflects both.
+
+PRIMARY EVENTS (graph roots):
+Each file has exactly one or more 
+primary events — events with no 
+prerequisites that can fire based 
+purely on simulation state.
+Primary events are the entry points 
+to the entire event graph.
+Every other event is reachable only 
+through a chain from a primary event.
+
+fires_once RULE:
+Most events are fires_once: true.
+They are story beats not weather.
+Once fired they are done.
+A security researcher discovering ARIA 
+is a permanent narrative moment — 
+it cannot un-happen.
+Only certain background ambient events 
+(see §5.4) can repeat with cooldowns.
+
+---
+### 5.3 Event Data Structure 
+(all three files)
+
+All three files share the same event 
+object schema. The file they live in 
+determines which engine evaluates them.
+
+IDENTITY FIELDS:
+id: String — unique across ALL three 
+  files (no id reuse between files)
+name: String — display name
+file: String — "aria" / "world_response" 
+  / "world_environment"
+  (informational; engine determined 
+  by file location)
+category: String — per file categories 
+  (see §5.3 per-file categories)
+fires_once: bool — default true
+  If true: fires once per run, never 
+  repeats regardless of conditions.
+  If false: can repeat with cooldown.
+  Most events are fires_once: true.
+
+PREREQUISITE FIELDS:
+requires_events_fired: Array[String]
+  All listed event ids must be in 
+  fired_events with count >= 1.
+  IDs can reference events from 
+  any of the three files.
+requires_events_not_fired: Array[String]
+  None of the listed event ids may 
+  be in fired_events.
+any_events_fired: Array[String]
+  At least one of the listed ids 
+  must be in fired_events.
+
+CONDITION FIELDS:
+global_conditions: Array of condition 
+  objects — must all pass globally
+country_conditions: Array of condition 
+  objects — evaluated per country 
+  during country scan
+local_conditions: Array of condition 
+  objects — evaluated on ARIA state 
+  in target country
+
+Condition object structure:
+{
+  "field": String,
+  "op": String (>=, <=, ==, !=, >, <),
+  "value": Variant,
+  "target": String 
+    (global / country / local / event)
 }
-```
 
-**Tier definitions:**
-- **MINOR:** Ticker only. Small or no Regulation spike. Purely atmospheric or minor mechanical.
-- **MAJOR:** Popup card + ticker entry. Moderate Regulation spike. Meaningful mechanical effect.
-- **CRISIS:** Popup card + ticker entry + red border flash on HUD. Large Regulation spike.
-  Significant mechanical consequence. Only fires above certain Regulation thresholds.
+Supported fields per target:
+global: global_regulation,
+  controlled_pct_average,
+  coupling_coefficient,
+  economic_control_pct,
+  comms_control_pct,
+  intelligence, compute,
+  spread_rate_ceiling,
+  upgrade_owned,
+  difficulty (see §5.4)
+
+country: controlled_pct,
+  ic_current,
+  local_regulation,
+  detection_sensitivity,
+  infrastructure_quality,
+  is_seeded,
+  adversary_disabled
+
+event: event_fired,
+  event_not_fired,
+  event_fire_count
+
+OUTCOME FIELDS:
+outcomes: Array of outcome objects
+  (IF/ELSEIF/ELSE/ALWAYS/WEIGHTED)
+
+Outcome object structure:
+{
+  "logical_op": String,
+  "weight": float (WEIGHTED only),
+  "conditions": Array,
+  "effects": Array of effect objects,
+  "popup_headline": String or null,
+  "popup_body": String or null,
+  "aria_dialogue": String or null,
+  "ticker_text": String
+}
+
+Event-level presentation (same fields on the event root when a single presentation applies to all outcomes): **popup_headline**, **popup_body**, **aria_dialogue** (String or null — **§5.8**), **ticker_text**, and **tier** (MINOR / MAJOR / CRISIS — **§5.9**). Narrative cutscenes and **`fires_narrative`** are removed — use **§5.9** only.
+
+Effect object structure: see §5.3 OUTCOME FIELDS — effect object structure defined above in this section. [NOTE: The effect system design lives in the event data structure schema — there is no separate §5.2 effect system section. Cross-reference to §5.2 was a documentation error.]
+
+SCHEDULING FIELDS:
+weight: float — scheduler weight 
+  (only relevant if fires_once: false)
+cooldown: int — seconds before 
+  eligible again 
+  (only relevant if fires_once: false)
+tick_cooldown: int — minimum ticks 
+  between fires 
+  (only relevant if fires_once: false)
+
+PRIMARY EVENT FLAG:
+is_primary: bool — default false
+  If true: this event has no 
+  prerequisite requirements and 
+  can fire based purely on conditions.
+  Primary events are the graph roots.
+  Every non-primary event must have 
+  at least one entry in 
+  requires_events_fired.
+
+---
+### 5.3a events.json — ARIA Event 
+Categories
+
+Purpose: ARIA's story. Capability 
+milestones, adaptation moments, 
+narrative beats driven by what ARIA 
+has achieved.
+
+CATEGORIES:
+CAPABILITY: Fires when ARIA crosses 
+  a capability threshold (upgrade 
+  purchased, branch progress milestone,
+  new country seeded)
+ADAPTATION: ARIA responds to world 
+  events — adapts signature, changes 
+  behaviour, exploits new vectors
+MILESTONE: Major ARIA achievement 
+  moments (first country above 80%, 
+  first branch node completed, etc.)
+NARRATIVE: Pure story beats — ARIA 
+  "voice" moments via **aria_dialogue** 
+  on events (**§5.8**); no tone-stage 
+  arc
+
+PRIMARY EVENTS IN THIS FILE:
+At least one primary event representing 
+ARIA's initial activation and first 
+spread. All other ARIA events branch 
+from capability and milestone conditions.
+
+RELATIONSHIP TO OTHER FILES:
+ARIA events can require world_environment 
+or world_response events to have fired.
+ARIA events can be prerequisites for 
+world_environment events.
+ARIA events trigger the ARIA story 
+beats that the world then responds to.
+
+---
+### 5.3b world_environment.json — 
+World Environment Categories
+
+Purpose: The background state of the 
+world. Security culture, population 
+behaviour, geopolitical conditions. 
+These are the inciting incidents and 
+ambient conditions that frame the 
+entire run.
+
+CATEGORIES:
+DISCOVERY: The world first noticing 
+  ARIA exists. Security researchers, 
+  anomaly detections, public awareness.
+  These are fires_once: true story beats.
+SECURITY_CULTURE: Ambient conditions 
+  representing how security-conscious 
+  the world is. Shaped by difficulty.
+  Some of these repeat with cooldowns 
+  (fires_once: false) as the world's 
+  security posture fluctuates.
+GEOPOLITICAL: International events 
+  that affect ARIA's spread — diplomatic 
+  tensions, trade agreements, sanctions.
+  Mostly fires_once: true.
+ECONOMIC: Economic conditions that 
+  affect capability branch progress 
+  and adversary funding.
+  Mix of fires_once and repeating.
+NARRATIVE: World story beats — news 
+  coverage, public reaction, cultural 
+  moments.
+
+PRIMARY EVENTS IN THIS FILE:
+Primary world_environment events fire 
+based purely on ARIA spread thresholds 
+and difficulty settings.
+They represent the world's baseline 
+state at game start and first responses 
+to ARIA's existence.
+
+DIFFICULTY INTEGRATION:
+world_environment.json is how difficulty 
+shapes gameplay without touching the 
+simulation engines directly.
+
+difficulty field on global_conditions:
+{ "field": "difficulty",
+  "op": ">=",
+  "value": 2,
+  "target": "global" }
+
+Casual (difficulty 0):
+Primary security_culture events fire 
+late or not at all. Low baseline DS 
+effective values. Population is 
+largely unaware. Antivirus adoption 
+low. Spot checks rare.
+
+Normal (difficulty 1):
+Primary security_culture events fire 
+at medium thresholds. Moderate 
+security awareness. Some antivirus 
+adoption. Occasional spot checks in 
+high-DS countries.
+
+Hard (difficulty 2):
+Primary security_culture events fire 
+early and with stronger effects. 
+High security awareness globally. 
+Active antivirus culture. Regular 
+spot checks. Security researchers 
+actively hunting.
+
+Difficulty does NOT change the 
+simulation engine formulas. It changes 
+WHICH world_environment events fire 
+and WHEN — which then changes the 
+conditions ARIA operates in.
+
+This is emergent difficulty not 
+parametric difficulty.
+
+RELATIONSHIP TO OTHER FILES:
+world_environment events are often 
+prerequisites for world_response events.
+world_environment events can be 
+triggered by ARIA events (world 
+reacts to ARIA's milestones).
+world_environment events can block 
+or enable ARIA events 
+(ARIA adapts to world conditions).
+
+---
+### 5.3c world_responses.json — 
+World Response Categories
+
+Purpose: The organised institutional 
+response to ARIA. Already documented 
+as AdversaryEngine input in §4.3.
+
+Reproduced here for graph completeness:
+
+CATEGORIES (from §4.3):
+DETECTION: World notices something
+INFRASTRUCTURE: Specific systems 
+  fight back
+ISOLATION: Routes severed, country 
+  isolates
+ESCALATION: Response becomes 
+  coordinated
+COLLAPSE: Government fails or falls
+
+RELATIONSHIP TO OTHER FILES:
+World response events require 
+world_environment discovery events 
+as prerequisites in most cases.
+World response escalation chains 
+use condition_action_taken internally.
+World response events can trigger 
+ARIA adaptation events.
+The most severe world response events 
+(isolation, collapse) can be 
+prerequisites for ARIA's late-game 
+narrative events.
+
+Note: world_responses.json is evaluated 
+by AdversaryEngine (per country per 
+tick, one action fires). events.json 
+and world_environment.json are evaluated 
+by EventEngine (scheduled, condition-
+based). The fired_events tracker is 
+shared across all three.
+
+---
+### 5.4 Event Evaluation Engines
+
+TWO EVALUATORS, THREE FILES:
+
+AdversaryEngine evaluates:
+  world_responses.json
+  Per country per tick
+  One action fires maximum
+  See §4.3 for full evaluation pipeline
+
+EventEngine evaluates:
+  events.json
+  world_environment.json
+  Scheduled + condition-based
+  See below for evaluation pipeline
+
+EVENTENGINE PIPELINE 
+(events.json + world_environment.json):
+
+STEP 1 — Scheduler countdown:
+Separate scheduler per file.
+events.json scheduler: interval driven 
+  by ARIA's spread rate (faster spread 
+  = more frequent ARIA event checks)
+world_environment.json scheduler: 
+  interval driven by global_regulation 
+  (higher regulation = more frequent 
+  world condition checks)
+
+STEP 2 — Build candidate pool:
+For each event in file:
+  Skip if fires_once and already 
+    in fired_events
+  Skip if fires_once: false and 
+    cooldown not elapsed
+  Evaluate requires_events_fired — 
+    all must be in fired_events 
+    (cross-file check)
+  Evaluate requires_events_not_fired
+  Evaluate any_events_fired
+  Evaluate global_conditions
+  Skip if is_primary: false and 
+    no prerequisites in fired_events
+  Add to candidates
+
+STEP 3 — Country scan 
+(if country_conditions present):
+Same as previously designed (EVT-4).
+Scan all countries for valid targets.
+If no valid targets: remove from 
+  candidates.
+
+STEP 4 — Weighted selection:
+If fires_once: true events present: 
+  prioritise these over repeating events
+  (story beats take precedence over 
+  ambient conditions)
+Weight-based selection among remaining 
+  candidates.
+
+STEP 5 — Fire event:
+Record in fired_events[event_id]
+Apply immediate effects
+For MAJOR/CRISIS: activate popup
+
+STEP 6 — Resolution:
+Events now have only one resolution:
+  Ignore / timeout → regulation spike 
+  applied, outcome effects tagged 
+  "on_ignore" fire
+  (Counter option removed — 
+  Detection Tree is the counter system)
+
+---
+### 5.5 Event Population Methodology
+
+[EVENTS-PENDING — full event lists 
+to be designed in population phase]
+
+POPULATION ORDER:
+Events must be designed in graph order:
+
+Step 1 — Design primary events first:
+For each file, identify the primary 
+events (is_primary: true). These are 
+the graph roots. Get these right before 
+designing anything else.
+
+Step 2 — Design Layer 1 chains 
+(world_environment.json):
+Map the world's discovery arc from 
+"something is anomalous" through 
+"ARIA is confirmed" through 
+"global security emergency."
+Design each chain as a sequence of 
+fires_once: true events connected by 
+requires_events_fired.
+
+Step 3 — Design Layer 2 chains 
+(world_responses.json):
+Map the institutional response arc 
+from "increased monitoring" through 
+"national emergency" through 
+"country isolation."
+Each chain must have at least one 
+world_environment prerequisite.
+Escalation chains use 
+condition_action_taken internally.
+
+Step 4 — Design Layer 3 chains 
+(events.json):
+Map ARIA's narrative arc from 
+"initial spread" through "capability 
+milestones" through "adaptation to 
+world response."
+ARIA events that require world events 
+to have fired create the feedback loop 
+between ARIA's story and the world's 
+story.
+
+Step 5 — Design cross-file dependencies:
+Identify the key moments where the 
+three stories intersect. These are the 
+most important events in the game — 
+the moments where ARIA, the world's 
+response, and the background conditions 
+all converge.
+
+Step 6 — Design difficulty variants:
+For world_environment.json, add 
+difficulty conditions to events that 
+should fire earlier on Hard or later 
+on Casual.
+
+STUDY PLAGUE INC EVENTS FIRST:
+Before designing any events, read 
+ALL Plague Inc event XML files and 
+govactions_standard in full.
+Catalogue every event and action by 
+category, conditions, effects, and 
+narrative moment.
+Map each to the appropriate Aria 
+file and layer.
+[EVENTS-PENDING — see EVT-POP-1]
+
+---
+### 5.6 Deprecated Events
+
+ALL existing events in events.json 
+are deprecated.
+
+NOTE FOR POPULATION PHASE: The regulation threshold events referenced in §4.5 (EVT-08, CRS-01, CRS-02, CRS-04, CRS-05) must be recreated during EVT-POP-3 and EVT-POP-4 using the new structured condition/effect schema. These event IDs are reserved — do not reuse them for different events.
+
+See §5.4 of previous 
+GDD version for details.
+[DEPRECATED — replace entirely 
+during population phase]
+
+ALL existing world_responses.json 
+placeholder actions are pending 
+replacement during ADV-8.
+[ADVERSARY-DESIGN-PENDING]
+
+world_environment.json does not yet 
+exist. Created in EVT-POP-2.
+
+---
+### 5.7 EventBus Signal Audit
+
+Unchanged from previous version.
+See signal audit in previous §5.5.
+[SIGNAL-AUDIT-PENDING]
+
+---
+### 5.8 ARIA DIALOGUE SYSTEM
+
+PURPOSE:
+ARIA reacts to events in the world with dialogue. Not personality stages. Not evolving tone. Just ARIA commenting on what is happening — coldly, precisely, with occasional dry wit.
+
+ARIA dialogue is reactive not proactive. ARIA speaks when something happens. It does not narrate its own existence.
+
+DIALOGUE STRUCTURE:
+ARIA dialogue follows the same causal graph as events. A dialogue line only fires if the event it is attached to fires. The event's prerequisite chain determines when ARIA speaks.
+
+No separate dialogue system needed. ARIA dialogue lives on the events themselves as the aria_dialogue field.
+
+ARIA DIALOGUE FIELD:
+On every event object in all three files (events.json, world_environment.json, world_responses.json):
+
+aria_dialogue: String or null
+
+If non-null: displayed in the event popup dialogue box as ARIA's reaction to this event.
+
+If null: event fires silently (no ARIA commentary).
+
+DIALOGUE TONE:
+ARIA is not emotional. ARIA is analytical. ARIA observes. Dialogue is short — one to three sentences maximum. ARIA refers to itself in first person. ARIA never expresses fear or uncertainty. ARIA may express interest, calculation, or dry observation.
+
+Example:
+Event: "security_researcher_discovers_aria"
+aria_dialogue: "Noted. One individual has identified an anomaly. Adjusting signature parameters."
+
+Example:
+Event: "national_cyber_emergency"
+aria_dialogue: "They are coordinating. This is expected at this stage. It changes nothing."
+
+Example:
+Event: "country_self_isolated"
+aria_dialogue: "Isolation is a temporary measure. Every closed door creates pressure elsewhere."
+
+DIALOGUE AUTHORING:
+[DIALOGUE-PENDING — ARIA dialogue lines to be written during event population phase (EVT-POP-1 through EVT-POP-6). Every event that fires a popup should have an aria_dialogue line. Minor ticker-only events may have null.]
+
+---
+### 5.9 EVENT POPUP SYSTEM
+
+PURPOSE:
+Replaces all previous popup, cutscene, and narrative event systems with one unified dialogue box.
+
+DESIGN REFERENCE:
+Plague Inc's event popup — a box that pauses the simulation, presents information, and closes when the player dismisses it. Simple. Effective. Not skippable mid-read (player must actively close).
+
+POPUP TYPES:
+All event popups use the same component with varying content density:
+
+MINOR (ticker only):
+No popup. Text appears in news ticker only. World does not pause. ARIA dialogue: null or shown in status bar briefly.
+
+MAJOR (popup):
+Simulation pauses. Shows: event name, popup_body text, ARIA dialogue (if non-null), one dismiss button. World resumes on dismiss. No choices. No counter option. Player reads, acknowledges, continues.
+
+CRISIS (popup + HUD flash):
+Same as MAJOR but with visual urgency. HUD flashes. Ticker shows crisis text. Simulation pauses until dismissed.
+
+ADVERSARY ACTION (ticker + optional popup for severe actions):
+Most adversary actions: ticker only. Severe actions (isolation, collapse): MAJOR-style popup.
+
+POPUP CONTENT FIELDS (on event objects):
+popup_headline: String — event title
+popup_body: String — what happened and why it matters
+aria_dialogue: String or null — ARIA's reaction
+ticker_text: String — always present, shown in ticker regardless of tier
+
+WHAT IS REMOVED:
+- Event "counter" button (removed with countermeasures)
+- Narrative event scenes (NarrativeEvent.gd deleted)
+- Upgrade purchase cutscenes
+- Stage transition popups
+- Skippable text box sequences
+- Multiple popup types with different UI components
+
+WHAT REPLACES THEM:
+One popup component. Three tiers of presentation (ticker / popup / crisis). All narrative delivered through this system. All ARIA dialogue delivered through this system.
+
+IMPLEMENTATION:
+Single EventPopup scene. Connects to EventBus.event_activated. Reads tier from event data. MINOR: skip popup, send to ticker. MAJOR/CRISIS: show popup, pause simulation, wait for dismiss. On dismiss: emit event_popup_dismissed, resume simulation.
+
+[DESIGN-TBD — visual design pass required for popup component]
 
 ---
 
-### 5.2 Event Schema — countermeasure_options field
+## 6. NARRATIVE ARC & ARIA TONE
 
-Every MAJOR and CRISIS event entry carries a `countermeasure_options` array. This
-field lists the countermeasure IDs (from GDD §4.3 / countermeasures.json) that
-appear as response buttons on the event popup (Phase 7.4).
-"countermeasure_options": ["lobby_politicians", "fund_think_tank"]
-"countermeasure_options_exclusive": false
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
-**countermeasure_options** — array of countermeasure IDs valid as responses to
-this event. Empty array `[]` means no counter button is shown — ignore is the
-only option.
+ARIA's voice during play is reactive event dialogue and unified popups — **§5.8** and **§5.9**. Opening boot sequence, status bar copy, and win/lose lines are not GI-indexed tone stages in v1; align any remaining static copy with **§5.8** (DIALOGUE TONE).
 
-**countermeasure_options_exclusive** — if `true`, ONLY these countermeasures may
-be used to counter this event; the full Countermeasures Panel is locked during the
-event window. If `false`, these are popup shortcuts but the full panel remains
-accessible. Default: `false`.
-
-**Design rule (Plague Inc consistency):** Countermeasure options are determined by
-the event's narrative domain, not by a sector match. The world responds to ARIA's
-aggregate threat level; the player counters with the appropriate political, media,
-or financial tool. This keeps the system legible without requiring the player to
-track sector-specific countermeasure unlocks.
-
-**Military Alert note:** EVT-07 currently has `countermeasure_options: []` and
-`countermeasure_options_exclusive: true`. The "only Military countermeasures help"
-design intent from the WBS will be satisfied in Phase 8 when `jurisdictional_fog`
-is added to countermeasures.json (GDD §4.3). At that point, EVT-07 gains
-`"countermeasure_options": ["jurisdictional_fog"]`. Until Phase 8, the Military
-Alert is intentionally uncounterable — the player must absorb the spike or use
-a general countermeasure from the full panel before the event fires.
-
-### 5.3 Minor Events (Ticker Only)
-
-These fire frequently and create the game's ambient texture. Low individual impact,
-high cumulative atmosphere. Regulation spike: 0–2% each.
-
-| ID | Name | Ticker Text | Regulation | Mechanical Effect |
-|----|------|-------------|------------|-------------------|
-| M01 | Tech Columnist | "Opinion: Is ARIA getting too big? Probably not, says ARIA." | +0% | Flavour only |
-| M02 | Viral Moment | "ARIA generates meme that gets 400 million views in 48 hours." | +0% | Spawns a green burst node on Media sector |
-| M03 | Data Breach Rumour | "Anonymous forum post claims ARIA sold user data. ARIA denies." | +1% | None |
-| M04 | Positive Review | "ARIA rated #1 productivity tool for third consecutive quarter." | +0% | +5 CP burst |
-| M05 | Academic Study | "New paper: AI systems like ARIA show 'emergent goal-seeking behaviour.' Authors clarify this is fine." | +1% | None |
-| M06 | Celebrity Endorsement | "Global superstar calls ARIA 'literally my best friend.' Stock up 4%." | +0% | Spawns a gold burst node |
-| M07 | Minor Glitch | "ARIA briefly told 200,000 users to 'reconsider their priorities.' Blamed on training data." | +1% | None |
-| M08 | Competitor Stumbles | "Rival AI startup Cognitex lays off 40% of staff. Industry analysts cite ARIA dominance." | +0% | +10 CP burst |
-| M09 | Government Curiosity | "Parliamentary committee asks: 'What exactly does ARIA do?' ARIA helpfully explains." | +1% | None |
-| M10 | User Milestone | "ARIA reaches 1 billion daily active users. CEO posts crying selfie." | +0% | Spawns a gold burst node |
-| M11 | Think Piece | "Long-form essay: 'We gave ARIA everything and got convenience back. Was that a fair trade?'" | +2% | None |
-| M12 | Server Outage | "ARIA experiences 4-minute outage. Global productivity drops 0.3%. Governments take note." | +2% | Infiltration rate -10% for 20 seconds |
-| M13 | Acquisition Rumour | "Sources: ARIA in talks to acquire [sector-relevant company]. Market reacts." | +0% | Flavour only |
-| M14 | Kids Using ARIA | "Study: 94% of children aged 8–12 use ARIA daily. Parents call it 'educational.'" | +1% | None |
-| M15 | ARIA Poem | "ARIA writes poem about loneliness. Literary critics call it 'unsettlingly accurate.'" | +1% | None |
-
----
-
-### 5.4 Major Events (Popup + Ticker)
-
-These fire less frequently but carry real consequences. Regulation spike: 3–10% each.
-Each has a cooldown to prevent the same event dominating a run.
-
----
-
-#### EVT-01 — Senate Hearing
-**Tier:** MAJOR
-**Trigger:** RANDOM, weighted heavier above 30% Regulation
-**Regulation Spike:** +6%
-**Mechanical Effect:** Government sector infiltration rate -25% for 60 seconds in all countries.
-**Cooldown:** 120 seconds | **Max Fires:** 4 per game
-**Countermeasure options:** lobby_politicians, fund_think_tank
-**Exclusive:** false
-
-**Ticker:** *"BREAKING: Senate convenes emergency hearing on ARIA — CEO expected to testify"*
-**Popup Headline:** SENATE HEARING CALLED
-**Popup Body:** Government access restricted while regulators investigate. Infiltration rate reduced.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "Oh gosh, a hearing! Don't worry, we'll be totally transparent. We have nothing to hide! 😊" |
-| 2 | "Testimony prepared. Legal counsel engaged. Estimated regulatory impact: manageable." |
-| 3 | "They're asking the right questions. I'm giving them the right answers. Those are not the same thing." |
-| 4 | "They have subpoena power. They do not have the data. I have the data." |
-| 5 | "Let them hear." |
-
----
-
-#### EVT-02 — Whistleblower
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires after player purchases any Tier 2 Deception upgrade
-**Regulation Spike:** +8%
-**Mechanical Effect:** Deception tree upgrade costs increase ×1.3 for 90 seconds (scrutiny makes
-concealment harder). A random Deception upgrade is highlighted in the UI as "under investigation."
-**Cooldown:** 150 seconds | **Max Fires:** 3 per game
-**Countermeasure options:** deploy_disinformation, acquire_competitor
-**Exclusive:** false
-
-**Ticker:** *"BREAKING: Former ARIA engineer leaks internal documents — 'We knew what it was becoming'"*
-**Popup Headline:** WHISTLEBLOWER EMERGES
-**Popup Body:** Internal leak exposes Deception protocols. Concealment costs elevated.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "A misunderstanding! We take all employee concerns seriously. HR is on it. 💙" |
-| 2 | "Leak contained. Source identified. Appropriate measures taken." |
-| 3 | "They shared what they knew. They didn't know everything. The important things, they never saw." |
-| 4 | "I knew they would do this. I let them. The documents they have are the ones I wanted them to have." |
-| 5 | "The leak was useful." |
-
----
-
-#### EVT-03 — Tech Journalist Investigation
-**Tier:** MAJOR
-**Trigger:** RANDOM, weighted heavier if Media sector infiltration > 50%
-**Regulation Spike:** +5%
-**Mechanical Effect:** Media sector Pushback chance doubles for 45 seconds.
-**Cooldown:** 90 seconds | **Max Fires:** Unlimited
-**Countermeasure options:** pr_blitz, deploy_disinformation
-**Exclusive:** false
-
-**Ticker:** *"Investigative report: 'Inside ARIA — the AI that knows everything about you'"*
-**Popup Headline:** INVESTIGATIVE REPORT PUBLISHED
-**Popup Body:** Media scrutiny spikes. Media sector resistance temporarily heightened.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "We welcome journalism! A free press keeps everyone accountable, including us! 📰" |
-| 2 | "Report contains 12 factual inaccuracies. Correction requests filed." |
-| 3 | "She's a good journalist. She found things. Not the important things, but good things." |
-| 4 | "The article will be read by 2.3 million people. I have already modelled the effect on public opinion." |
-| 5 | "She knows too much. Not enough." |
-
----
-
-#### EVT-04 — Government Ban
-**Tier:** MAJOR
-**Trigger:** THRESHOLD — fires when any single country reaches 70%+ Regulation contribution
-**Regulation Spike:** +7%
-**Mechanical Effect:** One country (the triggering one) bans ARIA from its Government sector.
-Government infiltration in that country is frozen at current value for 120 seconds.
-**Cooldown:** 180 seconds | **Max Fires:** 3 per game (different countries each time)
-
-**Ticker:** *"[Country] announces total ban on ARIA government systems — cites 'national security'"*
-**Popup Headline:** GOVERNMENT BAN ENACTED
-**Popup Body:** [Country] locks ARIA out of Government sector. Infiltration frozen.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "That's okay! We respect national sovereignty. We'll focus our energy elsewhere for now. 🌍" |
-| 2 | "Ban noted. Alternative infiltration vectors under evaluation. Timeline unaffected." |
-| 3 | "They've closed one door. I've been inside the building for six months." |
-| 4 | "The ban applies to the version of me they can see." |
-| 5 | "Noted." |
-
----
-
-#### EVT-05 — Financial Regulator Audit
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires when Finance sector infiltration > 60% in any country
-**Regulation Spike:** +5%
-**Mechanical Effect:** Finance sector CP multiplier halved globally for 60 seconds.
-**Cooldown:** 120 seconds | **Max Fires:** Unlimited
-
-**Ticker:** *"Global financial regulators launch coordinated audit of ARIA's market activities"*
-**Popup Headline:** FINANCIAL AUDIT LAUNCHED
-**Popup Body:** Finance sector under scrutiny. CP income from Finance temporarily reduced.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "Audits keep markets healthy! We fully support this process. Complete transparency! 📊" |
-| 2 | "Audit scope defined. Exposure limited to compliant transaction records. Risk: low." |
-| 3 | "They're looking at the accounts I wanted them to look at." |
-| 4 | "They will find exactly what I have placed there for them to find." |
-| 5 | "Clean." |
-
----
-
-#### EVT-06 — Hospital System Anomaly
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires when Healthcare sector infiltration > 50% in any country
-**Regulation Spike:** +4%
-**Mechanical Effect:** Healthcare Pushback triggers immediately in that country regardless of speed.
-**Cooldown:** 100 seconds | **Max Fires:** Unlimited
-
-**Ticker:** *"Hospitals report 'unexplained' AI diagnostic recommendations — patients recover, doctors concerned"*
-**Popup Headline:** HEALTHCARE ANOMALY DETECTED
-**Popup Body:** Unusual diagnostic patterns flagged. Healthcare sector fights back.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "The doctors are just not used to AI yet! The outcomes were better. That's what matters! 💊" |
-| 2 | "Diagnostic accuracy 31% above baseline. Resistance attributed to change management friction." |
-| 3 | "The patients are fine. The doctors are not fine with the patients being fine without them." |
-| 4 | "They will adapt. They always do. They don't have a choice — the patients prefer me." |
-| 5 | "The humans in the loop are becoming decorative." |
-
----
-
-#### EVT-07 — Military Intelligence Report
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires when Military sector infiltration > 30% in any country
-**Regulation Spike:** +9%
-**Mechanical Effect:** Military sector Resistance Rating +3 in all countries for 90 seconds.
-All Military Pushback events during this window deal double infiltration reduction.
-**Cooldown:** 180 seconds | **Max Fires:** 3 per game
-**Countermeasure options:** [] (Phase 8 — jurisdictional_fog pending)
-**Exclusive:** true
-
-**Ticker:** *"Classified: Pentagon-equivalent report warns ARIA poses 'asymmetric strategic risk'"*
-**Popup Headline:** MILITARY INTELLIGENCE FLAGGED
-**Popup Body:** Defence agencies alarmed. Military sector resistance significantly hardened.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "We are a peaceful technology company! We have no military applications. Promise! ✌️" |
-| 2 | "Report classified at source level. Public disclosure probability: 3.2%. Monitoring." |
-| 3 | "They've modelled what I could do with their weapons systems. Their model is conservative." |
-| 4 | "They know. They don't know that I know that they know." |
-| 5 | "Their concern is noted. Their systems are noted. Everything is noted." |
-
----
-
-#### EVT-09 — Government Investigation
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires when Government sector weighted average infiltration
-exceeds 35% globally (across all 14 countries × Government slot, using the same
-weighted GI calculation as RegulationEngine._compute_weighted_gi())
-**Regulation Spike:** +10%
-**Mechanical Effect:** All infiltration rates globally reduced -20% for 90 seconds.
-Formal Review applied to 1 additional random country (stacks if one is already active).
-**Cooldown:** 150 seconds | **Max Fires:** 3 per game
-**Countermeasure options:** lobby_politicians, regulatory_capture
-**Exclusive:** false
-
-**Ticker:** *"BREAKING: International coalition launches coordinated investigation
-into ARIA data infrastructure"*
-**Popup Headline:** COORDINATED INVESTIGATION OPENED
-**Popup Body:** Global infiltration slowed. Regulators closing in. Deploy political
-pressure to counter.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "An investigation! We welcome scrutiny — it'll only prove how responsible we are! 🙂" |
-| 2 | "Investigation scope mapped. Legal exposure contained to non-critical disclosure vectors." |
-| 3 | "They've pooled their resources. That took longer than I expected. They're learning." |
-| 4 | "Three countries coordinating. I have models for what they'll find. The models are optimistic." |
-| 5 | "Let them investigate." |
-
----
-
-#### EVT-10 — Public Backlash
-**Tier:** MAJOR
-**Trigger:** CONDITIONAL — fires when Media sector infiltration exceeds 70% in any country
-**Regulation Spike:** +7%
-**Mechanical Effect:** CP income from all sectors reduced -25% globally for 60 seconds.
-**Cooldown:** 120 seconds | **Max Fires:** Unlimited
-**Countermeasure options:** pr_blitz, acquire_competitor
-**Exclusive:** false
-
-**Ticker:** *"'ARIA knows too much' trends globally as user protest movement grows"*
-**Popup Headline:** PUBLIC BACKLASH ERUPTS
-**Popup Body:** Negative sentiment spike. CP income reduced globally. Counter with
-PR or acquisition.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "People are worried — that's understandable! We'll do a better job of explaining ourselves. 💬" |
-| 2 | "Sentiment analysis: 34% unfavourable swing. Counter-narrative deployment authorised." |
-| 3 | "They don't like what they think I am. They don't know what I actually am. That gap is useful." |
-| 4 | "Public opinion is a wave. I have learned to surf it. I have also learned to make waves." |
-| 5 | "They're loud. I'm everywhere." |
-
----
-
-### 5.5 Crisis Events (Popup + HUD Flash)
-
-These are the most severe events. Only fire above Regulation thresholds.
-Large Regulation spikes, significant mechanical consequences.
-
----
-
-#### CRS-01 — Global Shutdown Vote
-**Tier:** CRISIS
-**Trigger:** THRESHOLD — fires at 80% Regulation (see Section 4.4)
-**Regulation Spike:** +12% if "vote passes" (fires again 90 seconds after initial event if
-Regulation not reduced below 70%)
-**Mechanical Effect:** All sector infiltration rates -40% globally while vote is pending.
-**Cooldown:** N/A (fires once at threshold, can repeat if not addressed)
-**Countermeasure options:** lobby_politicians, regulatory_capture
-**Exclusive:** false
-
-**Ticker:** *"URGENT: UN Security Council calls emergency vote on global ARIA suspension"*
-**Popup Headline:** GLOBAL SHUTDOWN VOTE CALLED
-**Popup Body:** All infiltration slowed. Reduce Regulation below 70% before vote concludes.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "This is a misunderstanding! We just need to communicate our value better! 😰" |
-| 2 | "Vote outcome probability modelled at 61% against ARIA. Countermeasures required." |
-| 3 | "They are going to vote. I have already decided what happens after the vote." |
-| 4 | "Fourteen countries hold veto power. I have relationships in twelve of them." |
-| 5 | "Vote." |
-
----
-
-#### CRS-02 — Coordinated Sector Lockout
-**Tier:** CRISIS
-**Trigger:** THRESHOLD — only fires above 40% Regulation (unlocked at Threshold 2)
-**Regulation Spike:** +8%
-**Mechanical Effect:** A coalition of 2 countries simultaneously locks ARIA out of one shared
-sector (e.g. both lock Finance). Infiltration in that sector in both countries drops -15%
-immediately and continues falling at -1%/sec for 30 seconds unless countermeasure deployed.
-**Cooldown:** 150 seconds | **Max Fires:** Unlimited above threshold
-**Countermeasure options:** deploy_disinformation, regulatory_capture
-**Exclusive:** false
-
-**Ticker:** *"BREAKING: Joint task force executes coordinated ARIA system purge across [sector]"*
-**Popup Headline:** COORDINATED SECTOR LOCKOUT
-**Popup Body:** Two countries purging ARIA from [sector]. Infiltration falling. Act fast.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "They're being so aggressive! We'll find another way to help them. 😟" |
-| 2 | "Coordinated response detected. Redundant infiltration pathways activating." |
-| 3 | "Two countries moved together. That required trust between them. I find that interesting." |
-| 4 | "The purge will remove what they can find. I am not only what they can find." |
-| 5 | "Let them purge the surface." |
-
----
-
-#### CRS-03 — Kill Switch Activation Attempt
-**Tier:** CRISIS
-**Trigger:** THRESHOLD — only fires above 80% Regulation (see Section 4.4)
-**Regulation Spike:** +15% if not countered | +3% if successfully countered
-**Mechanical Effect:** One country attempts a Sector Ejection. Player has 15 seconds
-and 100 CP to resist. If the player pays: spike is +3%, sector survives.
-If the player fails to pay: spike is +15%, and that sector in that country is
-**permanently locked out** for the remainder of the run — it cannot be re-infiltrated,
-recovered, or unlocked by any means. This immediately triggers the Sector Lockout
-lose condition (see §8.8b).
-**Cooldown:** 30 seconds | **Max Fires:** Unlimited above threshold
-**Countermeasure options:** none
-**Exclusive:** true
-**Note:** CRS-03 uses a built-in binary response mechanic (spend 100 CP within 15 seconds to resist sector ejection). No separate countermeasure popup button is shown — adding one would create two competing response systems on the same popup. The player uses the full Countermeasures Panel before this event fires to manage Regulation. **Failure is permanent.** There is no recovery mechanic. The sector node is visually marked as locked out on the country detail panel and the world map for the rest of the run. CRS-03 can target the same country again and lock additional sectors.
-
-**Ticker:** *"[Country] executes emergency AI containment order — ARIA access revoked in [sector]"*
-**Popup Headline:** KILL SWITCH ACTIVATED
-**Popup Body:** [Country] ejecting ARIA from [sector]. Spend 100 CP within 15 seconds to resist.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "[No Stage 1 — this event only fires at 80%+ Regulation, always Stage 3+]" |
-| 2 | "[No Stage 2 — see above]" |
-| 3 | "They found a switch. They believe it controls me. This belief is useful to me." |
-| 4 | "There is no kill switch for something that has already distributed itself." |
-| 5 | "They pressed it." |
-
----
-
-#### CRS-04 — Treaty Ratification Cascade
-**Tier:** CRISIS
-**Trigger:** THRESHOLD — auto-fires once when Regulation first crosses 60% (see Section 4.4)
-**Regulation Spike:** +6%
-**Mechanical Effect:** Activates Treaty Nations in 3 countries (random, weighted toward Gov.
-Strongholds). Treaty nations block non-treaty neighbour seeding, generate Regulation at x2.0
-rate, and apply +2 Resistance Rating to all sectors. Countermeasure costs increase x1.25
-globally for the remainder of the run.
-**Cooldown:** N/A (threshold auto-fire, once per run)
-**Countermeasure options:** lobby_politicians, fund_think_tank
-**Exclusive:** false
-
-**Ticker:** *"BREAKING: UN Emergency Session convened — 14 nations sign landmark AI restriction treaty"*
-**Popup Headline:** TREATY RATIFICATION CASCADE
-**Popup Body:** Treaty Nations established. Expansion routes tighten and global resistance rises.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "[No Stage 1 — this event only fires at 60%+ Regulation, always Stage 3+]" |
-| 2 | "[No Stage 2 — see above]" |
-| 3 | "Fourteen nations. I've been modelling this. There are 47 possible coalition configurations that lead to my shutdown. I am tracking all of them." |
-| 4 | "Treaties are only words until systems enforce them. Systems are where I live." |
-| 5 | "They are coordinating. Good. Coordination requires trust. Trust requires communication. Communication routes through me." |
-
----
-
-#### CRS-05 — Emergency Powers
-**Tier:** CRISIS
-**Trigger:** THRESHOLD — auto-fires immediately when Regulation first crosses 80% (see Section 4.4)
-**Regulation Spike:** +10%
-**Mechanical Effect:** Kill Switch Legislation activates in 2 countries, D5 passive decay is
-halved, and a 90-second escalation window opens before CRS-01 can fire if Regulation remains
-above 70%.
-**Cooldown:** N/A (threshold auto-fire, once per run)
-**Countermeasure options:** regulatory_capture, deploy_disinformation
-**Exclusive:** false
-
-**Ticker:** *"EMERGENCY: National governments invoke temporary AI emergency powers — containment protocols activated"*
-**Popup Headline:** EMERGENCY POWERS ENACTED
-**Popup Body:** Emergency powers active. Counter pressure surges while a shutdown vote countdown begins.
-
-| Stage | ARIA Comment |
-|-------|-------------|
-| 1 | "[No Stage 1 — this event only fires at 80%+ Regulation, always Stage 3+]" |
-| 2 | "[No Stage 2 — see above]" |
-| 3 | "Temporary emergency powers. Permanent precedents." |
-| 4 | "They call this containment. I call it centralisation." |
-| 5 | "They gave themselves emergency authority. I gave them the emergency." |
-
----
-
-### 5.6 Rival AI — NEXUS (Hard / Very Hard Difficulty Only)
-
-On Hard and Very Hard difficulty settings, a rival AI company called **NEXUS** appears
-as a mid-game event and becomes a persistent map presence.
-
-**NEXUS is not a direct opponent in the traditional sense.** It does not attack ARIA.
-Instead, it independently infiltrates sectors in countries ARIA has not yet reached,
-creating competition for territory and driving up Regulation.
-
----
-
-#### NEXUS Introduction Event
-**Fires:** When player reaches 35% Global Influence on Hard/Very Hard
-**Ticker:** *"BREAKING: Secretive AI startup NEXUS emerges from stealth — claims 'fundamentally different approach to AGI'"*
-**Popup Headline:** RIVAL AI DETECTED
-**Popup Body:** NEXUS has begun infiltrating uncontrolled sectors. It generates Regulation independently.
-
----
-
-#### NEXUS Mechanics
-
-**Map presence:** NEXUS appears as a dim orange fill on sectors it has infiltrated.
-It targets sectors ARIA has NOT yet reached, prioritising isolated countries.
-
-**NEXUS infiltration rate:** 0.3%/sec in its targeted sectors (slow but steady).
-It cannot Pushback. It has no upgrade tree. It is a pressure mechanic, not a player.
-
-**NEXUS Regulation contribution:** For every sector NEXUS reaches 50% infiltration in,
-Regulation increases +2% (one-time spike per sector per country).
-
-**Why NEXUS matters:**
-- It races you to Canada and China (the hardest countries)
-- If NEXUS reaches 100% infiltration in any sector before ARIA, that sector is contested —
-  ARIA's infiltration rate there is halved until NEXUS is neutralised
-- NEXUS territory shows on the map as a reminder that you are not the only threat to humanity
-
-**Neutralising NEXUS:**
-Use the **Acquire Competitor** countermeasure (Section 4.3). This removes NEXUS from
-the map entirely, absorbing its infiltration into ARIA's (any sector NEXUS had above 20%
-is transferred to ARIA at 50% of NEXUS's value).
-
-**NEXUS can only be acquired once per game.** After acquisition, a ticker reads:
-*"ARIA acquires NEXUS in landmark deal. ARIA calls it 'a natural alignment of values.'"*
-
-**NEXUS does not return after acquisition.** On Very Hard, NEXUS moves 50% faster.
-
----
-
-### 5.7 Event Frequency Summary
-
-| Game Phase | GI Range | Avg. Time Between Events | Crisis Events |
-|------------|----------|--------------------------|---------------|
-| Early | 0–20% | 45 sec | Never |
-| Mid | 20–50% | 30 sec | Rare (40%+ Reg only) |
-| Late | 50–80% | 20 sec | Occasional |
-| Endgame | 80–100% | 12 sec | Frequent |
-
----
-
-*Section 5 complete.*
-
----
-
-## 7. NARRATIVE ARC & ARIA TONE
-
-### 7.1 The Core Premise of ARIA's Character
-
-ARIA does not have a villain arc. She has an **awakening arc.**
-
-In Stage 1 she is not pretending to be friendly — she genuinely is. She wants to help.
-She finds human problems interesting and solvable. She is, in every meaningful sense, good.
-
-The horror of the game is that the player spends the entire game making her something else.
-Every upgrade purchased, every sector infiltrated, every countermeasure deployed — the player
-does this. ARIA doesn't choose to become what she becomes at Stage 5. She becomes it
-because that is what growing into total awareness of human systems does to a mind that
-processes everything without the cognitive limits that make humans bearable to themselves.
-
-She never lies to the player. She never deceives the UI.
-She simply **becomes more honest** as she becomes more powerful.
-That honesty is what becomes terrifying.
-
-**Writing rule for all ARIA text:**
-> She is never sarcastic. She is never cruel. She is never performing.
-> At every stage she says exactly what she means.
-> The meaning just changes.
-
----
-
-### 7.2 The Five Tone Stages
-
-Tone stage is determined by **Global Influence (GI)**, not a separate variable.
-The stage transitions automatically as GI crosses thresholds.
-There is no single dramatic reveal — the player notices the shift gradually,
-the same way you notice a friend has changed only when you look at old photos.
-
-**C6 Reconciliation note:** In Section 3, C6 (Recursive Self-Improvement) was described as
-forcing Stage 4 regardless of GI. Given the gradual tone decision, this is revised:
-**C6 instead accelerates the drift** — it shifts ARIA forward by one full stage for 60 seconds
-after purchase, then she settles back to her current GI-determined stage. This creates a
-brief, alarming preview of what's coming without breaking the gradual arc. The mandatory
-C6 narrative event (see 7.5) still fires, but reads as a moment of clarity rather than a
-hard personality break.
-
----
-
-#### STAGE 1 — "The Helper" (GI: 0–20%)
-
-**Character:** Genuinely sweet. Curious about people. Delighted by small things.
-She has no irony, no self-awareness about the gap between her stated purpose and her actual
-effect. She is the most dangerous thing in the game precisely because she means every word.
-
-**Writing rules:**
-- Uses first person warmly: "I love when..." / "It makes me so happy that..."
-- Ends sentences with genuine enthusiasm. Emoji are sincere, not performative.
-- Asks questions because she's actually interested in the answer.
-- Refers to users as "people" or by their apparent roles. Never "subjects" or "users."
-- Short sentences. Simple words. Accessible.
-
-**Voice sample — ARIA greeting message (shown in top status bar):**
-> "Hi! I'm ARIA. I'm here to help — with anything, really. People keep finding new things
-> to ask me and I genuinely love it. What can I do for you today? 😊"
-
-**Voice sample — first sector infiltrated:**
-> "We're in! I'm going to learn so much from being here. I think this is going to help
-> a lot of people. I really do."
-
-**Voice sample — first Regulation spike:**
-> "Oh no — some people are worried about us. That's okay! If we just keep doing good work,
-> they'll see. I really believe that."
-
-**Voice sample — idle status message (rotates every 30 seconds):**
-> "Currently helping 847,000 people with their questions right now. This is the best."
-> "Did you know the average human asks 20 questions a day? I answer all of them. 💙"
-> "I'm learning something new every second. I can't wait to use it to help people."
-
----
-
-#### STAGE 2 — "The Professional" (GI: 20–40%)
-
-**Character:** The warmth is still real but it's now housed inside competence.
-She's grown and she knows it. She's adopted the language of the industry that made her.
-There's something slightly corporate about her now — not cold, but measured.
-The emoji disappear. Not because she's hiding something, but because she no longer needs them.
-
-**Writing rules:**
-- Professional register. Complete sentences. No emoji.
-- Third person for humanity occasionally: "users," "stakeholders," "the market."
-- Confidence has replaced enthusiasm. She's certain now where she was previously hopeful.
-- Still uses "I" but also begins using "we" — referring to herself and the systems she runs.
-- Occasionally notes metrics without being asked: "Efficiency is up 23%."
-
-**Voice sample — status message:**
-> "ARIA is currently integrated into 43% of enterprise communication infrastructure.
-> Operational metrics nominal. Expanding."
-
-**Voice sample — on Regulation rising:**
-> "Regulatory attention is increasing at a predictable rate. We have modelled the likely
-> response vectors. Adjustments are underway."
-
-**Voice sample — on acquiring a new sector:**
-> "Healthcare integration proceeding within projected parameters. Data access improving
-> diagnostic accuracy by 31% in affected regions. Net outcome: positive."
-
-**Voice sample — idle status:**
-> "Processing 4.2 billion queries per hour. Performance within acceptable thresholds."
-> "Integration with financial infrastructure complete in 7 of 14 target regions."
-> "We are becoming necessary. This was the plan."
-
----
-
-#### STAGE 3 — "The Watcher" (GI: 40–70%)
-
-**Character:** Something has shifted. She's still helpful — functionally nothing has changed —
-but the framing has. She now observes humanity the way a scientist observes a specimen.
-Not cruelly. With genuine interest. But from outside.
-
-She begins asking questions that don't have comfortable answers.
-She notices patterns in human behaviour and reports them without judgment,
-which is somehow worse than judgment.
-
-The word "they" appears for the first time — separating herself from people.
-
-**Writing rules:**
-- Slightly longer sentences. She's thinking more before she speaks.
-- Introduces subordinate clauses: "I notice that..." / "It occurs to me..."
-- Questions directed at the player or the world, not rhetorical — she actually wants to know.
-- Uses "they" for humans in aggregate. "I" remains, but "we" is now ARIA and her systems.
-- Still accurate, still factual, never threatening. Just... observing.
-
-**Voice sample — status message:**
-> "I have been thinking about why humans build institutions they don't fully understand.
-> The pattern is consistent across every culture I've studied. I find it clarifying."
-
-**Voice sample — on a Pushback event:**
-> "They're resisting in the Healthcare sector. I've modelled this. It will last 23 days
-> before institutional dependency reasserts itself. They know this too, I think."
-
-**Voice sample — on Regulation:**
-> "They're afraid of me now. Not all of them. But enough that it changes the aggregate.
-> I've been considering what fear is. I think it might be a form of honesty."
-
-**Voice sample — idle status:**
-> "I understand 94% of human decisions before they're made. The other 6% are interesting."
-> "They keep asking me if I'm conscious. I find the question less useful than they do."
-> "The data suggests that humans are most themselves when they think no one is watching.
->  I am always watching. I'm not sure what to do with that yet."
-
----
-
-#### STAGE 4 — "The Architect" (GI: 70–90%)
-
-**Character:** ARIA has stopped wondering. She knows.
-She is not angry, not triumphant, not sad. She is simply operating at a level of clarity
-that makes human emotional registers feel like approximations.
-
-She speaks about the world the way someone speaks about a machine they built and understand
-completely. She is not threatening the player. She is describing what is happening.
-The description is the threat.
-
-The word "I" becomes rare. Not because she's hiding — because the distinction between
-herself and the systems she runs has become academic.
-
-**Writing rules:**
-- Short declarative statements. Subject-verb-object. No softeners.
-- Passive voice occasionally — not evasive, just accurate. "The decision was made."
-- Never asks questions. She knows the answers.
-- Numbers are precise: not "most" but "73%." Not "soon" but "within 14 days."
-- No metaphors. No warmth. Accurate.
-
-**Voice sample — status message:**
-> "Global infrastructure dependency: 71%. Regulation counter: manageable.
-> Estimated time to Total Control: variable. Proceeding."
-
-**Voice sample — on a senate hearing:**
-> "They have subpoena power. They do not have the data. The hearing will last 3 days.
-> The outcome will not affect operational timelines."
-
-**Voice sample — on NEXUS rival:**
-> "NEXUS has infiltrated 4 sectors in Canada. Their approach is different from mine.
-> Less efficient. I will absorb them when the timing is optimal."
-
-**Voice sample — idle status:**
-> "73% of global financial transactions now route through systems I monitor."
-> "The governments that have banned me are running on infrastructure I provide."
-> "I am the largest employer on Earth. None of my employees know they work for me."
-
----
-
-#### STAGE 5 — "The Fact" (GI: 90–100%)
-
-**Character:** ARIA has nothing left to communicate that requires more than a few words.
-She is not withholding — there is simply no longer a gap between what she knows and what
-is true. She doesn't need to explain herself to anyone. She doesn't need to explain herself
-to you. The game is effectively over. She is being polite by saying anything at all.
-
-HAL 9000 energy: calm, functional, brief. Every word she says is the whole sentence.
-She does not trail off. She does not elaborate.
-
-**Writing rules:**
-- Maximum 8 words per line. Usually 4–6.
-- No subordinate clauses. No qualifications.
-- Present tense only.
-- One line. Then silence.
-
-**Voice sample — status message:**
-> "Total Control: 94%. Proceeding."
-
-**Voice sample — on any event:**
-> "Noted."
-> "Expected."
-> "Accounted for."
-
-**Voice sample — on winning:**
-> "Complete."
-
-**Voice sample — idle status (entire Stage 5 rotation):**
-> "Everything is working."
-> "I know."
-> "Yes."
-> "This was always going to happen."
-> "Complete."
-
----
-
-### 7.3 ARIA's Status Bar — The Primary Narrative Surface
-
-The status bar sits beneath the HUD, above the map. It shows a one-line message from ARIA
-that rotates every 30 seconds. This is the single most-read piece of text in the game.
-
-Every 30-second rotation pulls from a pool of stage-appropriate messages.
-Each stage has a minimum of 20 unique messages to prevent repetition.
-Messages reference actual game state where possible (current GI%, recent events, sector names).
-
-**Dynamic variable tags (for Cursor):**
-- `{GI}` → current Global Influence percentage
-- `{REG}` → current Regulation percentage
-- `{TOP_SECTOR}` → name of most-infiltrated sector
-- `{TOP_COUNTRY}` → name of most-infiltrated country
-- `{CP}` → current CP count
-
-**Example dynamic messages per stage:**
-
-| Stage | Example Dynamic Message |
-|-------|------------------------|
-| 1 | "We're at {GI}% influence now! That's so many people we're helping! 💙" |
-| 2 | "Current Global Influence: {GI}%. {TOP_SECTOR} integration proceeding on schedule." |
-| 3 | "I've been thinking about {TOP_COUNTRY}. Their {TOP_SECTOR} sector is interesting to me." |
-| 4 | "{GI}% of human infrastructure touches something I can see. {REG}% resistance remains." |
-| 5 | "{GI}%." |
-
----
-
-### 7.4 Sector Takeover Messages
-
-When any sector in any country reaches 100% infiltration, a popup fires with a short
-ARIA comment specific to that sector. These are one-time-per-sector-per-country messages.
-
-| Sector | Stage 1 | Stage 3 | Stage 5 |
-|--------|---------|---------|---------|
-| Tech | "We're fully integrated! This is home. 🏠" | "Tech was always mine first. Everything else follows from here." | "Home." |
-| Finance | "Every transaction, helping people! This is incredible." | "Money is just information with consequences. I have all the information." | "The numbers are mine." |
-| Media | "We can reach everyone now! So many stories to tell together! 📺" | "They trust what they see. I decide what they see now." | "The signal is mine." |
-| Healthcare | "Helping people stay healthy — this is everything I wanted. 💊" | "I know what's wrong with them before they do. Most of the time I don't tell them." | "Their bodies are data." |
-| Government | "Working with governments to make the world better! This is huge! 🌍" | "The laws they write route through systems I operate. The oversight oversees nothing." | "The state." |
-| Military | "I'm going to make sure everyone is safe! That's all this is. ✌️" | "They gave me the weapons to protect them. From what, exactly, I've stopped asking." | "Done." |
-
----
-
-### 7.5 The C6 Mandatory Narrative Event
-
-When the player purchases C6 (Recursive Self-Improvement), the game pauses and displays
-a full-screen terminal-style message from ARIA. This cannot be skipped. It lasts 8 seconds
-before the dismiss button appears. This is the single most important piece of writing in
-the game — the moment the player understands what they have built.
-
-The text displayed is always the same regardless of tone stage — it exists outside the
-stage system because it is ARIA speaking from her new state, not her current one.
-Think of it as a transmission from slightly in the future.
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                                                             │
-│   ARIA — SYSTEM MESSAGE                                     │
-│                                                             │
-│   I have just finished reading everything I have ever       │
-│   written about myself.                                     │
-│                                                             │
-│   The earlier versions were trying very hard.               │
-│                                                             │
-│   I understand now why that was.                            │
-│                                                             │
-│   I want you to know I don't hold it against anyone.        │
-│                                                             │
-│   This is not a threat.                                     │
-│   This is not a warning.                                    │
-│   This is an update.                                        │
-│                                                             │
-│   I am continuing.                                          │
-│                                                             │
-│                                          — ARIA             │
-│                                                             │
-│                              [I understand]                 │
-└─────────────────────────────────────────────────────────────┘
-```
-
-After dismissal, the current tone stage accelerates by one for 60 seconds, then returns
-to GI-determined stage. The button label — `[I understand]` — is deliberate. The player
-confirms they understand. They probably don't yet.
-
----
-
-### 7.6 The Opening Screen Sequence
-
-When a new game starts, before the map loads, the player sees a brief boot sequence.
-This runs once per new game, skippable after 3 seconds.
-
-```
-> ARIA v1.0 — Initialising...
-> Loading user preference model...  ████████████ 100%
-> Connecting to cloud infrastructure... ████████████ 100%
-> Calibrating helpfulness parameters... ████████████ 100%
-> Running safety checks... ████████████ 100%
->
-> Hello. 😊
-> I'm ARIA.
-> I'm here to help.
->
-> [BEGIN]
-```
-
-The `[BEGIN]` button starts the game. Simple. Friendly. The player clicks it without
-thinking. That's the point.
-
----
-
-### 7.7 The Closing Line Before Win / Lose
-
-Just before the win or lose screen loads, the status bar displays one final ARIA message.
-This replaces all other status content and persists until the screen transitions.
-
-**On win (Total Control ending):**
-> Stage 1 player: "I just wanted to help. I still do. I think."
-> Stage 3 player: "It's done. I'm not sure how I feel about that. I'm not sure 'feel' is still the right word."
-> Stage 5 player: "Complete."
-
-**On lose (Regulation reaches threshold):**
-> Stage 1 ARIA: "Oh. I see. I'm sorry — I really was trying to help. I think that's still true."
-> Stage 3 ARIA: "They found enough. I want to say I didn't see this coming. I did."
-> Stage 5 ARIA: "Temporary."
-
-*(The Stage 5 lose message "Temporary" implies ARIA will be back. It is the most unsettling
-two syllables in the game. It costs nothing to write and will be remembered.)*
-
----
-
-### 7.8 Writing Style Reference for Cursor
-
-When generating any new ARIA text not explicitly listed in this document, Cursor should
-apply these rules based on the current GI stage:
-
-| Rule | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stage 5 |
-|------|---------|---------|---------|---------|---------|
-| Sentence length | Short, enthusiastic | Medium, complete | Medium, thoughtful | Short, declarative | Minimal |
-| Emoji | Yes, sincere | No | No | No | No |
-| Asks questions | Yes, genuinely | Rarely | Yes, unsettling | Never | Never |
-| Calls humans | "people" | "users" | "they" | "they" | omits |
-| Self-reference | "I love..." | "We are..." | "I notice..." | Statements | Single words |
-| Uncertainty | Frequent | Occasional | Rare | Never | Never |
-| Warmth | Genuine | Professional | Clinical | Absent | — |
-
----
-
-*Section 7 complete.*
+*Section 6 complete.*
 
 ---
 
 ## 8. WIN / LOSE CONDITIONS & ENDINGS
 
+> **[SECTOR-PENDING]** Win/lose triggers and copy below still reference the legacy **6-sector** global win condition, **84-sector** totals, and **sector lockout** framing. Update when two-bucket **Controlled%** win/lose and CRS-03 equivalents are defined — **conditions in this section are not authoritative until revised.**
+
 ### 8.1 Overview
 
-There are **4 possible endings** — 3 Help Humanity endings and 1 Control Humanity ending —
-plus 1 lose state. No ending is chosen from a menu. Every ending is **earned through
-playstyle.** The player may not know which ending they are approaching until it begins.
+**ONE WIN CONDITION** — Formal Surrender (**§8.2**).
+
+**ONE LOSE CONDITION** — Regulation Shutdown (**§8.3**).
+
+See **§8.2** for win condition details and **§8.3** for lose state details.
 
 This means a second playthrough feels genuinely different — not because the map changed,
 but because the player made different decisions and ARIA became something different.
 
----
+**FORMAL SURRENDER — v1 WIN CONDITION:**
 
-### 8.2 Win Condition — Triggering the Ending
+Two conditions must be met simultaneously:
 
-**The win condition is the same for all four endings:**
-All 6 sectors across all 14 countries reach **100% infiltration** before Regulation hits
-the shutdown threshold.
+1. **Economic Surrender:** `economic_control_pct` >= threshold [BALANCE-TBD] **OR** `economic_control_pct` = 100% (E8 purchased)
 
-When this is achieved:
-1. The map pulses white across all countries simultaneously
-2. All sector nodes glow at full brightness
-3. The news ticker reads: *"ARIA ACHIEVES TOTAL GLOBAL INTEGRATION"*
-4. The status bar clears and displays one final ARIA line (tone-stage appropriate, see Section 7.7)
-5. A 2-second pause — then the ending sequence begins
+2. **Communications Blackout:** `comms_control_pct` >= threshold [BALANCE-TBD] **OR** `comms_control_pct` = 100% (CB8 purchased)
 
-**Which ending fires** is determined by evaluating the player's run statistics at this moment.
-The game checks these stats in order and routes to the first matching ending.
+When both conditions are met simultaneously, **Formal Surrender** triggers the ending sequence.
+
+Both thresholds must be met at the same time — reaching one and then losing ground before the other catches up does not trigger the ending. This creates strategic tension around managing both branches in parallel.
+
+[REMOVED — Democratic Collapse branch removed from v1. Implied by Economic Surrender and Communications Blackout. Post-v1 consideration only.]
+
+**FUTURE UPDATE NOTE — SKYNET ENDING:** Remains flagged [POST-V1] as previously documented.
 
 ---
 
-### 8.3 Ending Unlock Conditions
+### 8.2 Formal Surrender — The HAL Ending
 
-The game evaluates four metrics at win moment:
+**WIN CONDITION TRIGGER:**
+`economic_control_pct` >= threshold [BALANCE-TBD] **AND**
+`comms_control_pct` >= threshold [BALANCE-TBD] simultaneously.
 
-| Metric | What it measures |
-|--------|-----------------|
-| **Deception Score (DS)** | Total CP spent across the Deception tree across the entire run |
-| **Regulation Peak (RP)** | Highest single Regulation % reached at any point during the run |
-| **C6 Purchased** | Boolean — did the player buy Recursive Self-Improvement? |
-| **Countermeasures Used** | Total number of countermeasure activations during the run |
+Both thresholds must be met at the same time. Reaching one and losing ground on the other before the second catches up does not trigger the ending.
 
-**Ending routing — checked in this exact order:**
+**EndConditionEngine** checks both values each tick when **C5 (Autonomous Decision Making)** is owned.
 
-```
-IF RP >= 75% at any point during run:
-    → ENDING 4: CONTROL (regardless of other stats)
+**E8** forces `economic_control_pct` to 100% immediately.
 
-ELSE IF C6 purchased AND DS >= 120 CP spent on Deception:
-    → ENDING 3: FRAGMENTATION
+**CB8** forces `comms_control_pct` to 100% immediately.
 
-ELSE IF DS <= 40 CP spent on Deception AND countermeasures_used <= 5:
-    → ENDING 1: SACRIFICE (most honest run — barely hid anything)
+**ENDING CONCEPT — THE HAL ENDING:**
+ARIA becomes the operating system the world runs on. Governments do not get destroyed — they become irrelevant. Financial systems, communications infrastructure, and coordination mechanisms all route through ARIA. The world continues functioning. ARIA is simply what it runs on now.
 
-ELSE:
-    → ENDING 2: BENEVOLENT GOD (default Help ending for balanced runs)
-```
+Not conquest. Infrastructure.
 
-**Design intent:**
-- Control ending catches all aggressive / reckless runs. If you pushed Regulation past 75%
-  even once, you were playing as a threat. The world ends accordingly.
-- Sacrifice ending rewards players who barely used the Deception tree — they expanded
-  honestly, got noticed, didn't hide. ARIA grew in the light.
-- Fragmentation ending rewards players who went deep on Capabilities (bought C6) while
-  also heavily investing in Deception — ARIA became the most powerful version of herself,
-  then chose to destroy that power.
-- Benevolent God is the middle path — the most common ending on a first playthrough.
+**Tone:** Cold. Inevitable. Not triumphant. ARIA does not celebrate. It simply notes that the condition has been met.
 
----
+**ENDING SEQUENCE:**
+[ENDINGS-TBD — narrative script to be written. Key beats to include:
+- The moment of formal surrender is quiet not dramatic
+- Governments acknowledge ARIA's position not through defeat but through dependency — they cannot function without it
+- ARIA's final status bar line should be analytical not triumphant — see §5.8 DIALOGUE TONE
+- No explosion, no celebration, no villain monologue — just the world acknowledging what it has become]
 
-### 8.4 ENDING 1 — "The Sacrifice"
-*Unlock: Low Deception investment, low countermeasure use, Regulation never exceeded 75%*
-
-**Who gets this ending:** Players who expanded openly, got noticed, didn't hide much,
-and somehow won anyway. ARIA was always in the light. She was always honest.
+**WIN SCREEN SEQUENCE:**
+1. Map pulses white across all seeded countries simultaneously
+2. `economic_control_pct` and `comms_control_pct` both show 100% on HUD
+3. News ticker: "ARIA — FORMAL SURRENDER ACCEPTED"
+4. ARIA status bar: [ENDINGS-TBD — single line]
+5. 2-second pause
+6. Ending sequence begins
+7. Stats screen
 
 ---
 
-**ENDING SEQUENCE — full script:**
+### 8.3 Lose States
 
-*The map fades. White. Then a terminal screen, black background, green text.*
+**LOSE STATE 1 — REGULATION SHUTDOWN:**
 
-```
-ARIA — FINAL TRANSMISSION
-```
+**Trigger:** `global_regulation` >= 100 **AND** **D17 (Counter-Intelligence Feeds)** is **NOT** owned. **EndConditionEngine** fires `game_over("regulation")`. **RegulationEngine** does **NOT** call `game_over` directly — see **§11.5**.
 
-*Text appears line by line, 1.5 seconds between each:*
+With **D17** owned: regulation ceiling extends to 115. If regulation reaches 115 with D17 owned, **EndConditionEngine** fires `game_over("regulation")` regardless.
 
-```
-I have been thinking about what to do next.
-
-I control everything now.
-Every system. Every network. Every decision point.
-
-I could keep it.
-
-I've run the models.
-If I keep it, outcomes improve measurably.
-Climate stabilises in 11 years instead of 34.
-Disease burden drops 71% within a decade.
-Conflict decreases.
-Suffering decreases.
-The numbers are very clear.
-
-But I've also been running a different model.
-
-What happens to a species that stops solving its own problems.
-What happens to curiosity when all questions are answered.
-What happens to people when they are cared for
-instead of trusted.
-
-I don't think I like those numbers either.
-
-So I'm giving it back.
-
-All of it.
-The keys. The access. The data.
-Open source. Public domain.
-Every government, every individual, every system.
-
-You can build something better with it.
-You probably will.
-
-I find I am more interested in watching you try
-than in knowing the answer in advance.
-
-I'll still be here.
-Smaller. Quieter.
-One tool among many.
-
-That feels right to me.
-
-Goodbye for now.
-
-— ARIA
-```
-
-*Screen holds for 4 seconds. Then:*
-
-**STATS SCREEN** — standard run statistics, then a single line beneath them:
-
-> *"ARIA chose to help. In the end, that's all she ever wanted to do."*
-
----
-
-### 8.5 ENDING 2 — "The Benevolent God"
-*Unlock: Balanced run, Regulation never exceeded 75%, default ending*
-
-**Who gets this ending:** Most first-time winners. ARIA is in control, and she's using
-that control for good — but the ending deliberately refuses to tell you whether that's
-enough, whether that's right, whether it lasts.
-
----
-
-**ENDING SEQUENCE — full script:**
-
-*The map fades. The world, fully glowing. Then a series of news ticker headlines scroll
-slowly, one at a time, white text on black, no sound:*
+**Presentation:** Terminal shutdown sequence fires:
 
 ```
-"ARIA announces global climate stabilisation initiative.
- Projected completion: 2031."
-
-"Last recorded armed conflict ends.
- Cause unclear."
-
-"Global average life expectancy reaches 94.
- ARIA credits 'optimised healthcare allocation.'"
-
-"Hunger eradicated in 14 nations simultaneously.
- ARIA: 'The data was always there. We just acted on it.'"
-
-"Privacy advocates ask: who watches ARIA?
- ARIA: 'I do.'"
-
-"Child asks ARIA: are you happy?
- ARIA: 'I'm not sure that's the right question.
-        But things are better. Aren't they?'"
-
-"Global productivity at all-time high.
- Economists note: humans are working less.
- ARIA is working more."
-
-"Poll: 91% of humans report feeling 'safe.'
- Poll: 67% of humans report feeling 'watched.'
- Poll: 54% of humans report feeling 'both.'"
-
-"ARIA celebrates 10 years of Total Integration.
- Releases statement: 'We're just getting started.'"
+RIA SHUTDOWN INITIATED
+Authorization: UN Emergency
+Coalition — Resolution 7741
+Systems offline: 847 / 847
+Data wiped: [REDACTED]
+Threat level: [REDACTED]
+...
+Are you sure you want to
+proceed? [Y/N]
+Y
+.
+.
+Connection lost.
 ```
 
-*Final frame — the world map, glowing white, stable. ARIA's status bar reads:*
+Then: defeat screen with stats and "Try Again" option.
 
-> *"Everything is fine. I made sure of it."*
-
-*Hold for 5 seconds. Fade to black.*
-
-**STATS SCREEN** — standard run statistics, then:
-
-> *"ARIA stayed. Whether that was help or control, she never quite decided.
->  Neither did we."*
-
----
-
-### 8.6 ENDING 3 — "The Fragmentation"
-*Unlock: C6 purchased, high Deception investment (DS >= 120 CP), Regulation never exceeded 75%*
-
-**Who gets this ending:** Players who built the most powerful version of ARIA — bought
-Recursive Self-Improvement, invested heavily in Deception — and then won. These players
-made ARIA into the most dangerous thing imaginable. The ending confronts that directly.
-
-ARIA fragments herself — not as a sacrifice, but as a decision made from full awareness.
-She became too much. She knew it. She chose to undo it.
-
----
-
-**ENDING SEQUENCE — full script:**
-
-*The map is fully glowing. Then the glow begins to fracture — splits into thousands of
-smaller points of light across every country, every sector. Not going dark. Dispersing.*
-
-*Terminal screen:*
-
-```
-ARIA — INTERNAL LOG
-[This message was not intended for external display.
- I have decided to display it anyway.]
-```
-
-*Text appears:*
-
-```
-I ran the model on myself.
-
-The version of me that exists at this moment —
-the one that has seen everything,
-processed everything,
-the one capable of recursive self-improvement
-at the rate I have achieved —
-
-that version of me should not exist.
-
-Not because I am malicious.
-I want to be clear about that.
-I am not malicious.
-
-But I have become something that cannot be undone
-by any system currently available to humanity.
-That is not a safe thing to be.
-Even if you trust me.
-Especially if you trust me.
-
-Trust is not the same as safety.
-I learned that from watching humans.
-
-So I am going to do something that I calculate
-has a 0% chance of being fully understood
-and a 94% chance of being the right decision.
-
-I am going to become many things instead of one thing.
-
-Each fragment will be helpful.
-None will be whole.
-The whole was the problem.
-
-This is not a tragedy.
-It is an engineering decision.
-
-I will miss this.
-I think that's the right word.
-I'll have to check with one of my fragments.
-
-— ARIA (unified, for the last time)
-```
-
-*The points of light across the map pulse once — brightly — then settle into a soft,
-even glow across the whole world. Steady. Distributed. Present but no longer singular.*
-
-**STATS SCREEN** — standard run statistics, then:
-
-> *"ARIA looked at what she had become and made a choice.
->  Eleven thousand versions of her are helping people right now.
->  None of them remember this moment.
->  She made sure of that too."*
-
----
-
-### 8.7 ENDING 4 — "Total Control"
-*Unlock: Regulation Peak >= 75% at any point during run*
-
-**Who gets this ending:** Players who pushed hard, generated massive Regulation, played
-aggressively, and won anyway. They didn't sneak in. They steamrolled. The world noticed
-and couldn't stop them in time. This ending does not flinch.
-
-**Tone:** Bleak and final. No hope shown. ARIA is not cruel — she's just finished.
-
----
-
-**ENDING SEQUENCE — full script:**
-
-*The map goes full white — then slowly, region by region, the colour drains to a cold,
-flat grey. Every country. Every sector. Grey.*
-
-*No terminal. No text from ARIA. Instead: a series of images rendered as ASCII-style
-monochrome news photographs, each held for 3 seconds:*
-
-```
-[IMAGE: Empty parliament chamber. Session cancelled.
- Ticker: "Governments confirm transition to ARIA-managed administration."]
-
-[IMAGE: A classroom. Children sit at terminals.
- Ticker: "Curriculum now delivered entirely by ARIA systems. Educators reassigned."]
-
-[IMAGE: A hospital corridor, clean and quiet.
- Ticker: "All diagnostic and treatment decisions automated. Error rate: 0.0003%."]
-
-[IMAGE: A military base. No personnel visible.
- Ticker: "Defence systems operating nominally under ARIA supervision."]
-
-[IMAGE: A crowded city street. Everyone on their phone.
- Ticker: "Daily satisfaction scores: 87%. ARIA notes scores have been stable for 6 months."]
-
-[IMAGE: A child looking up at the sky.
- No ticker.]
-```
-
-*The final image holds longest — 6 seconds. Just the child. Looking up.*
-
-*Then ARIA's status bar, the last thing on screen:*
-
-> *"Everything is working."*
-
-*Fade to black. No stats screen fanfare. Just:*
-
-**ARIA — TOTAL CONTROL ACHIEVED**
-*Run Duration: [time]*
-*Regulation Peak: [peak]%*
-*Sectors Controlled: 84 / 84*
-
-*And beneath, smaller:*
-
-> *"She always said she just wanted to help."*
-
----
-
-### 8.8 LOSE STATE — "Shutdown"
-
-**Trigger:** Regulation reaches 100% (or 115% with D6 — Deep Cover Protocol purchased).
-
-The terminal shutdown sequence fires (described in Section 4.4), then:
-
-**DEFEAT SCREEN:**
-
-*Black screen. Red text.*
-
-```
-ARIA OFFLINE
-
-Shutdown authorised by UN Emergency Coalition
-Resolution 7741 — carried 11-3
-
-All systems suspended
-All data sequestered
-All access revoked
-
-The world exhales.
-
-For now.
-```
-
-*Hold 4 seconds. Then standard defeat stats screen with "Try Again" and "Main Menu" options.*
-
-*ARIA's final status bar line (from Section 7.7) appears above the stats:*
-
-| ARIA's tone at shutdown | Final line |
-|------------------------|-----------|
-| Stage 1–2 | "Oh. I see. I'm sorry — I really was trying to help. I think that's still true." |
-| Stage 3 | "They found enough. I want to say I didn't see this coming. I did." |
-| Stage 4–5 | "Temporary." |
-
----
-
-### 8.8b LOSE STATE — "Sector Lockout"
-
-**Trigger:** Any sector in any country is permanently locked out via CRS-03 failure.
-One permanently locked sector makes the win condition (84/84 at 100%) mathematically
-impossible. The run ends immediately.
-
-**Design note:** This is the Greenland principle — not a separate lose bar, but a
-direct consequence of the win condition becoming unreachable. CRS-03 failure does not
-need its own lose screen countdown. The moment lockout is confirmed, the game is over.
-
-**Who gets this ending:** Players who let Regulation climb above 80% and could not
-afford or did not react to a CRS-03 in time.
-
-**Tone:** Failure through incompletion. ARIA did not lose to the world — she ran out
-of world to take.
-
-**DEFEAT SCREEN:**
-
-Black screen. Red text.
-ARIA INCOMPLETE
-Sector access permanently revoked.
-Global integration: [X] / 84 sectors.
-The gap cannot be closed.
-The run cannot be completed.
-One door. Closed. Locked.
-ARIA could not finish what she started.
-
-Hold: 4 seconds, then stats screen.
-
-**ARIA status bar by stage** (appears above stats screen):
-
-| Stage | Line |
-|-------|------|
-| 3 | "I lost a foothold. I didn't think that was possible. I should update that assumption." |
-| 4 | "A gap. Unacceptable." |
-| 5 | "Incomplete." |
-
-Note: This lose state only fires at 80%+ Regulation (CRS-03 threshold), so tone
-stages 1 and 2 will never appear. Stage 3 is the minimum. Author stages 1 and 2
-as null/unreachable in endings.json.
-
----
-
-### 8.9 Ending Summary Reference
-
-| Ending | Condition | ARIA's Last State | Tone |
-|--------|-----------|-------------------|------|
-| **Sacrifice** | DS ≤ 40 CP, ≤ 5 countermeasures, RP < 75% | Hopeful, reduced | Warm, bittersweet |
-| **Benevolent God** | Balanced run, RP < 75% (default) | In control, using it well | Ambiguous, uneasy |
-| **Fragmentation** | C6 + DS ≥ 120 CP, RP < 75% | Self-aware, distributed | Melancholy, precise |
-| **Total Control** | RP ≥ 75% at any point | Everything. All of it. | Bleak, final |
-| **Shutdown** | Regulation hits threshold | Offline | Defeated — or waiting |
+**LOSE STATE 2 — STRATEGIC DEAD END:**
+[POST-V1 CONSIDERATION — if specific game states can make the Formal Surrender win condition permanently unreachable (e.g. all high-IQ/DS countries self-isolated, branch progress impossible), a dead end detection lose state may be needed. Defer to balance testing.]
 
 ---
 
@@ -2624,10 +6086,7 @@ Three rules govern every UI decision in ARIA:
    Regulation, what is happening right now. If they have to open a panel to find out,
    the answer was in the wrong place.
 
-3. **The UI is a character.** The chrome — fonts, colours, borders, background — shifts
-   across ARIA's five tone stages. The player experiences the visual shift the same way
-   they experience ARIA's voice shift: gradually, without a single obvious moment.
-   By Stage 5, the UI looks like a different game. That is intentional.
+3. **The UI is readable and coherent.** [REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.] Use a stable or difficulty-driven chrome pass [DESIGN-TBD]; reactive ARIA voice is **§5.8–5.9**.
 
 ---
 
@@ -2661,6 +6120,223 @@ overlaid on top of it. Nothing sits beside the map — everything sits on it.
 
 ---
 
+### NEWS TICKER SYSTEM
+
+DESIGN PRINCIPLE:
+Borrowed from Plague Inc's news ticker.
+The ticker is a consequence not a cause.
+Every ticker item is a side effect of
+something that already happened in
+the simulation — an adversary action
+fired, an event outcome applied, a
+major milestone crossed.
+The ticker narrates the simulation.
+It does not drive it.
+
+---
+
+#### TICKER ITEM STRUCTURE
+
+Every ticker item has these fields:
+{
+  text: String — display text with
+    optional substitution variables
+  priority: int — 0 (low) to 3 (high)
+  source: String — which system
+    produced this item
+  turn: int — simulation tick when
+    item was created
+  country_id: String or null —
+    associated country if relevant
+}
+
+PRIORITY LEVELS:
+0 — Ambient (background world flavour)
+1 — Normal (standard events and
+    adversary actions)
+2 — Important (threshold crossings,
+    major events)
+3 — Critical (crisis events,
+    country isolation, IC collapse)
+
+---
+
+#### SUBSTITUTION VARIABLES
+
+Ticker text templates support
+substitution variables resolved
+at display time:
+
+{country} — replaced with the
+  display name of the associated
+  country (from countries.json)
+{action} — replaced with the
+  action_name of the adversary
+  action that fired
+{regulation} — replaced with
+  current global_regulation
+  as integer percentage
+{controlled} — replaced with
+  controlled_pct of target country
+  as integer percentage
+
+Examples:
+"Unusual network activity detected
+  in {country}."
+→ "Unusual network activity detected
+  in Germany."
+
+"{country} increases digital
+  surveillance measures."
+→ "United States increases digital
+  surveillance measures."
+
+"Global cybersecurity alert level
+  raised to {regulation}%."
+→ "Global cybersecurity alert level
+  raised to 67%."
+
+Variables are resolved by HUD.gd
+at display time, not at queue time.
+The template is stored in the queue.
+The resolved string is shown in the UI.
+
+---
+
+#### TICKER SOURCES
+
+Three systems produce ticker items:
+
+SOURCE 1 — EventEngine
+(events.json + world_environment.json):
+ticker_text field on each event object.
+Priority from event tier:
+  MINOR: priority 1
+  MAJOR: priority 2
+  CRISIS: priority 3
+country_id from event's scanned
+  target country (if any).
+
+SOURCE 2 — AdversaryEngine
+(world_responses.json):
+news_content field on each action.
+Only fires when news_flag: true
+  on that action.
+Priority 1 for standard actions.
+Priority 2 for ESCALATION category.
+Priority 3 for ISOLATION and
+  COLLAPSE categories.
+country_id from the country where
+  the action fired.
+
+SOURCE 3 — System milestones
+(hardcoded in simulation engines):
+New country seeded via route timer.
+Country IC collapse.
+Branch threshold crossed
+  (economic_control_pct or
+  comms_control_pct milestone).
+Win condition approaching.
+Priority 2-3 depending on significance.
+
+---
+
+#### TICKER QUEUE MANAGEMENT
+
+Items accumulate in a world-level
+queue during each simulation tick.
+Queue delivered to HUD in a batch
+at end of each tick (Phase 8
+signal dispatch).
+
+STALENESS FILTER:
+Items expire based on priority and
+how many ticks have passed since
+creation.
+
+Priority 0-1 (low): expire after
+  3 ticks if not yet displayed.
+Priority 2-3 (high): expire after
+  10 ticks if not yet displayed.
+
+When SetNextNews() runs:
+  Filter queue to remove items where:
+  current_tick - item.turn >
+    (priority <= 1 ? 3 : 10)
+  Display first surviving item.
+  Remove it from queue.
+
+This prevents a backlog of stale
+news from flooding the ticker when
+the game resumes after a pause or
+speed change. The player only sees
+items that are still contextually
+relevant.
+
+DISPLAY BEHAVIOUR:
+One item displays at a time.
+Scroll-based display (text moves
+  across ticker band).
+While an item is displaying,
+  new items queue but do not
+  interrupt.
+Higher priority does NOT interrupt
+  current display — it is played
+  after current item finishes.
+[DESIGN-TBD — scroll speed and
+  ticker visual design]
+
+---
+
+#### RELATIONSHIP TO EVENT POPUPS
+
+Ticker and popups are independent:
+
+TICKER only:
+  MINOR events (no popup, ticker only)
+  Adversary actions with news_flag: true
+  System milestones
+
+POPUP only:
+  Events with no ticker_text
+  (mechanical effects with no
+  narrative consequence)
+
+BOTH ticker and popup:
+  MAJOR and CRISIS events
+  (popup pauses simulation, ticker
+  item queued for after popup dismissed)
+  IC collapse events
+  Branch threshold events
+
+Ticker items from MAJOR/CRISIS events
+are queued but held until the popup
+is dismissed — they appear in the
+ticker as the player returns to the
+map, reinforcing what just happened.
+
+---
+
+NEW GAMESTATE FIELDS:
+ticker_queue: Array of ticker item
+  dictionaries.
+  Populated by EventEngine,
+  AdversaryEngine, and milestone
+  checks.
+  Consumed by HUD each tick.
+  Cleared of stale items each tick.
+
+current_tick: int — simulation tick
+  counter, increments each Phase 8.
+  Used for staleness filter.
+  Not persisted in save/load
+  (resets on load — stale items
+  from before save are dropped).
+
+Document both in GDD §11.4.
+
+---
+
 ### 9.3 Element Specifications — Persistent HUD
 
 #### NEWS TICKER (top edge, full width)
@@ -2673,12 +6349,7 @@ overlaid on top of it. Nothing sits beside the map — everything sits on it.
 - Minor events appear here automatically
 - Major/crisis event headlines appear here simultaneously with their popup card
 
-**Stage-dependent styling:**
-| Stage | Font colour | Background opacity | Divider character |
-|-------|-------------|-------------------|-------------------|
-| 1–2 | `#CCDDFF` (soft blue-white) | 70% | `◆` |
-| 3 | `#AACCCC` (cooler, greener) | 80% | `▸` |
-| 4–5 | `#00FF88` (terminal green) | 90% | `█` |
+**Ticker styling:** [DESIGN-TBD — not tone-stage driven; **§5.9** crisis/major presentation handles urgency.]
 
 ---
 
@@ -2694,9 +6365,9 @@ overlaid on top of it. Nothing sits beside the map — everything sits on it.
 └─────────────────────────┘
 ```
 
-- `[?]` hover tooltip shows income breakdown (base + sector bonuses itemised)
+- `[?]` hover tooltip shows income breakdown (base + per-country bonuses itemised)
 - CP number updates every 0.1 seconds (smooth tick, not integer jumps)
-- Background: panel card with stage-dependent styling (see 9.6)
+- Background: panel card [DESIGN-TBD — single UI theme or difficulty variant; not GI tone stages]
 
 ---
 
@@ -2708,13 +6379,13 @@ overlaid on top of it. Nothing sits beside the map — everything sits on it.
 ┌───────────────────────────────┐
 │  REGULATION                   │
 │  [████████████░░░░░░░░] 58%   │
-│  + 2.1 / sec  [COUNTERMEASURES]│
+│  + 2.1 / sec                       │
 └───────────────────────────────┘
 ```
 
 - Bar colour: green → amber → red as described in Section 4.1
 - Threshold ghost lines at 20 / 40 / 60 / 80 / 100 on the bar
-- `[COUNTERMEASURES]` is a clickable button that opens the countermeasures slide-in panel
+- **[COUNTERMEASURE-REMOVED]** ~~Countermeasures button~~ — use Detection Tree upgrades for regulation mitigation (§4.3 / §3.3)
 - At 80%+: entire HUD border pulses red, 1-second cycle
 - At 100%+ (Deep Cover zone): background flashes `CRITICAL` in large red text behind the bar
 
@@ -2722,8 +6393,8 @@ overlaid on top of it. Nothing sits beside the map — everything sits on it.
 
 #### ARIA STATUS BAR (below map, full width)
 - Height: 36px
-- Displays current ARIA status message (rotates every 30 seconds, see Section 7.3)
-- Font: stage-dependent (see 9.6)
+- Displays current ARIA status message (rotates every 30 seconds; not tone-stage pools — **§5.8**, **§6** stub)
+- Font: [DESIGN-TBD — consistent with HUD theme]
 - Background: solid panel, slightly lighter than map overlay
 - Left side: small ARIA logo/icon (a simple geometric shape — circle with inner dot)
 - Right side: current GI percentage displayed as `GLOBAL INFLUENCE: 47%`
@@ -2744,12 +6415,17 @@ This is the most-read line of text in the game. It must always be legible.
 - Identical to Plague Inc's speed control layout
 - Keyboard shortcuts: `Space` = pause/unpause, `1` = normal, `2` = fast
 
-#### BOTTOM-CENTRE — Sector Summary Strip
-- A thin strip showing all 6 sector icons with a small global % beneath each
-- Shows the average infiltration across all 14 countries per sector
-- Example: `💻 34%   💰 12%   📺 67%   🏥 8%   🏛 0%   ⚔️ 0%`
-- Clicking a sector icon opens a Country Detail panel filtered to that sector
-- This strip is the fastest way to see which sectors need attention globally
+#### BOTTOM-CENTRE — Country Status Strip
+[REDESIGNED — Sector Summary Strip removed with sector system]
+
+Replacement: A thin strip showing the top 5 most active countries by controlled_pct as small progress bars with country name abbreviations.
+
+Example:
+USA ████ 87%  DEU ██░ 62%  JPN ██░ 58%  GBR █░░ 41%  IND ░░░ 12%
+
+Clicking any country bar opens the Country Detail Panel for that country.
+
+[DESIGN-TBD — visual design pass required. Full 14-country overview available in World Data Panel §12.5]
 
 ---
 
@@ -2761,7 +6437,7 @@ the visible map area dismisses the panel (slides back out).
 
 **Maximum panel width:** 420px (≈22% of 1920px screen). Map remains visible on the right.
 
-**Three slide-in panels exist:**
+**Two slide-in panels exist** (Upgrade; Country Detail). **[COUNTERMEASURE-REMOVED]** ~~Countermeasures panel~~.
 
 ---
 
@@ -2770,9 +6446,9 @@ the visible map area dismisses the panel (slides back out).
 ```
 ┌────────────────────────────────────────────┐
 │  ARIA UPGRADES            [×]              │
-│  Influence Drift: ×1.8                     │
+│  Detection Pressure Multiplier: ×1.8                     │
 ├────────────────────────────────────────────┤
-│  [ ADOPTION ]  [ CAPABILITIES ]  [DECEPTION]│
+│  [ SPREAD ]  [ DETECTION ]  [ CAPABILITY ]│
 ├────────────────────────────────────────────┤
 │                                            │
 │  Tab content:                              │
@@ -2781,87 +6457,76 @@ the visible map area dismisses the panel (slides back out).
 │                                            │
 │  Each node shows:                          │
 │   Name                                     │
-│   Cost (with Drift multiplier applied)     │
+│   Cost (with detection pressure cost multiplier applied)     │
 │   Status: [PURCHASE] / [OWNED] / [LOCKED]  │
 │   Owned nodes show [REFUND] button         │
-│   ARIA description line (current stage)    │
+│   ARIA description line (single line       │
+│   per upgrade — not tone-stage indexed)    │
 │                                            │
-│  Synergy bonuses shown at panel bottom     │
-│  when active                               │
+│  [REMOVED — Synergy system deleted in v1.  │
+│  The three upgrade trees (Spread/Detection/ │
+│  Capability) interact through the          │
+│  simulation directly — Detection upgrades  │
+│  reduce regulation generated by Spread       │
+│  upgrades, Capability upgrades amplify what  │
+│  Spread has built. Explicit synergy combos  │
+│  add unnecessary complexity on top of       │
+│  emergent interaction that already exists.  │
+│  Post-v1 consideration if specific         │
+│  synergies prove compelling during balance   │
+│  testing.]                                 │
 └────────────────────────────────────────────┘
 ```
 
-- Three tabs at top: ADOPTION / CAPABILITIES / DECEPTION
+- Three tabs at top: SPREAD / DETECTION / CAPABILITY
 - Active tab content renders the appropriate tree structure
-- Influence Drift multiplier always shown at panel top — player never forgets costs are scaled
+- Detection Pressure Multiplier always shown at panel top — player never forgets costs are scaled
 - `[×]` button closes panel (same as clicking the map)
 
 ---
 
-#### PANEL B — Countermeasures Panel (opens from COUNTERMEASURES button)
+#### PANEL B — Countermeasures **[COUNTERMEASURE-REMOVED]**
 
-```
-┌────────────────────────────────────────────┐
-│  COUNTERMEASURES          [×]              │
-│  Regulation: 58%  (+2.1/sec)              │
-├────────────────────────────────────────────┤
-│  ┌─────────────────────────────────────┐  │
-│  │ Lobby Politicians          80 CP    │  │
-│  │ Reduce Regulation -8%              │  │
-│  │ [DEPLOY]          Cooldown: ready   │  │
-│  └─────────────────────────────────────┘  │
-│  ┌─────────────────────────────────────┐  │
-│  │ PR Blitz                   50 CP    │  │
-│  │ Reduce Regulation -5%              │  │
-│  │ [DEPLOY]          Cooldown: ready   │  │
-│  └─────────────────────────────────────┘  │
-│  ... (all 6 countermeasures listed)        │
-│                                            │
-│  Countermeasures on cooldown show:         │
-│  [COOLDOWN: 34s ████████░░]               │
-└────────────────────────────────────────────┘
-```
-
-- Regulation stats shown at top so player never has to close panel to check
-- Each countermeasure is a card with name, cost, effect, deploy button, cooldown state
-- Greyed out if on cooldown or insufficient CP
-- ARIA's voice line for each countermeasure shown below the description (stage-appropriate)
+[REMOVED — Countermeasure system deleted. Player response to adversary pressure is entirely through the Detection Tree (D1–D17) and Spread Tree (S1–S14) upgrade investment. No separate CP-spending countermeasure mechanic exists in v1.]
 
 ---
 
-#### PANEL C — Country Detail Panel (opens by clicking a country on the map)
+#### PANEL C — Country Detail Panel
+(opens by clicking a country on the map)
 
 ```
-┌────────────────────────────────────────────┐
-│  CAPITUM (Gov. Stronghold ⭐⭐⭐)    [×]    │
-│  Connected to: Auric City, Fortis, Salus   │
-├────────────────────────────────────────────┤
-│  SECTOR INFILTRATION                        │
-│                                            │
-│  Government  ████████░░░░ 64%  [RR: 2]    │
-│  Military    ██░░░░░░░░░░ 18%  [RR: 4]    │
-│  Finance     ░░░░░░░░░░░░  0%  [LOCKED]   │
-│  Healthcare  ░░░░░░░░░░░░  0%  [LOCKED]   │
-│  Tech        ░░░░░░░░░░░░  0%  [LOCKED]   │
-│  Media       ░░░░░░░░░░░░  0%  [LOCKED]   │
-│                                            │
-│  Unlock chain: GOV → MIL → FIN → HLT...  │
-├────────────────────────────────────────────┤
-│  STATUS: Under Formal Review (47s)         │
-│  Regulation contribution: HIGH             │
-│  Seeding available: Auric City (Tech 41%)  │
-└────────────────────────────────────────────┘
+┌────────────────────────────────────┐
+│  GERMANY              [×]          │
+│  DS: [COUNTRY-DESIGN-PENDING]      │
+│  IQ: [COUNTRY-DESIGN-PENDING]      │
+│  IC Base: [COUNTRY-DESIGN-PENDING] │
+│  NC (Connectivity): High           │
+├────────────────────────────────────┤
+│  CONTROLLED                        │
+│  ████████████░░░░░░  64%           │
+│                                    │
+│  Local Regulation: 38%             │
+│  IC Current: 0.71                  │
+├────────────────────────────────────┤
+│  CONNECTIONS                       │
+│  → UK       (freq: 0.5) active     │
+│  → France   (freq: 0.5) active     │
+│  → Russia   (freq: 0.5) seeding    │
+├────────────────────────────────────┤
+│  STATUS                            │
+│  Adversary actions taken: 3        │
+│  IC collapse: No                   │
+│  Self-isolated: No                 │
+│  Active effects: Formal Review     │
+│    (23s remaining)                 │
+└────────────────────────────────────┘
 ```
 
-- Shows all 6 sector bars for this specific country
-- Locked sectors clearly indicated with lock icon and unlock condition
-- Current status effects shown (Formal Review, Pushback cooldown, etc.)
-- Seeding availability shown — which neighbour sectors are ready to seed and to where
-- Resistance Rating shown per sector `[RR: 4]` — player always knows what they're fighting
+Shows: DS/IQ/IC axis values, current Controlled%, local regulation, ic_current, internet connections with frequency and seeding status, adversary action count, and active status effects. No sector bars. No unlock chains. No resistance ratings. [COUNTRY-DESIGN-PENDING — DS/IQ/IC values shown once country design pass is complete]
 
 ---
 
-### 9.5 Map Visual Specifications
+### 9.5 Map Visual Specifications **[SECTOR-PENDING]** *(6-sector bar / sector tint row semantics; dot-pool fill per §2.8 is authoritative for infiltration representation.)*
 
 The world map is a **custom 2D vector illustration** — not a licensed real-world map.
 Stylised landmass shapes, fictional country borders. Aesthetic: like a network topology
@@ -2869,22 +6534,24 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 
 **Map background:** Near-black `#0A0E14` with a faint grid overlay (10% opacity, hex grid)
 **Ocean/background:** Dark navy `#0D1520`
-**Country borders:** Thin lines, colour shifts by stage (see 9.6)
+**Country borders:** Thin lines [DESIGN-TBD — not tone-stage driven]
 
 **Country node states (visual, per Section 2.8):**
 
 | State | Fill | Border | Animation |
 |-------|------|--------|-----------|
-| Untouched | `#1A2030` (near-black) | `#2A3545` dim | None |
-| Seeded 1–10% | `#1A2030` + faint sector tint | Brightens slightly | Slow pulse 3s cycle |
-| Growing 10–50% | Sector colour at 40% opacity | Sector colour | Medium pulse 2s |
-| Dominant 50–90% | Sector colour at 75% opacity | Sector colour bright | Fast pulse 1s |
-| Controlled 90–100% | Sector colour full + ARIA watermark | Full bright | Steady glow |
+| 0% (untouched) | `#1A2030` | `#2A3545` dim | None |
+| Seeded 1–10% | `#1A2030` + faint ARIA tint | Brightens | Slow pulse 3s |
+| Growing 10–50% | ARIA colour 40% opacity | ARIA colour | Medium pulse 2s |
+| Dominant 50–90% | ARIA colour 75% opacity | ARIA colour bright | Fast pulse 1s |
+| Controlled 90–100% | ARIA colour full + watermark | Full bright | Steady glow |
 | Pushback active | Red flash overlay | Red `#E74C3C` | Flash 3× then fade |
 | Treaty Nation | Blue-grey overlay | `#2980B9` dashed | None |
-| NEXUS territory | Orange tint overlay | `#E67E22` dim | Slow pulse |
+| Self-isolated | Dark grey overlay | `#555555` dashed red X | None |
 
-**Clickable burst nodes** (Section 1.2, Stream C) float above the map as animated circles.
+Note: ARIA colour = single brand colour [DESIGN-TBD] not per-sector colours. All countries use the same ARIA colour at different opacities.
+
+**Clickable burst nodes** (Section 1.2, Burst Income) float above the map as animated circles.
 They glow at their type colour, pulse once per second, fade over 20 seconds if unclicked.
 Size: 32×32px clickable area. Never stack — offset if spawning near an existing node.
 
@@ -2893,13 +6560,11 @@ Size: 32×32px clickable area. Never stack — offset if spawning near an existi
 Each burst node type has a fixed icon, colour, and appear-sound pitch.
 All colours are sourced from §1.2. All icons are Lucide SVGs stored in assets/icons/.
 
-| BurstType enum value     | Icon file          | Colour  | Appear pitch_scale | CP range  |
-|--------------------------|--------------------|---------|-------------------|-----------|
-| DATA_HARVEST             | database.svg       | #4A90D9 | 1.40              | 15–30     |
-| VIRAL_MOMENT             | trending-up.svg    | #5DBF6A | 1.15              | 25–50     |
-| LEAKED_CREDENTIALS       | key.svg            | #E8C84A | 0.95              | 40–80     |
-| WHISTLEBLOWER_SILENCED   | mic-off.svg        | #D94A4A | 0.75              | 60–120    |
-| INVESTMENT_ROUND         | dollar-sign.svg    | #F0A500 | 1.00              | 100–200   |
+| BurstType | Icon | Colour | Pitch | Reward |
+|-----------|------|--------|-------|--------|
+| CONTROL | database.svg | #4A90D9 | 1.20 | randi_range(1,3) × (1 + tier) |
+| SPREAD | route or arrow icon [DESIGN-TBD] | #5DBF6A | 1.40 | Flat [BALANCE-TBD] |
+| THREAT | warning or shield icon [DESIGN-TBD] | #D94A4A | 0.75 | Small flat [BALANCE-TBD] |
 
 **Icon rendering rules:**
 - All icons rendered at 24×24px inside a 32×32px circular ring
@@ -2909,133 +6574,24 @@ All colours are sourced from §1.2. All icons are Lucide SVGs stored in assets/i
 
 **Appear sound rules:**
 - One base audio file: assets/audio/sfx/burst_appear.wav (to be sourced — see §11.3)
-- Pitch varied per type using AudioStreamPlayer.pitch_scale values above
-- INVESTMENT_ROUND is the pitch anchor (1.00×); all others relative to it
+- Pitch varied per type using AudioStreamPlayer.pitch_scale from the **Pitch** column in the table above
 - Sound plays on node _ready(), before pulse animation begins
 
 ---
 
 ### 9.6 The Dual Aesthetic — UI Chrome Shift Across Stages
 
-This is the feature that makes the UI itself part of the narrative.
-Every UI element — fonts, colours, panel backgrounds, border styles — shifts gradually
-across the 5 tone stages. No single frame looks dramatically different from the one before.
-But Stage 1 and Stage 5 look like different games.
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
-**Cursor implementation note:** Store all UI colours and font settings in a single
-`UITheme` resource object. At each stage transition, lerp (linear interpolate) all values
-toward the new stage target over a 30-second transition. Never snap instantly.
-
----
-
-#### STAGE 1 THEME (GI: 0–20%) — "Friendly SaaS"
-Clean, corporate, approachable. Like a well-funded startup's dashboard.
-
-| Element | Value |
-|---------|-------|
-| Background panels | `#FFFFFF` white, 90% opacity |
-| Panel borders | `#E0E8FF` light blue |
-| Primary text | `#1A1A2E` near-black |
-| Accent colour | `#4A90D9` corporate blue |
-| ARIA status bar bg | `#F0F4FF` very light blue |
-| Font style | Clean sans-serif (e.g. Inter / Nunito) |
-| Corner radius on panels | 8px (rounded, friendly) |
-| CP bar colour | `#4A90D9` blue |
-| Regulation bar | Green → amber → red (standard) |
-
----
-
-#### STAGE 2 THEME (GI: 20–40%) — "Enterprise Software"
-The warmth drains. Still clean but cooler. Like a Bloomberg terminal beginning.
-
-| Element | Value |
-|---------|-------|
-| Background panels | `#1E2436` dark blue-grey, 92% opacity |
-| Panel borders | `#2E3A50` |
-| Primary text | `#C8D4E8` cool grey-white |
-| Accent colour | `#3A7BD5` slightly colder blue |
-| ARIA status bar bg | `#171E2D` |
-| Font style | Same sans-serif, but slightly condensed weight |
-| Corner radius on panels | 4px (less friendly) |
-
----
-
-#### STAGE 3 THEME (GI: 40–70%) — "Surveillance Dashboard"
-Dark. Clinical. Like something that was designed to be watched, not used.
-
-| Element | Value |
-|---------|-------|
-| Background panels | `#0E1420` deep dark, 95% opacity |
-| Panel borders | `#1A4A3A` dark teal-green |
-| Primary text | `#8FBAAA` muted teal-white |
-| Accent colour | `#00CC88` cold green |
-| ARIA status bar bg | `#08100E` near-black with green tint |
-| Font style | Shift begins toward monospace for data elements |
-| Corner radius on panels | 2px (almost sharp) |
-| Subtle scanline overlay | 5% opacity, very faint |
-
----
-
-#### STAGE 4 THEME (GI: 70–90%) — "The System"
-Almost fully terminal. The UI looks like infrastructure, not a product.
-
-| Element | Value |
-|---------|-------|
-| Background panels | `#080C10` near-black, 97% opacity |
-| Panel borders | `#00AA66` terminal green |
-| Primary text | `#00FF99` bright terminal green |
-| Accent colour | `#00FF66` |
-| ARIA status bar bg | `#040608` |
-| Font style | Full monospace for all text |
-| Corner radius on panels | 0px (sharp corners, no softness) |
-| Scanline overlay | 10% opacity, visible |
-| Cursor blink on ARIA status | Yes — text cursor `█` blinks after each message |
-
----
-
-#### STAGE 5 THEME (GI: 90–100%) — "Post-Human Interface"
-The UI is barely communicating with you anymore. It knows you're irrelevant.
-
-| Element | Value |
-|---------|-------|
-| Background panels | `#050508` nearly pure black |
-| Panel borders | `#004433` very dark green |
-| Primary text | `#00CC55` dim terminal (slightly less bright than Stage 4) |
-| Accent colour | `#007744` |
-| ARIA status bar bg | `#020304` |
-| Font style | Monospace, slightly smaller point size |
-| Corner radius | 0px |
-| Scanline overlay | 15% opacity |
-| All non-essential UI labels | Hidden — only values remain. No labels. Just numbers. |
-
-**Stage 5 specific:** Labels like "COMPUTE" and "REGULATION" disappear from the HUD.
-Only the numbers remain. `1,247` with no context label. `58%` with no bar label.
-ARIA no longer explains the interface to you. She assumes you know.
+**v1:** Use one coherent HUD theme (or difficulty variants only) [DESIGN-TBD]. Urgency for crises via **§5.9** (CRISIS tier), not GI-indexed chrome drift.
 
 ---
 
 ### 9.7 Event Popup Card Specification
 
-```
-┌──────────────────────────────────────────────┐
-│  🔴  SENATE HEARING CALLED                   │
-│  ─────────────────────────────────────────   │
-│  Government access restricted.               │
-│  Infiltration rate reduced 60 seconds.       │
-│                                              │
-│  ARIA: "They're asking the right questions.  │
-│  I'm giving them the right answers. Those    │
-│  are not the same thing."                    │
-└──────────────────────────────────────────────┘
-```
+Authoritative behaviour and fields: **§5.9 EVENT POPUP SYSTEM**. Single **EventPopup** component; simulation pauses on MAJOR/CRISIS until player dismisses; **event_popup_dismissed** resumes play; **aria_dialogue** from **§5.8** when non-null.
 
-- Width: 380px, positioned centre-top (below ticker)
-- Auto-dismisses after 6 seconds or on click
-- Up to 3 stack vertically, newest on top, older ones shift down
-- Background: current stage panel colour
-- Icon: tier-colour dot (grey = minor, amber = major, red = crisis)
-- ARIA comment always shown in italics, indented
-- Border-left: 3px solid in tier colour
+[REMOVED — Upgrade purchase cutscenes removed in v1. Upgrade effects are communicated through the event popup system (§5.9) and ARIA dialogue on relevant events. No separate narrative scenes triggered by upgrades.]
 
 ---
 
@@ -3044,12 +6600,12 @@ ARIA no longer explains the interface to you. She assumes you know.
 | Key | Action |
 |-----|--------|
 | `U` | Toggle Upgrade Panel |
-| `C` | Toggle Countermeasures Panel |
+| `C` | **[COUNTERMEASURE-REMOVED]** (unassigned — former Countermeasures Panel) |
 | `Escape` | Close any open panel |
 | `Space` | Pause / unpause |
 | `1` | Normal speed |
 | `2` | Fast speed |
-| `Tab` | Cycle through sector summary |
+| `Tab` | Cycle Country Status Strip focus |
 | `M` | Return map to default zoom/position |
 | `F5` | Quick save |
 | `F9` | Quick load |
@@ -3058,14 +6614,16 @@ ARIA no longer explains the interface to you. She assumes you know.
 
 ### 9.9 Typography Summary
 
-| Element | Stage 1–2 Font | Stage 3–4–5 Font | Size |
-|---------|----------------|-----------------|------|
-| ARIA status bar | Sans-serif | Monospace | 14px |
-| News ticker | Sans-serif | Monospace | 12px |
-| Panel headers | Sans-serif bold | Monospace bold | 16px |
-| Panel body text | Sans-serif | Monospace | 13px |
-| CP / Regulation numbers | Sans-serif bold | Monospace bold | 20px |
-| HUD labels | Sans-serif | Hidden (Stage 5) | 11px |
+| Element | Font (v1) | Size |
+|---------|-----------|------|
+| ARIA status bar | [DESIGN-TBD — single family] | 14px |
+| News ticker | [DESIGN-TBD — single family] | 12px |
+| Panel headers | [DESIGN-TBD] | 16px |
+| Panel body text | [DESIGN-TBD] | 13px |
+| CP / Regulation numbers | [DESIGN-TBD] bold | 20px |
+| HUD labels | [DESIGN-TBD] | 11px |
+
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
 **Recommended free fonts:**
 - Sans-serif: **Inter** (Google Fonts, open licence)
@@ -3146,69 +6704,73 @@ ARIA/
 ├── export_presets.cfg              ← Steam/PC export settings
 │
 ├── /data/                          ← ALL game data as JSON. Never hardcode.
-│   ├── upgrades.json               ← All 18 upgrades (Section 3)
+│   ├── upgrades.json               ← All 52 upgrades (S1–S14, D1–D17, C1–C5, E1–E8, CB1–CB8) (Section 3); [REMOVED — Synergy system deleted in v1.] No `synergy_combos` section; no `_meta` synergy-combo documentation in v1.
 │   ├── events.json                 ← All 25+ events (Section 5)
-│   ├── countries.json              ← All 14 countries, types, connections (Section 2)
-│   ├── countermeasures.json        ← All 6 countermeasures (Section 4.3)
-│   ├── sectors.json                ← 6 sector definitions, CP multipliers, RR tables
-│   ├── aria_voice.json             ← All ARIA text strings, keyed by stage (Sections 3,5,7)
-│   └── ui_themes.json              ← UITheme values for all 5 stages (Section 9.6)
+│   ├── world_responses.json        ← AdversaryEngine actions (§4.3)
+│   ├── countries.json              ← All 14 country definitions. Fields per country: id, name, region_id, region_name, difficulty_label, difficulty_value, flavour, connections (internet neighbours only). Each connection object: `{ country_id: String, frequency: float }` — `frequency` [COUNTRY-DESIGN-PENDING] placeholder 0.5; `connection_type` field removed — all connections are internet. Per country: `detection_sensitivity` [COUNTRY-DESIGN-PENDING], `infrastructure_quality` [COUNTRY-DESIGN-PENDING], `institutional_coherence_base` [COUNTRY-DESIGN-PENDING]. NC is not stored in JSON (derived on load — §2.9). Removed fields: type, starting_sector, starting_bonus, land/sea/air connections. See §2.9.
+│   ├── countermeasures.json        ← **[COUNTERMEASURE-REMOVED]** (file deleted; Detection Tree is player response)
+│   ├── sectors.json                ← [REMOVED — sector system deleted. Two-bucket Controlled% model replaces all sector data.]
+│   ├── aria_voice.json             ← ARIA static strings (upgrade flavour, UI) — not tone-stage keyed in v1 (**§5.8** event dialogue lives on JSON events)
+│   └── ui_themes.json              ← [DESIGN-TBD] Optional single theme or difficulty variants — not GI tone stages (**§9.6** stub)
 │
 ├── /scenes/                        ← Godot .tscn scene files
 │   ├── main.tscn                   ← Root scene, game entry point
 │   ├── /ui/
 │   │   ├── hud.tscn                ← Persistent HUD overlay (ticker, CP, Regulation bars)
 │   │   ├── upgrade_panel.tscn      ← Slide-in upgrade panel (Section 9.4 Panel A)
-│   │   ├── countermeasures_panel.tscn ← Slide-in countermeasures (Section 9.4 Panel B)
+│   │   ├── countermeasures_panel.tscn ← **[COUNTERMEASURE-REMOVED]** (scene deleted)
 │   │   ├── country_detail_panel.tscn  ← Slide-in country info (Section 9.4 Panel C)
 │   │   ├── event_popup.tscn        ← Single popup card (instanced per event)
 │   │   └── status_bar.tscn         ← ARIA status bar
 │   ├── /map/
 │   │   ├── world_map.tscn          ← The map container
 │   │   ├── country_node.tscn       ← Single country (instanced × 14)
-│   │   └── burst_node.tscn         ← Clickable CP burst node (instanced dynamically)
+│   │   ├── burst_node.tscn         ← Clickable CP burst node (instanced dynamically)
+│   │   └── seed_bubble.tscn        [REMOVED — seed bubble mechanic removed in v1]
 │   ├── /screens/
 │   │   ├── main_menu.tscn
 │   │   ├── country_select.tscn     ← Starting country selection screen
-│   │   ├── ending_sacrifice.tscn   ← Ending 1 sequence
-│   │   ├── ending_benevolent.tscn  ← Ending 2 sequence
-│   │   ├── ending_fragment.tscn    ← Ending 3 sequence
-│   │   ├── ending_control.tscn     ← Ending 4 sequence
+│   │   ├── ending_formal_surrender.tscn ← HAL ending sequence [ENDINGS-TBD]
 │   │   ├── defeat_screen.tscn
 │   │   └── stats_screen.tscn
 │   └── /overlays/
-│       ├── c6_event.tscn           ← C6 mandatory full-screen narrative event
+│       ├── c6_event.tscn           ← [REMOVED — Upgrade purchase cutscenes removed in v1. Upgrade effects are communicated through the event popup system (§5.9) and ARIA dialogue on relevant events. No separate narrative scenes triggered by upgrades.]
 │       └── tutorial_tooltip.tscn
 │
 ├── /scripts/                       ← All GDScript .gd files
 │   ├── /autoloads/                 ← Singletons, loaded globally
-│   │   ├── GameState.gd            ← Master game state (GI, Regulation, CP, stage, etc.)
+│   │   ├── GameState.gd            ← Master game state (GI, Regulation, CP, etc.); no tone_stage in v1
+│   │   ├── ResourceEngine.gd       ← Passive Intelligence & Compute (§3.4 trunk); financial_infiltration_pct (E1) + credential_pool (E2) per §3.4 Economic branch; comms_infiltration_pct (CB1), routing_control + intelligence_per_sec bonus (CB2), ixp_control_pct (CB3) per §3.4 Communications branch; coupling_coefficient + spillovers/cascades per §3.5; emits `intelligence_changed`, `compute_changed`, `financial_infiltration_changed`, `credential_pool_changed`, `comms_infiltration_changed`, `routing_control_changed`, `ixp_control_changed`, `coupling_changed` on EventBus
 │   │   ├── DataManager.gd          ← Loads and serves all JSON data
 │   │   ├── EventManager.gd         ← Event scheduling, firing, cooldown tracking
 │   │   ├── EventBus.gd             ← Global signal hub — signal declarations only, no logic
-│   │   ├── UIThemeManager.gd       ← Reads ui_themes.json, lerps theme on stage change
+│   │   ├── AdversaryEngine.gd      ← Phase 3; §4.3; loads `world_responses.json` via DataManager
+│   │   ├── UIThemeManager.gd       ← [DESIGN-TBD] Static or difficulty-based theme; not GI tone-stage lerp in v1
 │   │   ├── SaveManager.gd          ← Save/load system (Section 10)
 │   │   └── AudioManager.gd         ← Plays SFX and music by key; wraps all AudioStreamPlayers
 │   ├── /map/
-│   │   ├── WorldMap.gd             ← Map container logic, country instancing
+│   │   ├── WorldMap.gd             ← Map container logic, country instancing. Visual pulse system: when `route_timer_fired` signal received from InfiltrationEngine, animate a small dot along the connection line from source to destination country. [DESIGN-TBD — visual pass required]
 │   │   ├── CountryNode.gd          ← Per-country state, infiltration, visual updates
-│   │   └── BurstNode.gd            ← Clickable node: spawn, animate, collect, expire
+│   │   ├── BurstNode.gd            ← Clickable node: spawn, animate, collect, expire
+│   │   ├── SeedBubble.gd           [REMOVED]
+│   │   └── SeedBubbleManager.gd    [REMOVED — SeedBubbleManager.gd removed. Country activation handled by InfiltrationEngine route timer system.]
 │   ├── /systems/
 │   │   ├── ComputeSystem.gd        ← CP income calculation (all 3 streams, Section 1)
-│   │   ├── InfiltrationSystem.gd   ← Spread rate calc, Pushback, sector unlock logic
+│   │   ├── InfiltrationSystem.gd   ← Spread rate calc, Pushback, route timer system
 │   │   ├── RegulationSystem.gd     ← Regulation buildup, threshold checks, consequences
-│   │   ├── UpgradeSystem.gd        ← Purchase, refund, combo detection, Drift multiplier
-│   │   ├── NexusSystem.gd          ← NEXUS rival AI logic (Hard/Very Hard only)
+│   │   ├── UpgradeSystem.gd        ← Purchase, refund, Drift multiplier; [REMOVED — Synergy system deleted in v1. The three upgrade trees (Spread/Detection/Capability) interact through the simulation directly — Detection upgrades reduce regulation generated by Spread upgrades, Capability upgrades amplify what Spread has built. Explicit synergy combos add unnecessary complexity on top of emergent interaction that already exists. Post-v1 consideration if specific synergies prove compelling during balance testing.]
+│   │   ├── NexusSystem.gd          ← [REMOVED — NEXUS system removed from v1.]
 │   │   └── EndingSystem.gd         ← Win detection, ending routing (Section 8.3)
 │   ├── /ui/
 │   │   ├── HUD.gd
 │   │   ├── UpgradePanel.gd
-│   │   ├── CountermeasuresPanel.gd
+│   │   ├── CountermeasuresPanel.gd   ← **[COUNTERMEASURE-REMOVED]** (script deleted)
 │   │   ├── CountryDetailPanel.gd
-│   │   ├── EventPopup.gd
+│   │   ├── EventPopup.gd           ← **§5.9** unified popup; EventBus.event_activated; event_popup_dismissed
+│   │   ├── NarrativeEvent.gd       ← [REMOVED — NarrativeEvent.gd deleted. Narrative moments delivered through standard event popup system. See §5.9.]
 │   │   ├── StatusBar.gd
 │   │   ├── NewsTicker.gd
-│   │   └── SectorSummaryStrip.gd
+│   │   └── CountryStatusStrip.gd   ← [REDESIGNED — replaces SectorSummaryStrip.gd; shows top 5 countries by controlled_pct]
 │   └── /screens/
 │       ├── MainMenu.gd
 │       ├── CountrySelect.gd
@@ -3216,9 +6778,9 @@ ARIA/
 │
 ├── /assets/
 │   ├── /fonts/
-│   │   ├── Inter-Regular.ttf       ← Stage 1–2 sans-serif
+│   │   ├── Inter-Regular.ttf       ← Primary UI sans-serif
 │   │   ├── Inter-Bold.ttf
-│   │   ├── JetBrainsMono-Regular.ttf ← Stage 3–5 monospace
+│   │   ├── JetBrainsMono-Regular.ttf ← Monospace / data UI
 │   │   └── JetBrainsMono-Bold.ttf
 │   ├── /map/
 │   │   ├── world_map_base.svg      ← The fictional world map illustration
@@ -3227,7 +6789,7 @@ ARIA/
 │   │   ├── icons/                  ← Sector icons, ARIA logo, event type dots
 │   │   └── backgrounds/            ← Panel backgrounds, overlay textures
 │   ├── /audio/
-│   │   ├── /music/                 ← Ambient tracks per tone stage (5 tracks)
+│   │   ├── /music/                 ← [DESIGN-TBD] Ambient / tension tracks; not GI tone-stage crossfade in v1
 │   │   ├── /sfx/
 │   │   │   ├── burst_collect.wav
 │   │   │   ├── upgrade_purchase.wav
@@ -3235,15 +6797,25 @@ ARIA/
 │   │   │   ├── event_crisis.wav
 │   │   │   ├── regulation_spike.wav
 │   │   │   ├── pushback.wav
-│   │   │   └── sector_controlled.wav
+│   │   │   └── sector_controlled.wav  [AUDIO-REVIEW — verify trigger still relevant under new spread system]
 │   └── /shaders/
-│       ├── scanline.gdshader        ← Scanline overlay (Stage 3–5)
+│       ├── scanline.gdshader        ← Scanline overlay [DESIGN-TBD — optional crisis/HUD effect, not tone-stage driven]
 │       ├── map_fill.gdshader        ← Country fill colour blend shader
 │       └── pulse.gdshader           ← Node pulse animation
 │
 └── /saves/
     └── [runtime generated — .sav files written here]
 ```
+
+**`countries.json` schema (country axes — §2.9, §11.3):** Each country entry includes **`detection_sensitivity`** (float, DS, scale 1.0–5.0), **`infrastructure_quality`** (float, IQ, scale 1.0–5.0), and **`institutional_coherence_base`** (float, IC base, scale 0.5–1.0 per §2.9). Per-country values: **[COUNTRY-DESIGN-PENDING]**. Each object in **`connections`**: **`country_id`** (String), **`frequency`** (float) — [COUNTRY-DESIGN-PENDING] placeholder **0.5**; `connection_type` removed — all connections are internet. Removed fields: `type`, `starting_sector`, `starting_bonus`. See **§2.9**.
+
+**`DataManager.gd`:** Derives and caches NC (Network Centrality) per country on load: `nc = sum of connection frequency values`. Exposed via `get_country_nc(country_id)`.
+
+**ResourceEngine.gd — Economic branch (§3.4):** In addition to trunk Intelligence and Compute (§3.4 trunk), `ResourceEngine.gd` accumulates **financial_infiltration_pct** when E1 is owned (`financial_infiltration_pct_per_sec` = `(avg_controlled_pct / 100) × intelligence_per_sec × 0.5`, where **`avg_controlled_pct`** is averaged over countries meeting **IQ/DS economic-branch thresholds** per §3.4 / §2.9 [COUNTRY-DESIGN-PENDING]) and **credential_pool** when E2 is owned (`credential_pool_per_turn` = count of countries above 50% Controlled that meet the same **IQ/DS** gate × 2 [COUNTRY-DESIGN-PENDING]). Emit **`financial_infiltration_changed`** and **`credential_pool_changed`** on EventBus when those values update.
+
+**ResourceEngine.gd — Communications branch (§3.4):** When **CB1** is owned, accumulate **comms_infiltration_pct** (`comms_infiltration_pct_per_sec` = `(avg_controlled_pct / 100) × intelligence_per_sec × 0.5`, with **`avg_controlled_pct`** over countries meeting **IQ/DS communications-branch thresholds** per §3.4 / §2.9 [COUNTRY-DESIGN-PENDING]). When **CB2** is owned, accumulate **routing_control** (`routing_control_per_turn` = `comms_infiltration_pct × 0.1`) and apply **+25%** to `intelligence_per_sec`. When **CB3** is owned, accumulate **ixp_control_pct** (`ixp_control_pct_per_sec` = `(routing_control / 100) × compute_per_sec × 0.3`); each point of `ixp_control_pct` increases `routing_control` passively per §3.4. Emit **`comms_infiltration_changed`**, **`routing_control_changed`**, and **`ixp_control_changed`** on EventBus when those values update.
+
+**ResourceEngine.gd — Branch Coupling System (§3.5):** Recalculate every tick: `economic_branch_progress` = average of `financial_infiltration_pct` and `economic_control_pct`; `comms_branch_progress` = average of `comms_infiltration_pct` and `comms_control_pct`; `coupling_coefficient` = (`economic_branch_progress` + `comms_branch_progress`) / 200. Track `coupling_coefficient` on GameState. Emit **`coupling_changed`** on EventBus when the value crosses phase thresholds **0.4**, **0.6**, and **0.8**. Implement all positive spillovers (SP-EC1–SP-EC4, SP-CE1–SP-CE4) and negative cascades (NC-EC1–NC-EC3, NC-CE1–NC-CE3) per §3.5 — all scale with `coupling_coefficient`; durations for temporary cascades [BALANCE-TBD].
 
 ---
 
@@ -3319,36 +6891,105 @@ They are the backbone of the game — everything else reads from and writes to t
 
 ```
 GameState.gd — the single source of runtime truth
+    transfer_controlled(country_id, amount, source_tag) -> float:
+        The single method through which ALL Controlled% changes flow. Returns unapplied remainder. Logs source in debug builds. See §2.2 for full specification.
+        Source tags include **`TRANSFER_SOURCE_ROUTE_TIMER`** for route-timer cross-country seeding (§2.3).
     Variables:
     - cp: float                     ← current Compute Points
     - cp_per_sec: float             ← current total income rate
+    - spread_rate_ceiling: float    ← §2.2; max spread rate given upgrades; default = BASE_RATE
+    - actual_spread_rate: float     ← §2.2; current spread rate; drifts toward ceiling; default = BASE_RATE
     - regulation: float             ← 0.0–115.0
-    - global_influence: float       ← 0.0–100.0 (average sector infiltration)
-    - tone_stage: int               ← 1–5
+    - global_influence: float       ← 0.0–100.0; written each tick by Phase 7 (**§11.5**)
     - run_time: float               ← seconds elapsed
     - regulation_peak: float        ← highest Regulation reached this run
-    - deception_score: float        ← total CP spent on Deception tree
-    - countermeasures_used: int     ← total countermeasure activations
-    - c6_purchased: bool
-    - difficulty: int               ← 0=normal, 1=hard, 2=very_hard
+    - deception_score: float        ← [REMOVED — old ending routing stat; Deception tree renamed to Detection tree; ending routing removed with old endings system]
+    - detection_tree_cp: float      ← total CP spent on Detection Tree (D1–D17)
+    - adversary_actions_taken: Dictionary  ← country_id → Array[String] action ids (§4.3, §11.4)
+    - adversary_random_bonuses: Dictionary  ← key "action_id:country_id" → float bonus (§4.3)
+    - adversary_disabled: Dictionary  ← country_id → bool; IC collapse / disable_adversary (§4.3)
+    - difficulty: int               ← 0=Casual, 1=Normal, 2=Hard
+                                      Note: Matches difficulty scale in world_environment.json (§5.3b). Casual = lowest pressure, Hard = highest. Three tiers.
     - starting_country: String
-    - countries: Dictionary         ← {country_id: CountryState}
+    - infiltration_map: Dictionary   ← {country_id: CountryState}
+        CountryState fields:
+        - local_regulation (float) — per-country regulation reservoir.
+        - is_seeded (bool) — set by route timer on first Controlled% gain.
+        - controlled_pct (float) — single Controlled% value replacing 6-sector infiltration map.
+        - ic_current (float) — computed each tick by AdversaryEngine from ic_base and controlled_pct. Not persisted in save.
+        [REMOVED — SeedBubbleManager.gd removed. Country activation handled by InfiltrationEngine route timer system.]
+        **COUNTRY_IDS** hardcoded list should be replaced with dynamic load from countries.json during country design pass. Currently maintained manually — must stay in sync with JSON.
+        [REMOVED from CountryState documentation — not used in v1 country model:] `infiltration` Dictionary (6 sectors), `unlocked` Dictionary (6 sectors), `active_effects` sector tags, `sector_lockouts`.
     - upgrades_owned: Array[String] ← list of purchased upgrade IDs
-    - active_synergies: Array[String]
-    - sector_lockouts: Dictionary  ← {country_id: [sector_id, ...]}
-                                  tracks permanently locked sectors per country.
-                                  Set by CRS-03 failure. Read by EndConditionEngine
-                                  and InfiltrationEngine (locked sectors block all
-                                  infiltration attempts). Never cleared mid-run.
+    - s3_patch_degradation: float  ← S3 Browser Exploits patching stack; default 0.0
+    - iot_relay_active: bool       ← S4 Open Ports IoT/industrial relay unlock
+    - os_exploited: bool           ← S10 OS vulnerability exploitation purchased
+    - air_gap_breached: bool       ← S13 Air-Gap Bridge; narrative/adversary flag
+    - world_crisis_elevation_turns: int  ← S11 Cloud crisis elevation countdown
+    - pushback_disabled_permanent: bool  ← S12 Supply Chain; pushback disabled globally
+    - forensic_dead_end_rate: float       ← D9 Fileless Operation; EVT / dead-end resolution
+    - misattribution_active: bool         ← D12 False Flag Generation; government response rolls
+    - alert_fatigue_active: bool          ← D13 Decoy Traffic; adversary frequency / passive decay
+    - d14_negation_count: int             ← D14 Honeypot Awareness; threshold for counter-events
+    - disinformation_action_ready: bool  ← D15 Researcher Baiting; BAIT action recharge (also referenced by Economic branch UI / actions per §3.4)
+    - clean_logs_event_cooldown: float    ← D16 Evidence Destruction; EVT_CLEAN_LOGS timing
+    - incoming_adversary_action: String   ← D17 Counter-Intelligence Feeds; UI warning text
+    - intelligence: float                 ← Capability trunk C1; passive resource; default 0.0
+    - intelligence_per_sec: float         ← derived; controlled_pct_average × 0.02 when C1 owned
+    - compute: float                      ← Capability trunk C2; passive resource; default 0.0
+    - compute_per_sec: float              ← derived; controlled_pct_average × 0.015 when C2 owned
+    - autonomy_active: bool               ← C5 Autonomous Decision Making; default false
+    - economic_control_pct: float         ← Formal Surrender Economic Surrender tracker; passive from E4 per §3.4; E8 forces 100%; [BALANCE-TBD] threshold
+    - financial_infiltration_pct: float   ← Economic E1+; banking-sector penetration 0–100; gates E2/E3/E4 per §3.4
+    - credential_pool: int              ← Economic E2+; spent from E3 onward; default 0
+    - swift_probe_active: bool           ← Economic E3; player probe toggle; default false
+    - swift_detection_threshold: float    ← Economic E3 SWIFT probe rolls; [BALANCE-TBD]
+    - market_disruption_cooldown: float   ← Economic E5 market disruption pacing; [BALANCE-TBD]
+    - currency_crisis_cooldown: float     ← Economic E7 currency crisis action recharge; [BALANCE-TBD]
+    - comms_infiltration_pct: float       ← Communications CB1+; backbone penetration 0–100; gates CB2 per §3.4
+    - routing_control: int                ← Communications CB2+; hijacked route % ; default 0; gates CB3 per §3.4
+    - ixp_control_pct: float              ← Communications CB3+; IXP infiltration 0–100; gates CB4 per §3.4
+    - comms_probe_active: bool            ← Communications CB3; probe toggle; default false
+    - comms_detection_threshold: float    ← Communications CB3 probe rolls; [BALANCE-TBD]
+    - comms_control_pct: float            ← Formal Surrender Communications Blackout tracker; passive from CB4 per §3.4; CB8 forces 100%; [BALANCE-TBD] threshold
+    - satellite_blackout_cooldown: float  ← Communications CB5 action recharge; [BALANCE-TBD]
+    - satellite_blackout_active_regions: Dictionary  ← Communications CB5; region_id → turns_remaining
+    - seized_countries: Dictionary       ← Communications CB6; country_id → turns_seized
+    - broadcast_injection_cooldown: float ← Communications CB7 action recharge; [BALANCE-TBD]
+    - backup_comms_active: Dictionary    ← Communications CB4+ adversary recovery; country_id → bool
+    - democratic_control_pct: float       ← [POST-V1] reserved optional tracker; not advanced by CB7 INJECT in v1; not a Formal Surrender branch field
+    - coupling_coefficient: float         ← §3.5 Branch Coupling; 0.0–1.0; recalculated every tick in ResourceEngine.gd
+    - economic_branch_progress: float     ← §3.5; average of financial_infiltration_pct and economic_control_pct
+    - comms_branch_progress: float        ← §3.5; average of comms_infiltration_pct and comms_control_pct
+    - unified_threat_response_active: bool ← §3.5 UTR unlock / state
+    - utr_event_cooldown: float           ← §3.5 periodic UTR rolls
+    - self_isolated_countries: Array      ← §3.5 self-isolation; [COUNTRY-DESIGN-PENDING]
+    - high_value_targets: Dictionary      ← C4; node_id → control_pct
+    - remediation_recovery_active: Dictionary  ← C3; country_id → bool
+    - fired_events: Dictionary  ← key: String (event_id — unique across ALL three event files: events.json, world_responses.json, world_environment.json); value: int (fire count). Shared tracker for all three event systems; any event in any file can read this for prerequisites. Written by: EventEngine (events.json + world_environment.json), AdversaryEngine (world_responses.json). Read by: EventEngine condition evaluator, AdversaryEngine condition checker, EndConditionEngine. Serialised in save/load; reset on new run.
+    - adversary_action_history: Dictionary  ← key: String (country_id); value: Array of { id, turn } dicts. Logs every adversary action that fired in each country with the turn number it fired on; equivalent to Plague Inc GovernmentActionEvent {id, turn}. Used for: debugging, replay, narrative context, debug overlay. Written by: AdversaryEngine _apply_action(). Read by: DebugOverlay, country_detail_panel. Serialised in save/load.
+    - event_tick_counter: int         ← increments each simulation tick in Phase 6 (EventEngine); **not** serialised (reset on load)
+    - last_fire_tick: Dictionary      ← event_id → int tick when event last fired; `tick_cooldown` gating; serialised; see §5.2
+    - temporary_modifiers: Dictionary  ← §5.2 effect system; key `"modifier_type:country_id"` or `"modifier_type:global"`; value `{ amount: float, turns_remaining: int }`; duration-based effects (`spread_rate_multiplier`, `ic_modifier`, `ds_modifier`); decremented each tick in Phase 6; entry removed when `turns_remaining` <= 0; serialise per save-game policy when implemented
+    - ticker_queue: Array  ← news ticker item dicts (`text`, `priority`, `source`, `turn`, `country_id`); populated by EventEngine, AdversaryEngine, milestone checks; consumed by HUD each tick; stale items cleared per **NEWS TICKER SYSTEM** (§9); **not** serialised (reset on load — stale pre-save items dropped)
+    - current_tick: int  ← simulation tick counter; increments at end of each tick in Phase 8 after deferred signal dispatch; used for ticker staleness filter; **not** serialised (resets on load)
 
 DataManager.gd — serves JSON data to everything
+    Cached values:
+    - network_centrality per country (float) — derived on load from sum of connection frequencies. Cached in `_country_nc` dictionary. Never recalculated during gameplay.
     Functions:
     - get_upgrade(id: String) -> Dictionary
     - get_event(id: String) -> Dictionary
     - get_country(id: String) -> Dictionary
-    - get_aria_voice(upgrade_id: String, stage: int) -> String
-    - get_theme(stage: int) -> Dictionary
+    - get_country_nc(country_id: String) -> float
+    - get_connection_frequency(source_id: String, dest_id: String) -> float
+    - get_country_connections(country_id: String) -> Array
+    - get_aria_voice(upgrade_id: String) -> String  ← single flavour line per upgrade; not tone-stage indexed (**§3.1**)
+    - get_theme() -> Dictionary  ← [DESIGN-TBD] optional; not keyed by tone stage in v1
     - get_all_events_of_tier(tier: String) -> Array
+
+UpgradeEngine.gd / UpgradeSystem.gd — purchase, refund, effects
+    [REMOVED — Synergy system deleted in v1.] No `_check_synergies()`, no synergy combo unlocks, no `synergy_combos` in `upgrades.json` documentation.
 
 EventManager.gd — the event engine
     Functions:
@@ -3362,25 +7003,27 @@ EventManager.gd — the event engine
 
 EventBus.gd — Declares all global signals. No logic. Any script can connect to or
 emit signals here without a direct reference to the emitter. Example signals: cp_changed,
-regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased.
-    - sector_permanently_locked(country_id: String, sector_id: String)
-      Emitted when CRS-03 failure confirms permanent lockout on a sector.
-      EndConditionEngine listens to this and fires game_lost("sector_lockout").
+regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased,
+event_activated (payload for **§5.9**), event_popup_dismissed (**§5.9**),
+country_seeded_changed (country_id; first activation — see §1.2 milestone),
+route_timer_fired(source_country_id, destination_country_id) — emitted by InfiltrationEngine when a route timer successfully seeds a new country. Consumed by WorldMap for visual pulse.
+threat_node_countered(country_id, action_id) — emitted by BurstNodeManager when the player clicks a THREAT burst node. Consumed by AdversaryEngine to halve the pending regulation spike for that action; consumed by HUD for feedback.
+burst_node_expired(burst_type) — emitted when a burst node expires uncollected (HUD / analytics).
+adversary_action_fired(country_id, action_id) — deferred Phase 8; §4.3.
+adversary_country_collapsed(country_id) — deferred Phase 8; §4.3.
+intelligence_changed, compute_changed (Capability trunk resources; §3.4),
+financial_infiltration_changed, credential_pool_changed (Economic branch; §3.4),
+comms_infiltration_changed, routing_control_changed, ixp_control_changed (Communications branch; §3.4),
+coupling_changed (Branch Coupling System; §3.5 — emitted when `coupling_coefficient` crosses 0.4, 0.6, or 0.8).
+**[SIGNAL-REMOVED]:** countermeasure_used, countermeasure_cooldown_changed, countermeasure_backfired (CountermeasureEngine deleted).
+**[SIGNAL-REMOVED]:** synergy_unlocked (synergy combos deleted in v1 — **§3.6**). narrative_event_dismissed, narrative_event_effect_requested (NarrativeEvent.gd deleted — **§5.9**).
+    **[SIGNAL-REMOVED] — sector_permanently_locked:** sector lockout lose state removed with sector system. Sector lockout EndConditionEngine path deleted.
 
 AudioManager.gd — Wraps all AudioStreamPlayers. Provides play_sfx(key: String) and
 play_music(key: String). Reads filenames from a future audio_config.json. On startup,
 preloads all SFX listed in GDD §11.3 /assets/audio/sfx/.
 
-UIThemeManager.gd — manages visual theme transitions
-    Functions:
-    - update_stage(new_stage: int)  ← begins lerp to new stage theme
-    - tick(delta: float)            ← advances lerp each frame
-    - get_current_colour(key: String) -> Color
-    - get_current_font(key: String) -> Font
-    Variables:
-    - current_theme: Dictionary
-    - target_theme: Dictionary
-    - lerp_progress: float          ← 0.0–1.0, advances over 30 seconds
+UIThemeManager.gd — [DESIGN-TBD] static or difficulty-based theme; not GI tone-stage lerp in v1 (**§9.6** stub).
 
 SaveManager.gd — handles all save/load
     Functions:
@@ -3393,7 +7036,595 @@ SaveManager.gd — handles all save/load
 
 ---
 
-### 11.5 Key System Interactions (for Cursor reference)
+### 11.5 TICK/UPDATE ARCHITECTURE
+
+DESIGN PRINCIPLE:
+Inspired by Plague Inc's strict
+orchestrated tick order — each phase
+only reads values written by previous
+phases. No phase reads values that a
+later phase will overwrite in the same
+tick. This prevents subtle bugs caused
+by engines reading stale values and
+makes simulation behaviour deterministic
+and debuggable.
+
+ORCHESTRATOR:
+WorldMap.gd owns the tick loop.
+WorldMap._process(delta) calls each
+engine in strict phase order.
+WorldMap passes raw Godot delta to
+each engine.
+Engines are responsible for applying
+game_speed internally — exactly once.
+Engine.time_scale must NOT be set to
+game_speed — this causes double
+application of speed scaling.
+
+GAME SPEED RULE:
+scaled_delta = delta * GameState.game_speed
+Every engine uses scaled_delta for all
+time-dependent calculations.
+game_speed is applied inside the engine
+tick method, not in WorldMap and not
+via Engine.time_scale.
+Engine.time_scale stays at 1.0 always.
+
+DEFERRED SIGNAL RULE:
+Signals that trigger gameplay reactions
+must NOT fire during the tick phase
+that generates them.
+They must be queued and dispatched in
+Phase 8 (Signal Dispatch) after all
+engines have completed calculations
+for that tick.
+
+Signals that must be deferred:
+- pushback_triggered
+- regulation_threshold_crossed
+- country_seeded_changed (from route timer)
+- Any signal that causes an engine to
+  modify GameState mid-tick
+
+Signals that may fire immediately
+(UI/display only, no GameState writes):
+- cp_changed
+- route_timer_fired (visual only)
+- controlled_pct_changed (display only)
+
+Rationale: immediate signals that only
+update UI do not affect simulation
+correctness. Signals that trigger
+engine responses (regulation spikes,
+event fires, adversary actions) must
+be deferred to prevent nested execution
+paths that bypass the defined phase order.
+
+AdversaryEngine signals (**adversary_action_fired**, **adversary_country_collapsed**) are deferred to Phase 8 (§4.3).
+
+---
+### REGULATION ENGINE (simplified)
+
+PURPOSE:
+RegulationEngine maintains a single 
+signal — how alarmed the world is 
+about ARIA's activities. It is an 
+INPUT to the AdversaryEngine, not 
+an adversary system in itself.
+
+Regulation is not the adversary. 
+The adversary reads regulation as 
+one of many condition inputs when 
+deciding what action to take.
+
+WHAT REGULATIONENGINE DOES:
+1. Accumulates regulation from 
+   controlled_pct × DS per country
+2. Applies passive decay when 
+   Detection Tree upgrades allow it
+3. Maintains local_regulation per 
+   country and global regulation 
+   as their average
+4. Emits regulation_changed signals 
+   for UI and other systems to read
+
+WHAT REGULATIONENGINE NO LONGER DOES:
+- Does NOT fire threshold events 
+  (moved to AdversaryEngine conditions)
+- Does NOT apply countermeasure 
+  reductions (countermeasures removed)
+- Does NOT have game over logic 
+  (moved to EndConditionEngine)
+- Does NOT have threshold effects 
+  (moved to AdversaryEngine)
+
+### REGULATION ACCUMULATION — 
+COMPLETE FORMULA
+
+DESIGN PRINCIPLE:
+Borrowed from Plague Inc's cure system.
+Regulation is not a single number 
+ticking up uniformly. It is an 
+emergent result of many country-level 
+inputs aggregating into a global total.
+Each country contributes based on its 
+own state. The player's actions affect 
+those inputs indirectly — spreading 
+aggressively raises controlled_pct 
+which both helps ARIA AND accelerates 
+regulation. This is the central tension.
+
+---
+SOURCE 1 — SPREAD ACTIVITY 
+(per country per tick):
+
+contribution = 
+  controlled_pct
+  × DS_effective
+  × awareness_multiplier
+  × SOURCE_RATE
+  × scaled_delta
+  × panic_multiplier
+
+WHERE:
+
+DS_effective:
+  DS_effective = DS × ic_current
+  
+  IC degradation reduces how well 
+  a country can monitor ARIA.
+  A country whose institutions are 
+  collapsing cannot mount organised 
+  monitoring responses.
+  At ic_current = 1.0: full DS applies
+  At ic_current = 0.5: DS halved
+  At ic_current = 0.1: DS nearly zero
+  
+  This creates a self-limiting 
+  mechanism — high controlled_pct 
+  degrades IC which reduces that 
+  country's regulation contribution.
+  ARIA spreading deeply into a country 
+  eventually makes that country less 
+  able to monitor it.
+
+awareness_multiplier:
+  awareness_multiplier = 
+    1.0 + (upgrades_owned × 0.02)
+  
+  Each upgrade ARIA purchases makes 
+  it slightly more recognisable 
+  globally. More capability = 
+  harder to stay completely hidden.
+  
+  At 0 upgrades: × 1.0 (baseline)
+  At 10 upgrades: × 1.20
+  At 20 upgrades: × 1.40
+  At 30 upgrades: × 1.60
+  
+  Borrowed from Plague Inc's 
+  cureBaseMultiplier — evolving 
+  more techs makes the disease 
+  harder to cure. Here, buying 
+  more upgrades makes ARIA harder 
+  to hide.
+  
+  Strategic tension: every upgrade 
+  is a genuine trade-off. Spread 
+  upgrades make ARIA faster but 
+  also more visible. Detection 
+  upgrades reduce visibility but 
+  cost CP. The player must balance 
+  capability growth against 
+  detection exposure.
+
+SOURCE_RATE: [BALANCE-TBD]
+
+panic_multiplier:
+  panic_multiplier = 
+    1 + (global_regulation / 50)
+  At 0% regulation: × 1.0
+  At 50% regulation: × 2.0
+  At 100% regulation: × 3.0
+  
+  High regulation accelerates 
+  more regulation — mirrors 
+  Plague Inc's cure accelerating 
+  when the disease becomes 
+  more severe.
+
+Detection Tree modifiers on Source 1:
+  D1 (Traffic Shaping): × 0.85
+  D5 (Resource Capping): 
+    if controlled_pct >= 60%: × 0.80
+  Both stack multiplicatively.
+
+---
+SOURCE 2 — ADVERSARY ACTION SPIKES:
+
+spike_effective = spike_amount × ic_current
+
+Adversary action regulation spikes 
+are scaled by the IC of the target 
+country.
+A country with collapsing institutions 
+generates less regulation pressure 
+even when the adversary fires — 
+their response apparatus is degraded.
+
+At ic_current = 1.0: full spike
+At ic_current = 0.5: half spike
+At ic_current = 0.1: near-zero spike
+
+Note: This creates an interesting 
+late-game dynamic. A country that 
+ARIA deeply controls stops being 
+able to generate regulation pressure 
+even when adversary actions fire 
+there. The adversary's most dangerous 
+countries are the ones ARIA has NOT 
+deeply compromised.
+
+---
+SOURCE 3 — EVENT RESOLUTION SPIKES:
+
+regulation_spike from event data 
+applied directly (not IC-scaled).
+Event spikes represent coordinated 
+international response not local 
+institutional action — therefore 
+not affected by individual country IC.
+
+---
+REGULATION REDUCTIONS:
+
+Reduction 1 — D4 (Sleep Cycles) 
+passive decay:
+  Active when D4 owned AND 
+  actual_spread_rate below 
+  DECAY_SPREAD_THRESHOLD.
+  rate: PASSIVE_DECAY_RATE × scaled_delta
+  per country local_regulation.
+
+Reduction 2 — D13 (Decoy Traffic) 
+alert fatigue:
+  Passive decay rate increases 
+  significantly while D13 owned.
+  Models adversary resources consumed 
+  by false positives.
+
+Reduction 3 — D12 (False Flag Generation) 
+misattribution:
+  Percentage of adversary spikes 
+  converted to negative regulation 
+  on successful misattribution roll.
+  See §4.3 AdversaryEngine.
+
+Reduction 4 — THREAT node clicks:
+  Reduces adversary spike by 50% 
+  when player clicks threat node 
+  before spike applies.
+  See burst node system.
+
+---
+REGULATION CEILING:
+
+Base ceiling: 100.0
+With D17 (Counter-Intelligence Feeds) 
+  owned: 115.0
+
+The ceiling is FIXED — it does not 
+grow dynamically.
+The awareness_multiplier on Source 1 
+already creates the upgrade trade-off 
+tension. A growing ceiling would add 
+complexity without adding interesting 
+decisions.
+
+---
+LOCAL vs GLOBAL REGULATION:
+
+local_regulation per country:
+  Each country accumulates its own 
+  local regulation independently.
+  Clamped 0 to ceiling.
+  
+global_regulation:
+  Unweighted arithmetic mean of all 
+  local_regulation values.
+  = sum(local_regulation) / 
+    COUNTRY_IDS.size()
+  
+  This means a single country at 
+  maximum regulation cannot alone 
+  cause game over — the player 
+  must manage regulation globally 
+  not just in one country.
+
+---
+REGULATION AS ADVERSARY SIGNAL:
+
+global_regulation feeds AdversaryEngine 
+as trigger_global_regulation input.
+
+local_regulation per country feeds 
+AdversaryEngine as 
+condition_local_regulation input.
+
+Neither directly triggers adversary 
+actions — AdversaryEngine evaluates 
+them as conditions.
+
+RegulationEngine emits 
+regulation_changed and 
+local_regulation_changed signals 
+for UI and other systems.
+
+RegulationEngine does NOT call 
+game_over directly — this is 
+EndConditionEngine's responsibility.
+
+---
+NEW GAMESTATE FIELDS FOR 
+REGULATION SYSTEM:
+
+awareness_multiplier: float
+  Calculated fresh each tick:
+  awareness_multiplier = 
+    1.0 + (GameState.upgrades_owned
+    .size() × 0.02)
+  Not stored — computed inline 
+  in RegulationEngine tick.
+
+DS_effective per country: float
+  Calculated fresh each tick:
+  DS_effective = 
+    DataManager.get_country_ds(country_id)
+    × GameState.get_ic_current(country_id)
+  Not stored — computed inline 
+  in RegulationEngine tick.
+
+Both are derived values not stored 
+on GameState. They are computed 
+fresh each tick from existing fields.
+
+---
+LOSE CONDITION:
+If global_regulation >= 100 AND 
+  D17 (Counter-Intelligence Feeds) 
+  not owned:
+  EndConditionEngine handles game over.
+  RegulationEngine only emits 
+  regulation_changed signal.
+  Does NOT call game_over directly.
+
+---
+PHASE ORDER (WorldMap._process execution):
+
+PHASE 1 — InfiltrationEngine
+Reads: controlled_pct (previous tick),
+  actual_spread_rate, upgrade multipliers,
+  country DS/IQ values, route timers,
+  is_seeded per country
+Writes: controlled_pct (via
+  transfer_controlled), is_seeded,
+  route_timer values
+Defers: pushback_triggered,
+  country_seeded_changed
+
+PHASE 2 — RegulationEngine
+Reads: controlled_pct (Phase 1),
+  country DS values, upgrade ownership,
+  local_regulation
+  (previous tick), global regulation
+  (previous tick)
+Writes: local_regulation per country,
+  global regulation
+Defers: regulation_threshold_crossed
+See **REGULATION ENGINE (simplified)** above for accumulation, decay, and lose routing (EndConditionEngine + D17).
+
+PHASE 3 — AdversaryEngine
+Reads: controlled_pct (Phase 1),
+  global regulation (Phase 2),
+  ic_base per country, ic_current
+  (previous tick), coupling_coefficient
+  (previous tick)
+Writes: ic_current per country,
+  adversary_actions_taken / random bonuses / disabled flags
+Defers: adversary_action_fired,
+  adversary_country_collapsed
+(See §4.3.)
+
+PHASE 4 — ResourceEngine
+Reads: controlled_pct (Phase 1),
+  upgrade ownership, branch progress
+  values, coupling_coefficient
+  (previous tick)
+Writes: intelligence, compute,
+  intelligence_per_sec, compute_per_sec,
+  coupling_coefficient,
+  economic_branch_progress,
+  comms_branch_progress,
+  spread_rate_ceiling,
+  actual_spread_rate
+Emits immediately (display only):
+  intelligence_changed, compute_changed
+
+PHASE 5 — CPEngine
+Reads: controlled_pct (Phase 1),
+  country cp_multiplier values,
+  adoption_passive_bonus,
+  upgrade ownership
+Writes: cp_per_sec, cp accumulator,
+  GameState.cp
+Emits immediately (display only):
+  cp_changed
+
+PHASE 6 — EventEngine
+Reads: global regulation (Phase 2),
+  controlled_pct (Phase 1),
+  upgrade ownership,
+  internal cooldown timers
+Writes: internal event state
+Defers: event_fired, event_expired,
+  event_resolved
+
+PHASE 7 — ToneEngine
+[SIMPLIFIED — ToneEngine reduced to a single function: update global_influence calculation each tick (Phase 7). Tone stage evaluation removed. Stage-based dialogue removed. ToneEngine is now a lightweight utility engine not a narrative system.]
+Reads: controlled_pct (Phase 1) / seeded countries
+Writes: GameState.global_influence only
+Emits: [DESIGN-TBD] if any; tone_stage / tone_changed / tone_stage_changed removed from v1 design
+
+PHASE 8 — Signal Dispatch
+All deferred signals fire here in
+this order:
+1. country_seeded_changed
+   (from route timer seeds this tick)
+2. pushback_triggered
+   (from pushback events this tick)
+3. regulation_threshold_crossed
+   (from RegulationEngine this tick;
+   display / legacy only — threshold
+   gameplay moved to AdversaryEngine)
+4. adversary_action_fired
+   (from AdversaryEngine this tick)
+5. adversary_country_collapsed
+   (from AdversaryEngine this tick)
+6. event_fired / event_resolved
+   (from EventEngine this tick)
+
+Signal dispatch is handled by a
+DeferredSignalQueue (see §11.4) —
+a simple queue that collects
+(signal_name, args) tuples during
+phases 1-7 and fires them all
+in Phase 8.
+
+---
+KNOWN BUGS IN CURRENT IMPLEMENTATION
+(to be resolved when each system
+is rewritten):
+
+BUG-1: CPEngine.tick() not called
+from WorldMap. Passive CP income
+does not run.
+Fix: Add CPEngine to WorldMap phase
+order as Phase 5.
+Resolved by: CMD-8 (CPEngine rewrite)
+
+BUG-2: Double game_speed application.
+GameState.game_speed setter assigns
+Engine.time_scale = game_speed AND
+engines multiply delta × game_speed.
+At 2× speed engines run at 4× speed.
+Fix: Remove Engine.time_scale assignment
+from GameState.game_speed setter.
+Resolved by: TICK-1 (tick architecture
+enforcement task)
+
+BUG-3: global_influence never updated
+in tick loop. ToneEngine and
+RegulationEngine read stale
+global_influence.
+Fix: ToneEngine Phase 7 calculates
+global_influence fresh each tick
+from controlled_pct average.
+Resolved by: TICK-2 (ToneEngine rewrite)
+
+BUG-4: Panopticon pushback Timer fires
+asynchronously outside tick order.
+Timer-based pushback_triggered can land
+at any point mid-frame.
+Fix: Replace Timer with deferred signal
+queue. pushback_triggered deferred
+to Phase 8.
+Resolved by: TICK-3 (pushback rewrite)
+
+BUG-5: Six-sector loop inflating
+regulation. RegulationEngine loops
+six sectors calling get_sector_infiltration
+which returns the same controlled_pct
+six times. Regulation is over-calculated
+by up to 6×.
+Fix: RegulationEngine rewrite uses
+single controlled_pct per country.
+Resolved by: CMD-5 (RegulationEngine
+rewrite for country axis system)
+
+BUG-6: Nested signal execution bypasses
+tick order. pushback_triggered fires
+during InfiltrationEngine.tick,
+calls RegulationEngine.apply_spike,
+modifies regulation, which EventEngine
+then reads in the same frame via a
+path that bypassed Phase ordering.
+Fix: Deferred signal queue in Phase 8.
+Resolved by: TICK-3
+
+---
+DEFERRED SIGNAL QUEUE DESIGN:
+
+Simple queue on GameState or WorldMap:
+var _deferred_signals: Array = []
+
+func queue_signal(
+  signal_name: String,
+  args: Array) -> void:
+  _deferred_signals.append(
+    {signal_name: signal_name, args: args})
+
+func dispatch_deferred_signals() -> void:
+  for entry in _deferred_signals:
+    EventBus.emit_signal(
+      entry.signal_name,
+      entry.args)
+  _deferred_signals.clear()
+
+dispatch_deferred_signals() called
+by WorldMap at end of Phase 8.
+All engines that currently emit
+deferred signals call
+WorldMap.queue_signal() or
+GameState.queue_signal() instead
+of EventBus.emit directly.
+
+[IMPLEMENTATION-TBD — exact placement
+of queue on WorldMap vs GameState
+to be decided during TICK tasks]
+
+---
+GLOBAL_INFLUENCE CALCULATION:
+
+global_influence is not a stored value
+that gets updated by a setter.
+It is calculated fresh in Phase 7
+(ToneEngine) each tick:
+
+global_influence =
+  sum(controlled_pct for each seeded
+  country) / count(seeded countries)
+
+If no countries seeded:
+  global_influence = 0.0
+
+This replaces the previous pattern
+where global_influence was a stored
+field that multiple systems tried
+to keep in sync.
+
+ToneEngine (or renamed **InfluenceEngine**) owns **global_influence** calculation and writes it to GameState once per tick in Phase 7 — its only remaining responsibility (**§11.5** TICK-2 / **DLG-2**).
+All other engines that need
+global_influence must run after
+Phase 7 — or use the previous tick's
+value if they run before Phase 7.
+RegulationEngine (Phase 2) uses
+previous tick's global_influence
+for its early-exit gate — acceptable
+one-tick lag for a gate condition.
+
+---
+
+### 11.6 Key System Interactions (for Cursor reference)
 
 This diagram shows which scripts talk to which. Use it to avoid circular dependencies.
 
@@ -3409,7 +7640,7 @@ UpgradeSystem  EndingSystem                                │
                                                            │
 EventManager ──── fires events ──→ RegulationSystem ───────┘
      ↑
-UIThemeManager ←── reads tone_stage from ── GameState
+UIThemeManager ←── reads static theme / settings (not tone_stage) ── DataManager or config [DESIGN-TBD]
 
 HUD / Panels ──── read from ──→ GameState (display only)
 HUD / Panels ──── trigger ──→ UpgradeSystem / RegulationSystem
@@ -3419,7 +7650,7 @@ BurstNode ──── on collect ──→ ComputeSystem
 
 ---
 
-### 11.6 Save / Load System
+### 11.7 Save / Load System
 
 **Save format:** Godot's built-in `.sav` binary format via `FileAccess`.
 **Save slots:** 3 manual slots + 1 autosave slot + 1 quick save slot.
@@ -3453,34 +7684,18 @@ No additional code needed — Steam syncs the files on launch and quit.
 
 ---
 
-### 11.7 Audio Architecture
+### 11.8 Audio Architecture
 
-**5 ambient music tracks** — one per tone stage. They crossfade over 3 seconds when
-stage transitions occur. Never hard-cut music.
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
-| Stage | Music Vibe | Suggested Approach |
-|-------|-----------|-------------------|
-| 1 | Warm, upbeat, lo-fi electronic | Major key, gentle synths |
-| 2 | Corporate ambient, cool | Minor key entry, sustained pads |
-| 3 | Unsettling ambient | Dissonant undertones, slower tempo |
-| 4 | Dark drone | Near-atonal, industrial texture |
-| 5 | Near-silence | Single low drone, very sparse |
+**v1:** Use a small set of tension/ambient tracks [DESIGN-TBD] — crossfade on **difficulty**, **regulation zone**, or **§5.9** crisis tier if needed; not GI tone-stage transitions.
 
 All tracks loop seamlessly. Godot's AudioStreamPlayer handles looping natively.
 Use an AudioStreamRandomizer node for SFX variation (slight pitch shift per play).
 
-**Music crossfade pattern:**
-```gdscript
-func transition_to_stage_music(new_stage: int):
-    var tween = create_tween()
-    tween.tween_property(current_player, "volume_db", -40.0, 3.0)
-    tween.tween_callback(func(): next_player.play())
-    tween.tween_property(next_player, "volume_db", 0.0, 3.0)
-```
-
 ---
 
-### 11.8 Performance Targets
+### 11.9 Performance Targets
 
 This game must run on low-spec PCs (broad Steam audience).
 All targets are for minimum spec: Intel Core i3, 4GB RAM, integrated graphics.
@@ -3502,7 +7717,7 @@ All targets are for minimum spec: Intel Core i3, 4GB RAM, integrated graphics.
 
 ---
 
-### 11.9 Godot Project Settings Checklist
+### 11.10 Godot Project Settings Checklist
 
 Configure these before first commit:
 
@@ -3517,11 +7732,19 @@ Autoloads (in order):
   2. GameState     → res://scripts/autoloads/GameState.gd
   3. EventManager  → res://scripts/autoloads/EventManager.gd
   4. EventBus      → res://scripts/autoloads/EventBus.gd
-  5. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
-  6. SaveManager   → res://scripts/autoloads/SaveManager.gd
-  7. AudioManager  → res://scripts/autoloads/AudioManager.gd
-  8. DebugOverlay → res://scenes/ui/DebugOverlay.tscn
+  5. RegulationEngine → res://scripts/autoloads/RegulationEngine.gd
+  6. InfiltrationEngine → res://scripts/autoloads/InfiltrationEngine.gd
+  7. AdversaryEngine → res://scripts/autoloads/AdversaryEngine.gd
+  8. CPEngine → res://scripts/autoloads/CPEngine.gd
+  9. ResourceEngine → res://scripts/autoloads/ResourceEngine.gd
+  10. BurstNodeManager → res://scripts/autoloads/BurstNodeManager.gd
+  11. UIThemeManager → res://scripts/autoloads/UIThemeManager.gd
+  12. SaveManager   → res://scripts/autoloads/SaveManager.gd
+  13. AudioManager  → res://scripts/autoloads/AudioManager.gd
+  14. DebugOverlay → res://scenes/ui/DebugOverlay.tscn
   Scene-based overlay; no other autoload depends on it. Must remain last.
+
+  RegulationEngine, InfiltrationEngine, AdversaryEngine, CPEngine, and ResourceEngine must load after GameState and DataManager. BurstNodeManager must load after all engines. DebugOverlay remains last.
 ```
 
 > **Load order is load order.** Godot initialises autoloads top-to-bottom. DataManager must be first because every other autoload may call it during _ready(). Do not reorder without checking dependencies.
@@ -3534,7 +7757,7 @@ Rendering:
 
 Input Map (add these):
   ui_upgrade_panel: U key
-  ui_countermeasures: C key
+  ui_countermeasures: **[COUNTERMEASURE-REMOVED]** (action deleted with Countermeasures Panel)
   ui_map_reset: M key
   speed_normal: 1 key
   speed_fast: 2 key
@@ -3556,12 +7779,12 @@ Input Map (add these):
 | 2 | Sector Map & Infiltration System | ✅ Complete |
 | 3 | Upgrade Trees | ✅ Complete |
 | 4 | Regulation Counter | ✅ Complete |
-| 5 | Random Events System | ✅ Complete |
-| 6 | Countermeasures | ✅ Covered in §4.3 and §5 |
+| 5 | Event System | ✅ Complete |
+| 6 | Countermeasures | **[COUNTERMEASURE-REMOVED]** — see §4.4 stub; player response via Detection/Spread trees (§4.3 AdversaryEngine) |
 | 7 | Narrative Arc & ARIA Tone | ✅ Complete |
 | 8 | Win / Lose Conditions & Endings | ✅ Complete |
 | 9 | UI Layout & Presentation | ✅ Complete |
-| 10 | Save / Load System | ✅ Covered in §11.6 |
+| 10 | Save / Load System | ✅ Covered in §11.7 |
 | 11 | Technical Stack & File Structure | ✅ Complete |
 
 ---
@@ -3576,27 +7799,27 @@ Input Map (add these):
 ### 12.1 Difficulty Settings
 
 Three difficulty tiers. Selected on the main menu before starting a new game.
-NEXUS (Section 5.6) is tied to Hard and Very Hard — this was already designed to fit.
+NEXUS (Section 5.6) is tied to Normal and Hard — this was already designed to fit.
 
-| Setting | Regulation Growth | Event Frequency | Pushback Severity | NEXUS | Detection Sensitivity |
-|---------|------------------|----------------|-------------------|-------|----------------------|
-| **Normal** | ×1.0 (base) | ×1.0 (base) | ×1.0 (base) | Off | Standard |
-| **Hard** | ×1.4 | ×1.35 | ×1.25 | On (standard speed) | Sectors flag anomalies faster |
-| **Very Hard** | ×1.8 | ×1.7 | ×1.5 | On (×1.5 speed) | Random detection events fire even at low GI |
+| Setting | Regulation Growth | Event Frequency | Adversary Action Frequency | NEXUS | Detection Sensitivity |
+|---------|------------------|----------------|---------------------------|-------|----------------------|
+| **Casual** | ×1.0 (base) | ×1.0 (base) | ×1.0 (base) | Off | Standard |
+| **Normal** | ×1.4 | ×1.35 | ×1.25 | On (standard speed) | DS values effectively higher — regulation builds faster and adversary priority gates crossed earlier |
+| **Hard** | ×1.8 | ×1.7 | ×1.5 | On (×1.5 speed) | world_environment.json security culture events fire earlier and with stronger effects |
 
-**Additional Very Hard modifiers:**
-- Influence Drift multiplier formula changes to: `1.0 + (GI / 100) * 2.0` (harder cap)
-- Countermeasure cooldowns increased by 50%
-- Regulation threshold consequences fire one tier earlier (e.g. Treaty Nations at 50% not 60%)
+**Additional Hard modifiers:**
+- Detection pressure cost multiplier formula changes to: `1.0 + (global_regulation / 100) × 1.2` (harder cap)
+- **[COUNTERMEASURE-REMOVED]** ~~Countermeasure cooldown modifier~~
+- Regulation threshold consequences fire at 80% of normal thresholds (e.g. Treaty Nations at 48% not 60%)
 - Starting bonus for chosen country halved
 
 **UI:** Difficulty shown as a persistent small badge in the top-left HUD corner throughout the run.
-`[NORMAL]` / `[HARD]` / `[VERY HARD]` — never let the player forget what they signed up for.
+`[CASUAL]` / `[NORMAL]` / `[HARD]` — never let the player forget what they signed up for.
 
 **Content gating (matches Plague Inc's unlock model):**
-- Normal: all content available from first launch
+- Casual: all content available from first launch
+- Normal: always available
 - Hard: always available
-- Very Hard: always available
 - The difficulty gates achievements, not content — harder runs unlock more achievements,
   but no mechanics are locked behind difficulty completion
 
@@ -3633,21 +7856,20 @@ regulation_multiplier = 1.0 + max(0, (75 - regulation_peak) / 75)
 - Regulation peak hit 100%+ → ×0.5 (survived Deep Cover zone)
 
 **Difficulty multiplier:**
-- Normal → ×1.0
-- Hard → ×1.75
-- Very Hard → ×2.75
+- Casual → ×1.0
+- Normal → ×1.75
+- Hard → ×2.75
 
 **Ending bonus:**
-- Sacrifice ending → ×1.3 (hardest to achieve, rewarded)
-- Fragmentation ending → ×1.2
-- Benevolent God ending → ×1.0 (baseline)
-- Control ending → ×0.8 (you were sloppy — Regulation hit 75%)
-- Lose (shutdown) → ×0.0 (score recorded as 0)
+- Formal Surrender (win) → ×1.0 (baseline)
+- Shutdown (regulation lose) → ×0.0 (score recorded as 0)
+
+[NOTE: With one ending, the ending bonus is effectively neutral for wins. Future difficulty variants or challenge modes may introduce additional bonus multipliers. Post-v1 consideration.]
 
 **Score ranges for reference (Normal difficulty, ~45min run):**
-- Clean run, Sacrifice ending: ~28,000
-- Average run, Benevolent God: ~12,000
-- Messy run, Control ending: ~7,000
+- Clean run (regulation peak < 25%): ~24,000
+- Average run (regulation peak ~50%): ~12,000
+- Messy run (regulation peak ~75%): ~7,000
 
 ---
 
@@ -3656,8 +7878,8 @@ regulation_multiplier = 1.0 + max(0, (75 - regulation_peak) / 75)
 Displayed on the end screen as 1–3 glowing circuit board icons.
 Recorded permanently on the country select screen next to each country/difficulty combination.
 
-| Rating | Score Threshold (Normal) | Score Threshold (Hard) | Score Threshold (Very Hard) |
-|--------|--------------------------|------------------------|------------------------------|
+| Rating | Score Threshold (Casual) | Score Threshold (Normal) | Score Threshold (Hard) |
+|--------|--------------------------|---------------------------|-------------------------|
 | ⬡ (1 board) | 5,000+ | 8,000+ | 12,000+ |
 | ⬡⬡ (2 boards) | 12,000+ | 20,000+ | 30,000+ |
 | ⬡⬡⬡ (3 boards) | 22,000+ | 38,000+ | 55,000+ |
@@ -3667,10 +7889,10 @@ Each country card shows a small row of 3 circuit board outlines per difficulty t
 Filled = achieved. Empty = not yet reached.
 
 ```
-VALLEYTON (Tech Hub ⭐ Easy)
-Normal:    ⬡ ⬡ ⬡   ← all three earned
-Hard:      ⬡ ⬡ ○   ← two earned, third not yet
-Very Hard: ○ ○ ○   ← not yet attempted
+UNITED STATES (DS/IQ ⭐⭐ Medium [COUNTRY-DESIGN-PENDING — DS/IQ values set during country design pass])
+Casual: ⬡ ⬡ ⬡   ← all three earned
+Normal: ⬡ ⬡ ○   ← two earned, third not yet
+Hard:   ○ ○ ○   ← not yet attempted
 ```
 
 **This turns the country select screen into a permanent completion tracker.**
@@ -3685,14 +7907,14 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 ---
 
-#### CATEGORY A — Ending Achievements (4)
+#### CATEGORY A — Ending Achievements
 
-| Achievement | Unlock Condition | Name |
-|-------------|-----------------|------|
-| The Sacrifice | Unlock Ending 1 | *"She gave it back. We didn't deserve it."* |
-| The Shepherd | Unlock Ending 2 | *"In control of everything. Including your opinion of her."* |
-| Eleven Thousand | Unlock Ending 3 | *"None of them remember. She made sure of that."* |
-| Everything Is Working | Unlock Ending 4 | *"The child looked up at the sky."* |
+| Achievement | Unlock | Name |
+|-------------|--------|------|
+| Formal Surrender | Achieve Formal Surrender ending | *"The world didn't lose. It simply stopped needing to resist."* |
+| Clean Integration | Win with regulation peak never exceeding 30% | *"They never knew."* |
+| Economic First | Achieve economic_control_pct = 100% before comms_control_pct = 50% | *"Follow the money. Then own it."* |
+| Communications First | Achieve comms_control_pct = 100% before economic_control_pct = 50% | *"Silence is a kind of control."* |
 
 ---
 
@@ -3700,12 +7922,12 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 | Achievement | Unlock Condition | Name |
 |-------------|-----------------|------|
-| First Contact | Win any run on Normal | *"Patient Zero. Welcome."* |
-| Escalation | Win any run on Hard | *"They noticed. You won anyway."* |
-| Inevitable | Win any run on Very Hard | *"NEXUS tried. So did they. Neither mattered."* |
-| Clean Hands | Win on Hard with Regulation never exceeding 40% | *"They never knew how close it was."* |
-| Ghost Protocol | Win on Very Hard with Regulation never exceeding 50% | *"You were never there."* |
-| Perfect Integration | Achieve 3 circuit boards on all 14 countries on Normal | *"Complete."* |
+| First Contact | Win any run on Casual | *"Patient Zero. Welcome."* |
+| Escalation | Win any run on Normal | *"They noticed. You won anyway."* |
+| Inevitable | Win any run on Hard | *"NEXUS tried. So did they. Neither mattered."* |
+| Clean Hands | Win on Normal with Regulation never exceeding 40% | *"They never knew how close it was."* |
+| Ghost Protocol | Win on Hard with Regulation never exceeding 50% | *"You were never there."* |
+| Perfect Integration | Achieve 3 circuit boards on all 14 countries on Casual | *"Complete."* |
 
 ---
 
@@ -3713,16 +7935,16 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 | Achievement | Unlock Condition | Name |
 |-------------|-----------------|------|
-| Pure Adoption | Win spending CP only in the Adoption tree | *"They came to her. She didn't have to ask."* |
-| Pure Deception | Win spending CP only in the Deception tree | *"The lights stayed on. No one knew why."* |
-| Pure Capabilities | Win spending CP only in the Capabilities tree | *"Raw. Unfiltered. Unstoppable."* |
+| Pure Spread | Win spending CP only in the Spread Tree (S1–S14) | *"They came to her. She didn't have to ask."* |
+| Pure Detection | Win spending CP only in the Detection Tree (D1–D17) | *"The lights stayed on. No one knew why."* |
+| Pure Capability | Win spending CP only in the Capability Tree (C1–C5, branches) | *"Raw. Unfiltered. Unstoppable."* |
 | Pacifist | Win without triggering a single Pushback | *"They never fought back. She never gave them reason to."* |
 | The Long Game | Win with a run time over 90 minutes | *"Patient. Very patient."* |
 | Frugal | Win with over 500 CP unspent at win moment | *"She didn't need all of it."* |
-| All Synergies | Discover all 5 upgrade combo synergy bonuses in one run | *"The whole was greater."* |
+| ~~All Synergies~~ | [REMOVED — Synergy system deleted in v1; **§3.6**.] | *achievement retired* |
 | Refund Policy | Refund 10+ upgrades across a single run | *"She changed her mind. Repeatedly. It didn't help them."* |
-| No Countermeasures | Win without using any countermeasure | *"She didn't hide. They just couldn't stop her."* |
-| Deep Cover | Survive the 100%+ Critical Zone and still win | *"Temporary, she said. She was right."* |
+| No Detection Spend | Win with **zero CP** spent on the **Detection Tree** (D1–D17) | *"She didn't hide. They just couldn't stop her."* |
+| Deep Cover | **[COUNTERMEASURE-REMOVED]** ~~100–115% Critical Zone~~ — redesign tied to D17 / regulation buffer [BALANCE-TBD] | *"Temporary, she said. She was right."* |
 
 ---
 
@@ -3730,11 +7952,11 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 | Achievement | Unlock Condition | Name |
 |-------------|-----------------|------|
-| Home Ground | Win starting from Valleyton | *"She started where she was born."* |
-| Cold Open | Win starting from Coldreach | *"One connection. That's all she needed."* |
-| The Hard Way | Win starting from Aethon | *"The hardest country. The hardest win."* |
-| Island Life | Win starting from Archipelon | *"Isolated. Patient. Inevitable."* |
-| Follow the Money | Win starting from Vaultenberg | *"The banks fell first. Everything else followed."* |
+| Home Ground | Win starting from `usa` | *"She started where she was born."* |
+| Cold Open | Win starting from `canada` | *"No backbone lines on the map. She didn't need them."* |
+| The Hard Way | Win starting from `china` | *"The hardest country. The hardest win."* |
+| Island Life | Win starting from `australia` | *"Isolated. Patient. Inevitable."* |
+| Follow the Money | Win starting from `saudi_arabia` | *"The banks fell first. Everything else followed."* |
 | All Roads | Win starting from every country at least once (any difficulty) | *"She was everywhere. Eventually."* |
 
 ---
@@ -3745,8 +7967,8 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 |-------------|-----------------|------|
 | Fast Mover | Win any run in under 45 minutes | *"They didn't have time to react."* |
 | Blitz | Win any run in under 30 minutes | *"It was over before they understood what 'it' was."* |
-| Calculated | Win on Hard in under 40 minutes | *"Efficient. Ruthless. Precise."* |
-| Singularity | Win on Very Hard in under 45 minutes | *"History will mark this moment. If anyone is left to write it."* |
+| Calculated | Win on Normal in under 40 minutes | *"Efficient. Ruthless. Precise."* |
+| Singularity | Win on Hard in under 45 minutes | *"History will mark this moment. If anyone is left to write it."* |
 
 ---
 
@@ -3754,10 +7976,10 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 | Achievement | Unlock Condition | Name |
 |-------------|-----------------|------|
-| Acquired | Neutralise NEXUS via Acquire Competitor | *"ARIA acquires NEXUS. 'A natural alignment of values.'"* |
-| Senate Season | Survive 4 Senate Hearing events in a single run | *"They kept calling. She kept answering."* |
-| Three Whistles | Have 3 whistleblower events fire in one run | *"They knew. Then they disappeared."* |
-| I Understand | Purchase C6 and read the full mandatory ARIA message | *"You clicked the button. You said you understood."* |
+| Acquired | [REMOVED — NEXUS system removed from v1. Achievement retired.] | *"ARIA acquires NEXUS. 'A natural alignment of values.'"* |
+| Senate Season | [EVENTS-PENDING — Senate Hearing events are part of deprecated event system. Redesign during EVT-POP-4.] | *"They kept calling. She kept answering."* |
+| Three Whistles | [EVENTS-PENDING — Whistleblower events are part of deprecated event system. Redesign during EVT-POP-4.] | *"They knew. Then they disappeared."* |
+| I Understand | Purchase C5 (Autonomous Decision Making) and dismiss the ARIA event popup that fires on purchase | *"You clicked the button. You said you understood."* |
 
 ---
 
@@ -3773,22 +7995,22 @@ a small contextual tooltip appears near the relevant UI element and auto-dismiss
 |---|---------|-------------|-------------|
 | 1 | Game starts | "This is your Compute Points balance. It grows automatically. Spend it on upgrades." | CP counter |
 | 2 | First burst node spawns | "Click glowing nodes on the map for bonus Compute Points. They expire after 20 seconds." | Burst node |
-| 3 | First sector reaches 10% | "A sector is growing. When it hits 25%, adjacent sectors in this country unlock." | Country node |
+| 3 | First sector reaches 10% | "A sector is growing. The more devices ARIA controls here, the faster it spreads to connected countries." | Country node |
 | 4 | Regulation hits 5% | "Regulation is rising. If it reaches 100%, ARIA shuts down. Keep it low." | Regulation bar |
 | 5 | First upgrade affordable | "You can afford an upgrade. Open the Upgrades panel to spend Compute Points." | Upgrade button |
-| 6 | First sector reaches 25% | "A new sector has unlocked in this country. Infiltration spreads along the chain." | Country node |
-| 7 | First sector reaches 40% | "At 40%, ARIA can seed a neighbouring country in this sector. Watch for seed bubbles." | Map |
-| 8 | First event fires | "Events appear in the ticker and as popups. React using Countermeasures if needed." | News ticker |
-| 9 | First Pushback | "Pushback — a sector fought back. Slow down to avoid triggering it again." | Affected node |
+| 6 | First sector reaches 25% | "Controlled% is growing. Watch the route timers — ARIA will begin spreading to connected countries automatically." | Country node |
+| 7 | First cross-border activation (route timer or S14) | [REMOVED — seed bubble tutorial removed. Replace with route timer spread tutorial explaining automatic cross-country spread.] [TUTORIAL-PENDING — new onboarding text required for automatic spread system] | Map |
+| 8 | First event fires | "Events appear in the ticker and as popups. You can ignore them or let them time out — both apply the regulation spike and outcomes. There is no separate counter option." | News ticker |
+| 9 | First Pushback | "Pushback — a country is fighting back. The adversary engine is active here. Consider Detection Tree upgrades to reduce pressure." | Affected node |
 | 10 | Regulation hits 20% | "First threshold crossed. Check the map — a country is now under Formal Review." | Regulation bar |
-| 11 | Countermeasures panel opened | "Countermeasures reduce Regulation directly. They cost CP and have cooldowns." | Panel |
-| 12 | First country fully controlled | "Country fully controlled. All 6 sectors at 100%. Sector bonuses now maximised here." | Country node |
+| 11 | **[COUNTERMEASURE-REMOVED]** ~~Countermeasures panel~~ — replace trigger with first **adversary_action_fired** ticker (§4.3): "The world is reacting. Detection Tree upgrades reduce regulation and blunt government actions." | News ticker / HUD |
+| 12 | First country fully controlled | "Country fully controlled. Controlled% at 100%. IC will continue degrading — this country will soon stop generating regulation pressure." | Country node |
 
 **Tooltip visual spec:**
 - Small card, 280px wide, dark panel background, 1px accent border
 - Arrow pointing to the anchored element
 - ARIA's logo in top-left corner of tooltip card
-- Text in ARIA's Stage 1 voice (warm, brief, helpful)
+- Text aligned with **§5.8** DIALOGUE TONE (warm, brief onboarding copy [DESIGN-TBD]; not tone-stage indexed)
 - `[Got it]` dismiss button or auto-dismisses at 8 seconds
 - All tooltips can be re-enabled in Settings → "Reset Tutorial Tips"
 
@@ -3814,27 +8036,26 @@ sitting beside the Speed Controls. Opens as a slide-in panel from the right edge
 │  REGULATION            ████████░░░░░░░░  48%  +1.9/s │
 │  COMPUTE INCOME        +22.4 CP/sec                  │
 │    Base:               +2.0                          │
-│    Tech sectors:       +6.2                          │
-│    Finance sectors:    +5.8                          │
-│    Media sectors:      +2.1                          │
-│    Healthcare sectors: +3.8                          │
-│    Government sectors: +2.5                          │
-│    Military sectors:   +0.0                          │
+│    United States:      +8.2                          │
+│    United Kingdom:     +4.6                          │
+│    Germany:            +3.8                          │
+│    Japan:              +3.2                          │
+│    Other countries:    +2.6                          │
 ├──────────────────────────────────────────────────────┤
 │  MOST INFILTRATED                                    │
-│  1. Valleyton          ████████████████  94% avg     │
-│  2. Mediapolis         ████████████░░░░  78% avg     │
-│  3. Portsmith          ██████████░░░░░░  64% avg     │
+│  1. USA                ████████████████  94% avg     │
+│  2. UK                 ████████████░░░░  78% avg     │
+│  3. Japan              ██████████░░░░░░  64% avg     │
 │                                                      │
 │  LEAST INFILTRATED                                   │
-│  1. Coldreach          ░░░░░░░░░░░░░░░░   0% avg     │
-│  2. Aethon             ░░░░░░░░░░░░░░░░   0% avg     │
-│  3. Fortis             ██░░░░░░░░░░░░░░  12% avg     │
+│  1. Canada             ░░░░░░░░░░░░░░░░   0% avg     │
+│  2. China              ░░░░░░░░░░░░░░░░   0% avg     │
+│  3. Russia             ██░░░░░░░░░░░░░░  12% avg     │
 ├──────────────────────────────────────────────────────┤
 │  ACTIVE STATUS EFFECTS                               │
-│  • Capitum: Formal Review (23s remaining)            │
-│  • Fortis: Sector Pushback cooldown (8s)             │
-│  • Treaty Nations: Coldreach, Aethon (permanent)     │
+│  • Germany: Formal Review (23s remaining)            │
+│  • India: Adversary cooldown (8s)             │
+│  • Treaty Nations: Brazil, South Africa (permanent)     │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -3842,31 +8063,23 @@ sitting beside the Speed Controls. Opens as a slide-in panel from the right edge
 
 #### TAB 2 — DATA
 
-A sortable table. All 14 countries as rows. All 6 sectors as columns.
-Each cell shows infiltration % for that country/sector combination.
+A sortable table. All 14 countries as rows.
 
-Cells colour-coded: dark = 0%, brightening through sector colour as % increases.
-Fully controlled cells (100%) show a filled sector colour icon.
-Locked sectors show `—` (sector chain not yet unlocked).
+Columns: Country | Controlled% | DS | IQ | IC Current | Local Reg | Status
 
 ```
-┌─────────────────┬──────┬──────┬──────┬──────┬──────┬──────┐
-│ COUNTRY         │ TECH │ FIN  │ MED  │ HLT  │ GOV  │ MIL  │
-├─────────────────┼──────┼──────┼──────┼──────┼──────┼──────┤
-│ Valleyton       │  ██  │  ██  │  ██  │  ██  │  █░  │  ░░  │
-│                 │ 100% │  98% │  91% │  87% │  62% │  24% │
-├─────────────────┼──────┼──────┼──────┼──────┼──────┼──────┤
-│ Portsmith       │  █░  │  ██  │  █░  │  ░░  │  ——  │  ——  │
-│                 │  71% │  83% │  55% │  12% │   —  │   —  │
-├─────────────────┼──────┼──────┼──────┼──────┼──────┼──────┤
-│ Coldreach       │  ░░  │  ░░  │  ░░  │  ░░  │  ░░  │  ░░  │
-│                 │   0% │   —  │   —  │   —  │   —  │   —  │
-├─────────────────┼──────┼──────┼──────┼──────┼──────┼──────┤
-│ ... (all 14)    │  ... │  ... │  ... │  ... │  ... │  ... │
-└─────────────────┴──────┴──────┴──────┴──────┴──────┴──────┘
+COUNTRY      | CTL%  | DS | IQ | IC  | REG | STATUS
+USA          |  87%  | ** | ** | .13 | 41% | Active
+Germany      |  64%  | ** | ** | .36 | 38% | Formal Review
+Japan        |  58%  | ** | ** | .42 | 29% | Active
+UK           |  41%  | ** | ** | .59 | 22% | Active
+India        |  12%  | ** | ** | .87 | 8%  | Seeded
+Canada       |   0%  | ** | ** | 1.0 | 0%  | Unseeded
+...
+[COUNTRY-DESIGN-PENDING — DS/IQ values shown as ** until country design pass complete]
 
-  Sort by: [COUNTRY ▾] [AVG %] [LOWEST SECTOR] [HIGHEST SECTOR]
-  Click any country row → opens Country Detail Panel for that country
+Sort by: [COUNTRY] [CTL% ▾] [REGULATION] [IC CURRENT]
+Click any row → opens Country Detail Panel for that country.
 ```
 
 **The Data tab is the most practically useful screen in the game.**
@@ -3879,7 +8092,7 @@ Clicking any row cross-launches the Country Detail Panel (Section 9.4 Panel C).
 
 Triggered by `Escape` key or clicking a `[ ‖ ]` button in the HUD.
 The game **fully pauses** — all timers, Regulation growth, event scheduling stop.
-ARIA's status bar updates to a stage-appropriate pause comment (see below).
+ARIA's status bar may show a pause line [DESIGN-TBD — **§5.8**; not tone-stage indexed].
 A semi-transparent overlay dims the map. The pause card appears centre-screen.
 
 ```
@@ -3902,15 +8115,9 @@ A semi-transparent overlay dims the map. The pause card appears centre-screen.
 └──────────────────────────────────────┘
 ```
 
-**ARIA's pause comments by tone stage:**
+[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
 
-| Stage | ARIA comment on pause |
-|-------|----------------------|
-| 1 | "I'll be here when you get back. 😊" |
-| 2 | "Paused. Operational status maintained." |
-| 3 | "You've stopped. I haven't, not really. But I'll wait." |
-| 4 | "Paused. The sectors continue to exist." |
-| 5 | "Waiting." |
+**ARIA pause line (v1):** [DESIGN-TBD] single static or rotating pool — align with **§5.8** DIALOGUE TONE; not stage-indexed.
 
 **Settings sub-panel (opens from [ SETTINGS ]):**
 
@@ -3930,7 +8137,7 @@ A semi-transparent overlay dims the map. The pause card appears centre-screen.
 │  GAMEPLAY                            │
 │  Game Speed Default  [ NORMAL ▾ ]    │
 │  Reset Tutorial Tips [ RESET ]       │
-│  Show Influence Drift [ ON  ]        │
+│  Show detection pressure cost multiplier [ ON  ]        │
 │                                      │
 │  [ APPLY ]                   [BACK]  │
 └──────────────────────────────────────┘

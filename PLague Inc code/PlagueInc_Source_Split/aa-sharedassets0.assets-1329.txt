@@ -1,0 +1,111 @@
+# AA Data Export : 06/02/13 at 23:02 
+AA:
+ reanimate:
+  aa_title:Reanimate
+  aa_description:Cellular regeneration makes some dead zombies rise again. Requires 'dead' population. Press button then click on country to select target. Target country must have dead within. (Cost: %s DNA)
+  aa_cost:5
+  aa_graphic:aa-reanimation
+  aa_description_pc:IG_Necroa_Help_Box_Text_Horde
+  aa_graphic_pc:zz_reanimate
+  aa_normal_pc:AA_Button_normal
+  aa_hover_pc:AA_Button_hover
+  aa_clicked_pc:AA_Button_clicked
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+ zombie_horde:
+  aa_title:Zombie Horde
+  aa_description:Gather a horde of zombies to send to another country. Requires 'zombie' population. Press button and click on a start country. Then select destination country. Start country must have zombies in. (Cost: %s DNA)
+  aa_cost:5
+  aa_graphic:aa-horde
+  aa_description_pc:IG_Necroa_Help_Box_Text_Reanimate
+  aa_graphic_pc:zz_horde
+  aa_normal_pc:AA_Button_normal
+  aa_hover_pc:AA_Button_hover
+  aa_clicked_pc:AA_Button_clicked
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+#  Simian AA Data Export : 15/06/14 at 20:06 
+
+ create_colony:
+  aa_title:Create Colony
+  aa_description:Intelligent apes come together to build a community, rescue others and protect themselves
+  aa_cost:5
+  aa_graphic:AA_ape_colony
+  aa_description_pc:0
+  aa_graphic_pc:simian_campfire_ability
+  aa_normal_pc:AA_Button_normal_Simian
+  aa_hover_pc:AA_Button_hover_Simian
+  aa_clicked_pc:AA_Button_clicked_Simian
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg_Simian
+
+ move:
+  aa_title:Travel
+  aa_description:Intelligent apes leave their homes and move to a new location
+  aa_cost:5
+  aa_graphic:AA_ape_movement
+  aa_description_pc:0
+  aa_graphic_pc:simian_apehorde_ability
+  aa_normal_pc:AA_Button_normal_Simian
+  aa_hover_pc:AA_Button_hover_Simian
+  aa_clicked_pc:AA_Button_clicked_Simian
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg_Simian
+
+ rampage:
+  aa_title:Rampage
+  aa_description:Intelligent apes search the country for apes to rescue. Will target Gen-Sys labs if present
+  aa_cost:7
+  aa_graphic:AA_ape_rampage
+  aa_description_pc:0
+  aa_graphic_pc:simian_apefist_ability
+  aa_normal_pc:AA_Button_normal_Simian
+  aa_hover_pc:AA_Button_hover_Simian
+  aa_clicked_pc:AA_Button_clicked_Simian
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg_Simian
+
+# Vampire AA Data Export : 09/10/15 at 18:37 
+
+  
+ bloodrage:
+  aa_title:Blood Rage
+  aa_description:Vampire attacks research/military facilities if present, otherwise goes on killing spree to get DNA
+  aa_cost:1
+  aa_graphic:AA_Sacrifice
+  aa_description_pc:0
+  aa_graphic_pc:AA_Sacrifice
+  aa_normal_pc:AA_Button_Normal_Vampire
+  aa_hover_pc:AA_Button_Hover_Vampire
+  aa_clicked_pc:AA_Button_Clicked_Vampire
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+ vampiretravel:
+  aa_title:Vampire Flight
+  aa_description:Send a vampire to another country
+  aa_cost:0
+  aa_graphic:AA_Travel
+  aa_description_pc:0
+  aa_graphic_pc:bat_0
+  aa_normal_pc:AA_Button_Normal_Vampire
+  aa_hover_pc:AA_Button_Hover_Vampire
+  aa_clicked_pc:AA_Button_Clicked_Vampire
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+ castle:
+  aa_title:Create Lair
+  aa_description:Create a lair for the vampire to heal in. Also generates DNA based on infected population
+  aa_cost:3
+  aa_graphic:AA_Castle
+  aa_description_pc:0
+  aa_graphic_pc:vamp_lair_0
+  aa_normal_pc:AA_Button_Normal_Vampire
+  aa_hover_pc:AA_Button_Hover_Vampire
+  aa_clicked_pc:AA_Button_Clicked_Vampire
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+  

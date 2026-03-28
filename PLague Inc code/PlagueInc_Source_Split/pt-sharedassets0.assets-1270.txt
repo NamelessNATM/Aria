@@ -1,0 +1,10 @@
+
+// portuguese strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "alegria";
+"Total anarchy" = "Felizes para sempre";
+"Close to anarchy" = "Maioria feliz";
+"Widespread disorder" = "Alegria espalhada";
+"General disruption" = "Alegria se espalhando";
+"Business as usual" = "Sombrio e miserável";
+"Humanity close to extinction" = "Humanidade perto da felicidade eterna";
+"Plague threatens the world" = "Felicidade se espalhando pelo mundo";

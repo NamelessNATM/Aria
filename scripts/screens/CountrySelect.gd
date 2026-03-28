@@ -196,8 +196,7 @@ static func apply_new_run(country_id: String) -> bool:
 		GameState.set_sector_unlocked(country_id, sector_id, true)
 		var bonus_pct: float = _static_parse_starting_infiltration_pct(entry.get("starting_bonus", ""))
 		if bonus_pct > 0.0 and GameState.infiltration_map.has(country_id):
-			GameState.infiltration_map[country_id].infiltration[sector_id] = \
-				clampf(bonus_pct / 100.0, 0.0, 1.0)
+			GameState.transfer_controlled(country_id, bonus_pct, GameState.TRANSFER_SOURCE_STARTING)
 
 	return true
 

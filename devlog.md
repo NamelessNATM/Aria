@@ -5,6 +5,266 @@ All notable changes to this project are documented in this file.
 This project follows Semantic Versioning.
 
 ---
+### Saturday Mar 28, 2026 — WBS Phase 15 Steam release prep (PROMPT 9)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **§15.3** replaced **Release Prep** with **Steam Release Preparation** (Steamworks setup, store assets, Steam Cloud, 34 achievements / GodotSteam wiring, build pipeline / SteamCMD, playtest, release checklist, post-release 48h). **§15.1** QA Checklist: added `README.md` local-dev note, Steam store assets pointer to §15.3, GDD stamp pointer to §15.3 release checklist; removed duplicate release-only bullets from old §15.3 (itch.io, etc.).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS art, audio, balance & W-NEW-1 (PROMPT 8)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **12.1** internet-only connection line art + AMBIENT/SEEDING PULSE spec; **W-NEW-1** WorldMap animated connection lines; **12.4** burst node visuals collapsed to CONTROL/SPREAD/THREAT + expiry fades; **13.1** infiltration shader single ARIA colour / opacity buckets; **13.6** speed multiplier VERIFY note vs GDD §11.5; **11.1** regulation-zone music themes + `regulation_threshold_crossed` crossfade; **11.2** sector unlock SFX removed, route-timer seeding SFX added (sector unlock `[x]` removed); **11.3** AudioManager crossfade wording → regulation thresholds; **14.2** regulation formula balance levers (SOURCE_RATE, IC_DECAY_RATE, awareness_multiplier).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS event system & UI task fixes (PROMPT 7)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **EVT-3** removed `active_synergy` from global condition fields. **EVT-6** removed `narrative_trigger` effect type and `trigger_unity_response` handler. **EVT-9** rewrote `sector_permanently_locked` (remove entirely; no `country_locked` v1) and `infiltration_changed` (map to `controlled_pct_changed` vs orphan). **ADV-9** rewired `adversary_country_collapsed` to EventPopup (**DLG-5**), WorldMap grey-out (**ADV-10**), ticker (**TICK-E**). **§9.3** Country Detail Panel rewritten for two-bucket (no sector bars). **§9.4** World Data: CP breakdown + Data tab reopened per-country axes. **§9.5** pause ARIA comment [DESIGN-TBD]. **§9.8** tutorial triggers/copy (3/6/9/12). **§10.1** save/load non-persisted fields verification task.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS upgrade tree & engine task rewrites (PROMPT 6)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — Removed `[ADVERSARY-DESIGN-PENDING — GDD §4.3; after ADV-3.]` from **DT-19**, **DT-20**, **CT-7**, **CB-14**, **BCS-5**; added **Depends on AdversaryEngine.gd scaffold (ADV-3) being complete.** **ST-5** rewritten for spread_rate_ceiling / `_get_ceiling_multiplier` (SRC-4) vs ST-7 final_gain. **DT-3**, **DT-7**, **DT-8** rewritten for Source 1 per-country model + REG-1 Step D / route_timer_fired (D6). **§5.7 HUD integration** fully rewritten (hud instance, CT-11 counters/bars, BNM-7, ticker, detection pressure badge, deps); section reopened from `[x]` to `[ ]`. **FS-2** HAL Formal Surrender sequence + narrative TBD note. **TICK-4** Phase 7: `tone_engine` → `influence_engine` + DLG-2 rename note.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS infrastructure & data task content (PROMPT 5)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **CMD-5** rewritten (per-country Source 1 formula, `ds_effective`, awareness/panic/mod, remove sector loop; BUG-5 / GDD §11.5; IC read lag note). **CMD-6** adversary pending flag → GDD §4.3 IC spec reference. **§2.1** REDESIGN-PENDING note (real 14 countries, Phase 12 art). **§2.3** infiltration shader (single ARIA colour / controlled_pct opacity bands); Formal Review cross-ref **§4.5**; shader + Formal Review bullets reopened. **BNM-8** → SUPERSEDED by **CMD-8**. **§4.1** resistance divisor → **RESISTANCE-DESIGN-PENDING** note. **§4.2** `ROUTE_FREQUENCY` → `connection_frequency` + **DataManager.get_connection_frequency** + CMD-9b placeholder. **§3.1** GDD §1.2 CP milestone note (sector breaching removed; +10 CP seeding **IS-NEW**). **§4.3** starting modifiers → DS/IQ/IC + **CMD-9** placeholder. **§14.4** balance copy (China/Singapore vs Canada/Brazil; connection graph dead-ends). **§5.5** Upgrade Panel reopened — tabs **SPREAD | DETECTION | CAPABILITY**, Detection Pressure Multiplier badge, **52** upgrades listed. **CT-4** `democratic_control_pct` → **POST-V1**. **CB-12** INJECT → democratic_control_pct effect **REMOVED** note.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS Phase 8 win/lose & endings rewrite (PROMPT 4)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` **§8.1** (`EndConditionEngine`) — replaced win/lose subtasks with Formal Surrender (C5-gated dual thresholds, E8/CB8, CT-10/BCS-8), Regulation Shutdown (100/115 + D17, REG-5, EndConditionEngine-only `game_over`), explicit removal of sector win check and CRS-03 sector lockout **[REMOVED]**. **§8.2** — four legacy endings marked `[ ] [REMOVED]`; added HAL Formal Surrender sequence, Regulation Shutdown lose flow, score formula (base × speed × regulation × difficulty; win ×1.0 / lose ×0.0). **§8.3** — ending screen tasks rewritten (delete four `.tscn`, `ending_formal_surrender.tscn`, stats without sector-controlled stat, ARIA message, buttons, defeat wiring note). Prior done checkmarks on these bullets reset to `[ ]` for tracking.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS phase renumbering (PROMPT 3)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — removed stub **Phase 8 — Countermeasures** and **Phase 9 — Narrative Arc & ARIA Tone System**; renumbered former Phases **10–17** to **8–15** (headings, subsection numbers **8.1–15.3**, TOC, footer **15 phases**). Cross-refs: `endings.json` **Phase 10** → **Phase 8**; tick-pipeline **Phase 8** wording disambiguated to **WorldMap tick Phase 8** (BNM-5, TICK-3/4/5, ADV-9, TICK-A/B/F). Subsection headers touched in Phases **8–11** reset from `[x]`/`[~]` to `[ ]` per edit.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS checkmark & status fixes (PROMPT 2)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **§1.1** `endings.json` reopened + REDESIGNED note (HAL + Regulation Shutdown / Phase 10); `tutorial_tips.json` NOTE (tooltips 3/6/9/12, §11.8 / W67). **CPA-1–CPA-6** SUPERSEDED tags (CMD/SRC/REG pointers). **§1.4** `tone_changed` / `stage_advanced` → **[SIGNAL-REMOVED]** lines + active signal list trimmed; **§1.4** header reopened. **§4.3** Resistance Ratings reopened + REMOVED note. **§5.2** Spread Tree UI header REMOVED note (ST-15). **§5.3** old Capability UI bullets → `[ ] [REMOVED]`. **§5.4** / **§5.6** headers + sub-bullets reopened + REMOVED notes (DT-24, SYN-1–6). **§6.1** NEEDS REWRITE note + all subtasks + parent reopened (old GI×0.04 / REG-1–5). **§6.2** CRITICAL overlay copy D6 → D17 (100–115%, D17 owned); overlay bullet reopened.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — WBS terminology & QA alignment (PROMPT 1)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `WBS.md` — **Influence Drift** → **detection pressure cost multiplier** / **Detection Pressure Multiplier** where specified; **Adoption tree** → **Spread tree** in active tasks; **DLG-2**/**DLG-4**/**SYN-5** copy; **§0.2** autoload scaffold list + reopened; **§1.2** upgrade count **52** + reopened; **§5.2** Spread Tree UI header reopened; **§5.1**/**§5.5**/**§11.1**/**§11.6** reopened on edited bullets; **§16.1–§16.3** balance copy; **§17.1** QA checklist (win/lose/endings/upgrades).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §12 gap-fill fixes (PROMPT 9)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` **§12.1** — difficulty tiers **Casual / Normal / Hard** (aligned with **§5.3b**); table column **Adversary Action Frequency**; detection-sensitivity copy; **Hard**-only modifiers (detection pressure cost `global_regulation`, threshold **80%**); HUD badges + content gating + NEXUS tie line. **§12.2** — single-ending **ending bonus** + NOTE; score range examples by regulation peak; difficulty multiplier + circuit board thresholds + country-select example use Casual/Normal/Hard. **§12.3** — Category A ending achievements replaced; Category C **Pure Spread / Pure Detection / Pure Capability** + tree IDs; Category B/E difficulty strings; Category F (**C5** I Understand, Acquired **[REMOVED]**, Senate/Whistles **[EVENTS-PENDING]**). **§12.4** — tooltips 3, 6, 9, 12 (two-bucket / adversary / IC). **§12.5** — Overview CP breakdown per country; Data tab country-axis table + **[COUNTRY-DESIGN-PENDING]** DS/IQ.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §8 endings replacement (PROMPT 8)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` **§8** — removed legacy **§8.2–§8.9** (sector-based win trigger, ending routing table, four scripted endings, sector lockout lose, summary table). New **§8.2 Formal Surrender — The HAL Ending** (dual-bucket win trigger, C5 gate, E8/CB8 instant 100%, concept, ENDINGS-TBD beats, win screen sequence). New **§8.3 Lose States** (Regulation Shutdown with D17/115 ceiling, terminal copy, Strategic Dead End **[POST-V1]**). **§8.1** overview opening replaced with single win/lose cross-refs to **§8.2** / **§8.3**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §11 technical section fixes (PROMPT 7)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` **§11.3** — `sectors.json` **[REMOVED]**; `/scenes/screens/` four legacy endings → `ending_formal_surrender.tscn` **[ENDINGS-TBD]**; **InfiltrationSystem.gd** / **NexusSystem.gd** / **CountryStatusStrip.gd** copy updates. **§11.4** — `deception_score` **[REMOVED]** note; `detection_tree_cp` trimmed; `difficulty` 0=Casual/Normal/Hard + **§5.3b** note; **`sector_permanently_locked`** **[SIGNAL-REMOVED]**. **§11.5** — removed `tone_changed` from immediate-signal list; Phase 6 **EventEngine** writes only internal event state (no `lock_sector`). **§11.10** — autoload list: **RegulationEngine**, **InfiltrationEngine**, **AdversaryEngine**, **CPEngine**, **ResourceEngine**, **BurstNodeManager** inserted after **EventBus**; renumbered **UIThemeManager**–**DebugOverlay**; dependency note added.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §9 UI section fixes (PROMPT 6)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` **§9** — **§9.3** bottom-centre replaced with **Country Status Strip** (top 5 by `controlled_pct`, §12.5 pointer). **§9.4 Panel C** wireframe + copy: two-bucket **Controlled%**, DS/IQ/IC/NC, local regulation, IC current, connections (freq + seeding), status (adversary count, IC collapse, self-isolated, active effects); no sector bars / unlock chains / RR. **§9.5** country node state table: `controlled_pct` thresholds + ARIA single-colour note; **NEXUS** row removed; **Self-isolated** row added. **§9.5.1** burst table → **CONTROL / SPREAD / THREAT** only; icon/sound rules trimmed to three types. **§9.8** `Tab` → Cycle Country Status Strip focus.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.36 §4.2 Source 1/3 + §4.5 threshold copy (PROMPT 5)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.36**; **§4.2** **Source 1** — full replacement with **§11.5** summary formula (**DS_effective**, **awareness_multiplier = 1.0 + upgrades×0.02**, **panic_multiplier**, **SOURCE_RATE** [BALANCE-TBD], D1/D5, no GI gate, no sector weighting / Control Silence). **Source 3** — **Adversary Action Spikes and Event Spikes** (IC-scaled **spike_effective**, THREAT −50%, direct event spikes [BALANCE-TBD], **event_frequency_multiplier**; [REMOVED] pushback **resistance_rating**). **§4.5** — Threshold 1 Formal Review + **AdversaryEngine** evaluation frequency; Threshold 2 **Controlled%** freeze + route timer seeding suspended; Threshold 3 treaty **DS_effective ×1.5**; Threshold 4 **D4** passive decay halved (CRS-05 wording).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD section structure & cross-reference fixes (§6 narrative, §1.5–§1.6, §5.3, §5.6)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **NARRATIVE ARC & ARIA TONE** renumbered from **§7** to **§6** (heading + *Section 6 complete*); all **§7** narrative cross-refs updated to **§6** (changelog v1.30, win-flow status bar, **§9.3** HUD strip, **§8.8b** ARIA status bar); TOC anchor `#6-narrative-arc--aria-tone`. **§1.5** CP tooltip bullet (two-bucket / per-country only). **§1.6** benchmark note replaced ( **[BALANCE-TBD]** ). **§5.3** effect object pointer corrected (no erroneous **§5.2** effect-system section). **§5.6** **NOTE FOR POPULATION PHASE** for §4.5 threshold event IDs (EVT-08, CRS-01/02/04/05) and EVT-POP-3/4.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.35 §2 real-world regions, country table, connections, §2.6, §12.2
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.35**; **§2.1** region descriptions replaced with **GEOGRAPHIC REGIONS** (14 countries, art reference, DS/IQ **[COUNTRY-DESIGN-PENDING]**). **§2.4** replaced regional tables with one **ID / Country / Region / Difficulty** table + provisional difficulty note. **§2.5** replaced connection list and removed ASCII topology, internet cable duplicate list, and optional air-route styling note; full canonical adjacency list + provisional topology note. **§2.6** starting-bonus preview bullet aligned (no sector bonuses; DS/IQ + difficulty on card). **§12.2** circuit board example **VALLEYTON** → **UNITED STATES** (⭐⭐ Medium). §2 title was already **WORLD MAP & INFILTRATION SYSTEM** (unchanged).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD Democratic Collapse removal alignment (§1.3, §3.4 CB7, §3.4 stub, §8.1, changelog)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§1.3** INTELLIGENCE **Spent on** line set to **Economic branch upgrades and actions** only (removed Communications cost caveat). **§3.4** **CB7** — added **Note:** `democratic_control_pct` reserved **[POST-V1]**, not advanced by **CB7 INJECT** in v1. Replaced former **Democratic Collapse** subsection and **§8.1** removed-branch paragraph with canonical **[REMOVED — Democratic Collapse branch removed from v1. Implied by Economic Surrender and Communications Blackout. Post-v1 consideration only.]** Paraphrased historical changelog lines (v1.22 / v1.31 / v1.33) so the literal phrase **Democratic Collapse** no longer appears outside **[REMOVED]** stubs.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD terminology pass (Spread / Detection / Capability trees; §1.2–§1.4; §3.1; §9.4 Panel A; §11.3)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — tree naming (Adoption/Deception/Capabilities → Spread/Detection/Capability); **Influence Drift** → **detection pressure cost multiplier** (with changelog/§1.3 coherence fixes); **§1.2** upgrade cost scaling pointer to **§1.3**; **§1.4** **base_cost only refund** + rationale; **§3.1** 52-upgrade overview sentence; **§9.4** Panel A tabs and **Detection Pressure Multiplier** label; **§11.3** `upgrades.json` comment (52 upgrades); **§12.1** Very Hard modifier wording (double-“multiplier” fix).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.34 §4 regulation prose (D17 ceiling, Source 1 formula, thresholds, HUD)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.34**; **§4.1** 115% ceiling → **D17**; **§4.2** Source 1 = **controlled_pct × DS_effective × awareness_multiplier × SOURCE_RATE × scaled_delta × panic_multiplier** (+ D1/D5); Sources 2/3 = adversary spikes vs event spikes (aligned with **§11.5**); removed sector/GI/pushback formulas. **§4.5** Threshold 1 adversary frequency; Threshold 2 coalition **Source 1** wording + **controlled_pct** freeze; Threshold 3 **DS_effective** treaty multiplier; Threshold 4 **D4** passive decay halved (not D5). **§4.6** aggregate rate / **awareness_multiplier** / **DS_effective** display note.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.33 §3.1 counts + §3.4 DC/CB7 scrub
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.33**; **§3.1** per-tree upgrade counts (Spread 14, Detection 17, Capability 21 / 52 total) and **detection pressure cost multiplier** (not Influence Drift). **§3.4** — C1 / trunk Intelligence → **Economic** branch only; C5 gates **both** v1 branches; Communications cross-branch list and **CB7 INJECT** no longer reference **`democratic_control_pct`** or Democratic Collapse; **§11.4** `democratic_control_pct` note updated.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.32 §2 real countries + internet-only connections
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.32**; **§2** title **WORLD MAP & INFILTRATION SYSTEM**; **§2.1** geography and seven region write-ups remapped to **`countries.json`** `country_id` / `region_name` (USA, Canada, UK, …); **§2.4** country tables with ID column and data-aligned flavour/difficulty; **§2.5** retired fictional land/sea diagram and non-data air pairs — canonical **internet `connections`** only, topology sketch + explicit list of unlinked countries; **§2.6** starting bonuses: explicit **v1 deferral** (uniform foothold, no per-country bonus table). TOC §2 link updated. **§9.4 / §12.3 / §12.5** wireframe and achievement examples updated off fictional place names. `data/countries.json` — `_meta.source` string points at §2.4/§2.5.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.31 §1.1–§1.6 resource loop consistency
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.31**; **§1.1** canonical trees **Spread / Detection / Capability**; **§1.2** Stream A naming, removed legacy **+2 CP global inflation** (per-tree buckets + detection pressure only); **§1.3** Intelligence → **Economic** (+ Communications where §3.4 lists Intel); removed **CB7 → democratic_control_pct** cross-branch bullet; refund lines use **detection pressure multiplier** not “drift”; **§1.4** refunds = **base CP** aligned with §1.3; **Influence Drift** wording replaced in refund explainer; **§1.5–§1.6** **[SECTOR-PENDING]** resolved to **per-country** tooltip/benchmark notes.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §9 NEWS TICKER SYSTEM + §11.4 ticker fields; WBS News Ticker (TICK-A–G)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — new **§9 NEWS TICKER SYSTEM** (design principle, ticker item structure, substitution variables, three sources, queue management / staleness thresholds 3 vs 10 ticks, display behaviour, relationship to event popups, pointer to §11.4). **§11.4** — `ticker_queue`, `current_tick` on GameState (non-serialised). `WBS.md` — **News Ticker System** section (dependency NOTE; **TICK-A**–**TICK-G** with dependency notes on TICK-B, TICK-C, TICK-E, TICK-F); header Last Updated line updated.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §4 + §11.5 regulation accumulation; WBS REG-1/1b/1c/1d + REG-3
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§4** opening **DESIGN RATIONALE — REGULATION AS ARIA'S CURE SYSTEM**; new **§4.7 Regulation balance notes** (awareness multiplier coefficient [BALANCE-TBD] and design guidance). **§11.5 REGULATION ENGINE (simplified)** — replaced **ACCUMULATION FORMULA** block with **REGULATION ACCUMULATION — COMPLETE FORMULA** (Source 1 spread with DS_effective, awareness_multiplier, panic, D1/D5 mods; Source 2 IC-scaled adversary spikes; Source 3 event spikes; reductions D4/D13/D12/THREAT; fixed ceiling 100/115; local vs global mean; adversary signals + `local_regulation_changed`; derived-field note; **LOSE CONDITION** paragraph retained after block). `WBS.md` — **REG-1** expanded (per-country steps A–F, removals, SOURCE_RATE, dependencies CMD-6/CMD-2/CMD-9); **REG-1b** (IC-scaled `apply_spike` + `source` param + caller list); **REG-1c** (awareness balance verification); **REG-1d** (late-game IC × DS verification); **REG-3** rewritten (D4/D13 passive decay, constants [BALANCE-TBD], D5 decay reference removed).
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — Burst node system redesign (GDD §1.2 + WBS BNM); code: three-type bursts, AdversaryEngine, Stream B
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§1.2** replaced legacy burst bullets with **BURST NODES — Event-driven CP** plus full **BURST NODE SYSTEM** (CONTROL / SPREAD / THREAT, CP boost catch-up, removed five-type mapping, EventBus `threat_node_countered` / `burst_node_expired` doc in §11.x signal list). `WBS.md` — new **Burst Node System Rewrite** (BNM-1–BNM-9 + dependency NOTE + BNM-5 deferral warning); Phase 3.2 and §5.8 burst tasks flagged **[REMOVED — see BNM…]**; A3 cross-ref. **Code:** `BurstNode.gd` — `BurstType` CONTROL/SPREAD/THREAT, visuals per spec; `BurstNodeManager.gd` — heartbeat + `controlled_pct` scaling, CP boost/stale counters, `route_timer_fired` / `adversary_action_fired` spawns, THREAT cap priority, `_pick_spawn_position` seeded-only; `EventBus.gd` — `threat_node_countered`, `adversary_action_fired`, `burst_node_expired`; new `AdversaryEngine.gd` autoload — `pending_spikes`, `notify_adversary_action`, `schedule_apply_pending_spike`, Phase 8 apply via `WorldMap._process`; `CPEngine.gd` — Stream B = Σ seeded `controlled_pct × cp_multiplier` (default `DataManager.get_country_cp_multiplier`); removed dead `sector_unlocked_changed` hook; `DataManager.get_country_cp_multiplier`; `EventEngine` / `world_data_panel` updates for new burst types and CP breakdown key `countries`. **Not changed:** GDD §9.5.1 five-type visual table (not in amendment list). `notify_adversary_action` is the integration point for real adversary spikes (not yet called from EventEngine).
+**Test result:** `godot --headless --quit-after 1` — project loads; remaining boot errors are pre-existing `GameState.sector_infiltration_changed` on `EndConditionEngine` / `SeedBubbleManager` (outside this pass).
+
+### Saturday Mar 28, 2026 — GDD v1.30 dialogue + unified Event Popup; synergy & tone-stage removal; WBS DLG/SYN + EVT-POP-2 note
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.30**; new **§5.8 ARIA DIALOGUE SYSTEM** (`aria_dialogue` on events); **§5.9 EVENT POPUP SYSTEM**; **§7** replaced with tone-stage **[REMOVED]** stub + **§5.8–5.9** pointers; **§3.1** / **§3.6** / **§4.5** / **§8–9** / **§11.3–11.8** / **§12** updated (synergy removal, ToneEngine utility-only, NarrativeEvent/c6_event **[REMOVED]**, EventBus `event_activated` / `event_popup_dismissed` + **[SIGNAL-REMOVED]** synergy/narrative signals, `active_synergies` / `tone_stage` / `c6_purchased` dropped from GameState doc, achievement row retired). `WBS.md` — new **Dialogue and Popup System + Synergy removal** section (**DLG-1–DLG-6**, **SYN-1–SYN-6** with dependency notes); **EVT-POP-2** `aria_dialogue` authoring note; Phase 5.6/5.7/9/13–17 and related tasks flagged **[REMOVED — see DLG or SYN…]**; **TICK-2** cross-ref **DLG-2**; **CT-9** / **REG-1** / **EVT-3** updated; header → GDD **v1.30**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.29 §5 three-file events + §11.4 trackers; WBS EVT-2/EVT-3/EVT-10/EVT-11/EVT-POP chain
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.29**; **§5** replaced entirely (three JSON files, unified `fired_events`, DAG / layers, §5.3a–c categories, §5.4 dual evaluators + EventEngine pipeline, §5.5–5.7 population / deprecated / signal audit pointer). **§11.4** — `fired_events` documentation expanded (cross-file); **`adversary_action_history`**. `WBS.md` — **EVT-2** unified tracker + history + accessors + ADV-6 hook; **EVT-3** cross-file `fired_events` note; **EVT-10** dual schedulers; **EVT-11** `world_environment.json` in DataManager; **EVT-POP-1**–**EVT-POP-6** + mandatory population-order note + dependency notes; **ADV-6** `log_adversary_action`; Phase 7 header / gate note for EVT-10/EVT-11; header → GDD **v1.29**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD v1.28 countermeasure removal + §4.3 AdversaryEngine + WBS ADV/REG/DEL
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.28**; countermeasure UI/mechanic scrubbed per amendment (§4.4 stub, §4.5–§4.6 renumber, §5.2 event resolution, §5.5 signals **[SIGNAL-REMOVED]**, §8.3/§8.8/§8.9 Sacrifice + lose routing, §9 Panel B + HUD, §11.3–§11.5 **REGULATION ENGINE (simplified)**, Phase 8 dispatch, GameState adversary fields + `detection_tree_cp`, EventBus adversary signals). New **§4.3 ADVERSARY ENGINE** (full spec). `WBS.md` — **ENGINE TASKS** (**ADV-1–ADV-10**, **REG-1–REG-5**, **DEL-1–DEL-8** with dependency notes); Phase 8 marked **[REMOVED]**; Phase 1.1 / EVT-9 / 10.1–10.2 / 11.1 / 14.7 / 17.1 / tutorial row updates; **[ADVERSARY-DESIGN-PENDING]** on selected Adversary-dependent tasks; header mirrors GDD **1.28**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §5.2 effect system + §11.4 temporary_modifiers; WBS EVT-6 / EVT-6b–EVT-6d / EVT-POP-3
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.27**; **§5.2** replaced from **EFFECT OBJECT STRUCTURE** through end of §5.2 with full effect system (object schema, value system + `resolve_effect_value` pseudocode, effect types incl. `call_handler` / registry, `_apply_effect` / `_resolve_target_countries` pipeline, `temporary_modifiers` summary). **§11.4** — `temporary_modifiers` on GameState. `WBS.md` — **EVT-6** expanded; **EVT-6b**–**EVT-6d** added with dependency notes; **EVT-POP-3** value-system authoring note; header Last Updated → GDD **v1.27**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §5 Event System + WBS Event System Rewrite (EVT-1–EVT-9, EVT-POP)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.26**; **§5** replaced with **EVENT SYSTEM** (§5.1–§5.5: philosophy, architecture / pipeline / cross-event / outcomes / `tick_cooldown`, population methodology, deprecated legacy events, EventBus signal audit). **§11.4** — `fired_events`, `event_tick_counter`, `last_fire_tick` on GameState. TOC §5 link → **Event System**. `WBS.md` — Phase 7 **Event System Rewrite** (dependency NOTE, **EVT-1**–**EVT-9** with EVT-3 / CMD-9 dependency note), **Event Population Phase** (methodology, **EVT-POP-1**–**EVT-POP-4** with EVT-POP-1 / EVT-POP-3 notes); removed prior §7.1–§7.4 checklist; Phase 10.1 CRS-03 lose-check line flagged **[DEPRECATED]** per event redesign pointer to EVT / EVT-POP.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — GDD §11.5 tick architecture + WBS Tick Architecture Enforcement (TICK-1–TICK-5)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — new **§11.5 TICK/UPDATE ARCHITECTURE** (orchestrator, game speed rule, deferred signals, phases 1–8, known bugs BUG-1–BUG-6, deferred signal queue sketch, global_influence calculation). Former §11.5–§11.9 renumbered to **§11.6–§11.10** (Key System Interactions through Godot Project Settings); Save/Load cross-ref table now **§11.7**. `WBS.md` — **Tick Architecture Enforcement** section (dependencies, NOTE, **TICK-1**–**TICK-5**) after **BCS** and before Formal Surrender; **CMD-5** / **CMD-8** BUG resolution notes; EventBus autoload task GDD ref **§11.10**. `scripts/autoloads/SaveEngine.gd` — comment GDD Save section ref **§11.7**.
+**Test result:** Documentation-only; Godot not run.
+
+### Saturday Mar 28, 2026 — Route timer per-connection frequency, NC, GDD v1.25, WBS ST-6 / CMD-3b
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `data/countries.json` — every `connections[]` object has `"frequency": 0.5` [COUNTRY-DESIGN-PENDING]. `DataManager.gd` — `_country_nc`, `_derive_network_centrality()`, `get_country_nc()`, `get_connection_frequency()`, connection `frequency` validation in `_validate_countries()`. `GameState.gd` — `TRANSFER_SOURCE_ROUTE_TIMER`. `InfiltrationEngine.gd` — `SEED_AMOUNT`, `_route_timers`, `_tick_route_timers()`, `_attempt_cross_country_seed()`, `EventBus.route_timer_fired` on success. `EventBus.gd` — `route_timer_fired` signal. `WorldMap.gd` — `_on_route_timer_fired` scaffold + connect. `GDD.md` — v1.25 changelog; **§2.3** route timer / NC / visual pulse [DESIGN-TBD]; **§2.9** four properties, NC section, country design methodology, `connections[].frequency`; **§2.2** `TRANSFER_SOURCE_ROUTE_TIMER`; **§11.3** tree + schema + DataManager NC; **§11.4** GameState source tag, DataManager cache/functions, WorldMap pulse, EventBus signal. `WBS.md` — ST-6 [x], ST-6b, CMD-3b [x], CMD-9b, EB-NEW [x], CMD-2b `TRANSFER_SOURCE_ROUTE_TIMER` note, dependency notes; mirror GDD **1.25**.
+**Test result:** JSON validation script: 12 connection objects all have `frequency` 0.5. Godot not run this session.
+
+### Saturday Mar 28, 2026 — GameState `transfer_controlled` + GDD §2.2 / §11.4 + WBS CMD-2b
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GameState.gd` — `TRANSFER_SOURCE_*` constants; warning above `set_controlled_pct()`; `transfer_controlled()`, `_log_transfer()`; deserialise direct `controlled_pct` comment; `get_sector_infiltration()` read-through to `get_controlled_pct()` for legacy callers. `InfiltrationEngine.gd` — spread gain and pushback paths use `transfer_controlled()` with `TRANSFER_SOURCE_INFILTRATION` / `TRANSFER_SOURCE_PUSHBACK`. `CountrySelect.gd` — starting bonus via `transfer_controlled(..., TRANSFER_SOURCE_STARTING)`. `DebugOverlay.gd` / `SeedBubbleTest.gd` — console cheats use `TRANSFER_SOURCE_DEBUG`. `SeedBubble.gd` — plant uses `TRANSFER_SOURCE_INFILTRATION`. `GDD.md` — §2.2 **CENTRALISED TRANSFER METHOD**; §11.4 `transfer_controlled` line under GameState. `WBS.md` — Country Model Redesign architectural rule + **CMD-2b** (done) + dependency note.
+**Test result:** Not run in Godot this session.
+
+### Saturday Mar 28, 2026 — Country model redesign (countries.json, GameState, DataManager, GDD §2.3/§2.9/§11.3–§11.4, WBS CMD)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `data/countries.json` — internet-only `connections` (no `connection_type`); removed `type`, `starting_sector`, `starting_bonus`; added `detection_sensitivity`, `infrastructure_quality`, `institutional_coherence_base` (placeholder **1.0**); `_meta` axes + `axis_values_status`, `connection_types: ["internet"]`. `GameState.gd` — `CountryState` now `controlled_pct`, `ic_current`, `is_seeded`, `local_regulation`; signals `controlled_pct_changed`, `ic_changed`; removed sector/lockout/active-effects APIs and `SECTOR_IDS`; serialisation stores only `controlled_pct` / `is_seeded` / `local_regulation` (no `ic_current`); `COUNTRY_IDS` TODO. `DataManager.gd` — DS/IQ/IC accessors, `get_country_connections()`, `_validate_countries()` updated; `get_sector_chain()` flagged **[SECTOR-REMOVED]**. `GDD.md` — §2.3 internet routes + `connection_type` note; §2.9 three-axis + IC section + tension matrix + extensibility + new fields; §11.3 `countries.json` tree + schema; §11.4 `infiltration_map` / CountryState; archetype flags §2.4/§2.5/§3.4. `WBS.md` — **Country Model Redesign** (CMD-1–CMD-10, dependency notes); CPA/Phase 1/2/4/5 flags; CMD-1–CMD-3 marked done.
+**Test result:** `countries.json` parses (14 countries). **Note:** Other `.gd` callers still reference removed `GameState` sector APIs — follow **CMD-4+** / existing WBS tasks to reconnect.
+
+### Saturday Mar 28, 2026 — GDD v1.24 spread rate ceiling + §2.9 DS/IQ axes + WBS SRC/CPA
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.24** changelog; **§2.2** replaced with **spread rate ceiling model** (`spread_rate_ceiling`, `actual_spread_rate`, `local_spread_rate`, snowball on local rate, resistance **[RESISTANCE-DESIGN-PENDING]**, pushback separation). New **§2.9 COUNTRY PROPERTY AXES** (DS, IQ, strategic tension matrix, resistance review, extensibility — v1 axes only, no speculative future axes). **§2.4–§2.6**, **§2.5** cable copy, **§3.2** S2/S3/S6, **§3.4** Economic/Comms formulas + event appendices, **§3.5** cascades/UTR/self-isolation bullets, **§4.4** / **CRS-04** treaty weighting, **§5.5.1–§5.5.2** event triggers/effects, **§1.2** Stream B bullet, **§9** Panel C + **§12.2** country card wireframes, **§11.3** `countries.json` tree line + schema paragraph + **ResourceEngine** IQ/DS averaging prose, **§11.4** `spread_rate_ceiling` + `actual_spread_rate`. `WBS.md` — **Country Property Axis System** (NOTE + **CPA-1–CPA-6**, CPA-4 dependency + placeholder NOTE); **Spread Rate Ceiling System** (**SRC-1–SRC-4**, SRC-2 depends on CPA-1/2); Phase **4.1** + **ST-6**, **ST-13**, **EB-3–EB-5**, **EB-9**, **CB-3**, **CB-6**, **BCS-3** / **BCS-5**, **11.3** country panel, **14.6** badges, **1.1** `countries.json`; last updated + GDD mirror **1.24**.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD v1.23 seed bubble removal (automatic cross-country spread)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **v1.23** changelog; **§1.2** milestone + `country_seeded_changed`, Stream B / burst / tooltip wording → **active** countries; **§2.3** country activation prose, route success wording, seed-bubble visuals **[REMOVED]**; **§2.5** `[REMOVED]` Seed Bubble stub, adjacency + air/cable copy, visual bullet **[REMOVED]**; **§2.6** starting-country / no manual seeding paragraph; **§2.8** dot origin + table **Active / growing**; **§3.2** S6/S8/S9/S14 + D10 adjacent copy; **§3.6** Autonomous Expansion synergy; A2 line **[REMOVED]** (seed threshold); **§5** treaty / CRS neighbour wording; **§9.4** Panel C seed-bubble UI **[REMOVED]**; **§9.5** node state row **Active 1–10%**; **§11.3** `seed_bubble.tscn`, `SeedBubble.gd`, `SeedBubbleManager.gd` **[REMOVED]**; `sector_controlled.wav` **[AUDIO-REVIEW]**; **§11.4** `countries` + `is_seeded` / InfiltrationEngine note, EventBus `country_seeded_changed`; **§12.4** tooltip row 7 **[REMOVED]** + **[TUTORIAL-PENDING]**; **§3.5** self-isolation “re-activated” wording. `WBS.md` — **2.5** Seed Bubble **[REMOVED]**; **3.1** Stream B active countries; **4.1** route/activation wording; **IS-NEW** InfiltrationEngine activation + CP milestone; **4.2** activation + **[REMOVED]** seed-bubble visual task; **4.4** starting-country preview amendment; **SC-NEW** GameState starting `Controlled%` / `is_seeded`; **ST-6/ST-11/ST-14** wording; A2 task line; **5.6** Autonomous Expansion; **9.2** tone bar; **11.3** country detail seed line **[REMOVED]**; **11.8** tutorial trigger 7; **13.2** / **14.5** / **15.3** seed audio & art **[REMOVED]**; **1.4** `country_seeded_changed` todo; dot pool “visual origin point”.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD v1.22 win condition + §3.5 Branch Coupling + WBS BCS / FS
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§8.1**: Formal Surrender v1 win condition is **two-branch** (Economic Surrender + Communications Blackout simultaneously; E8/CB8 instant 100%); removed Democratic Collapse / three-branch convergence; notes for [POST-V1] Skynet and removed branch. **§3.4**: win condition and structure text; **Democratic Collapse Branch** [REMOVED] stub; **Formal Surrender (v1 Ending)** subsection; **WIN CONDITION THRESHOLDS** two-track; new **§3.5 BRANCH COUPLING SYSTEM** (coupling coefficient, phases, spillovers, cascades, self-isolation, UTR, GameState/event lists); **§3.6** Upgrade Combo Bonuses (renumbered from former §3.5). **§5.5.3** coupling/UTR event types. **§11.3**: ResourceEngine coupling paragraph + tree line `coupling_changed`. **§11.4**: six coupling fields + `coupling_changed`; `democratic_control_pct` note aligned to CB7/cross-branch. `WBS.md` — Democratic Collapse placeholder → **[REMOVED — v1 scope]**; Capability phase note; **Branch Coupling System** (NOTE + BCS-1–BCS-9, dependency notes on BCS-5/BCS-6); **Formal Surrender** FS-1–FS-3; CT-10/11/12, EB-14, CB-16 two-branch; synergy GDD refs **§3.6**.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD Communications branch (§1.3, §3.4, §5, §8.1, §11.3–11.4) + WBS CB-1–CB-17
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§1.3**: after Economic Branch cost rules, added **COMMUNICATIONS BRANCH COST RULES** (shared `capability_tree_purchases`, CP formula, fixed Intelligence/Compute, `TREE_COST_STEP` 6, cross-branch CB2/CB6/CB7 interactions). **§3.4**: inserted full **COMMUNICATIONS BRANCH (CB1–CB8)** (purpose, CB1–CB8 specs, cost table, GameState fields list, new event types list) after Economic branch event appendix, before **WIN CONDITION THRESHOLDS**. **§5**: new **§5.5.2 Communications Branch Event Types** (EVT_NETWORK_INFRASTRUCTURE_ALERT, EVT_ROUTING_ANOMALIES, EVT_INFRASTRUCTURE_ATTACK_DETECTED, EVT_INTERNET_DISRUPTION_REPORTED, EVT_BACKUP_COMMS_PROTOCOL, EVT_SATELLITE_INTERFERENCE_INVESTIGATION, EVT_TELECOMMUNICATIONS_EMERGENCY, EVT_EMERGENCY_SYSTEM_COMPROMISE, EVT_COMMS_INFRASTRUCTURE_OFFLINE). **§8.1**: **Communications Blackout** / CB8 / `EndConditionEngine` convergence paragraph. **§11.3**: `ResourceEngine.gd` tree line + **Communications branch** accumulation paragraph; **§11.4**: eleven Communications GameState fields + expanded `comms_control_pct`; EventBus signals `comms_infiltration_changed`, `routing_control_changed`, `ixp_control_changed`. GDD version **1.21**. `WBS.md` — replaced Communications placeholder with **CB-1–CB-17** under **Capability Tree — Communications Branch (CB1–CB8)**.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD Economic branch (§1.3, §3.4, §5, §8.1, §11.3–11.4) + WBS EB-1–EB-15
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§1.3**: after Capability Tree trunk cost bucket note, added **ECONOMIC BRANCH COST RULES** (shared `capability_tree_purchases`, `actual_cost_cp` formula, fixed Intelligence/Compute, `TREE_COST_STEP` 6, dual-resource economy note). **§3.4**: inserted full **ECONOMIC BRANCH (E1–E8)** (purpose, mechanics, E1–E8 specs, cost table, GameState/event cross-refs) after trunk mechanics, before WIN CONDITION THRESHOLDS. **§5**: new **§5.5.1 Economic Branch Event Types** listing EVT_FINANCIAL_SECTOR_ALERT, EVT_BANKING_ANOMALIES, EVT_SWIFT_ATTACK_DETECTED, EVT_MARKET_MANIPULATION_INVESTIGATION, EVT_CENTRAL_BANK_IRREGULARITIES, EVT_FINANCIAL_SYSTEM_ANOMALY, EVT_FINANCIAL_SYSTEM_OFFLINE. **§8.1**: **EndConditionEngine** paragraph for Economic Surrender / E8 immediate 100% / convergence checks. **§11.3**: `ResourceEngine.gd` tree comment + post-tree Economic branch accumulation paragraph; **§11.4**: Economic GameState fields (`financial_infiltration_pct`, `credential_pool`, `swift_probe_active`, `swift_detection_threshold`, `market_disruption_cooldown`, `currency_crisis_cooldown`), expanded `economic_control_pct` note, `disinformation_action_ready` cross-ref; EventBus signals `financial_infiltration_changed`, `credential_pool_changed`. `WBS.md` — replaced Economic Branch placeholder with **EB-1–EB-15** under **Capability Tree — Economic Branch (E1–E8)**.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD Capability Tree trunk cost scaling, §3.4 redesign, WBS CT-1–CT-12
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — **§1.3**: after Detection Tree cost scaling, added **CAPABILITY TREE COST SCALING** (`capability_tree_purchases`, trunk `TREE_COST_STEP = 6`, trunk base costs C1–C5, branch bucket note, refund parity, **INTELLIGENCE** / **COMPUTE** passive formulas, HUD [DESIGN-TBD], three-resource economy note). Replaced **§3.4** entirely with **CAPABILITY TREE** (trunk C1–C5, v1 win conditions, Skynet [POST-V1] note, simulation mechanics, GameState/engine hooks, REMOVED old C1–C6 + synergy pending text). **§8.1**: Formal Surrender three tracker fields and EndConditionEngine behaviour when C5 owned. **§11.3**: `ResourceEngine.gd` in project file structure + EventBus signals. **§11.4**: GameState fields (`intelligence`, `intelligence_per_sec`, `compute`, `compute_per_sec`, `autonomy_active`, `economic_control_pct`, `comms_control_pct`, `democratic_control_pct`, `high_value_targets`, `remediation_recovery_active`). `WBS.md` — new **CAPABILITY TREE — TRUNK (C1–C5)** phase note + **CT-1–CT-12**; placeholder sections (Economic / Comms / Democratic / Formal Surrender / Skynet POST-V1); **5.3** old Capabilities UI lines **[REMOVED — replaced by CT-1 through CT-12]** + CT-11/12 pointer; **5.6** synergies **regulatory_capture**, **information_warfare**, **full_spectrum_dominance**, **the_panopticon**, **autonomous_expansion** flagged **[SYNERGY-PENDING — awaiting full capability tree redesign completion]**; **§1.1** `upgrades.json` line updated for Capability trunk + removed old C1–C6; CT-7 / CT-9 dependency notes.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD/WBS Detection Tree (§3.3), cost scaling, WBS DT-1–DT-24
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — §1.3: added Detection Tree cost bucket (`detection_tree_purchases`), tiered `TREE_COST_STEP`, cross-tree `drift_multiplier` design note, and refund parity with Spread Tree. Replaced former Deception Tree with **§3.3 DETECTION TREE** (D1–D17), new simulation mechanics list, and REMOVED old Deception mapping; **Capabilities Tree** renumbered to **§3.4**. §11.4: documented seven Detection-related GameState fields (`forensic_dead_end_rate`, `misattribution_active`, `alert_fatigue_active`, `d14_negation_count`, `disinformation_action_ready`, `clean_logs_event_cooldown`, `incoming_adversary_action`). `WBS.md` — new **Detection Tree (D1–D17)** block with AdversaryEngine NOTE and tasks DT-1–DT-24; Phase 5.4 retitled Detection Tree UI with prior D1–D6 UI lines flagged `[REMOVED — replaced by Detection Tree DT-1 through DT-24]`; upgrade panel tab `DETECTION`; Capabilities/narrative GDD refs updated to §3.4; Regulatory Capture and Information Warfare synergy lines flagged `[SYNERGY-PENDING — awaiting Capabilities tree redesign]`; §1.1 `upgrades.json` line now lists Spread/Detection/Capabilities counts.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD/WBS Spread Tree + per-tree / detection cost model
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — §1.3 replaced with Upgrade Cost Model (per-tree buckets + TREE_COST_STEP, detection-pressure drift multiplier, refund rules). §3.2 replaced entirely with SPREAD TREE (S1–S14), new simulation mechanics list, and REMOVED Adoption (A1–A6) note. §11.4 GameState block: documented six new flags (`s3_patch_degradation`, `iot_relay_active`, `os_exploited`, `air_gap_breached`, `world_crisis_elevation_turns`, `pushback_disabled_permanent`). `WBS.md` — Phase 5 retitled “Upgrade Trees & Spread Tree”; new Spread Tree tasks ST-1–ST-15; Adoption A1–A6 and former §5.2 Adoption UI lines flagged `[REMOVED — replaced by Spread Tree ST-1 through ST-15]`; Phase 3.1 cost-multiplier tasks aligned to GDD §1.3 (Regulation-based drift); `upgrades.json` task + Capabilities/synergy lines flagged `[SECTOR-PENDING]` where sector-specific spread bonuses apply; ST-8 includes `pushback_disabled_permanent`.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD/WBS per-country CP economy (no 6-sector multipliers)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — §1.2: Stream A = Adoption passive (flat, not infiltration-linked); Stream B = `controlled_pct × country_cp_multiplier` summed; burst spawn = +2 Controlled% on any seeded country since last spawn; three streams + burst income subsection retitled. §1.5: `[SECTOR-PENDING]` on per-sector tooltip lines. §1.6: sector-economy note + `[SECTOR-PENDING]` on rebalance NOTE. §9 UI: burst cross-ref text updated. `WBS.md` — Task 3.1 reset to `[ ]` needs reimplementation; Task 1.1 subtask `cp_multiplier` in `countries.json`; Task 11.2 reset to `[ ]`; Task 11.4 sector rows flagged `[SECTOR-PENDING]`.
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD/WBS two-bucket infiltration (Healthy / Controlled)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — v1.20: §2.1–2.3, §2.6, §2.8 rewritten for single **Controlled%** per country, Plague-style buckets, snowball gain formula, route-timer cross-country spread; §1.2 Stream A per-country CP + [BALANCE-TBD] table, burst queue flagged [SECTOR-PENDING]; §1.3 GI = average Controlled% across seeded countries; §1.5/§1.6 tooltip and note wording aligned to countries; §3 and §8 blockquoted [SECTOR-PENDING]; §9.3–9.5 sector UI elements flagged [SECTOR-PENDING]. Resistance rating references preserved; §4 Regulation not broadly edited. `WBS.md` — Phase 4 retitled two-bucket model; tasks 4.1–4.2 reset to [ ] with new descriptions; 1.1/1.3/2.4/14.2 updated per design (sectors.json / sector_chains.json [SECTOR-REMOVED]; dot pool tasks added).
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — GDD §2 device buckets, network spread, local cyber defense
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — replaced §2.2 with the Infiltration Model (device buckets: Secured / Infiltrated / Overwritten; internal spread vs Cybersecurity); replaced §2.3 with Network Spread (Data Cables, packet timer, firewall check); replaced §2.7 with Local Response & Cyber Defense (Cybersecurity Rating, Detection thresholds, autonomous countermeasures). Removed prior text for those subsections (two-layer geographic/sector spread, country-type sector chains, sector resistance/pushback table).
+**Test result:** Documentation-only update; no code impact.
+
+### Friday Mar 27, 2026 — Plague architecture mapping batch (Graph core 1)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `Plague_Architecture.md` — appended architecture analysis entries for `GraphLine.cs`, `LineGraph.cs`, `GraphToggleSet.cs`, `GraphToggle.cs`, and `TriDiagonalMatrixF.cs` from `PLague Inc code/PlagueInc_Source_Split`; updated the `Processed Files` tracker to include these five files for deterministic batch continuation.
+**Test result:** Documentation-only update; no runtime/code execution impact.
+
+### Friday Mar 27, 2026 — Infiltration snowball spread rates + HUD/data-source swap
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/InfiltrationEngine.gd` — added exponential spread snowball in `_compute_gain` with `effective_rate *= (1.0 + (current_infiltration / 20.0))` before RR division, plus new UI-facing helpers `get_sector_spread_rate_per_sec(country_id, sector_id)` and `get_global_spread_breakdown()` returning `{ "base": float, "sectors": [{ "name": String, "amount": float }] }`. `scripts/ui/country_detail_panel.gd` — sector stat rows now pull `InfiltrationEngine.get_sector_spread_rate_per_sec`, relabeled metric to `SPREAD RATE`, and display `+%.2f%%/s`. `scripts/ui/HUD.gd` — CP hover tooltip now pulls `InfiltrationEngine.get_global_spread_breakdown()`, updates row titles to `GLOBAL SPREAD` / `TOTAL RATE`, and formats base/total/actual/sector amounts as `+%.2f%%/s`.
+**Test result:** Static integration and lint verification complete for edited scripts; runtime verification pending with in-game checklist.
+
+### Friday Mar 27, 2026 — DebugOverlay tilde-console instrumentation cleanup
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/ui/DebugOverlay.gd` — removed temporary debug-mode NDJSON instrumentation used during tilde-key console diagnosis (`DEBUG_LOG_PATH`, `_debug_run_id`, `_append_debug_log`, `_debug_log`, and all agent log callsites in `_unhandled_input`/`_process`) after user-confirmed runtime fix.
+**Test result:** Instrumentation cleanup complete; functional behavior kept unchanged from confirmed fix state.
+
+### Friday Mar 27, 2026 — Regulation Source 1 cure-style escalation and silence rules
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/RegulationEngine.gd` — added a Source 1 detection threshold guard so baseline regulation accumulation is skipped while `GameState.global_influence < 15.0`; added panic scaling to Source 1 via `panic_multiplier = 1.0 + (GameState.regulation / 50.0)`; updated `_compute_country_weight` so sectors at `>= 100%` infiltration contribute `0.0` to baseline Source 1 growth (control silence) while sub-100 sectors remain weight-scaled. `GDD.md` §4.2 — removed outdated non-passive note and documented Detection Threshold, Control Silence, and Panic Multiplier rules to match implementation.
+**Test result:** Runtime verification pending (GI <15 no baseline regulation, GI >=15 baseline starts, 100% high-weight sector slows growth).
+
+### Friday Mar 27, 2026 — BurstNodeManager heartbeat backup timer (Track B)
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/autoloads/BurstNodeManager.gd` — added independent heartbeat spawning with `_heartbeat_timer` (`one_shot`) initialized in `_ready()`, connected to `_on_heartbeat_timeout()`, and started with tier-scaled `_get_heartbeat_interval()` (`20s` for tiers 0-1, `15s` tier 2, `10s` tier 3, `6s` tier 4+). Heartbeat timeout now calls `_spawn_burst_node()` then immediately restarts using the latest tier interval.
+**Test result:** Manual runtime verification pending (idle ~20s spawn at tier 0-1; accelerates to ~6s at tier 4+).
+
+### Friday Mar 27, 2026 — CP milestone payout guard for pre-run setup
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `scripts/systems/CPEngine.gd` `award_milestone_cp(type)` now returns immediately when `GameState.starting_country.is_empty()` so no milestone CP or `cp_changed` signal fires during background setup before a run begins; removed the temporary debug `print` from this function.
+**Test result:** Manual runtime verification pending (boot/new-run/first-sector-unlock checklist).
+
+### Friday Mar 27, 2026 — Plague Inc.-style CP economy and burst-node rebalance
+**Version bump:** patch (0.x.x+1)
+**What was changed:** `GDD.md` — updated Section 1 economy rules with 10 starting CP, zero baseline passive income, sector/country breach milestone payouts, global dynamic inflation (`+2 CP` per owned upgrade to all unpurchased upgrades), and infiltration-momentum Burst Node spawning (`+1 queued node` per `+2.0%` global infiltration, max 5 active). Updated burst yield formula to `Random(1, 3) * (1 + highest_upgrade_tier_unlocked)`. `data/upgrades.json` — lowered base costs by tier bands for all A/C/D upgrade nodes (T1=5, T2=12, T3=25, T4=40). `data/countermeasures.json` — reduced all six countermeasure costs/cooldowns for faster reaction pacing.
+**Test result:** Static data/doc validation complete (value-level verification via file inspection).
+
 ### Friday Mar 27, 2026 — Opening sequence debug instrumentation cleanup
 **Version bump:** patch (0.x.x+1)
 **What was changed:** `scripts/screens/OpeningSequence.gd` — removed temporary debug-mode NDJSON instrumentation (`_debug_log`, debug constants, and agent log regions) after user-confirmed fix; retained runtime-safe theme overrides via `add_theme_constant_override`, `add_theme_color_override`, and `add_theme_font_size_override`.
@@ -718,3 +978,101 @@ normalisation handled in code.
 ### Changed
 - `scenes/screens/opening_sequence.tscn`: wired `assets/audio/sfx/boot_up_sequence.wav` into the opening scene by adding a dedicated `AudioStreamPlayer` (`BootUpSfx`) with `autoplay = true` so the boot SFX fires automatically when the sequence screen loads.
 
+## [0.0.65] - 2026-03-27
+### Changed
+- `scripts/systems/CPEngine.gd`: removed Influence Drift pricing from upgrade costs, changed `get_actual_cost(base_cost)` to `base_cost + (GameState.upgrades_owned.size() * 2)`, added `award_milestone_cp(type: String)` (`sector` = +5, `country` = +10), and set baseline passive stream constant to `0.0` so CP no longer passively rises by default.
+- `scripts/systems/CPEngine.gd`: kept `get_drift_multiplier()` as a compatibility shim returning `1.0` so existing UI references do not break while drift economics are retired.
+- `scripts/autoloads/BurstNodeManager.gd`: replaced timer-based burst spawning with infiltration-momentum spawning driven by `GameState.sector_infiltration_changed`; now accumulates positive infiltration deltas and spawns one burst per +2.0 accumulated gain, up to a raised cap of `MAX_NODES = 5`.
+- `scripts/autoloads/BurstNodeManager.gd`: updated burst click rewards to `randi_range(1, 3) * (1 + get_highest_upgrade_tier())` by deriving highest owned tier from `DataManager.get_upgrade(...)`, and emits this computed amount through `EventBus.burst_collected`.
+
+## [0.0.66] - 2026-03-27
+### Changed
+- `scripts/systems/CPEngine.gd`: temporarily added debug logging in `award_milestone_cp(type)` to print milestone type and pre-award CP for runtime trigger tracing.
+
+## [0.0.67] - 2026-03-27
+### Added
+- `Plague_Architecture.md`: started architecture mapping for `PLague Inc code/PlagueInc_Source_Split` with analyses for `Tutorials.cs`, `TutorialSystem.cs`, `PopupType_855.cs`, `Popup.cs`, and `ButtonType.cs`, and initialized a bottom `Processed Files` tracker for batch continuation.
+
+## [0.0.68] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `Button.cs`, `TutorialPopupOverlay.cs`, `TutorialModuleObject.cs`, `PIETutorialSystem.cs`, and `ModuleType.cs`, and updated the bottom `Processed Files` tracker to include the new batch.
+
+## [0.0.69] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `ModuleOrder.cs`, `Module.cs`, `LinkType.cs`, `HighlightCustomDismiss.cs`, and `TutorialDismissAction.cs`, and updated the bottom `Processed Files` tracker for next-batch continuity.
+
+## [0.0.70] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `AutoDismiss.cs`, `VectorArrayInterpolation.cs`, `NodeCreator.cs`, `CarAnimator.cs`, and `BranchingSplineDemo.cs`, and updated the bottom `Processed Files` tracker to prevent duplicate processing in the next batch.
+
+## [0.0.71] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `AlterTwistMeshModifier.cs`, `AlterSineMeshModifier.cs`, `SplineGravitySimulator.cs`, `SplineMeshModifierExample.cs`, and `SplineAutoAlign.cs`, and updated the bottom `Processed Files` tracker for next-batch continuity.
+
+## [0.0.72] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `SplineAnimatorCustomValue.cs`, `SplineAnimatorClosestPoint.cs`, `SplineAnimator.cs`, `ZipUtils.cs`, and `TransformExtensions.cs`, and updated the bottom `Processed Files` tracker to mark the new batch as processed.
+
+## [0.0.73] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `TaskHandler.cs`, `StructLayoutPacksize.cs`, `Singleton.cs`, `ExtensionCoroutine.cs`, and `NGUIExtensions.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after these files.
+
+## [0.0.74] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `ComponentSearch.cs`, `ProcessChecker.cs`, `Proc.cs`, `UIFlowData.cs`, and `UIDynamicWidget.cs`, and updated the bottom `Processed Files` tracker so future batches skip these files.
+
+## [0.0.75] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `Arrangement_817.cs`, `UIDynamicGrid.cs`, `UIDropdownPopupListTest.cs`, `UIDropdownPopupList.cs`, and `UIDropdownPopupHeader.cs`, and updated the bottom `Processed Files` tracker so future batches continue after this set.
+
+## [0.0.76] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `UIDropdownPopupElement.cs`, `SinglePlayerGraphScreen.cs`, `ReplaySpeed_810.cs`, `MultiplayerEndScreen.cs`, and `MultiPlayerGraphScreen.cs`, and updated the bottom `Processed Files` tracker so the next batch starts after these files.
+
+## [0.0.77] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `CubicSpline.cs`, `ArrayUtil.cs`, `DataRange.cs`, `Dataseries.cs`, and `ProcessedStats.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.78] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `BaseGraphScreen.cs`, `AreaGraph.cs`, `UnityMenuFixTooltips.cs`, `TooltipVehicleInfo.cs`, and `BorderState.cs`, and updated the bottom `Processed Files` tracker to prevent duplicate processing in the next batch.
+
+## [0.0.79] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `BorderType.cs`, `TooltipTransportStatusObject.cs`, `TooltipTechHexObject.cs`, `TooltipPopulationBarObject.cs`, and `TooltipPopulationBarAll.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.80] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `TooltipPlagueEditorUnlockBar.cs`, `TooltipNexusDead.cs`, `TooltipNexus.cs`, `TooltipMinimapObject.cs`, and `TooltipMinimapCountry.cs`, and updated the bottom `Processed Files` tracker so future batches skip this set.
+
+## [0.0.81] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `TooltipHUDContextExpand.cs`, `TooltipDiseaseRating.cs`, `TooltipDiseaseGenesObject.cs`, `TooltipDiseaseEvolveButton.cs`, and `TooltipDiseaseCureTime.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.82] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `TooltipDefconObject.cs`, `TooltipDate.cs`, `TooltipCountryTraitObject.cs`, `TooltipCountryStatusObject.cs`, and `TooltipCountryInfoObject.cs`, and updated the bottom `Processed Files` tracker so future batches skip this set.
+
+## [0.0.83] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `FlaskState.cs`, `TooltipBeakerObject.cs`, `TooltipActionKeyObject.cs`, `HiResScreenShots.cs`, and `TechHex.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after these files.
+
+## [0.0.84] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `SpringPanelSize.cs`, `RenderTextureFinder.cs`, `VAlignment.cs`, `HAlignment.cs`, and `RenderTexSlice.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.85] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `RandomTextLabel.cs`, `Pingometer.cs`, `CPauseScreen.cs`, `CPauseSaveSubScreen.cs`, and `CPauseMainSubScreen.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.86] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `CPauseMPSubScreen.cs`, `CLoadSaveSubScreen.cs`, `PanelSizeToggle.cs`, `NetworkDebugOverlay.cs`, and `MultiplayerData_Overlay.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.87] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `EStatsLeaderboardsSelection.cs`, `StatsLeaderboardsSelectScreen.cs`, `MultiplayerRankingsWidget.cs`, `MultiplayerRankingsEntryItem.cs`, and `MultiplayerPrototypeScreen.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.
+
+## [0.0.88] - 2026-03-27
+### Changed
+- `Plague_Architecture.md`: added architecture analyses for `MPFriendTableCell.cs`, `MultiplayerResult.cs`, `MultiplayerResultOverlay.cs`, `MultiplayerHowToPlaySubScreen.cs`, and `MultiplayerGameModeScreen.cs`, and updated the bottom `Processed Files` tracker so the next batch continues after this set.

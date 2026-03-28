@@ -562,8 +562,14 @@ func _position_cp_tooltip() -> void:
 func _refresh_cp_tooltip() -> void:
 	if not is_instance_valid(_tooltip_base_value) or not is_instance_valid(_sector_rows):
 		return
-	var bd: Dictionary = CPEngine.get_income_breakdown()
-	_tooltip_base_value.text = "+%.1f/s" % float(bd.get("base", 0.0))
+	var bd: Dictionary = InfiltrationEngine.get_global_spread_breakdown()
+	var base_title := _tooltip_base_value.get_parent().get_child(0) as Label
+	if base_title != null:
+		base_title.text = "GLOBAL SPREAD"
+	var total_title := _tooltip_total_value.get_parent().get_child(0) as Label
+	if total_title != null:
+		total_title.text = "TOTAL RATE"
+	_tooltip_base_value.text = "+%.2f%%/s" % float(bd.get("base", 0.0))
 	for c in _sector_rows.get_children():
 		c.queue_free()
 	var sectors: Array = bd.get("sectors", [])
@@ -577,23 +583,23 @@ func _refresh_cp_tooltip() -> void:
 		var left := Label.new()
 		left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		left.text = "%s (%d Nodes):" % [str(d.get("name", "?")), int(d.get("nodes", 0))]
+		left.text = "%s:" % str(d.get("name", "?"))
 		left.add_theme_color_override(&"font_color", Color(0.65, 0.7, 0.78, 1))
 		left.add_theme_font_size_override(&"font_size", 11)
 		var right := Label.new()
 		right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		right.text = "+%.1f/s" % float(d.get("rate", 0.0))
+		right.text = "+%.2f%%/s" % float(d.get("amount", 0.0))
 		right.add_theme_color_override(&"font_color", Color(0, 0.78, 0.88, 0.8))
 		right.add_theme_font_size_override(&"font_size", 11)
 		right.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(left)
 		row.add_child(right)
 		_sector_rows.add_child(row)
-	var total_base: float = GameState.cp_per_sec
-	_tooltip_total_value.text = "+%.1f/s" % total_base
+	var total_base: float = float(bd.get("base", 0.0))
+	_tooltip_total_value.text = "+%.2f%%/s" % total_base
 	var mult: float = 0.0 if get_tree().paused else GameState.game_speed
 	_tooltip_mult_value.text = "x%.1f" % mult
-	_tooltip_actual_value.text = "+%.1f/s" % (total_base * mult)
+	_tooltip_actual_value.text = "+%.2f%%/s" % (total_base * mult)
 	if _cp_tooltip_visible:
 		call_deferred("_position_cp_tooltip")
 

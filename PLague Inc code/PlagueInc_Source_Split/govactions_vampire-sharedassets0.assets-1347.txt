@@ -1,0 +1,4879 @@
+# Gov Actions Data Export : 09/11/16 at 13:26 Government actions v6 - vamp v8.xlsx
+government_actions:
+ land_borders_closed:
+  action_name:Land Borders Closed
+  trigger_local_priority:17
+  trigger_global_priority:18
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.03
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:-1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts land borders
+  news_category:BORDERS
+
+ airports_closed:
+  action_name:Airports Closed
+  trigger_local_priority:10
+  trigger_global_priority:13
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:1
+  condition_has_port:0
+  condition_random:0.03
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:-1
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s bans all flights
+  news_category:BORDERS
+
+ ports_closed:
+  action_name:Ports Closed
+  trigger_local_priority:23
+  trigger_global_priority:23
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:1
+  condition_random:0.03
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:-1
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all ports
+  news_category:BORDERS
+
+ curfews_in_place:
+  action_name:Curfews in place
+  trigger_local_priority:60
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s puts curfews in place
+  news_category:Public Order
+
+ national_emergency_announced:
+  action_name:National Emergency announced
+  trigger_local_priority:55
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:curfews_in_place
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.05
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares national emergency
+  news_category:Public Order
+
+ martial_law_declared:
+  action_name:Martial Law declared
+  trigger_local_priority:85
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:national_emergency_announced
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.15
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares martial law
+  news_category:Public Order
+
+ who_lab_established:
+  action_name:WHO lab established
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:1
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:WHO lab established in %s
+  news_category:0
+
+ who_lab_destroyed:
+  action_name:WHO lab destroyed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:-1
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:who_lab_established
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:-0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:WHO lab destroyed in %s
+  news_category:0
+
+ blood_drinking_murder_reported_:
+  action_name:Blood drinking murder reported 
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:1
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Blood drinking murder reported in %s
+  news_category:0
+
+ police_team_form_to_hunt_blood_cult:
+  action_name:Police team form to hunt Blood Cult
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:2
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:blood_drinking_murder_reported_
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:%s forms police team to hunt 'Blood Cult'
+  news_category:0
+
+ more_deaths_linked_to_blood_cult:
+  action_name:More deaths linked to Blood Cult
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:3
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:police_team_form_to_hunt_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:More deaths linked to 'Blood Cult' in %s
+  news_category:0
+
+ national_blood_cult_hotline_set_up:
+  action_name:National Blood Cult hotline set up
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:4
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:more_deaths_linked_to_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:%s sets up National Blood Cult Hotline
+  news_category:0
+
+ national_guard_sent_to_stop_blood_cult_:
+  action_name:National Guard sent to stop Blood Cult 
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:5
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:national_blood_cult_hotline_set_up
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:%s sends National Guard to stop Blood Cult
+  news_category:0
+
+ special_forces_hunt_blood_cult:
+  action_name:Special Forces hunt Blood Cult
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:6
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:national_guard_sent_to_stop_blood_cult_
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Special Forces hunt Blood Cult in %s
+  news_category:0
+
+ army_sent_to_contain_blood_cult:
+  action_name:Army sent to contain Blood Cult
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:7
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:special_forces_hunt_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:Army sent to contain Blood Cult in %s
+  news_category:0
+
+ authorities_unable_to_halt_blood_cult:
+  action_name:Authorities unable to halt Blood Cult
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:15
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:army_sent_to_contain_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.3
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:Authorities unable to halt Blood Cult in %s
+  news_category:0
+
+ blood_cult_rampage_continues:
+  action_name:Blood Cult rampage continues
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:30
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:army_sent_to_contain_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.3
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:Blood Cult rampage continues in %s
+  news_category:0
+
+ blood_cult_attacks_terrorises_nation:
+  action_name:Blood Cult attacks terrorises nation
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:45
+  condition_global_vamp_activity:0
+  condition_vcom_alert:-1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:army_sent_to_contain_blood_cult
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.3
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:Blood Cult attacks terrorise %s
+  news_category:0
+
+ vampire_attack_reported:
+  action_name:Vampire attack reported
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:1
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord,blood_drinking_murder_reported_
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.7
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Vampire attack reported in %s
+  news_category:0
+
+ more_deaths_linked_to_vampire:
+  action_name:More deaths linked to Vampire
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:2
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,police_team_form_to_hunt_blood_cult
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:More deaths linked to Vampire in %s
+  news_category:0
+
+ police_teams_nationwide_hunt_vampire:
+  action_name:Police teams nationwide hunt Vampire
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:3
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,more_deaths_linked_to_blood_cult,templar_command_post_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:%s police teams hunt Vampire nationwide
+  news_category:0
+
+ national_vampire_hotline_set_up:
+  action_name:National Vampire hotline set up
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:4
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,national_blood_cult_hotline_set_up,templar_command_post_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:%s sets up National Blood Cult Hotline
+  news_category:0
+
+ vampire_hunters_armed:
+  action_name:Vampire hunters armed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:8
+  condition_global_vamp_activity:30
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,national_guard_sent_to_stop_blood_cult_,templar_command_post_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:%s arms Vampire hunters
+  news_category:0
+
+ special_forces_hunt_vampire:
+  action_name:Special Forces hunt Vampire
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:10
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.02
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,special_forces_hunt_blood_cult,templar_command_post_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Special Forces hunt Blood Cult in %s
+  news_category:0
+
+ army_sent_to_contain_vampire:
+  action_name:Army sent to contain Vampire
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:12
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.03
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord,army_sent_to_contain_blood_cult,templar_command_post_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Army sent to contain Blood Cult in %s
+  news_category:0
+
+ gun_ownership_made_compulsory:
+  action_name:Gun ownership made compulsory
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:80
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.03
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.003
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.2
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Gun ownership made compulsory in %s
+  news_category:0
+
+ hunter_drones_released:
+  action_name:Hunter drones released
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:100
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.03
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.004
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.3
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Hunter drones released in %s
+  news_category:0
+
+ heavy_collateral_damage_accepted:
+  action_name:Heavy collateral damage accepted
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:150
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.03
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:vampire_attack_reported
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.4
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:%s accepts heavy collateral damage
+  news_category:0
+
+ vampire_slaves_declare_war_on_healthy:
+  action_name:Vampire Slaves declare war on Healthy
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.0001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:-1
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ vampire_slaves_hunt_down_healthy:
+  action_name:Vampire Slaves hunt down Healthy
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.4
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Vampire Slaves hunt down Healthy in %s
+  news_category:0
+
+ vampire_slaves_declared_terrorists:
+  action_name:Vampire Slaves declared terrorists
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.1
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Vampire Slaves declared terrorists in %s
+  news_category:0
+
+ vampire_slaves_start_civil_war:
+  action_name:Vampire Slaves start civil war
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.1
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.1
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Vampire Slaves start civil war in %s
+  news_category:0
+
+ vampire_slaves_overwhelm_army:
+  action_name:Vampire Slaves overwhelm army
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.4
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Vampire Slaves overwhelm army in %s
+  news_category:0
+
+ vampire_slaves_seize_control_of_capital:
+  action_name:Vampire Slaves seize control of Capital
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.1
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0.2
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Vampire Slaves seize control of capital in %s
+  news_category:0
+
+ serving_the_vampire_lord:
+  action_name:Serving the Vampire Lord
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:1
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:1
+  change_local_infectiousness:70
+  change_local_severity:0
+  change_local_lethality:-5
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:-1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:%s serves the Vampire Lord
+  news_category:0
+
+ all_technology_destroyed:
+  action_name:All technology destroyed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:All technology destroyed in %s
+  news_category:0
+
+ blood_tribes_formed:
+  action_name:Blood Tribes formed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Blood Tribes formed in %s
+  news_category:0
+
+ vampire_declared_living_god:
+  action_name:Vampire declared living god
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Vampire declared living God in %s
+  news_category:0
+
+ blood_declared_new_national_dish:
+  action_name:Blood declared new national dish
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Blood declared new national dish in %s
+  news_category:0
+
+ garlic_eradicated:
+  action_name:Garlic eradicated
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Garlic eradicated in %s
+  news_category:0
+
+ bats_declared_holy_animal:
+  action_name:Bats declared holy animal
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Bats declared holy animal in %s
+  news_category:0
+
+ blood_harvest_announced:
+  action_name:Blood harvest announced
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Blood harvest declared in %s
+  news_category:0
+
+ blood_tax'_mandated:
+  action_name:Blood Tax' mandated
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Blood Tax' mandated in %s
+  news_category:0
+
+ blood_drinking_made_compulsory:
+  action_name:Blood Drinking made compulsory
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Blood drinking made compulsory in %s
+  news_category:0
+
+ reading_and_writing_made_illegal:
+  action_name:Reading and writing made illegal
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Reading and writing made illegal in %s
+  news_category:0
+
+ shadow_priests_spread_new_religion:
+  action_name:Shadow Priests spread new religion
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Shadow Priests spread new religion in %s
+  news_category:0
+
+ ritual_mutilation_spreads:
+  action_name:Ritual mutilation spreads
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0.99993
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:serving_the_vampire_lord
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:1
+  news_content:Mutilation ritual spreads in %s
+  news_category:0
+
+ armed_forces_placed_on_high_alert:
+  action_name:Armed forces placed on high alert
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:20
+  condition_global_vamp_activity:30
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.005
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Armed forces placed on high alert in %s
+  news_category:0
+
+ war_against_vampires_declared:
+  action_name:War against vampires declared
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:30
+  condition_global_vamp_activity:30
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:War against vampires declared in %s
+  news_category:0
+
+ 24/7_military_patrols_established:
+  action_name:24/7 military patrols established
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:40
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:24/7 military patrols established in %s
+  news_category:0
+
+ country_declared_'active_warzone':
+  action_name:Country declared 'active warzone'
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:%s declared an 'active warzone'
+  news_category:0
+
+ garlic_given_to_everyone:
+  action_name:Garlic given to everyone
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:60
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0003
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Garlic given to everyone in %s
+  news_category:0
+
+ garlic_supplies_nationalised:
+  action_name:Garlic supplies nationalised
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:60
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:garlic_given_to_everyone
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Garlic supplies nationalised in %s
+  news_category:0
+
+ garlic_declared_strategic_resource:
+  action_name:Garlic declared strategic resource
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:60
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:garlic_supplies_nationalised
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Garlic declared strategic resource in %s
+  news_category:0
+
+ garlic_growing_made_compulsory:
+  action_name:Garlic growing made compulsory
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:60
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:garlic_supplies_nationalised
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Garlic growing made compulsory in %s
+  news_category:0
+
+ holy_water_industry_booms:
+  action_name:Holy Water industry booms
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:40
+  condition_global_vamp_activity:60
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0001
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Holy Water industry booms in %s
+  news_category:0
+
+ human_rights_act_rescinded:
+  action_name:Human Rights Act rescinded
+  trigger_local_priority:30
+  trigger_global_priority:70
+  condition_local_infected_percent:0.001
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:2
+  condition_is_lab:0
+  condition_local_healthy_percent:0.1
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:Human Rights Act rescinded in %s
+  news_category:0
+
+ executing_infected:
+  action_name:Executing Infected
+  trigger_local_priority:40
+  trigger_global_priority:70
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.7
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:5
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:%s executes infected
+  news_category:0
+
+ bombing_infected_cities:
+  action_name:Bombing Infected Cities
+  trigger_local_priority:50
+  trigger_global_priority:70
+  condition_local_infected_percent:0.01
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.5
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:-10
+  change_local_severity:0
+  change_local_lethality:10
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:%s bombs infected cities
+  news_category:0
+
+ templar_command_post_activated:
+  action_name:Templar Command Post activated
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:1
+  condition_global_vamp_activity:1
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.9
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.8
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:3
+  news_content:Templar Command Post activated in %s
+  news_category:0
+
+ templar_start_eradication_program:
+  action_name:Templar start Eradication program
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:1
+  condition_global_vamp_activity:1
+  condition_vcom_alert:5
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:blood_gift
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.8
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ templar_command_fully_online:
+  action_name:Templar Command fully online
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:10
+  condition_global_vamp_activity:15
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.06
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.3
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar Command Post fully online in %s
+  news_category:0
+
+ templar_defence_teams_deployed:
+  action_name:Templar Defence Teams deployed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:30
+  condition_global_vamp_activity:30
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.06
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.3
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar Defence Teams deployed in %s
+  news_category:0
+
+ templar_fortresses_constructed:
+  action_name:Templar fortresses constructed
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:50
+  condition_global_vamp_activity:50
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.2
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar fortresses constructed in %s
+  news_category:0
+
+ templar_fortresses_fully_militarised:
+  action_name:Templar fortresses fully militarised
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:55
+  condition_global_vamp_activity:60
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_fortresses_constructed
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.2
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar fortresses fully militarised in %s
+  news_category:0
+
+ templar_takes_over_armed_forces:
+  action_name:Templar takes over Armed Forces
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:70
+  condition_global_vamp_activity:80
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0.35
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar takes over Armed Forces in %s
+  news_category:0
+
+ templar_take_over_government:
+  action_name:Templar take over government
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:90
+  condition_global_vamp_activity:105
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.5
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar take over government in %s
+  news_category:0
+
+ templar_safe_zones_designated:
+  action_name:Templar safe zones designated
+  trigger_local_priority:3
+  trigger_global_priority:50
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0.4
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:Templar safe zones designated in %s
+  news_category:0
+
+ templar_cure_facilities_online:
+  action_name:Templar Cure facilities online
+  trigger_local_priority:1
+  trigger_global_priority:1
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:1
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:4
+  condition_is_lab:0
+  condition_local_healthy_percent:0.01
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_2
+  condition_action_not_taken:serving_the_vampire_lord,templar_command_eradicated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.25
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:Templar Cure facilities online in %s
+  news_category:0
+
+ templar_command_eradicated:
+  action_name:Templar Command eradicated
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:-1
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:templar_command_post_activated
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:0
+  change_local_infectiousness:6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:-1.6
+  change_corpse_transmission:0
+  change_public_order:-0.3
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:Templar Command eradicated in %s
+  news_category:0
+
+ central_corpse_disposal:
+  action_name:Central Corpse Disposal
+  trigger_local_priority:10
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.001
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-1
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts central corpse disposal
+  news_category:0
+
+ using_mass_graves:
+  action_name:Using Mass Graves
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.05
+  condition_disease_severity:0
+  condition_action_taken:central_corpse_disposal
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s uses mass graves
+  news_category:0
+
+ burning_corpses:
+  action_name:Burning corpses
+  trigger_local_priority:80
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.1
+  condition_disease_severity:0
+  condition_action_taken:using_mass_graves
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s burns corpses
+  news_category:0
+
+ dispensing_bottled_water:
+  action_name:Dispensing bottled water
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:water_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s dispenses bottled water
+  news_category:0
+
+ water_supplies_shut_down:
+  action_name:Water Supplies shut down
+  trigger_local_priority:60
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:dispensing_bottled_water
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:water_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts down water supply
+  news_category:0
+
+ face_masks_distributed:
+  action_name:Face masks distributed
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:air_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s distributes face masks
+  news_category:0
+
+ all_public_buildings_closed:
+  action_name:All public buildings closed
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:face_masks_distributed
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:air_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all public buildings
+  news_category:0
+
+ quarantining_all_dogs:
+  action_name:Quarantining all dogs
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:dog_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s quarantines all dogs
+  news_category:0
+
+ euthanizing_all_dogs:
+  action_name:Euthanizing all dogs
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:quarantining_all_dogs
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:dog_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s euthanizing all dogs
+  news_category:0
+
+ nationwide_blood_tests_conducted:
+  action_name:Nationwide blood tests conducted
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:blood_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s conducts nationwide blood tests
+  news_category:0
+
+ all_hospitals_closed:
+  action_name:All hospitals closed
+  trigger_local_priority:60
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:nationwide_blood_tests_conducted
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:blood_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all hospitals
+  news_category:0
+
+ wolf_hunting_legalized:
+  action_name:Wolf hunting legalized
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:wolf_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s legalizes wolf hunting
+  news_category:0
+
+ eradicating_all_wolves:
+  action_name:Eradicating all wolves
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:wolf_hunting_legalized
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:wolf_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s eradicating all wolves
+  news_category:0
+
+ bat_poisoning_legalized:
+  action_name:Bat poisoning legalized
+  trigger_local_priority:20
+  trigger_global_priority:20
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:bat_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s poisons bats
+  news_category:0
+
+ exterminating_all_bat_species:
+  action_name:Exterminating all bat species
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:bat_poisoning_legalized
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:bat_2
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s exterminating all bats
+  news_category:0
+
+ pandemic_alert_issued:
+  action_name:Pandemic Alert issued
+  trigger_local_priority:40
+  trigger_global_priority:15
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s issues pandemic alert
+  news_category:0
+
+ infectious_disease_teams__mobilised:
+  action_name:Infectious Disease Teams  mobilised
+  trigger_local_priority:30
+  trigger_global_priority:35
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.01
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s mobilises infectious disease teams
+  news_category:0
+
+ prioritise_health_care_for_infected:
+  action_name:Prioritise health care for Infected
+  trigger_local_priority:8
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:-3
+  change_local_lethality:-0.5
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s prioritises healthcare for the infected
+  news_category:0
+
+ set_up_trauma_centres:
+  action_name:Set Up Trauma Centres
+  trigger_local_priority:20
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-5
+  change_local_lethality:-0.5
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s sets up trauma centres
+  news_category:0
+
+ drug_research_safeguards_removed:
+  action_name:Drug Research safeguards removed
+  trigger_local_priority:75
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:-1
+  condition_population_dead:0.1
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s removes drug research safeguards
+  news_category:0
+
+ human_experimentation_approved:
+  action_name:Human Experimentation approved
+  trigger_local_priority:95
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.2
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0.5
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:%s approves human experimentation
+  news_category:0
+
+ research_funding_1:
+  action_name:Research Funding 1
+  trigger_local_priority:1
+  trigger_global_priority:3
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.04
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts cure research
+  news_category:0
+
+ research_funding_2:
+  action_name:Research Funding 2
+  trigger_local_priority:4
+  trigger_global_priority:8
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_1
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_3:
+  action_name:Research Funding 3
+  trigger_local_priority:8
+  trigger_global_priority:15
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_2
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_4:
+  action_name:Research Funding 4
+  trigger_local_priority:14
+  trigger_global_priority:23
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_3
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_5:
+  action_name:Research Funding 5
+  trigger_local_priority:23
+  trigger_global_priority:28
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_4
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s prioritising cure research
+  news_category:0
+
+ research_funding_6:
+  action_name:Research Funding 6
+  trigger_local_priority:29
+  trigger_global_priority:35
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_5
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_7:
+  action_name:Research Funding 7
+  trigger_local_priority:38
+  trigger_global_priority:40
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_6
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_8:
+  action_name:Research Funding 8
+  trigger_local_priority:47
+  trigger_global_priority:50
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_7
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_9:
+  action_name:Research Funding 9
+  trigger_local_priority:57
+  trigger_global_priority:60
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_8
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_10:
+  action_name:Research Funding 10
+  trigger_local_priority:69
+  trigger_global_priority:90
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:research_funding_9
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.2
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s gives cure maximum priority
+  news_category:0
+
+ government_has_fallen:
+  action_name:Government has fallen
+  trigger_local_priority:99
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.6
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:60
+  change_local_severity:20
+  change_local_lethality:10
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:-1
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:%s's government has fallen
+  news_category:0
+
+ government_has_collapsed:
+  action_name:Government has collapsed
+  trigger_local_priority:99
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:1
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:60
+  change_local_severity:20
+  change_local_lethality:10
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:-1
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:2
+  news_content:%s's government has collapsed
+  news_category:0
+
+ all_life_erradicated:
+  action_name:All life eradicated
+  trigger_local_priority:0
+  trigger_global_priority:0
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:1
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0
+  condition_disease_severity:0
+  condition_action_taken:0
+  condition_action_not_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:-1
+  ignore_priority_counter:1
+  news_flag:1
+  news_priority:2
+  news_content:All life has been eradicated in %s
+  news_category:0
+
+ mobile_networks_shut_down:
+  action_name:Mobile networks shut down
+  trigger_local_priority:80
+  trigger_global_priority:80
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.01
+  condition_disease_severity:0
+  condition_action_taken:national_emergency_announced
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0003
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts down mobile networks
+  news_category:0
+
+ internet_shut_down:
+  action_name:Internet shut down
+  trigger_local_priority:80
+  trigger_global_priority:80
+  condition_local_infected_percent:0
+  condition_global_infected_percent:0
+  condition_local_infected_and_dead_perc:0
+  condition_population_dead_or_zombie:0
+  condition_is_fort:0
+  condition_num_zombie:0
+  condition_local_vamp_activity:0
+  condition_global_vamp_activity:0
+  condition_vcom_alert:0
+  condition_is_lab:0
+  condition_local_healthy_percent:0
+  condition_is_shadow_day_done:0
+  condition_population_dead:0.01
+  condition_disease_severity:0
+  condition_action_taken:national_emergency_announced
+  condition_action_not_taken:serving_the_vampire_lord
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0003
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  ignore_priority_counter:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts down the internet
+  news_category:0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

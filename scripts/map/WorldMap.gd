@@ -66,6 +66,7 @@ func _ready() -> void:
 	GameState.state_reset.connect(_on_state_reset)
 	GameState.sector_infiltration_changed.connect(_on_sector_infiltration_changed)
 	EventBus.pushback_triggered.connect(_on_pushback_triggered)
+	EventBus.route_timer_fired.connect(_on_route_timer_fired)
 	_sync_country_fill_from_state()
 
 	EventBus.game_won.connect(func(_ending_id: String) -> void:
@@ -83,6 +84,7 @@ func _process(delta: float) -> void:
 	RegulationEngine.tick(delta)
 	EventEngine.tick(delta)
 	ToneEngine.tick(delta)
+	AdversaryEngine.apply_pending_spikes_phase()
 
 
 func _clamp_camera_to_playfield() -> void:
@@ -248,6 +250,13 @@ func _on_pushback_triggered(country_id: String, _sector_id: String, _reduce_amou
 	var cn: CountryNode = _country_nodes[country_id]
 	if is_instance_valid(cn):
 		cn.trigger_pushback_flash()
+
+
+func _on_route_timer_fired(source_id: String, dest_id: String) -> void:
+	# TODO [DESIGN-TBD]: animate visual pulse dot along connection line from source to destination country.
+	# Travel time: [BALANCE-TBD] seconds. Appearance: small bright dot, fades on arrival.
+	# Direction: source → destination only.
+	pass
 
 
 func _unhandled_input(event: InputEvent) -> void:

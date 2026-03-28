@@ -1,0 +1,90 @@
+# External links Data Export : 16/07/14 at 13:10 External links v1 - Simian.xlsx
+external_links:
+ pota_trailer:
+  link_name:PotA trailer
+  default:https://www.youtube.com/watch?v=DpSaTrW4leg
+  de:http://www.youtube.com/watch?v=bzJzK5fnpaU
+  en:https://www.youtube.com/watch?v=DpSaTrW4leg
+  en@us:https://www.youtube.com/watch?v=DpSaTrW4leg
+  en@gb:http://www.youtube.com/watch?v=BV2dcumgDvU
+  en@au:https://www.youtube.com/watch?v=rjy8mw6aiWc
+  es:http://www.youtube.com/watch?v=Pnps3h2azi0
+  es@es:http://www.youtube.com/watch?v=Pnps3h2azi0
+  es@mx:https://www.youtube.com/watch?v=JzKRW1adSBs
+  fr:http://www.youtube.com/watch?v=bVXVl8u7IRY
+  it:http://www.youtube.com/watch?v=KDlyi24LL4w
+  ja:http://www.youtube.com/watch?v=_hoBbA2AJWw
+  ko:https://www.youtube.com/watch?v=MnqTbr3iWGI
+  pt:https://www.youtube.com/watch?v=Dlfs_H1IX2M
+  pt@pt:https://www.youtube.com/watch?v=PLVwqUEtekM
+  pt@br:https://www.youtube.com/watch?v=Dlfs_H1IX2M
+  ru:https://www.youtube.com/watch?v=Wew_K9-cZPg
+  zh-Hans:0
+  zh-Hant:https://www.youtube.com/watch?v=DQE271OI78k
+
+ pota_buy_tickets:
+  link_name:PotA Buy Tickets
+  default:0
+  de:http://fox.powio.com/de/planet-der-affen-revolution/
+  en:0
+  en@us:http://fox.co/SeeDawnofApes
+  en@gb:http://fox.powio.com/gb/dawnoftheplanetoftheapes/
+  en@au:0
+  es:0
+  es@es:0
+  es@mx:0
+  fr:0
+  it:http://fox.powio.com/it/apes-revolution-il-pianeta-delle-scimmie/
+  ja:0
+  ko:0
+  pt:0
+  pt@pt:0
+  pt@br:http://fox.powio.com/br/planeta-dos-macacos-o-confronto/
+  ru:0
+  zh-Hans:0
+  zh-Hant:0
+
+ pota_info:
+  link_name:PotA Info
+  default:http://www.dawnofapes.com/
+  de:http://www.PlanetDerAffen-Revolution.de
+  en:0
+  en@us:http://www.dawnofapes.com/
+  en@gb:http://www.dawnofapes.co.uk/
+  en@au:http://www.dawnoftheplanetoftheapes.com.au/
+  es:http://www.elplanetadelossimios.es/
+  es@es:0
+  es@mx:0
+  fr:http://www.laplanetedessingeslaffrontement-lefilm.com/
+  it:http://www.pianetascimmie2.it/
+  ja:https://www.facebook.com/SaruWaku
+  ko:http://www.dawnofapes.co.kr/
+  pt:https://www.facebook.com/PlanetadosMacacosAOrigem
+  pt@pt:0
+  pt@br:0
+  ru:http://www.apes-revolution.ru/
+  zh-Hans:0
+  zh-Hant:http://www.apes2014.com.tw/
+
+ pota_social_share:
+  link_name:PotA Social Share
+  default:https://www.youtube.com/watch?v=DpSaTrW4leg
+  de:http://www.youtube.com/watch?v=bzJzK5fnpaU
+  en:https://www.youtube.com/watch?v=DpSaTrW4leg
+  en@us:https://www.youtube.com/watch?v=DpSaTrW4leg
+  en@gb:http://www.youtube.com/watch?v=BV2dcumgDvU
+  en@au:https://www.youtube.com/watch?v=rjy8mw6aiWc
+  es:http://www.youtube.com/watch?v=Pnps3h2azi0
+  es@es:http://www.youtube.com/watch?v=Pnps3h2azi0
+  es@mx:https://www.youtube.com/watch?v=JzKRW1adSBs
+  fr:http://www.youtube.com/watch?v=bVXVl8u7IRY
+  it:http://www.youtube.com/watch?v=KDlyi24LL4w
+  ja:http://www.youtube.com/watch?v=_hoBbA2AJWw
+  ko:https://www.youtube.com/watch?v=MnqTbr3iWGI
+  pt:https://www.youtube.com/watch?v=Dlfs_H1IX2M
+  pt@pt:0
+  pt@br:0
+  ru:https://www.youtube.com/watch?v=Wew_K9-cZPg
+  zh-Hans:0
+  zh-Hant:https://www.youtube.com/watch?v=DQE271OI78k
+

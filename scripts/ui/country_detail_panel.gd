@@ -565,18 +565,18 @@ func _make_sector_row(
 	res_row.add_child(res_cap)
 	res_row.add_child(res_val)
 
-	var cp_rate: float = CPEngine.get_sector_stream_b_rate_for_country(country_id, sector_id)
+	var cp_rate: float = InfiltrationEngine.get_sector_spread_rate_per_sec(country_id, sector_id)
 	var cp_row := HBoxContainer.new()
 	cp_row.add_theme_constant_override(&"separation", 6)
 	cp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cp_cap := Label.new()
-	cp_cap.text = "CP INCOME"
+	cp_cap.text = "SPREAD RATE"
 	cp_cap.add_theme_font_size_override(&"font_size", 9)
 	cp_cap.add_theme_color_override(&"font_color", Color(0.45, 0.52, 0.62, 1))
 	cp_cap.add_theme_constant_override(&"letter_spacing", 1)
 	cp_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cp_val := Label.new()
-	cp_val.text = "%+.2f/s" % cp_rate
+	cp_val.text = "+%.2f%%/s" % cp_rate
 	cp_val.add_theme_font_size_override(&"font_size", 11)
 	cp_val.add_theme_color_override(&"font_color", Color(0.133, 0.827, 0.933, 1))
 	cp_val.mouse_filter = Control.MOUSE_FILTER_IGNORE

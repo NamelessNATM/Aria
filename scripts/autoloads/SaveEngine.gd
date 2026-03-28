@@ -1,6 +1,6 @@
 extends RefCounted
 class_name SaveEngine
-## Plain save I/O utility (not an autoload). Called by SaveManager. GDD §11.3, §11.3.1, §11.6.
+## Plain save I/O utility (not an autoload). Called by SaveManager. GDD §11.3, §11.3.1, §11.7.
 
 const SAVE_DIR := "user://saves/"
 const SLOT_PATH := "user://saves/slot_%d.sav"

@@ -66,6 +66,19 @@ func _try_fire_event() -> void:
 	var chosen: Dictionary = _weighted_random(candidates)
 	_fire_event(chosen)
 
+func _random_seeded_country_id() -> String:
+	var ids: Array[String] = []
+	for country_id in GameState.COUNTRY_IDS:
+		if not GameState.infiltration_map.has(country_id):
+			continue
+		var cs: GameState.CountryState = GameState.infiltration_map[country_id]
+		if cs.is_seeded:
+			ids.append(country_id)
+	if ids.is_empty():
+		return ""
+	return ids[randi() % ids.size()]
+
+
 func _weighted_random(candidates: Array) -> Dictionary:
 	var total_weight: float = 0.0
 	for c in candidates:
@@ -83,9 +96,9 @@ func _weighted_random(candidates: Array) -> Dictionary:
 func _apply_mechanical_effect(effect_str: String) -> void:
 	var lower := effect_str.to_lower()
 	if "green burst" in lower:
-		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.VIRAL_MOMENT, "media")
+		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.SPREAD, "", "")
 	elif "gold burst" in lower:
-		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.INVESTMENT_ROUND, "")
+		BurstNodeManager.spawn_forced_node(BurstNode.BurstType.CONTROL, "", "")
 
 	# NOTE: red burst is NOT triggered by mechanical_effect text.
 	# It is triggered exclusively by player counter-resolution (see resolve_event).
@@ -173,7 +186,8 @@ func resolve_event(event_id: String, player_choice: String) -> void:
 			# EventEngine only decides: spike applies or not
 			# For now: no spike on counter. Phase 8 will hook in here if partial reduction needed.
 			# Surviving a threat triggers a Whistleblower Silenced red burst node — GDD §1.2C
-			BurstNodeManager.spawn_forced_node(BurstNode.BurstType.WHISTLEBLOWER_SILENCED, "")
+			var cid := _random_seeded_country_id()
+			BurstNodeManager.spawn_forced_node(BurstNode.BurstType.THREAT, cid, "event_counter_resolve")
 
 	# CRS-03 permanent lockout on failure - GDD §5.5 / §8.8b
 	# "ignore" covers both manual dismiss and timeout auto-resolution.

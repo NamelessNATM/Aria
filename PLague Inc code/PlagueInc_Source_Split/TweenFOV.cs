@@ -1,0 +1,53 @@
+// Extracted from Monolith
+public class TweenFOV : UITweener
+{
+	public float from = 45f;
+
+	public float to = 45f;
+
+	private Camera mCam;
+
+	public Camera cachedCamera
+	{
+		get
+		{
+			if (mCam == null)
+			{
+				mCam = GetComponent<Camera>();
+			}
+			return mCam;
+		}
+	}
+
+	public float fov
+	{
+		get
+		{
+			return cachedCamera.fieldOfView;
+		}
+		set
+		{
+			cachedCamera.fieldOfView = value;
+		}
+	}
+
+	protected override void OnUpdate(float factor, bool isFinished)
+	{
+		cachedCamera.fieldOfView = from * (1f - factor) + to * factor;
+	}
+
+	public static TweenFOV Begin(GameObject go, float duration, float to)
+	{
+		TweenFOV tweenFOV = UITweener.Begin<TweenFOV>(go, duration);
+		tweenFOV.from = tweenFOV.fov;
+		tweenFOV.to = to;
+		if (duration <= 0f)
+		{
+			tweenFOV.Sample(1f, isFinished: true);
+			tweenFOV.enabled = false;
+		}
+		return tweenFOV;
+	}
+}
+[AddComponentMenu("NGUI/Tween/Tween Height")]
+[RequireComponent(typeof(UIWidget))]

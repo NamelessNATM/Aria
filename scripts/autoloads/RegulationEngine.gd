@@ -90,7 +90,12 @@ func get_event_frequency_multiplier() -> float:
 # -- Source 1 - Infiltration Pressure -----------------------------------------
 
 func _apply_source_1(scaled_delta: float) -> void:
+	# Detection threshold: Source 1 does not accumulate below 15% global influence.
+	if GameState.global_influence < 15.0:
+		return
+
 	var lose_threshold: float = _get_lose_threshold()
+	var panic_multiplier: float = 1.0 + (GameState.regulation / 50.0)
 	for country_id in GameState.COUNTRY_IDS:
 		var local_weight: float = _compute_country_weight(country_id)
 		var rate: float = local_weight * SOURCE_1_RATE
@@ -99,6 +104,7 @@ func _apply_source_1(scaled_delta: float) -> void:
 		if "D1" in GameState.upgrades_owned:
 			rate *= (1.0 - D1_RATE_REDUCTION)
 
+		rate *= panic_multiplier
 		var gain: float = rate * scaled_delta
 		var current_local: float = GameState.get_local_regulation(country_id)
 		var new_local: float = clampf(current_local + gain, 0.0, lose_threshold)
@@ -123,7 +129,11 @@ func _compute_country_weight(country_id: String) -> float:
 		elif "D4" in GameState.upgrades_owned and sector_id in D4_AFFECTED_SECTORS:
 			weight *= (1.0 - D4_SECTOR_REDUCTION)
 
-		weighted_sum += inf * weight
+		# Control Silence rule: fully infiltrated sectors stop contributing Source 1 growth.
+		if inf >= 100.0:
+			weighted_sum += 0.0
+		else:
+			weighted_sum += inf * weight
 
 	# Result is a weighted average infiltration (0.0-100.0 range)
 	return weighted_sum / 6.0

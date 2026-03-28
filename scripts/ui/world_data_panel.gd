@@ -248,7 +248,7 @@ func _refresh_overview() -> void:
 	var bd: Dictionary = CPEngine.get_income_breakdown()
 	var base_rate: float = float(bd.get("base", 0.0))
 	_cp_breakdown_vbox.add_child(_make_cp_row("Base Income", base_rate))
-	var sectors: Array = bd.get("sectors", [])
+	var sectors: Array = bd.get("countries", bd.get("sectors", []))
 	for s: Variant in sectors:
 		if s is not Dictionary:
 			continue

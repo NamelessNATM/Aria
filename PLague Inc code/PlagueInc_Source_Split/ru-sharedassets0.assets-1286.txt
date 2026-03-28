@@ -1,0 +1,10 @@
+
+// russian strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "счастье";
+"Total anarchy" = "Вечное счастье";
+"Close to anarchy" = "Многие счастливы";
+"Widespread disorder" = "Массовое счастье";
+"General disruption" = "Счастье повсюду";
+"Business as usual" = "Тьма и безысходность";
+"Humanity close to extinction" = "Человечество приближается к вечному счастью";
+"Plague threatens the world" = "Радость распространяется по всему миру";

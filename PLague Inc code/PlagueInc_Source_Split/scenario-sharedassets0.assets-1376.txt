@@ -1,0 +1,31 @@
+Scenario Information:
+ scen_identifier:christmas_spirit
+ scen_title:Santa's Little Helper
+ scen_description:The world is dark and gloomy. Boring governments worldwide have banned holidays, laughter and celebrations. Humanity has forgotten how to have fun - people dress in grey and spend all their time working. Luckily, the Neurax Worm has teamed up with Santa and is determined to infect the whole world with joy and happiness.\nCan Santa's little helper make a miracle happen?
+ scen_icon:event_christmas
+ scen_created_date:41974
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:neurax
+ scen_difficulty:0
+ scen_name:XMA-3
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:The world is dark and gloomy…
+ scen_init_popup1_text:Holidays, laughter and celebrations have been banned - the world is so sad and boring that even the Neurax Worm is upset! It decides to rescue humanity and make them happy again…
+ scen_init_popup2_title:Fun has been eradicated!
+ scen_init_popup2_text:It will be hard to infect the world with happiness! People don't travel any more and governments have made being happy a crime.\nChoose where to start your Neurax miracle…
+ scen_event_restriction:1
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:World is Happy
+ scen_end_game_tagline:%@ has infected the world with happiness
+

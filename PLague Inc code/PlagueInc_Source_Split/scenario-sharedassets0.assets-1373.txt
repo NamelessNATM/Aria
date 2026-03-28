@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:sovereign_default
+ scen_title:Sovereign Default
+ scen_description:A failure to extend the debt ceiling in the US triggers a major financial rebalancing. A few countries benefit but most suffer catastrophic damage to their economies with knock on impacts on healthcare and research capability.\nCan things get any worse?
+ scen_icon:scenario_financial_meltdown
+ scen_created_date:41579
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Sovereign Default scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

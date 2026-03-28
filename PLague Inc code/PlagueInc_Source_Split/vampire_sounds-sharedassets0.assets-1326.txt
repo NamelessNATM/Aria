@@ -1,0 +1,538 @@
+# sounds Data Export : 21/10/16 at 13:38 
+sounds:
+ ringsong:
+  condition_infected_min:0.0001
+  condition_infected_max:0
+  condition_dead_min:0.001
+  condition_dead_max:0.18
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:10
+  pause_random_max:200
+  notes:0
+  play_count:1
+  play_volume:0.1
+  random_delay:28
+
+ cough:
+  condition_infected_min:0.00001
+  condition_infected_max:0.8
+  condition_dead_min:0
+  condition_dead_max:0.001
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:90
+  pause_random_max:400
+  notes:0
+  play_count:0
+  play_volume:0.25
+  random_delay:31
+
+ angrymob:
+  condition_infected_min:0.2
+  condition_infected_max:1
+  condition_dead_min:0
+  condition_dead_max:0.8
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:1
+  pause_random_min:120
+  pause_random_max:400
+  notes:0
+  play_count:3
+  play_volume:0.25
+  random_delay:60
+
+ childrenlaugh:
+  condition_infected_min:0
+  condition_infected_max:0.03
+  condition_dead_min:0
+  condition_dead_max:0.00001
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:800
+  pause_random_max:400
+  notes:0
+  play_count:2
+  play_volume:0.15
+  random_delay:75
+
+ crow:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.2
+  condition_dead_max:0.99
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:100
+  pause_random_max:500
+  notes:0
+  play_count:0
+  play_volume:0.25
+  random_delay:35
+
+ funeralbellsb:
+  condition_infected_min:0.00001
+  condition_infected_max:0
+  condition_dead_min:0.001
+  condition_dead_max:0.2
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:90
+  pause_random_max:400
+  notes:0
+  play_count:3
+  play_volume:0.25
+  random_delay:34
+
+ heartmonitor:
+  condition_infected_min:0.3
+  condition_infected_max:0.9
+  condition_dead_min:0
+  condition_dead_max:0.3
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:-1
+  pause_random_min:80
+  pause_random_max:400
+  notes:0
+  play_count:4
+  play_volume:0.25
+  random_delay:32
+
+ lastbreath:
+  condition_infected_min:0.01
+  condition_infected_max:1
+  condition_dead_min:0.000001
+  condition_dead_max:0.99
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:90
+  pause_random_max:500
+  notes:0
+  play_count:0
+  play_volume:0.25
+  random_delay:31
+
+ mosquito:
+  condition_infected_min:2
+  condition_infected_max:0.8
+  condition_dead_min:0
+  condition_dead_max:0.9
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:80
+  pause_random_max:400
+  notes:0
+  play_count:0
+  play_volume:0.2
+  random_delay:32
+
+ nowboarding:
+  condition_infected_min:0
+  condition_infected_max:0.5
+  condition_dead_min:0
+  condition_dead_max:0.1
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:-1
+  pause_random_min:110
+  pause_random_max:400
+  notes:0
+  play_count:3
+  play_volume:0.2
+  random_delay:59
+
+ pilotchatter:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.01
+  condition_dead_max:0.3
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:-1
+  pause_random_min:90
+  pause_random_max:900
+  notes:0
+  play_count:3
+  play_volume:0.25
+  random_delay:36
+
+ siren:
+  condition_infected_min:0.5
+  condition_infected_max:1
+  condition_dead_min:0
+  condition_dead_max:0.6
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:120
+  pause_random_max:500
+  notes:0
+  play_count:5
+  play_volume:0.35
+  random_delay:58
+
+ womancry:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00002
+  condition_dead_max:0.5
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:90
+  pause_random_max:400
+  notes:0
+  play_count:3
+  play_volume:0.2
+  random_delay:32
+
+ airraidsiren_004:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00001
+  condition_dead_max:0.7
+  condition_healthy_min:0.2
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:160
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ armyvoices_004:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00001
+  condition_dead_max:0.7
+  condition_healthy_min:0.1
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:160
+  pause_random_max:500
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ pistolshots_004:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00001
+  condition_dead_max:0.7
+  condition_healthy_min:0.005
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:160
+  pause_random_max:500
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ warsounds_005:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00002
+  condition_dead_max:0.7
+  condition_healthy_min:0.02
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:100
+  pause_random_max:500
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:60
+
+ zombieeats_007:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00000005
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:230
+  pause_random_max:800
+  notes:0
+  play_count:3
+  play_volume:0.4
+  random_delay:300
+
+ zombiegrowl_002:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ zombiegrowl_006:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ zombiegrowl_007:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ zombieshriek_004:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00000003
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:3
+  play_volume:0.4
+  random_delay:200
+
+ zombieshriek_006:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ ape_snarl_1:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0.1
+  condition_ape_dead_max:0.7
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ chest_pound_2:
+  condition_infected_min:2
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0.1
+  condition_ape_dead_max:0.7
+  condition_number_of_zombie_min:0
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:120
+
+ vampire_attack_male:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00000001
+  condition_dead_max:0
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:6
+  play_volume:0.4
+  random_delay:200
+
+ vampire_attack_female:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0.00000002
+  condition_dead_max:0
+  condition_healthy_min:0.00001
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:300
+  pause_random_max:600
+  notes:0
+  play_count:6
+  play_volume:0.4
+  random_delay:200
+
+ vampire_hiss_1:
+  condition_infected_min:0
+  condition_infected_max:0
+  condition_dead_min:0
+  condition_dead_max:0
+  condition_healthy_min:0
+  condition_zombie_min:0
+  condition_ape_infected_min:0
+  condition_ape_dead_max:0
+  condition_number_of_zombie_min:1
+  condition_is_shadow_day_done:0
+  pause_random_min:250
+  pause_random_max:600
+  notes:0
+  play_count:0
+  play_volume:0.4
+  random_delay:150
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

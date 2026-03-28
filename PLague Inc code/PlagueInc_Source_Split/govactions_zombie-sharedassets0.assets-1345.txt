@@ -1,0 +1,3026 @@
+# Gov Actions Data Export : 01/07/13 at 13:03 
+government_actions:
+ land_borders_closed:
+  action_name:Land Borders Closed
+  trigger_local_priority:9
+  trigger_global_priority:8
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:-1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts land borders
+  news_category:BORDERS
+
+ airports_closed:
+  action_name:Airports Closed
+  trigger_local_priority:5
+  trigger_global_priority:4
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:1
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:-1
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s bans all flights
+  news_category:BORDERS
+
+ ports_closed:
+  action_name:Ports Closed
+  trigger_local_priority:8
+  trigger_global_priority:7
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:1
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:-1
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all ports
+  news_category:BORDERS
+
+ curfews_in_place:
+  action_name:Curfews in place
+  trigger_local_priority:30
+  trigger_global_priority:35
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s puts curfews in place
+  news_category:Public Order
+
+ national_emergency_announced:
+  action_name:National Emergency announced
+  trigger_local_priority:35
+  trigger_global_priority:40
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:curfews_in_place
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.05
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares national emergency
+  news_category:Public Order
+
+ martial_law_declared:
+  action_name:Martial Law declared
+  trigger_local_priority:25
+  trigger_global_priority:35
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.15
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares martial law
+  news_category:Public Order
+
+ central_corpse_disposal:
+  action_name:Central Corpse Disposal
+  trigger_local_priority:10
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-1
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts central corpse disposal
+  news_category:Corpse
+
+ using_mass_graves:
+  action_name:Using Mass Graves
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.05
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:central_corpse_disposal
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s uses mass graves
+  news_category:Corpse
+
+ burning_corpses:
+  action_name:Burning corpses
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:using_mass_graves
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.008
+  random_increase_flag:0
+  change_local_infectiousness:-3
+  change_local_severity:-5
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:-0.1
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s burns corpses
+  news_category:Corpse
+
+ dispensing_bottled_water:
+  action_name:Dispensing bottled water
+  trigger_local_priority:10
+  trigger_global_priority:20
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:water_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s dispenses bottled water
+  news_category:water transmission
+
+ water_supplies_shut_down:
+  action_name:Water Supplies shut down
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:dispensing_bottled_water
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s shuts down water supply
+  news_category:water transmission
+
+ face_masks_distributed:
+  action_name:Face masks distributed
+  trigger_local_priority:10
+  trigger_global_priority:25
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:air_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s distributes face masks
+  news_category:airbourne transmission
+
+ all_public_buildings_closed:
+  action_name:All public buildings closed
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:face_masks_distributed
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all public buildings
+  news_category:airbourne transmission
+
+ exterminating_rats:
+  action_name:Exterminating Rats
+  trigger_local_priority:10
+  trigger_global_priority:20
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:rodent_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts rat extermination campaign
+  news_category:Rodent Transmission
+
+ exterminating_all_rodents:
+  action_name:Exterminating all Rodents
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:exterminating_rats
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts exterminating all rodents
+  news_category:Rodent Transmission
+
+ nationwide_blood_tests_conducted:
+  action_name:Nationwide blood tests conducted
+  trigger_local_priority:10
+  trigger_global_priority:25
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:blood_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s conducts nationwide blood tests
+  news_category:Blood transmission
+
+ all_hospitals_closed:
+  action_name:All hospitals closed
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:nationwide_blood_tests_conducted
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.02
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s closes all hospitals
+  news_category:Blood transmission
+
+ livestock_movements_banned:
+  action_name:Livestock movements banned
+  trigger_local_priority:10
+  trigger_global_priority:20
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:livestock_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-3
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s bans movement of livestock
+  news_category:Livestock transmission
+
+ all_livestock_culled:
+  action_name:All livestock culled
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:livestock_movements_banned
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s culls all livestock
+  news_category:Livestock transmission
+
+ exterminating_pigeons:
+  action_name:Exterminating Pigeons
+  trigger_local_priority:10
+  trigger_global_priority:15
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:bird_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s exterminates pigeons
+  news_category:bird transmission
+
+ exterminating_all_birds:
+  action_name:Exterminating all birds
+  trigger_local_priority:25
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:exterminating_pigeons
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s exterminates all birds
+  news_category:bird transmission
+
+ distributing_insect_repellant:
+  action_name:Distributing insect repellant
+  trigger_local_priority:10
+  trigger_global_priority:15
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:blood_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s distributes insect repellant
+  news_category:insect transmission
+
+ nationwide_insecticide_spraying_campaign:
+  action_name:Nationwide insecticide spraying campaign
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:distributing_insect_repellant
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts nationwide insecticide spraying campaign
+  news_category:Transmission Counter
+
+ bat_killing_legalised:
+  action_name:Bat killing legalised
+  trigger_local_priority:10
+  trigger_global_priority:15
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:bat_1
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s legalises bat killing
+  news_category:bat
+
+ bat_colonies_culled:
+  action_name:Bat Colonies culled
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:bat_killing_legalised
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-6
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts culling bat colonies
+  news_category:bat
+
+ pandemic_alert_issued:
+  action_name:Pandemic Alert issued
+  trigger_local_priority:40
+  trigger_global_priority:13
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s issues pandemic alert
+  news_category:generic action
+
+ infectious_disease_teams_mobilised:
+  action_name:Infectious Disease Teams mobilised
+  trigger_local_priority:30
+  trigger_global_priority:16
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:-5
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.01
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s mobilises infectious disease teams
+  news_category:generic action
+
+ prioritise_health_care_for_infected:
+  action_name:Prioritise health care for Infected
+  trigger_local_priority:8
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:-0.1
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s prioritises healthcare for the infected
+  news_category:generic action
+
+ set_up_trauma_centres:
+  action_name:Set Up Trauma Centres
+  trigger_local_priority:15
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:-0.1
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s sets up trauma centres
+  news_category:generic action
+
+ drug_research_safeguards_removed:
+  action_name:Drug Research safeguards removed
+  trigger_local_priority:65
+  trigger_global_priority:0
+  condition_population_dead:0.1
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s removes drug research safeguards
+  news_category:generic action
+
+ human_experimentation_approved:
+  action_name:Human Experimentation approved
+  trigger_local_priority:85
+  trigger_global_priority:0
+  condition_population_dead:0.2
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0.5
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s approves human experimentation
+  news_category:generic action
+
+ research_funding_1:
+  action_name:Research Funding 1
+  trigger_local_priority:1
+  trigger_global_priority:3
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts cure research
+  news_category:0
+
+ research_funding_2:
+  action_name:Research Funding 2
+  trigger_local_priority:4
+  trigger_global_priority:9
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_1
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_3:
+  action_name:Research Funding 3
+  trigger_local_priority:9
+  trigger_global_priority:14
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_2
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_4:
+  action_name:Research Funding 4
+  trigger_local_priority:14
+  trigger_global_priority:23
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_3
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_5:
+  action_name:Research Funding 5
+  trigger_local_priority:23
+  trigger_global_priority:28
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:-1
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_4
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s prioritising cure research
+  news_category:0
+
+ research_funding_6:
+  action_name:Research Funding 6
+  trigger_local_priority:28
+  trigger_global_priority:32
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_5
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.2
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_7:
+  action_name:Research Funding 7
+  trigger_local_priority:32
+  trigger_global_priority:37
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_6
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.2
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_8:
+  action_name:Research Funding 8
+  trigger_local_priority:37
+  trigger_global_priority:47
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_7
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_9:
+  action_name:Research Funding 9
+  trigger_local_priority:47
+  trigger_global_priority:57
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_8
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:0
+  news_priority:0
+  news_content:0
+  news_category:0
+
+ research_funding_10:
+  action_name:Research Funding 10
+  trigger_local_priority:57
+  trigger_global_priority:70
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:research_funding_9
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0.1
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s gives cure maximum priority
+  news_category:0
+
+ government_has_fallen:
+  action_name:Government has fallen
+  trigger_local_priority:99
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.35
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.007
+  random_increase_flag:0
+  change_local_infectiousness:50
+  change_local_severity:20
+  change_local_lethality:0
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s's government has fallen
+  news_category:country status
+
+ country_destroyed:
+  action_name:Country destroyed
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:50
+  change_local_severity:20
+  change_local_lethality:20
+  change_air_borders:-1
+  change_sea_borders:-1
+  change_land_borders:1
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-10
+  change_research_allocation:0
+  change_allow_gov_action:-1
+  news_flag:1
+  news_priority:2
+  news_content:%s has been destroyed
+  news_category:country status
+
+ armed_forces_placed_on_high_alert:
+  action_name:Armed forces placed on high alert
+  trigger_local_priority:20
+  trigger_global_priority:30
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.007
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.005
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s places armed forces on high alert
+  news_category:0
+
+ special_forces_deploy_in_hospitals:
+  action_name:Special forces deploy in hospitals
+  trigger_local_priority:20
+  trigger_global_priority:30
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:armed_forces_placed_on_high_alert
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.007
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.005
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s deploys special forces in hospitals
+  news_category:0
+
+ 24/7_military_patrols_established:
+  action_name:24/7 military patrols established
+  trigger_local_priority:20
+  trigger_global_priority:40
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:armed_forces_placed_on_high_alert
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.007
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.005
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s establishes 24/7 military patrols
+  news_category:0
+
+ local_armed_militias_formed:
+  action_name:Local armed militias formed
+  trigger_local_priority:30
+  trigger_global_priority:50
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s forms local armed militias
+  news_category:0
+
+ assault_weapons_given_to_public:
+  action_name:Assault weapons given to public
+  trigger_local_priority:40
+  trigger_global_priority:60
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:local_armed_militias_formed
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s gives assault weapons to public
+  news_category:0
+
+ shoot_on_sight_protocol_authorised:
+  action_name:Shoot on Sight protocol authorised
+  trigger_local_priority:50
+  trigger_global_priority:60
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.00001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:armed_forces_placed_on_high_alert
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s authorises Shoot on Sight protocol
+  news_category:0
+
+ scorched_earth_tactics_approved:
+  action_name:Scorched Earth tactics approved
+  trigger_local_priority:50
+  trigger_global_priority:70
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.0001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:armed_forces_placed_on_high_alert
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-5
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.005
+  change_max_combat_strength:0.01
+  change_corpse_transmission:0
+  change_public_order:-0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s approves Scorched Earth tactics
+  news_category:0
+
+ 'preemptive_neutralisation'_approved:
+  action_name:'Preemptive neutralisation' approved
+  trigger_local_priority:50
+  trigger_global_priority:70
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:armed_forces_placed_on_high_alert
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0004
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-6
+  change_local_lethality:1
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.1
+  change_corpse_transmission:0
+  change_public_order:-0.2
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s approves 'Preemptive neutralisation'
+  news_category:0
+
+ z_com_project_joined:
+  action_name:Z Com Project joined
+  trigger_local_priority:1
+  trigger_global_priority:1
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:1
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.1
+  change_corpse_transmission:0
+  change_public_order:0.2
+  change_research_allocation:0.15
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:3
+  news_content:%s joins the Z Com Project
+  news_category:0
+
+ z_com_command_activated:
+  action_name:Z Com Command activated
+  trigger_local_priority:20
+  trigger_global_priority:30
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.1
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com activates command post in %s 
+  news_category:0
+
+ z_com_safe_zones_designated:
+  action_name:Z Com safe zones designated
+  trigger_local_priority:25
+  trigger_global_priority:30
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_command_activated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.05
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.1
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com designates safe zones in %s 
+  news_category:0
+
+ z_com_takes_over_armed_forces:
+  action_name:Z Com takes over Armed Forces
+  trigger_local_priority:30
+  trigger_global_priority:30
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_safe_zones_designated
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.04
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.15
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com takes over Armed Forces in %s 
+  news_category:0
+
+ z_com_kill_teams_deployed:
+  action_name:Z Com kill Teams deployed
+  trigger_local_priority:35
+  trigger_global_priority:35
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_takes_over_armed_forces
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.03
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.2
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com deploys kill Teams in %s
+  news_category:0
+
+ z_com_fortresses_constructed:
+  action_name:Z Com fortresses constructed
+  trigger_local_priority:40
+  trigger_global_priority:40
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_kill_teams_deployed
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.02
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.2
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com constructs fortresses in %s 
+  news_category:0
+
+ z_com_fortresses_fully_militarised:
+  action_name:Z Com fortresses fully militarised
+  trigger_local_priority:45
+  trigger_global_priority:45
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_fortresses_constructed
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-3
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.3
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com fully militarises fortresses in %s
+  news_category:0
+
+ z_com_lock_down_completed:
+  action_name:Z Com lock down completed
+  trigger_local_priority:50
+  trigger_global_priority:50
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:z_com_fortresses_fully_militarised
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.008
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-4
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.1
+  change_max_combat_strength:0.4
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com lock down completed in %s
+  news_category:0
+
+ z_com_form_new_government:
+  action_name:Z Com form new government
+  trigger_local_priority:1
+  trigger_global_priority:1
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:1
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:government_has_fallen
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.1
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:-15
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0.05
+  change_corpse_transmission:0
+  change_public_order:5
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Z Com forms new government in %s 
+  news_category:0
+
+ regions_form_local_councils:
+  action_name:Regions form local councils
+  trigger_local_priority:1
+  trigger_global_priority:1
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:z_com_project_joined
+  condition_action_taken:government_has_fallen
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:1
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:Regional councils formed in %s
+  news_category:0
+
+ bite_hotline_set_up:
+  action_name:Bite hotline set up
+  trigger_local_priority:15
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s sets up 'Bite Hotline'
+  news_category:0
+
+ corpse_decapitation_info_given:
+  action_name:Corpse Decapitation info given
+  trigger_local_priority:15
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s makes 'Corpse Decapitation webinar'
+  news_category:0
+
+ plea_of_unity_issued:
+  action_name:Plea of unity issued
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-2
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s issues plea of unity
+  news_category:0
+
+ gang_surrender_demanded:
+  action_name:Gang surrender demanded
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.15
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s demands gang surrender
+  news_category:0
+
+ survival_kits_airdropped:
+  action_name:Survival kits airdropped
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.01
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-5
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s airdrops survival kits
+  news_category:0
+
+ looters_executed:
+  action_name:Looters executed
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s executes looters
+  news_category:0
+
+ declares_apocalypse_has_come:
+  action_name:Declares apocalypse has come
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.02
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s declares apocalypse has come
+  news_category:0
+
+ citizens_told_to_repent_their_sins:
+  action_name:Citizens told to repent their sins
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.01
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s tells citizens to repent their sins
+  news_category:0
+
+ suicide_advice_broadcast:
+  action_name:Suicide advice broadcast
+  trigger_local_priority:50
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.7
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.001
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s broadcasts suicide advice
+  news_category:0
+
+ refugee_camps_set_up:
+  action_name:Refugee camps set up
+  trigger_local_priority:20
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.002
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s sets up refugee camps
+  news_category:0
+
+ refugee_camps_declared_'hostile':
+  action_name:Refugee camps declared 'hostile'
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:refugee_camps_set_up
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares refugee camps 'hostile'
+  news_category:0
+
+ hospital_fortification_ordered:
+  action_name:Hospital fortification ordered
+  trigger_local_priority:20
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.001
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s fortifies hospitals
+  news_category:0
+
+ hospitals_declared_'hostile':
+  action_name:Hospitals declared 'hostile'
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:hospital_fortification_ordered
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares hospitals 'hostile'
+  news_category:0
+
+ urban_evacuation_ordered:
+  action_name:Urban evacuation ordered
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.01
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s orders urban evacuation
+  news_category:0
+
+ urban_areas_declared_'hostile':
+  action_name:Urban areas declared 'hostile'
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:urban_evacuation_ordered
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares urban zones 'hostile'
+  news_category:0
+
+ rural_safe_zones_created:
+  action_name:Rural safe zones created
+  trigger_local_priority:30
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0.1
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s creates rural safe zones
+  news_category:0
+
+ rural_zones_declared_'hostile':
+  action_name:Rural zones declared 'hostile'
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.3
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:rural_safe_zones_created
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares rural zones 'hostile'
+  news_category:0
+
+ border_areas_declared_'hostile':
+  action_name:Border areas declared 'hostile'
+  trigger_local_priority:40
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0.0001
+  condition_population_dead_or_zombie:0.15
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:1
+  condition_zday:0
+  condition_action_not_taken:0
+  condition_action_taken:0
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:0
+  change_local_severity:-1
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:1
+  change_combat_strength:0.05
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:-0.01
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s declares border areas 'hostile'
+  news_category:0
+
+ sleeping_pills_subsidised:
+  action_name:Sleeping pills subsidised
+  trigger_local_priority:5
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:insomnia
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:-1
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s subsidises sleeping pills
+  news_category:0
+
+ 'safe_cannibalism'_legalised:
+  action_name:'Safe Cannibalism' legalised
+  trigger_local_priority:20
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:cannibalism
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s legalises 'Safe Cannibalism'
+  news_category:0
+
+ kissing_ban_implemented:
+  action_name:Kissing ban implemented
+  trigger_local_priority:10
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:hyper_salivation
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0005
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s implements kissing ban
+  news_category:0
+
+ sewage_stations_monitored:
+  action_name:Sewage Stations monitored
+  trigger_local_priority:20
+  trigger_global_priority:0
+  condition_population_dead:0
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:-1
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:0
+  condition_tech_researched:gastrointestinal_expansion
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.01
+  random_increase_flag:0
+  change_local_infectiousness:-4
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:1
+  news_content:%s starts monitoring sewage stations
+  news_category:0
+
+ mobile_networks_shut_down:
+  action_name:Mobile networks shut down
+  trigger_local_priority:80
+  trigger_global_priority:80
+  condition_population_dead:0.01
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:national_emergency_announced
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0003
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s shuts down mobile networks
+  news_category:Public Order
+
+ internet_shut_down:
+  action_name:Internet shut down
+  trigger_local_priority:80
+  trigger_global_priority:80
+  condition_population_dead:0.01
+  condition_population_zombie:0
+  condition_population_dead_or_zombie:0
+  condition_disease_severity:0
+  condition_is_fort:0
+  condition_zday_done:0
+  condition_zday:0
+  condition_action_not_taken:government_has_fallen
+  condition_action_taken:national_emergency_announced
+  condition_tech_researched:0
+  condition_has_airport:0
+  condition_has_port:0
+  condition_random:0.0003
+  random_increase_flag:0
+  change_local_infectiousness:-2
+  change_local_severity:0
+  change_local_lethality:0
+  change_air_borders:0
+  change_sea_borders:0
+  change_land_borders:0
+  change_combat_strength:0
+  change_max_combat_strength:0
+  change_corpse_transmission:0
+  change_public_order:0.1
+  change_research_allocation:0
+  change_allow_gov_action:0
+  news_flag:1
+  news_priority:2
+  news_content:%s shuts down the internet
+  news_category:Public Order
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:black_death
+ scen_title:Black Death
+ scen_description:Patient Zero is infected with a previously dormant strain of Yersinia pestis from an unknown origin. Humanity must face a deadly bacterium that has been hidden for centuries - previously killing over 200 million people. However, the world has changed a lot in 700 years with better hygiene and more antibiotics.\nWill the disease be able to adapt and spread before its victims die off?
+ scen_icon:scenario_black_death
+ scen_created_date:41579
+ scen_link_title:About the Black Death
+ scen_link:https://en.wikipedia.org/wiki/Black_death
+ scen_plague_type:bacteria
+ scen_difficulty:0
+ scen_name:Yersinia pestis
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Black Death scenario
+ scen_init_popup1_text:You are a new strain of the Black Death that has been uncovered. The world has changed a lot in 700 years though!
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:1
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

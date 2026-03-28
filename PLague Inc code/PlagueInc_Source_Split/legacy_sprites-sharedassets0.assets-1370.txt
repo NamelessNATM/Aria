@@ -1,0 +1,15 @@
+simian_horse_ability:simian_horseback_ability;
+zz_muscle:muscle;
+zz_sun:sun;
+zz_rodent_transmission:rodent_transmission;
+zz_mucus:mucus;
+zz_lungs:lungs;
+zz_bat:bat;
+zz_air_transmission:air_transmission;
+zz_cell_swirl:cell_swirl;
+zz_brain:brain;
+zz_eye_ball:eye_ball;
+simian_aridresistance:arid_resistance;
+simian_bat_transmission:bat;
+simian_biohazard:biohazard;
+simian_red_blood_cells_symptom:red_blood_cells;

@@ -1,0 +1,31 @@
+# scenarios Data Export : 28/09/17 at 13:37 
+Scenario Information:
+ scen_identifier:where_is_everyone
+ scen_title:Where Is Everyone?
+ scen_description:Almost everyone in the world has mysteriously vanished and nobody knows why. The Rapture? Mass abductions? Spontaneous combustion? Who knows?! Luckily though, the few thousand people left behind are carrying on as normal. How will your outbreak spread when there are so few people left to infect?
+ scen_icon:scenario_where_is_everyone
+ scen_created_date:43019
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:1
+ scen_init_popup1_title:Welcome to the Where Is Everyone? Scenario
+ scen_init_popup1_text:The world's population has almost entirely disappeared! With only a fraction of people left in each country, how will you infect the world now?
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:0

@@ -13,11 +13,14 @@ const VISIBILITY_WINDOW := 10.0 # seconds — GDD §2.7
 const VISIBILITY_THRESHOLD := 3.0 # % gain in window triggers pushback — GDD §2.7
 const AETHON_RESISTANCE_MULT := 1.5 # ×RR for china — GDD §2.6
 const AETHON_COUNTRY_ID := "china" # GDD §2.6
+const SEED_AMOUNT: float = 5.0 # [BALANCE-TBD] — route timer cross-country seed
 
 # key format: "country_id:sector_id"
 var _pushback_cooldowns: Dictionary = {} # key -> float (seconds remaining)
 var _visibility_accum: Dictionary = {} # key -> float (% gained in current window)
 var _visibility_timer: Dictionary = {} # key -> float (seconds elapsed in window)
+## Route timers: key "source_id:dest_id" → accumulated value (§2.3).
+var _route_timers: Dictionary = {}
 
 
 func _ready() -> void:
@@ -84,11 +87,13 @@ func tick(delta: float) -> void:
 
 			var gain: float = _compute_gain(cid, sector_id, country_type, current, scaled_delta)
 			var new_value: float = minf(current + gain, 100.0)
-			GameState.set_sector_infiltration(cid, sector_id, new_value)
+			GameState.transfer_controlled(cid, new_value - current, GameState.TRANSFER_SOURCE_INFILTRATION)
 
 			_check_pushback(cid, sector_id, country_type, gain, new_value, scaled_delta)
 			_check_unlock(cid, sector_id, chain_data)
 			_check_seed(cid, sector_id)
+
+	_tick_route_timers(scaled_delta)
 
 
 func get_chain_for_country(country_id: String) -> Array:
@@ -142,6 +147,8 @@ func _compute_gain(country_id: String, sector_id: String, country_type: String, 
 	var effective_rate: float = BASE_SPREAD_RATE * _get_spread_multiplier(sector_id)
 	if _pushback_cooldowns.has(key):
 		effective_rate *= PUSHBACK_HALVED_RATE
+	# Exponential snowball: spread accelerates as infiltration rises.
+	effective_rate *= (1.0 + (current_infiltration / 20.0))
 
 	var gain: float = (effective_rate / rr) * delta
 
@@ -154,6 +161,54 @@ func _compute_gain(country_id: String, sector_id: String, country_type: String, 
 				gain *= 2.0
 
 	return gain
+
+
+func get_sector_spread_rate_per_sec(country_id: String, sector_id: String) -> float:
+	var country_data: Dictionary = DataManager.get_country(country_id)
+	if country_data.is_empty():
+		return 0.0
+	var country_type: String = str(country_data.get("type", ""))
+	if country_type.is_empty():
+		return 0.0
+	var current_infiltration: float = GameState.get_sector_infiltration(country_id, sector_id)
+	return _compute_gain(country_id, sector_id, country_type, current_infiltration, 1.0)
+
+
+func get_global_spread_breakdown() -> Dictionary:
+	var total_rate: float = 0.0
+	var by_sector: Dictionary = {}
+	for country_id_v in GameState.COUNTRY_IDS:
+		var country_id: String = str(country_id_v)
+		var country_data: Dictionary = DataManager.get_country(country_id)
+		if country_data.is_empty():
+			continue
+		var country_type: String = str(country_data.get("type", ""))
+		if country_type.is_empty():
+			continue
+		for sector_id_v in GameState.SECTOR_IDS:
+			var sector_id: String = str(sector_id_v)
+			var current_infiltration: float = GameState.get_sector_infiltration(country_id, sector_id)
+			if current_infiltration <= 0.0 or current_infiltration >= 100.0:
+				continue
+			var rate: float = _compute_gain(country_id, sector_id, country_type, current_infiltration, 1.0)
+			total_rate += rate
+			by_sector[sector_id] = float(by_sector.get(sector_id, 0.0)) + rate
+	var sector_rows: Array = []
+	for sector_id_v in by_sector.keys():
+		var sector_id: String = str(sector_id_v)
+		var sector_data: Dictionary = DataManager.get_sector(sector_id)
+		var sector_name: String = str(sector_data.get("name", sector_id.capitalize()))
+		sector_rows.append({
+			"name": sector_name,
+			"amount": float(by_sector.get(sector_id, 0.0))
+		})
+	sector_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a.get("amount", 0.0)) > float(b.get("amount", 0.0))
+	)
+	return {
+		"base": total_rate,
+		"sectors": sector_rows
+	}
 
 
 func _get_spread_multiplier(sector_id: String) -> float:
@@ -226,7 +281,11 @@ func _check_pushback(country_id: String, sector_id: String, country_type: String
 		var reg_spike: float = randf_range(PUSHBACK_REG_MIN, PUSHBACK_REG_MAX)
 
 		var reduced: float = maxf(current_infiltration - reduce_amount, 0.0)
-		GameState.set_sector_infiltration(country_id, sector_id, reduced)
+		GameState.transfer_controlled(
+			country_id,
+			reduced - current_infiltration,
+			GameState.TRANSFER_SOURCE_PUSHBACK
+		)
 		_pushback_cooldowns[key] = _get_pushback_cooldown()
 		_visibility_accum.erase(key)
 		_visibility_timer.erase(key)
@@ -360,6 +419,56 @@ func _tick_country_visibility_windows(country_id: String, scaled_delta: float) -
 			_visibility_timer[key] = elapsed
 
 
+func _tick_route_timers(delta: float) -> void:
+	for source_id_v in GameState.COUNTRY_IDS:
+		var source_id: String = str(source_id_v)
+		if not GameState.infiltration_map.has(source_id):
+			continue
+		var src_state: Variant = GameState.infiltration_map[source_id]
+		if not bool(src_state.is_seeded):
+			continue
+
+		var source_pct: float = GameState.get_controlled_pct(source_id)
+		if source_pct <= 0.0:
+			continue
+
+		var connections: Array = DataManager.get_country_connections(source_id)
+		for connection_v in connections:
+			if connection_v is not Dictionary:
+				continue
+			var connection: Dictionary = connection_v
+			var dest_id: String = str(connection.get("country_id", ""))
+			var frequency: float = float(connection.get("frequency", 0.5))
+
+			if dest_id == "":
+				continue
+
+			if not GameState.infiltration_map.has(dest_id):
+				continue
+			var dest_state: Variant = GameState.infiltration_map[dest_id]
+			if bool(dest_state.is_seeded):
+				continue
+
+			var timer_key: String = source_id + ":" + dest_id
+			if not _route_timers.has(timer_key):
+				_route_timers[timer_key] = 0.0
+
+			_route_timers[timer_key] = float(_route_timers[timer_key]) + (source_pct / 100.0) * frequency * delta
+
+			if float(_route_timers[timer_key]) >= 1.0:
+				_route_timers[timer_key] = 0.0
+				_attempt_cross_country_seed(source_id, dest_id, source_pct)
+
+
+func _attempt_cross_country_seed(source_id: String, dest_id: String, source_pct: float) -> void:
+	if randf() >= (source_pct / 100.0):
+		return
+
+	GameState.transfer_controlled(dest_id, SEED_AMOUNT, GameState.TRANSFER_SOURCE_ROUTE_TIMER)
+	GameState.set_country_seeded(dest_id, true)
+	EventBus.route_timer_fired.emit(source_id, dest_id)
+
+
 func _remove_pushback_effect_tag(country_id: String, key: String) -> void:
 	var split: PackedStringArray = key.split(":")
 	if split.size() != 2:
@@ -418,7 +527,11 @@ func debug_force_pushback(
 
 	var current: float = GameState.get_sector_infiltration(country_id, sector_id)
 	var reduced: float = maxf(current - final_reduce, 0.0)
-	GameState.set_sector_infiltration(country_id, sector_id, reduced)
+	GameState.transfer_controlled(
+		country_id,
+		reduced - current,
+		GameState.TRANSFER_SOURCE_PUSHBACK
+	)
 
 	var key: String = country_id + ":" + sector_id
 	_pushback_cooldowns[key] = _get_pushback_cooldown()

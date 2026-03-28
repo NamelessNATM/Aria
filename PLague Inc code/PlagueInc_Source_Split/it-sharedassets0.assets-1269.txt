@@ -1,0 +1,10 @@
+
+// italian strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "felicità";
+"Total anarchy" = "Per sempre felice";
+"Close to anarchy" = "Quasi tutti felici";
+"Widespread disorder" = "Felicità diffusa";
+"General disruption" = "Felicità in aumento";
+"Business as usual" = "Triste e oscuro";
+"Humanity close to extinction" = "L'umanità è vicina alla felicità eterna";
+"Plague threatens the world" = "La gioia si diffonde in tutto il mondo";

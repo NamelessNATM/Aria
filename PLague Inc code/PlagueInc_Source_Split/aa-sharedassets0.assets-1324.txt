@@ -1,0 +1,42 @@
+# AA Data Export : 06/02/13 at 23:02 
+AA:
+#  Multiplayer AA Data
+
+ unscheduled_flight:
+  aa_title:Unscheduled Flight
+  aa_description:Infected people travel to another country. Can only be sent from a country with at least 1,000 infected population
+  aa_cost:6
+  aa_graphic:mp_unscheduled_flight
+  aa_description_pc:Infected people travel to another country. Can only be sent from a country with at least 1,000 infected population
+  aa_graphic_pc:mp_unscheduled_flight
+  aa_normal_pc:AA_Button_normal
+  aa_hover_pc:AA_Button_hover
+  aa_clicked_pc:AA_Button_clicked
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+ immune_shock:
+  aa_title:Immune Shock
+  aa_description:Increase your infectivity and make it significantly easier to kill people infected by both diseases in a target country
+  aa_cost:5
+  aa_graphic:mp_immune_shock
+  aa_description_pc:Increase your infectivity and make it significantly easier to kill people infected by both diseases in a target country
+  aa_graphic_pc:mp_immune_shock
+  aa_normal_pc:AA_Button_normal
+  aa_hover_pc:AA_Button_hover
+  aa_clicked_pc:AA_Button_clicked
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg
+
+ benign_mimic:
+  aa_title:Benign Mimic
+  aa_description:Target country gains significant boost to research of opponent's disease. (Target must be fully infected and your disease goes dormant there)
+  aa_cost:6
+  aa_graphic:mp_benign_mimic
+  aa_description_pc:Target country gains significant boost to research of opponent's disease. (Target must be fully infected and your disease goes dormant there)
+  aa_graphic_pc:mp_benign_mimic
+  aa_normal_pc:AA_Button_normal
+  aa_hover_pc:AA_Button_hover
+  aa_clicked_pc:AA_Button_clicked
+  aa_disabled_pc:AA_Button_disabled
+  aa_key_pc:AA_Button_KeyBg

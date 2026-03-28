@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:unknown_origin
+ scen_title:Unknown Origin
+ scen_description:Everyone has a favourite country, unfortunately you don't get to choose it here… \nAre you feeling lucky?
+ scen_icon:scenario_unknown_origin
+ scen_created_date:41730
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:RANDOM
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Unknown Origin scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:Start country pre-selected
+ scen_init_popup2_text:Your disease will infect Patient Zero in a randomly selected country…
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

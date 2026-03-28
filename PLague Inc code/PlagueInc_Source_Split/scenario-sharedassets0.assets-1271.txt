@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:frozen_virus
+ scen_title:Frozen Virus
+ scen_description:A giant virus, frozen deep in the Siberian permafrost, has thawed and infected an unknown victim.\nDormant for over 30,000 years, it was last active at a time when mammoths and Neanderthals roamed the world. Its ancient genetic structure pre-dates homo sapiens but its DNA has been severely degraded.\nDoes it have what it takes to send humanity back to the stone age?
+ scen_icon:scenario_frozen_virus
+ scen_created_date:41730
+ scen_link_title:About the Frozen Virus
+ scen_link:https://en.wikipedia.org/wiki/Pithovirus
+ scen_plague_type:virus
+ scen_difficulty:0
+ scen_name:Pithovirus
+ scen_genes:0
+ scen_nexus:russia
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Frozen Virus scenario
+ scen_init_popup1_text:You are an ancient virus that has been frozen for 30,000 years. Repair your damaged DNA to restore traits from your distant past.
+ scen_init_popup2_title:Patient Zero infected in Russia!
+ scen_init_popup2_text:Oil drilling in the Siberian permafrost releases you. Highly resistant to cold, you will struggle to infect warmer climates.
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:neanderthal_regression
+ scen_end_message_image:scen_frozen_virus
+ scen_end_message_title:%s begins new Neanderthal era
+ scen_end_message_text:Every human on Earth has regressed physically and mentally to a Neanderthal state. Homo sapiens are no more...
+ scen_end_game_screen_title_pc:Neanderthal World
+ scen_end_game_tagline:%@ devolves humanity back to Neanderthals

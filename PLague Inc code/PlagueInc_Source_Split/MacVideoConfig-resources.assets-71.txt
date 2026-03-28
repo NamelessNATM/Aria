@@ -1,0 +1,10 @@
+videooptions:
+ window_width:1280
+ window_height:720
+ window_mode:Windowed
+ msaa_level:AA_0
+ target_fps:FPS_60
+ anisotropic_filtering:Disable
+ v_sync:VSync_0
+ dynamic_effects:On
+ particle_effects:On

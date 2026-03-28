@@ -13,6 +13,7 @@ var _narrative_events: Dictionary = {}
 var _tutorial_tips: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _ui_themes: Dictionary = {}
+var _country_nc: Dictionary = {}
 
 func _ready() -> void:
 	_load_all_data()
@@ -40,6 +41,41 @@ func get_country(id: String) -> Dictionary:
 		push_error("DataManager: get_country() — unknown id: %s" % id)
 		return {}
 	return _countries[id]
+
+func get_country_detection_sensitivity(country_id: String) -> float:
+	var c := get_country(country_id)
+	return float(c.get("detection_sensitivity", 1.0))
+
+func get_country_infrastructure_quality(country_id: String) -> float:
+	var c := get_country(country_id)
+	return float(c.get("infrastructure_quality", 1.0))
+
+func get_country_ic_base(country_id: String) -> float:
+	var c := get_country(country_id)
+	return float(c.get("institutional_coherence_base", 1.0))
+
+
+func get_country_cp_multiplier(country_id: String) -> float:
+	var c := get_country(country_id)
+	return float(c.get("cp_multiplier", 0.06))
+
+func get_country_connections(country_id: String) -> Array:
+	var c := get_country(country_id)
+	var conns: Variant = c.get("connections", [])
+	return conns if conns is Array else []
+
+func get_country_nc(country_id: String) -> float:
+	return float(_country_nc.get(country_id, 0.0))
+
+func get_connection_frequency(source_id: String, dest_id: String) -> float:
+	var country := get_country(source_id)
+	var connections: Variant = country.get("connections", [])
+	if not (connections is Array):
+		return 0.0
+	for connection in connections:
+		if connection is Dictionary and str(connection.get("country_id", "")) == dest_id:
+			return float(connection.get("frequency", 0.5))
+	return 0.0
 
 func get_aria_voice(upgrade_id: String, stage: int) -> String:
 	var upgrade := get_upgrade(upgrade_id)
@@ -137,6 +173,7 @@ func get_sector(id: String) -> Dictionary:
 		return {}
 	return _sectors[id]
 
+# [SECTOR-REMOVED] — sector chain system removed. This method is no longer called. Remove after verifying no remaining callers.
 func get_sector_chain(country_type: String) -> Dictionary:
 	if not _sector_chains.has(country_type):
 		push_error("DataManager: get_sector_chain() — unknown country_type: %s" % country_type)
@@ -191,6 +228,7 @@ func _load_all_data() -> void:
 	data = _load_json("res://data/countries.json")
 	if data != null:
 		_countries = _index_array(data["countries"], "id")
+		_derive_network_centrality()
 
 	data = _load_json("res://data/sectors.json")
 	if data != null:
@@ -235,6 +273,19 @@ func _load_all_data() -> void:
 
 	_validate_all_data()
 
+
+func _derive_network_centrality() -> void:
+	_country_nc.clear()
+	for country_id in _countries:
+		var country: Dictionary = _countries[country_id]
+		var connections: Variant = country.get("connections", [])
+		var nc: float = 0.0
+		if connections is Array:
+			for connection in connections:
+				if connection is Dictionary:
+					nc += float(connection.get("frequency", 0.5))
+		_country_nc[country_id] = nc
+
 # --- Validation ---
 
 func _assert_fields(entry: Dictionary, fields: Array, label: String) -> bool:
@@ -258,10 +309,35 @@ func _validate_all_data() -> void:
 
 
 func _validate_countries() -> void:
-	var required := ["id", "name", "type", "region_id", "difficulty_label",
-		"difficulty_value", "connections"]
+	var required := ["id", "name", "region_id", "difficulty_label",
+		"difficulty_value", "connections", "detection_sensitivity",
+		"infrastructure_quality", "institutional_coherence_base"]
 	for entry in _countries.values():
 		_assert_fields(entry, required, "countries")
+		var conns: Variant = entry.get("connections", [])
+		if conns is Array:
+			for connection in conns:
+				if connection is not Dictionary:
+					push_error("DataManager: [countries] connection must be object — id: %s" % str(entry.get("id", "?")))
+					continue
+				var conn: Dictionary = connection
+				if not conn.has("country_id") or not (conn.get("country_id") is String):
+					push_error("DataManager: [countries] connection missing country_id (String) — id: %s" % str(entry.get("id", "?")))
+					continue
+				if not conn.has("frequency"):
+					push_error("DataManager: [countries] connection missing frequency — id: %s → %s" % [str(entry.get("id", "?")), str(conn.get("country_id", "?"))])
+					continue
+				var freq_v: Variant = conn.get("frequency")
+				var freq: float
+				if freq_v is float:
+					freq = freq_v
+				elif freq_v is int:
+					freq = float(freq_v)
+				else:
+					push_error("DataManager: [countries] connection frequency must be float or int — id: %s → %s" % [str(entry.get("id", "?")), str(conn.get("country_id", "?"))])
+					continue
+				if freq <= 0.0:
+					push_error("DataManager: [countries] connection frequency must be > 0.0 — id: %s → %s" % [str(entry.get("id", "?")), str(conn.get("country_id", "?"))])
 
 
 func _validate_sectors() -> void:

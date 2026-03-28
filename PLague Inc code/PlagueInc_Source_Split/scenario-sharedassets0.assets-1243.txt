@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:teleportation
+ scen_title:Teleportation
+ scen_description:Highly advanced technology has created the opportunity to travel through a portal and teleport to other countries. Meanwhile, after playing realistic plague simulator video games, humans have worked out which countries are likely to be the safest in the event of a global pandemic.\nWill they put this knowledge to good use?
+ scen_icon:scenario_teleportation
+ scen_created_date:41974
+ scen_link_title:0
+ scen_link:0
+ scen_plague_type:0
+ scen_difficulty:0
+ scen_name:0
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Teleportation scenario
+ scen_init_popup1_text:0
+ scen_init_popup2_title:0
+ scen_init_popup2_text:Select a country to begin your plague.\nRemember, humans know which countries are hardest to infect, and teleportation might let them move quickly…
+ scen_event_restriction:0
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

@@ -1,0 +1,30 @@
+Scenario Information:
+ scen_identifier:smallpox
+ scen_title:Smallpox
+ scen_description:Patient Zero is infected with a strain of Variola major that escaped from a lab. Humanity eradicated Smallpox over 30 years ago and has a detailed knowledge of the virus as well as powerful vaccination programmes.\nWill this be enough to stop one of the deadliest diseases that mankind has ever known...?
+ scen_icon:scenario_smallpox
+ scen_created_date:41579
+ scen_link_title:About Smallpox
+ scen_link:https://en.wikipedia.org/wiki/Smallpox
+ scen_plague_type:virus
+ scen_difficulty:0
+ scen_name:Variola major
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:0
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:0
+ scen_init_popup1_title:Welcome to the Smallpox scenario
+ scen_init_popup1_text:You are a new strain of Smallpox that has been released upon the world. Humanity has its vaccine waiting…
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:1
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:

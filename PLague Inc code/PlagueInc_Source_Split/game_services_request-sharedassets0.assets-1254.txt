@@ -1,0 +1,10 @@
+{
+    "platform": "pc",
+    "uid": "Player_UID",
+    "sid": "Player_SID",
+    "lang": "Player_Lang",
+    "ver": "Player_Ver",
+    "shownPopups": "Player_Popups",
+    "downloadedFiles": "Player_Files",
+    "firstTime": "Player_FirstTime"
+}

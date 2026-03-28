@@ -1,0 +1,31 @@
+# scenarios Data Export : 11/10/17 at 12:13
+Scenario Information:
+ scen_identifier:mad_cow_disease
+ scen_title:Mad Cow Disease
+ scen_description:Panic over BSE almost shut down the beef industry in the 1990s. Imports were banned and burgers were off the menu until humanity got things under control. Recently though, unforeseen protein folding has resulted in a new variant of the prion - putting the whole food chain at risk. Is now the time to go vegetarian?
+ scen_icon:scenario_mad_cow_disease
+ scen_created_date:43020
+ scen_link_title:About vCJD
+ scen_link:https://en.wikipedia.org/wiki/Variant_Creutzfeldt%E2%80%93Jakob_disease
+ scen_plague_type:PRION
+ scen_difficulty:0
+ scen_name:v2.CJD
+ scen_genes:0
+ scen_nexus:0
+ scen_nexus_pop_infected:6
+ scen_nexus_pop_dead:0
+ scen_nexus_pop_zombie:0
+ scen_auto_load:0
+ scen_free:1
+ scen_init_popup1_title:Welcome to the Mad Cow Disease scenario
+ scen_init_popup1_text:You are a misfolded prion, able to infect cattle and spread through the consumption of beef. Humans know your symptoms from the last outbreak of BSE so be careful!
+ scen_init_popup2_title:0
+ scen_init_popup2_text:0
+ scen_event_restriction:1
+ scen_score_multiplier:0
+ scen_game_win_tech:0
+ scen_end_message_image:0
+ scen_end_message_title:0
+ scen_end_message_text:0
+ scen_end_game_screen_title_pc:0
+ scen_end_game_tagline:0

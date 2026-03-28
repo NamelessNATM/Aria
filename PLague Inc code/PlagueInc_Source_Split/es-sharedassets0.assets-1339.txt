@@ -1,0 +1,10 @@
+
+// spanish strings Export for Xmas Scenario: 05/12/14 at 23:20 
+"Severity" = "felicidad";
+"Total anarchy" = "Eternamente feliz";
+"Close to anarchy" = "Casi todos felices";
+"Widespread disorder" = "Felicidad extendida";
+"General disruption" = "Se propaga felicidad";
+"Business as usual" = "Oscuro y triste";
+"Humanity close to extinction" = "Humanidad a punto de lograr la felicidad eterna";
+"Plague threatens the world" = "La alegría se extiende por el mundo";

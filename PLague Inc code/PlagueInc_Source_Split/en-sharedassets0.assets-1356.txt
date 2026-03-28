@@ -1,0 +1,9 @@
+// English strings Export for Xmas Scenario: 04/12/14 at 18:26 
+"Severity" = "happiness";
+"Total anarchy" = "Eternally happy";
+"Close to anarchy" = "Most people happy";
+"Widespread disorder" = "Widespread happiness";
+"General disruption" = "Happiness spreading";
+"Business as usual" = "Dark and miserable";
+"Humanity close to extinction" = "Humanity close to eternal happiness";
+"Plague threatens the world" = "Joy spreading throughout the world";

@@ -1,0 +1,48 @@
+gems:
+ surge:
+  name:MP_Gems_Help_Strength
+  description:MP_Gems_Help_Strength_Description
+  icon:cell_swirl
+  infectivity:*2
+  lethality:*2
+  severity:/2
+  localConditionMultiplierMin:1
+  localConditionMultiplierMax:0
+  duration:30
+  cooldown:60
+  move:2
+  cost:4
+
+ constrict:
+  name:MP_Gems_Help_Weaken
+  description:MP_Gems_Help_Weaken_Description
+  icon:Icon_Devolve
+  infectivity:/2
+  lethality:/2
+  severity:*2
+  localConditionMultiplierMin:0
+  localConditionMultiplierMax:1.5
+  duration:30
+  cooldown:60
+  move:2
+  cost:5
+
+ visibility:
+  name:MP_Gems_Help_Visibility
+  description:MP_Gems_Help_Visibility_Description
+  icon:eye_ball
+  providesVisibility:true
+  duration:20
+  cooldown:40
+  move:2
+  cost:1
+
+ smash:
+  name:MP_Gems_Help_Destroy
+  description:MP_Gems_Help_Destroy_Description
+  icon:normal_fist
+  smashGems:true
+  duration:10
+  cooldown:60
+  move:100
+  cost:2
