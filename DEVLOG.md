@@ -1,4 +1,25 @@
 ---
+### [v0.3.1] — 29 March 2026 — GodotSteam project.godot entry confirmed
+**WBS ref:** Phase 0 · Task 0.3 (deferred sub-task)
+**What was built:** Confirmed Godot editor auto-wrote the [editor_plugins] entry for GodotSteam when plugin was enabled via UI. No manual edit required.
+**Test result:** project.godot contains enabled=PackedStringArray("res://addons/godotsteam/plugin.cfg") under [editor_plugins]. steam_app_id.txt confirmed present at repo root.
+**Notes:** Both deferred 0.3 sub-tasks are now resolved. Phase 0 is complete. Autoload registration remains the only item not yet done — correctly deferred to Phase 1 when scripts exist.
+**Next:** Phase 1 — Project bootstrap (autoloads, main scene).
+---
+### [v0.3.0] — 29 March 2026 — GodotSteam install
+**WBS ref:** Phase 0 · Task 0.2
+**What was built:** Installed GodotSteam 4.18 GDExtension plugin (addons/godotsteam/) with pre-compiled binaries for Windows, Linux, macOS, and Android. Created steam_app_id.txt at repo root with dev stub app ID (480). Updated .gitignore to exclude *.dll, *.so, *.dylib binaries and corrected steam_app_id.txt filename (was steam_appid.txt).
+**Test result:** Plugin shows as Enabled in Project Settings → Plugins with no errors or warnings in editor Output panel. All platform binaries confirmed present via find command.
+**Notes:** Correct download is the pre-built gdextension-plugin archive, not the source repo archive — these are two different downloads on the Codeberg releases page. Archive extracts with its own addons/ folder; must place addons/godotsteam/ directly under project root, not nested. project.godot [editor_plugins] entry deferred to WBS 0.3 sub-task (already flagged as deferred-after-0.2).
+**Next:** WBS 0.3 deferred sub-tasks — Autoload registration (once scripts exist in Phase 1) and project.godot GodotSteam plugin entry.
+---
+### [v0.2.0] — 29 March 2026 — Godot project initialisation
+**WBS ref:** Phase 0 · Task 0.3
+**What was built:** Created project.godot with ARIA config (1920×1080, gl_compatibility, main scene path set). Created colocated folder structure under scenes/ and scripts/autoloads/. Added input map (pause_toggle, speed_normal, speed_fast, ui_cancel) and default_bus_layout.tres (Master, Music, SFX buses).
+**Test result:** All four input actions confirmed in editor Input Map; audio buses confirmed in Audio panel; no unexpected errors on project load. ui_cancel correctly overrides Godot built-in — present in built-in section with Escape bound.
+**Notes:** Autoload registration deferred until scripts exist (Phase 1). GodotSteam project.godot entry deferred until after WBS 0.2. Folder structure is colocated (scene + script per folder) — this is the standing convention for ARIA going forward. GDD §11.3 folder structure is stale and was intentionally not followed; structure will grow organically.
+**Next:** WBS 0.2 — GodotSteam install (addons/godotsteam + GDExtension binaries).
+---
 ### [v0.1.0] — 29 March 2026 — Cursor tooling & project rules setup
 **WBS ref:** Phase 0 · Tasks 0.1 & 0.2
 **What was built:** Added .cursorrules to project root using BlueBirdBack/godot-cursorrules as a base. Trimmed multiplayer, TileMap, and PackedByteArray sections. Added ARIA Project Rules block with 10 project-specific constraints. Fixed .gd naming convention conflict (PascalCase, not snake_case). Indexed https://docs.godotengine.org/en/stable/ in Cursor Settings → Docs.

@@ -9,16 +9,16 @@
 
 ### 0.2 GodotSteam
 
-- [ ] **Install GodotSteam** — add **GodotSteam** from active upstream **[codeberg.org/godotsteam/godotsteam](https://codeberg.org/godotsteam/godotsteam)** (GitHub mirror may be **read-only** — follow releases page there) per **Godot 4.x** install guide: **`addons/godotsteam`** + matching **GDExtension** / export binaries for target platforms; enable plugin in **`project.godot`**; add **`steam_app_id.txt`** (or agreed dev stub) for local runs; document **pinned release** and **CI/export** implications until Steam features are implemented.
+- [x] **Install GodotSteam** — add **GodotSteam** from active upstream **[codeberg.org/godotsteam/godotsteam](https://codeberg.org/godotsteam/godotsteam)** (GitHub mirror may be **read-only** — follow releases page there) per **Godot 4.x** install guide: **`addons/godotsteam`** + matching **GDExtension** / export binaries for target platforms; enable plugin in **`project.godot`**; add **`steam_app_id.txt`** (or agreed dev stub) for local runs; document **pinned release** and **CI/export** implications until Steam features are implemented.
 
-### 0.3 Godot project setup
+### 0.3 Godot project setup [x]
 
-- [ ] **Create `project.godot`** — initialise a new Godot 4 project at the repo root; set project name `ARIA`; set `application/run/main_scene` to `res://scenes/main_menu.tscn` (placeholder until scene exists); set `display/window/size/viewport_width` = `1920`, `display/window/size/viewport_height` = `1080`; set `rendering/renderer/rendering_method` = `gl_compatibility` (2D only — no 3D overhead).
-- [ ] **Autoload registration** — register in `project.godot` `[autoload]` section in this order: `DataManager`, `GameState`, `EventBus`, `AudioManager`, `SaveManager`; each prefixed with `*`; paths to be confirmed once scripts exist.
-- [ ] **Input map** — register input actions: `pause_toggle` (Space), `speed_normal` (1), `speed_fast` (2), `ui_cancel` (Escape); document any additional actions needed per HUD.
-- [ ] **Audio buses** — create `Master`, `Music`, `SFX` buses in `default_bus_layout.tres`; `Music` and `SFX` as children of `Master`; volume controls in Settings sub-panel (§9.19) target these buses.
-- [ ] **Folder structure** — create empty directories: `res://scenes/`, `res://scripts/`, `res://data/`, `res://assets/icons/`, `res://assets/audio/sfx/`, `res://assets/audio/music/`, `res://assets/map/`; add `.gitkeep` in each empty folder.
-- [ ] **`project.godot` — GodotSteam** — after §0.2 GodotSteam install, enable the plugin entry in `project.godot` `[editor_plugins]` and confirm `steam_app_id.txt` stub present at repo root for local dev runs.
+- [x] **Create `project.godot`** — initialise a new Godot 4 project at the repo root; set project name `ARIA`; set `application/run/main_scene` to `res://scenes/main_menu.tscn` (placeholder until scene exists); set `display/window/size/viewport_width` = `1920`, `display/window/size/viewport_height` = `1080`; set `rendering/renderer/rendering_method` = `gl_compatibility` (2D only — no 3D overhead).
+- [ ] **Autoload registration** (deferred to Phase 1 — scripts do not exist yet) — register in `project.godot` `[autoload]` section in this order: `DataManager`, `GameState`, `EventBus`, `AudioManager`, `SaveManager`; each prefixed with `*`; paths to be confirmed once scripts exist.
+- [x] **Input map** — register input actions: `pause_toggle` (Space), `speed_normal` (1), `speed_fast` (2), `ui_cancel` (Escape); document any additional actions needed per HUD.
+- [x] **Audio buses** — create `Master`, `Music`, `SFX` buses in `default_bus_layout.tres`; `Music` and `SFX` as children of `Master`; volume controls in Settings sub-panel (§9.19) target these buses.
+- [x] **Folder structure** — create empty directories: `res://scenes/`, `res://scripts/`, `res://data/`, `res://assets/icons/`, `res://assets/audio/sfx/`, `res://assets/audio/music/`, `res://assets/map/`; add `.gitkeep` in each empty folder.
+- [x] **`project.godot` — GodotSteam** (ready — enable plugin entry now) — enable the plugin entry in `project.godot` `[editor_plugins]` and confirm `steam_app_id.txt` stub present at repo root for local dev runs.
 
 ---
 

@@ -16,7 +16,7 @@
 *.pkg
 
 # Steam
-steam_appid.txt
+steam_app_id.txt
 
 # OS
 .DS_Store
@@ -36,3 +36,8 @@ __pycache__/
 
 # Saves (never commit player saves)
 user://
+
+# GodotSteam binaries
+*.dll
+*.so
+*.dylib
