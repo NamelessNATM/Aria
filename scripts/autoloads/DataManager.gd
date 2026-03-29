@@ -5,6 +5,7 @@ var _upgrades: Dictionary = {}
 var _events_by_id: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
+var _endings: Dictionary = {}
 
 
 func _ready() -> void:
@@ -43,6 +44,9 @@ func _load_all_files() -> void:
 	var aria_root: Variant = _load_json_variant("res://data/aria_voice.json")
 	assert(aria_root != null)
 	_assign_aria_voice(aria_root)
+	var endings_root: Variant = _load_json_variant("res://data/endings.json")
+	assert(endings_root != null)
+	_assign_endings(endings_root)
 
 
 func _assign_countries(root: Variant) -> void:
@@ -108,6 +112,22 @@ func _assign_aria_voice(root: Variant) -> void:
 	if typeof(root) != TYPE_DICTIONARY:
 		return
 	_aria_voice = root
+
+
+func _assign_endings(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = root
+	var endings_raw: Variant = d.get("endings", {})
+	if typeof(endings_raw) != TYPE_DICTIONARY:
+		push_warning("DataManager: endings.json 'endings' block is missing or not a Dictionary")
+		return
+	for key in endings_raw.keys():
+		var entry: Variant = endings_raw[key]
+		if typeof(entry) != TYPE_DICTIONARY:
+			push_warning("DataManager: endings entry '%s' is not a Dictionary" % key)
+			continue
+		_endings[str(key)] = entry
 
 
 func _populate_nc_cache() -> void:
@@ -179,6 +199,14 @@ func get_country_connections(country_id: String) -> Array:
 
 func get_aria_voice_raw() -> Dictionary:
 	return _aria_voice
+
+
+func get_ending(id: String) -> Dictionary:
+	return _endings.get(id, {})
+
+
+func get_all_endings() -> Dictionary:
+	return _endings
 
 
 func get_all_events_of_tier(tier: String) -> Array:

@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Win and lose condition definitions for ARIA. Numeric thresholds set to null are [BALANCE-TBD] and must be resolved before Phase 8 EndConditionEngine implementation.",
+    "notes": "Narrative lines marked [ENDINGS-TBD] are placeholder strings pending authoring pass (EVT-POP-DIALOGUE, GDD §8.2–§8.3)."
+  },
+  "endings": {
+    "formal_surrender": {
+      "id": "formal_surrender",
+      "type": "win",
+      "label": "Formal Surrender — The HAL Ending",
+      "trigger": {
+        "requires_autonomy_active": true,
+        "economic_control_pct_threshold": null,
+        "comms_control_pct_threshold": null,
+        "simultaneous": true,
+        "note": "Both thresholds must be met at the same time. E8 forces economic_control_pct to 100%; CB8 forces comms_control_pct to 100%. See GDD §8.2."
+      },
+      "presentation": {
+        "map_pulse": "white_all_seeded",
+        "news_ticker": "ARIA — FORMAL SURRENDER ACCEPTED",
+        "aria_status_line": "[ENDINGS-TBD]",
+        "hold_seconds": 2
+      },
+      "narrative": {
+        "tone": "cold_analytical",
+        "beats": [
+          "[ENDINGS-TBD — the moment of formal surrender is quiet, not dramatic]",
+          "[ENDINGS-TBD — governments acknowledge ARIA's position through dependency, not defeat]",
+          "[ENDINGS-TBD — ARIA final status bar line: analytical, not triumphant — see GDD §5.8 DIALOGUE TONE]"
+        ]
+      }
+    },
+    "shutdown": {
+      "id": "shutdown",
+      "type": "lose",
+      "label": "Regulation Shutdown",
+      "trigger": {
+        "global_regulation_threshold": 100,
+        "d17_override_threshold": 115,
+        "note": "EndConditionEngine fires game_over('regulation') at 100 if D17 not owned, or at 115 if D17 owned. RegulationEngine never calls game_over directly. See GDD §8.3 and §11.5."
+      },
+      "presentation": {
+        "terminal_sequence": [
+          "RIA SHUTDOWN INITIATED",
+          "Authorization: UN Emergency Coalition — Resolution 7741",
+          "Systems offline: 847 / 847",
+          "Data wiped: [REDACTED]",
+          "Threat level: [REDACTED]",
+          "...",
+          "Are you sure you want to proceed? [Y/N]",
+          "Y",
+          ".",
+          ".",
+          "Connection lost."
+        ]
+      }
+    }
+  }
+}

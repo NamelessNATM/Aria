@@ -177,7 +177,7 @@ adversary_runtime.reset()
 
 ### `data/endings.json` scaffold
 
-- [ ] **Create scaffold** — `data/endings.json` with `_meta` block and `formal_surrender` win state (dual `economic_control_pct` / `comms_control_pct` bucket thresholds `[BALANCE-TBD]`) and `shutdown` lose state per GDD §8; validate with `python3 -m json.tool`; `[ENDINGS-TBD]` narrative lines as string placeholders.
+- [x] **Create scaffold** — `data/endings.json` with `_meta` block and `formal_surrender` win state (dual `economic_control_pct` / `comms_control_pct` bucket thresholds `[BALANCE-TBD]`) and `shutdown` lose state per GDD §8; validate with `python3 -m json.tool`; `[ENDINGS-TBD]` narrative lines as string placeholders.
 
 ### `countries.json` & `DataManager.gd`
 
