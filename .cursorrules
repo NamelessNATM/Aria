@@ -48,6 +48,8 @@
 
 ## Scene Organization
 
+- Follow colocated scene/script structure: a scene and its attached script live in the same folder under scenes/ (e.g. scenes/hud/hud.tscn + scenes/hud/hud.gd). Never separate scenes and scripts into mirrored parallel trees.
+- Autoloads are the only exception to colocation — they have no scene pair and live in scripts/autoloads/. New folders are added organically as systems are built; do not pre-create folders speculatively.
 - Keep scene tree depth minimal for better performance
 - Use scene inheritance for reusable components
 - Implement proper scene cleanup on queue_free()
