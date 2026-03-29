@@ -6901,7 +6901,9 @@ GameState.gd — the single source of runtime truth
         The single method through which ALL Controlled% changes flow. Returns unapplied remainder. Logs source in debug builds. See §2.2 for full specification.
         Source tags include **`TRANSFER_SOURCE_ROUTE_TIMER`** for route-timer cross-country seeding (§2.3).
     Variables:
-    - cp: float                     ← current Compute Points
+    - cp: int                       ← Spendable balance; whole points only. Fractional income held in `cp_accumulator` before grant.
+    - cp_accumulator: float         ← default 0.0. Fractional CP income accumulator. Each tick: cp_accumulator += stream_a_rate * scaled_delta. When cp_accumulator >= 1.0: cp += int(cp_accumulator); cp_accumulator = fmod(cp_accumulator, 1.0).
+    - stream_a_rate: float          ← Flat passive Stream A income rate; increased by Spread tree upgrades. [BALANCE-TBD]
     - cp_per_sec: float             ← current total income rate
     - spread_rate_ceiling: float    ← §2.2; max spread rate given upgrades; default = BASE_RATE
     - actual_spread_rate: float     ← §2.2; current spread rate; drifts toward ceiling; default = BASE_RATE

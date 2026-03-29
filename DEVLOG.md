@@ -1,4 +1,11 @@
 ---
+### [v0.4.0] — 29 March 2026 — GameState.gd — CP fields block
+**WBS ref:** Phase 1 · GameState.gd — CP fields (cp, stream_a_rate, cp_per_sec, start 10)
+**What was built:** Created scripts/autoloads/GameState.gd with CP fields (cp: int = 10, cp_accumulator: float = 0.0, stream_a_rate: float = 0.0, cp_per_sec: float = 0.0) and four private helpers (_reset_cp_for_new_run, _refresh_cp_per_sec, _step_cp_accumulator, _flush_cp_accumulator_to_balance) plus public tick_passive_cp. cp type confirmed as int via Plague Inc reference (evoPoints = int); cp_accumulator pattern adopted from Plague Inc's fractional income accumulator. GDD §11.4 and WBS updated to add cp_accumulator field before implementation.
+**Test result:** --check-only --script pass on GameState.gd, exit code 0, no parse errors. Pre-existing missing main_menu.tscn error confirmed unrelated.
+**Notes:** stream_a_rate left at 0.0 [BALANCE-TBD] — no value in GDD yet. Autoload registration deferred to Phase 1 autoload task. EventBus cp_changed declaration deferred to Phase 3. tick_passive_cp caller (CPEngine / WorldMap) deferred to Phase 5.
+**Next:** Phase 1 — register all autoloads in project.godot (DataManager, GameState, EventBus, AudioManager, SaveManager).
+---
 ### [v0.3.1] — 29 March 2026 — GodotSteam project.godot entry confirmed
 **WBS ref:** Phase 0 · Task 0.3 (deferred sub-task)
 **What was built:** Confirmed Godot editor auto-wrote the [editor_plugins] entry for GodotSteam when plugin was enabled via UI. No manual edit required.

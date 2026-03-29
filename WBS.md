@@ -26,12 +26,13 @@
 
 ### GameState.gd — CP fields (`cp`, `stream_a_rate`, `cp_per_sec`, start 10)
 
-- [ ] **Define CP fields** — `cp` (int), `stream_a_rate` (float), `cp_per_sec` (float, derived); starting value **10** for `cp`.
-- [ ] **Implement `cp`** as an integer field in `GameState.gd`.
-- [ ] **Implement `stream_a_rate`** as a float field in `GameState.gd`.
-- [ ] **Implement `cp_per_sec`** as a derived float in `GameState.gd`, calculated from other parameters.
-- [ ] **Initialize `cp`** with starting value **10**.
-- [ ] **Signals / methods** — add what is needed to handle changes and updates to these CP fields.
+- [x] **Define CP fields** — `cp` (int), `cp_accumulator` (float, default 0.0), `stream_a_rate` (float), `cp_per_sec` (float, derived); starting value **10** for `cp`.
+- [x] **Implement `cp`** as an integer field in `GameState.gd`.
+- [x] **Implement `stream_a_rate`** as a float field in `GameState.gd`.
+- [x] **Implement `cp_accumulator`** as a float field in `GameState.gd`, default 0.0. Each tick: accumulate stream_a_rate × scaled_delta; grant floor to `cp` when >= 1.0; retain remainder.
+- [x] **Implement `cp_per_sec`** as a derived float in `GameState.gd`, calculated from other parameters.
+- [x] **Initialize `cp`** with starting value **10**.
+- [x] **Signals / methods** — add what is needed to handle changes and updates to these CP fields.
 
 ### GameState.gd — upgrade cost & resource fields
 
