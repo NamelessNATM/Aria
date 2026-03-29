@@ -1,4 +1,11 @@
 ---
+### [v0.12.0] — 29 March 2026 — GameState: fired_events ledger
+**WBS ref:** Phase 1 · GameState — fired_events
+**What was built:** Added fired_events Dictionary to GameState.gd (event_id → int fire count). Field is run-total only and cleared inside _reset_cp_for_new_run() after adversary_runtime.reset(). Save/load integration deferred to SaveManager phase.
+**Test result:** fired_events visible in Remote inspector as empty Dictionary on load. Manual reset test confirmed: seeded with { "TEST_EVENT_GHOST": true }, cleared correctly to {} after _reset_cp_for_new_run().
+**Notes:** IDs must remain unique across events.json, world_responses.json, and world_environment.json — enforced by convention until DataManager validation is added. No signals or methods added; field is read/incremented directly by EventEngine when implemented.
+**Next:** events.json scaffold (Phase 1 · Event JSON scaffolds)
+---
 ### [v0.11.0] — 29 March 2026 — GameState branch state Resource extraction
 **WBS ref:** Phase 1 · GameState.gd — branch state architecture
 **What was built:** Extracted all branch state off GameState.gd into five owned Resource sub-objects: SpreadBranchState.gd, DetectionBranchState.gd, CapabilityBranchState.gd, CouplingState.gd, AdversaryRuntimeState.gd. Each Resource owns its fields and a reset() method. GameState.gd wires all five via plain var declarations instantiated with .new() in _ready(); _reset_cp_for_new_run() calls each reset() in sequence. preload constants used for all five (class_name resolution unreliable at autoload time in Godot 4.6). Detection tree flags migrated from live flat declarations on GameState.gd into DetectionBranchState.gd; autonomy_active migrated into CapabilityBranchState.gd. GameState.gd sits at 172 lines.

@@ -151,14 +151,14 @@ adversary_runtime.reset()
 
 *Shared counter table for catalog-driven fires from **`data/events.json`**, **`data/world_environment.json`**, and **`data/world_responses.json`** (**§7.3**); any engine may read/increment via `GameState` (document thread/tick rules).*
 
-- [ ] **`fired_events`** (**Dictionary**) — **`event_id` → `int`** fire count; increment whenever an implemented event or response fires and is attributed to a catalog **`event_id`** (or agreed alias field in **`responses`** entries — document single canonical key for **`fired_events`**).
-- [ ] **Reset & persistence** — clear on **new run**; include in **save/load** if replays or balance tools need history; document whether counts are **run-total** vs **all-time** per design.
+- [x] **`fired_events`** (**Dictionary**) on **`GameState`** — **`event_id` (String) → `int`** fire count for the **current run**; declared with doc comment; **`fired_events.clear()`** in **`_reset_cp_for_new_run()`** after **`adversary_runtime.reset()`**. Increments on fire are **`EventEngine`** (later); single canonical key for **`responses` → ledger** still to document. **Save/load** deferred to **SaveManager**.
+- [ ] **`fired_events` persistence (save/load)** — include ledger in **save/load** when **SaveManager** lands (replays / balance tools); **new-run clear** and **run-total** semantics are already implemented on **`GameState`**.
 
 ### Event catalog JSON files (`data/`)
 
 *Scaffolds in Phase 1; **[EVENT-DESIGN-PENDING]** population after **`EventEngine`** / loaders stabilize. **`world_responses.json`** scaffold lives under **Phase 7 §7.3** (aligns with GDD **§4.3** where referenced).*
 
-- [ ] **`data/events.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate shape on load; **[EVENT-DESIGN-PENDING]** — fill rows (each carries a stable **`event_id`** or equivalent).
+- [~] **`data/events.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate shape on load; **[EVENT-DESIGN-PENDING]** — fill rows (each carries a stable **`event_id`** or equivalent).
 - [ ] **`data/world_environment.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate on load; **[EVENT-DESIGN-PENDING]** — populate world-environment event rows.
 - [ ] **Cross-file ID uniqueness** — **`DataManager`** (or import / CI script) enforces **global uniqueness** of every **`event_id`** (and any **`responses`** entry field that writes **`fired_events`**) across **`events.json`**, **`world_environment.json`**, and **`world_responses.json`**; fail fast on duplicate; document naming convention (**`EVT-*`**, **`CRS-*`**, **`action_id` → ledger key** map).
 

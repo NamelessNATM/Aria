@@ -44,6 +44,13 @@ var infiltration_map: Dictionary = {}
 #   controlled_pct (float), is_seeded (bool), local_regulation (float).
 # Populated by Phase 4 (InfiltrationEngine). Empty until then.
 
+## Shared fire-count ledger used by EventEngine to gate DAG prerequisites.
+## Key: event_id (String, unique across events.json / world_responses.json /
+##      world_environment.json). Value: int fire count for the current run.
+## Counts are run-total only — cleared in _reset_cp_for_new_run().
+## Save/load integration is deferred to SaveManager (later phase).
+var fired_events: Dictionary = {}
+
 var game_speed: float = 1.0
 # Drives sim integration (GDD §2.7). Consumers use: scaled_delta = delta * GameState.game_speed
 # Engine.time_scale must NEVER be set to game_speed — this causes double speed application (GDD BUG-2).
@@ -96,6 +103,7 @@ func _reset_cp_for_new_run() -> void:
 	capability.reset()
 	coupling.reset()
 	adversary_runtime.reset()
+	fired_events.clear()
 	_refresh_cp_per_sec()
 
 
