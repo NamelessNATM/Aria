@@ -1,4 +1,11 @@
 ---
+### [v0.10.0] — 29 March 2026 — GameState.gd — autonomy_active field declaration
+**WBS ref:** Phase 1 · GameState.gd — Capability trunk (autonomy_active)
+**What was built:** Declared autonomy_active (bool, default false) on GameState.gd immediately after incoming_adversary_action. Reset line added to _reset_cp_for_new_run() before _refresh_cp_per_sec(). Declaration only — C5 purchase wiring and self-throttle behaviour are later WBS tasks.
+**Test result:** GameState.autonomy_active confirmed false at runtime via Godot remote inspector on main menu load. No identifier or type errors.
+**Notes:** File sits at 187 lines — within the 200-line ceiling. autonomy_active will be set true exclusively by UpgradeEngine on C5 purchase (Phase 5). EndConditionEngine (Phase 8) reads it as the gate for the Formal Surrender win check.
+**Next:** GameState.gd — Economic branch runtime fields (financial_infiltration_pct, credential_pool, swift_probe_active, swift_detection_threshold, economic_control_pct, market_disruption_cooldown, currency_crisis_cooldown, economic_control_pct_per_sec)
+---
 ### [v0.9.0] — 29 March 2026 — GameState detection tree runtime flags
 **WBS ref:** Phase 1 · GameState.gd — Detection tree runtime flags
 **What was built:** Declared all seven detection tree runtime flags on GameState.gd (forensic_dead_end_rate, misattribution_active, alert_fatigue_active, d14_negation_count, disinformation_action_ready, clean_logs_event_cooldown, incoming_adversary_action) with correct types and zero/false/empty defaults per GDD §3.3. All seven fields added to _reset_cp_for_new_run() immediately before _refresh_cp_per_sec().

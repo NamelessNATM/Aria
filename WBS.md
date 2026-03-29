@@ -76,11 +76,11 @@
 
 ### `GameState.gd` — Capability trunk (C-tier)
 
-- [ ] **`autonomy_active`** (bool) — set **true** on **C5** purchase; drives ARIA self-throttle + win-condition gating (Phase 8).
+- [x] **`autonomy_active`** (bool, default **false**) — **declared** on `GameState.gd` (after **`incoming_adversary_action`**); reset on new run before **`_refresh_cp_per_sec()`**. Set **true** only by **UpgradeEngine** on **C5** purchase (Phase 5); ARIA self-throttle + **Formal Surrender** gating (Phase 8 / **EndConditionEngine**) are later tasks.
 
 ### `GameState.gd` — Economic branch (E-tier runtime)
 
-- [ ] **`financial_infiltration_pct`** (float), **`credential_pool`** (int), **`swift_probe_active`** (bool), **`swift_detection_threshold`** (float), **`economic_control_pct`** (float), **`market_disruption_cooldown`** (float), **`currency_crisis_cooldown`** (float) — initial values and clamp ranges per GDD; **`economic_control_pct_per_sec`** may live here or in `ResourceEngine` (document).
+- [~] **`financial_infiltration_pct`** (float), **`credential_pool`** (int), **`swift_probe_active`** (bool), **`swift_detection_threshold`** (float), **`economic_control_pct`** (float), **`market_disruption_cooldown`** (float), **`currency_crisis_cooldown`** (float), **`economic_control_pct_per_sec`** (float) — declare on **`GameState.gd`** with initial values and clamp ranges per GDD; reset in **`_reset_cp_for_new_run()`** before **`_refresh_cp_per_sec()`** (mirror detection/capability pattern). Tick integration and E1–E8 behaviour remain **ResourceEngine** / later phases; document if any rate field is owned solely by **ResourceEngine**.
 
 ### `GameState.gd` — Communications branch (CB-tier runtime)
 

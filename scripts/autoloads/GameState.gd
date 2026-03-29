@@ -69,6 +69,8 @@ var incoming_adversary_action: String = ""
 # D17: populated by AdversaryEngine when D17 owned. Empty string = no warning active.
 # UI reads this each frame; AdversaryEngine is sole writer.
 
+var autonomy_active: bool = false
+
 # --- Transfer Source Tags (GDD §2.2 / §11.4) ---
 # Passed to transfer_controlled() as source_tag.
 # Used for debug logging and balance tracing.
@@ -108,6 +110,7 @@ func _reset_cp_for_new_run() -> void:
 	disinformation_action_ready = false
 	clean_logs_event_cooldown = 0.0
 	incoming_adversary_action = ""
+	autonomy_active = false
 	_refresh_cp_per_sec()
 
 
