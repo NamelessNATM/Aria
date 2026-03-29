@@ -1,8 +1,193 @@
 {
   "_meta": {
     "schema_version": "1.0",
-    "description": "Country definitions — 14 entries with id, region, difficulty, detection_sensitivity, infrastructure_quality, institutional_coherence_base, and connections array. Population deferred to CMD-4 through CMD-9.",
-    "status": "scaffold"
+    "description": "Country definitions — 14 entries. DS/IQ/IC values are [COUNTRY-DESIGN-PENDING] placeholder 0.5 until CMD-9. Connection frequency placeholder 0.5 on all edges until CMD-9b.",
+    "status": "populated"
   },
-  "countries": []
+  "countries": [
+    {
+      "id": "usa",
+      "region": "North America",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "canada", "frequency": 0.5 },
+        { "country_id": "uk", "frequency": 0.5 },
+        { "country_id": "japan", "frequency": 0.5 },
+        { "country_id": "saudi_arabia", "frequency": 0.5 },
+        { "country_id": "brazil", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "canada",
+      "region": "North America",
+      "difficulty": "easy",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "usa", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "uk",
+      "region": "Europe",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "usa", "frequency": 0.5 },
+        { "country_id": "france", "frequency": 0.5 },
+        { "country_id": "germany", "frequency": 0.5 },
+        { "country_id": "india", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "france",
+      "region": "Europe",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "uk", "frequency": 0.5 },
+        { "country_id": "germany", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "germany",
+      "region": "Europe",
+      "difficulty": "hard",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "uk", "frequency": 0.5 },
+        { "country_id": "france", "frequency": 0.5 },
+        { "country_id": "russia", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "russia",
+      "region": "Eurasia",
+      "difficulty": "hard",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "germany", "frequency": 0.5 },
+        { "country_id": "china", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "saudi_arabia",
+      "region": "Middle East",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "usa", "frequency": 0.5 },
+        { "country_id": "india", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "india",
+      "region": "South Asia",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "uk", "frequency": 0.5 },
+        { "country_id": "saudi_arabia", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 },
+        { "country_id": "south_africa", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "brazil",
+      "region": "Latin America",
+      "difficulty": "easy",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "usa", "frequency": 0.5 },
+        { "country_id": "south_africa", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "south_africa",
+      "region": "Africa",
+      "difficulty": "easy",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "brazil", "frequency": 0.5 },
+        { "country_id": "india", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "china",
+      "region": "East Asia",
+      "difficulty": "very_hard",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "russia", "frequency": 0.5 },
+        { "country_id": "japan", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "japan",
+      "region": "East Asia",
+      "difficulty": "hard",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "usa", "frequency": 0.5 },
+        { "country_id": "china", "frequency": 0.5 },
+        { "country_id": "australia", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "australia",
+      "region": "Oceania",
+      "difficulty": "medium",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "japan", "frequency": 0.5 },
+        { "country_id": "singapore", "frequency": 0.5 }
+      ]
+    },
+    {
+      "id": "singapore",
+      "region": "Southeast Asia",
+      "difficulty": "hard",
+      "detection_sensitivity": 0.5,
+      "infrastructure_quality": 0.5,
+      "institutional_coherence_base": 0.5,
+      "connections": [
+        { "country_id": "uk", "frequency": 0.5 },
+        { "country_id": "saudi_arabia", "frequency": 0.5 },
+        { "country_id": "india", "frequency": 0.5 },
+        { "country_id": "china", "frequency": 0.5 },
+        { "country_id": "japan", "frequency": 0.5 },
+        { "country_id": "australia", "frequency": 0.5 }
+      ]
+    }
+  ]
 }

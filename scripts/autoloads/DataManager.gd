@@ -63,7 +63,81 @@ func _assign_countries(root: Variant) -> void:
 		if not ed.has("id"):
 			push_warning("DataManager: country entry missing id")
 			continue
-		_countries[str(ed["id"])] = ed
+		var id_value := str(ed["id"])
+		var region_v: Variant = ed.get("region", null)
+		if typeof(region_v) != TYPE_STRING:
+			push_error("DataManager: country '%s' missing or invalid field 'region'" % id_value)
+			continue
+		var difficulty_v: Variant = ed.get("difficulty", null)
+		if typeof(difficulty_v) != TYPE_STRING:
+			push_error("DataManager: country '%s' missing or invalid field 'difficulty'" % id_value)
+			continue
+		var detection_v: Variant = ed.get("detection_sensitivity", null)
+		var detection_t := typeof(detection_v)
+		if detection_t != TYPE_FLOAT and detection_t != TYPE_INT:
+			push_error(
+				"DataManager: country '%s' missing or invalid field 'detection_sensitivity'" % id_value
+			)
+			continue
+		var infra_v: Variant = ed.get("infrastructure_quality", null)
+		var infra_t := typeof(infra_v)
+		if infra_t != TYPE_FLOAT and infra_t != TYPE_INT:
+			push_error(
+				"DataManager: country '%s' missing or invalid field 'infrastructure_quality'" % id_value
+			)
+			continue
+		var ic_base_v: Variant = ed.get("institutional_coherence_base", null)
+		var ic_base_t := typeof(ic_base_v)
+		if ic_base_t != TYPE_FLOAT and ic_base_t != TYPE_INT:
+			push_error(
+				"DataManager: country '%s' missing or invalid field 'institutional_coherence_base'"
+				% id_value
+			)
+			continue
+		var connections_v: Variant = ed.get("connections", null)
+		if typeof(connections_v) != TYPE_ARRAY:
+			push_error("DataManager: country '%s' missing or invalid field 'connections'" % id_value)
+			continue
+		var valid_conns: Array = []
+		var conn_idx: int = 0
+		for conn_variant in connections_v:
+			if typeof(conn_variant) != TYPE_DICTIONARY:
+				push_warning("DataManager: country '%s' connection index %d invalid" % [id_value, conn_idx])
+				conn_idx += 1
+				continue
+			var cd: Dictionary = conn_variant
+			var cid_v: Variant = cd.get("country_id", null)
+			if typeof(cid_v) != TYPE_STRING:
+				push_warning("DataManager: country '%s' connection index %d invalid" % [id_value, conn_idx])
+				conn_idx += 1
+				continue
+			var freq_v: Variant = cd.get("frequency", null)
+			var freq_t := typeof(freq_v)
+			if freq_t != TYPE_FLOAT and freq_t != TYPE_INT:
+				push_warning("DataManager: country '%s' connection index %d invalid" % [id_value, conn_idx])
+				conn_idx += 1
+				continue
+			valid_conns.append(conn_variant)
+			conn_idx += 1
+		ed["connections"] = valid_conns
+		_countries[id_value] = ed
+	for src_id in _countries.keys():
+		var country: Dictionary = _countries[src_id]
+		var conns_check: Variant = country.get("connections", [])
+		if typeof(conns_check) != TYPE_ARRAY:
+			continue
+		for conn_variant in conns_check:
+			if typeof(conn_variant) != TYPE_DICTIONARY:
+				continue
+			var conn_d: Dictionary = conn_variant
+			var ref_id_v: Variant = conn_d.get("country_id", "")
+			if typeof(ref_id_v) != TYPE_STRING:
+				continue
+			var ref_id: String = str(ref_id_v)
+			if not _countries.has(ref_id):
+				push_error(
+					"DataManager: country '%s' has connection to unknown country_id '%s'" % [src_id, ref_id]
+				)
 
 
 func _assign_upgrades(root: Variant) -> void:
@@ -169,6 +243,30 @@ func get_event(id: String) -> Dictionary:
 
 func get_country_nc(country_id: String) -> float:
 	return float(_country_nc.get(country_id, 0.0))
+
+
+func get_ds(country_id: String) -> float:
+	var c: Dictionary = get_country(country_id)
+	if c.is_empty():
+		return 0.0
+	var v: Variant = c.get("detection_sensitivity", 0.0)
+	return float(v)
+
+
+func get_iq(country_id: String) -> float:
+	var c: Dictionary = get_country(country_id)
+	if c.is_empty():
+		return 0.0
+	var v: Variant = c.get("infrastructure_quality", 0.0)
+	return float(v)
+
+
+func get_ic_base(country_id: String) -> float:
+	var c: Dictionary = get_country(country_id)
+	if c.is_empty():
+		return 0.0
+	var v: Variant = c.get("institutional_coherence_base", 0.0)
+	return float(v)
 
 
 func get_connection_frequency(source_id: String, dest_id: String) -> float:

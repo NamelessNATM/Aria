@@ -1,4 +1,11 @@
 ---
+### [v0.16.0] — 29 March 2026 — countries.json population + DataManager validation & accessors
+**WBS ref:** Phase 1 · countries.json & DataManager.gd — CMD-4 tasks
+**What was built:** Populated `data/countries.json` with all 14 country entries (id, region, difficulty, detection_sensitivity, infrastructure_quality, institutional_coherence_base, connections). All DS/IQ/IC values set to placeholder 0.5 `[COUNTRY-DESIGN-PENDING]`; all connection frequencies set to placeholder 0.5 pending CMD-9b. Connections populated from the canonical §2.5 graph — two missing mirrors corrected in GDD §2.5 first (usa ↔ brazil, india ↔ south_africa now fully bidirectional). Added field-presence and type validation to `_assign_countries()` in `DataManager.gd`: fails fast per-entry on missing region, difficulty, DS, IQ, IC, or connections; validates each connection object for country_id (String) and frequency (numeric); runs a post-load cross-reference check for unknown connection target ids. Added three new public accessors: `get_ds()`, `get_iq()`, `get_ic_base()` — each delegates to `get_country()` and returns a float (0.0 on miss). DataManager.gd is now 318 lines — data-script exemption applies.
+**Test result:** Headless boot clean — exit 0, no errors, no warnings. All 14 countries loaded and cross-reference validated silently.
+**Notes:** GDD §2.5 corrected before JSON was written (Rule 8). `difficulty` values use snake_case strings (`"very_hard"` for China) to match id conventions — consistent with how they will be read in code. DS/IQ/IC and frequency values remain `[COUNTRY-DESIGN-PENDING]` and are blocked until CMD-9/CMD-9b (Phase 14).
+**Next:** CMD-5 — loader validation task (Loader validation WBS subtask) is now complete as part of this entry. Next open CMD task per WBS.
+---
 ### [v0.15.0] — 29 March 2026 — endings.json scaffold + DataManager wiring
 **WBS ref:** Phase 1 · data/endings.json scaffold
 **What was built:** Created `data/endings.json` with `_meta` block, `formal_surrender` win state (dual `economic_control_pct` / `comms_control_pct` thresholds set to `null` as `[BALANCE-TBD]`), and `shutdown` lose state with terminal sequence copy per GDD §8. Wired into `DataManager.gd`: `_endings` dict, `_assign_endings()`, `_load_all_files()` load call, and `get_ending()` / `get_all_endings()` accessors.

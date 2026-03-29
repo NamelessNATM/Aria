@@ -781,14 +781,14 @@ Cross-country route-timer spread only fires along these **`country_id` ↔ `coun
 All connections are internet connections (undersea cable / IXP routing). All frequency values **[COUNTRY-DESIGN-PENDING]**; placeholder **0.5** for all connections.
 
 ```
-usa: canada, uk, japan, saudi_arabia
+usa: canada, uk, japan, saudi_arabia, brazil
 canada: usa
 uk: usa, france, germany, india, singapore
 france: uk, germany
 germany: uk, france, russia
 russia: germany, china
 saudi_arabia: usa, india, singapore
-india: uk, saudi_arabia, singapore
+india: uk, saudi_arabia, singapore, south_africa
 brazil: usa, south_africa
 south_africa: brazil, india
 china: russia, japan, singapore

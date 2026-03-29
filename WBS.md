@@ -182,15 +182,15 @@ adversary_runtime.reset()
 ### `countries.json` & `DataManager.gd`
 
 - [x] **14 country entries** — `countries.json` contains exactly **14** rows, each keyed or identified consistently with map/UI **`id`** strings used elsewhere.
-- [ ] **Core fields per country** — every entry includes **`id`**, **`region`**, **`difficulty`**, plus these **floats** **[COUNTRY-DESIGN-PENDING]** until balance locks: **`detection_sensitivity`** (**DS**), **`infrastructure_quality`** (**IQ**), **`institutional_coherence_base`** (**IC** base); use agreed placeholder numerics in JSON.
-- [ ] **Loader validation** — `DataManager` (or import script) validates presence/type of these fields and fails fast on missing countries or unknown `id` references in `connections`.
-- [ ] **`connections` array shape** — per country, outgoing links as objects `{ "country_id": "<id>", "frequency": <float> }`; **do not** store **NC** in JSON.
-- [ ] **Canonical graph (§2.5)** — populate every country’s `connections` from the **canonical connection list in GDD §2.5**; **`frequency`: 0.5** on **all** edges; **mirror** undirected adjacency (**both** directions: if *A* lists *B*, *B* lists *A* with the same frequency).
-- [ ] **Derived NC on load** — `DataManager.gd` (or loader): after parsing `countries.json`, compute **NC** per country as the **sum of `frequency`** over that country’s `connections` entries; cache in memory.
-- [ ] **`get_country_nc(country_id)`** — public accessor returning cached NC; document whether NC is recomputed on hot-reload / modding.
-- [ ] **`get_ds(country_id)`** — returns **`detection_sensitivity`** for sim/UI (**DS**); **> 0** guaranteed by data validation.
-- [ ] **`get_iq(country_id)`** — returns **`infrastructure_quality`** (**IQ**).
-- [ ] **`get_ic_base(country_id)`** — returns **`institutional_coherence_base`** for **Phase 7** `ic_current` seed.
+- [x] **Core fields per country** — every entry includes **`id`**, **`region`**, **`difficulty`**, plus these **floats** **[COUNTRY-DESIGN-PENDING]** until balance locks: **`detection_sensitivity`** (**DS**), **`infrastructure_quality`** (**IQ**), **`institutional_coherence_base`** (**IC** base); use agreed placeholder numerics in JSON.
+- [x] **Loader validation** — `DataManager` (or import script) validates presence/type of these fields and fails fast on missing countries or unknown `id` references in `connections`.
+- [x] **`connections` array shape** — per country, outgoing links as objects `{ "country_id": "<id>", "frequency": <float> }`; **do not** store **NC** in JSON.
+- [x] **Canonical graph (§2.5)** — populate every country’s `connections` from the **canonical connection list in GDD §2.5**; **`frequency`: 0.5** on **all** edges; **mirror** undirected adjacency (**both** directions: if *A* lists *B*, *B* lists *A* with the same frequency).
+- [x] **Derived NC on load** — `DataManager.gd` (or loader): after parsing `countries.json`, compute **NC** per country as the **sum of `frequency`** over that country’s `connections` entries; cache in memory.
+- [x] **`get_country_nc(country_id)`** — public accessor returning cached NC; document whether NC is recomputed on hot-reload / modding.
+- [x] **`get_ds(country_id)`** — returns **`detection_sensitivity`** for sim/UI (**DS**); **> 0** guaranteed by data validation.
+- [x] **`get_iq(country_id)`** — returns **`infrastructure_quality`** (**IQ**).
+- [x] **`get_ic_base(country_id)`** — returns **`institutional_coherence_base`** for **Phase 7** `ic_current` seed.
 
 ---
 
