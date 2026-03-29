@@ -1,4 +1,11 @@
 ---
+### [v0.23.0] — 2026-03-30 — Country map states & 100% celebration (§2.3)
+**WBS ref:** Phase 2 · Task 2.3
+**What was built:** Seven country polygon visual states (untouched through controlled, plus pushback) driven from GDD §9.5; per-country border colour and pulse animation tied to infiltration tier; pushback shifts lit-dot colour #00FFD9 → #E74C3C and border to #E74C3C with 5s stub timer on adversary_action_fired; one-shot 100% celebration per country per run (0.6s fill-to-white, 18 particles, 0.8s duration, fade last 0.3s). Five new colocated scripts extracted to keep WorldMap.gd and WorldMapMapCanvas.gd under 200 lines. GDD §9.5 and WBS §2.3/2.4/2.5 updated prior to implementation to remove polygon fill progression (dots are sole infiltration readout), remove Treaty Nation as a map state, and establish connection line states for route-blocked/self-isolated.
+**Test result:** Headless boot clean after preload fixes (class_name resolution at autoload time — known project rule). Manual in-editor verification: set_controlled usa 15/60/100 and set_controlled canada 100 all produced correct visual behaviour — tier borders, pulse animation, celebration fire, one-shot flag, independent per-country celebration.
+**Notes:** Pushback visual is a 5s stub timer; canonical action_id allowlist from world_responses.json deferred until AdversaryEngine wires (TODO comment in WorldMapCelebrationPushback.gd). Centroid computed locally from DataManager.get_country_polygon() — InfiltrationDotLatticeLayout not touched. Treaty mechanic terminology cleanup (GDD lines 5108–5123, WBS lines 581–582) tagged [TREATY-CLEANUP] under WBS §6.6 for a separate pass. Route-blocked / self-isolated connection line states (§2.5) remain open.
+**Next:** §2.1 visual polish or §2.4 pushback dot count drop and §2.5 severed connection lines.
+---
 ### [v0.22.0] — 2026-03-30 — Infiltration dot lattice (§2.2)
 **WBS ref:** Phase 2 · §2.2
 **What was built:** InfiltrationDotLatticeLayout.gd — area-derived pool sizing

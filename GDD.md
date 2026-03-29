@@ -864,7 +864,7 @@ Each country polygon contains a **pre-positioned dot pool** (pool size derived f
 | Active / growing | Lit dot count rises; border may brighten; optional pulse |
 | Near full control | Most pool dots lit; strong fill / glow |
 | Fully Controlled (100% Controlled%) | Full celebration — bright fill, ARIA watermark optional, steady glow |
-| Pushback active | Red flash on node, fill drops visibly, warning icon |
+| Pushback active | Dots shift from `#00FFD9` → `#E74C3C`; polygon fill remains `#1A2030`; border `#E74C3C` |
 
 **Fully Controlled Celebration — Animation Spec**
 
@@ -6558,15 +6558,25 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 | State | Fill | Border | Animation |
 |-------|------|--------|-----------|
 | 0% (untouched) | `#1A2030` | `#2A3545` dim | None |
-| Seeded 1–10% | `#1A2030` + faint ARIA tint | Brightens | Slow pulse 3s |
-| Growing 10–50% | ARIA colour 40% opacity | ARIA colour | Medium pulse 2s |
-| Dominant 50–90% | ARIA colour 75% opacity | ARIA colour bright | Fast pulse 1s |
-| Controlled 90–100% | ARIA colour full + watermark | Full bright | Steady glow |
-| Pushback active | Red flash overlay | Red `#E74C3C` | Flash 3× then fade |
-| Treaty Nation | Blue-grey overlay | `#2980B9` dashed | None |
-| Self-isolated | Dark grey overlay | `#555555` dashed red X | None |
+| Seeded 1–10% | `#1A2030` | Brightens | Slow pulse 3s |
+| Growing 10–50% | `#1A2030` | ARIA colour | Medium pulse 2s |
+| Dominant 50–90% | `#1A2030` | ARIA colour bright | Fast pulse 1s |
+| Controlled 90–100% | `#1A2030` | Full bright | Steady glow |
+| Pushback active | `#1A2030` | `#E74C3C` | Dots shift from `#00FFD9` → `#E74C3C` |
+| Route Blocked | n/a — line state only | n/a | See connection line states below |
+| Self-Isolated | n/a — line state only | n/a | See connection line states below |
 
-Note: ARIA colour = single brand colour [DESIGN-TBD] not per-sector colours. All countries use the same ARIA colour at different opacities.
+Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd`). Used for country border tints and pulse animations only — not polygon fills. Polygon fill is static `#1A2030` for all infiltration states; the dot lattice (§2.2) is the sole visual readout for infiltration progression.
+
+**Connection line states:**
+
+| State | Trigger | Stroke colour | Pattern |
+|-------|---------|---------------|---------|
+| Active (default) | Normal operation | `#00AA88` | Short regular dashes, 1.25 px |
+| Route Blocked | Single connection severed by narrative event | `#4A5568` | Dashed |
+| Self-Isolated | All connections from a country severed | `#4A5568` | Dashed |
+
+Note: Route Blocked and Self-Isolated share the same line colour `#4A5568`. No country polygon fill or border changes for either state — the connection line is the sole visual indicator. Treaty Nation is a narrative event only; its mechanical effects are documented in §6.6 and the event graph.
 
 **Clickable burst nodes** (Section 1.2, Burst Income) float above the map as animated circles.
 They glow at their type colour, pulse once per second, fade when their type expiry elapses (CONTROL: 5 seconds, THREAT: 15 seconds, SPREAD: 5 seconds — see §1.2 for authoritative expiry values).

@@ -230,24 +230,23 @@ adversary_runtime.reset()
 
 ### 2.3 `WorldMap.gd` — country visual states & celebration
 
-- [ ] **Eight map states** — drive country silhouette readout from **GDD §9.5** state table: **untouched**, **seeded**, **growing**, **dominant**, **controlled**, **pushback**, **treaty**, **self-isolated**; per state set **fill opacity**, **border colour**, and **pulse** animation (where applicable); **single** **ARIA** brand **base** colour at **varying opacities** across states **[DESIGN-TBD — lock hex with art pass]**; reconcile with **§2.2** dots and **§2.4**–**§2.6** overlays (treaty / Formal Review / isolation — document precedence when multiple apply).
-- [ ] **100% celebration (one-shot)** — first time a country hits **100%**, play **full celebration** **once** per country per run (track flag): **0.6s** fill transition, **18** particles with **colour / lifetime / velocity / size** from **GDD §2.8** table; reset flag rules if save/load replays — document (**fully controlled** visuals — no duplicate spec beyond **§2.8**).
+- [x] **Seven map states** — drive country silhouette readout from **GDD §9.5** state table: **untouched**, **seeded**, **growing**, **dominant**, **controlled**, **pushback**, **self-isolated**; polygon fill is static `#1A2030` for all states; dots are sole infiltration readout (§2.2); pushback shifts dot colour from `#00FFD9` → `#E74C3C` and border to `#E74C3C`; self-isolated and route-blocked are connection-line states only (`#4A5568`) — no polygon change; ARIA brand colour `#00FFD9` used for border tints and pulse only; document precedence when multiple states apply simultaneously.
+- [x] **100% celebration (one-shot)** — first time a country hits **100%**, play **full celebration** **once** per country per run (track flag): **0.6s** fill transition, **18** particles with **colour / lifetime / velocity / size** from **GDD §2.8** table; reset flag rules if save/load replays — document (**fully controlled** visuals — no duplicate spec beyond **§2.8**).
 
 ### 2.4 `WorldMap.gd` — pushback visual
 
-- [ ] **Red flash** — brief **red** flash on the affected **country node** / silhouette when pushback fires.
-- [ ] **Fill drop** — **visible** drop in fill / lit-dot readout matching the new (lower) `controlled_pct` (animate or snap per GDD).
-- [ ] **Warning icon** — show **warning** affordance on or above that country for a defined duration or until dismissed per GDD.
+- [ ] **Pushback visual** — on pushback fire: shift all lit dots in that country from `#00FFD9` → `#E74C3C` and border to `#E74C3C`; revert both when pushback clears; polygon fill stays `#1A2030` throughout.
+- [ ] **Dot count drop** — animate or snap lit-dot count down to match the new (lower) `controlled_pct` when pushback fires; dot pool is the sole infiltration readout per §2.2.
 
 ### 2.5 `WorldMap.gd` — self-isolation visual
 
-- [ ] **Red X on severed connections** — for each country in **`GameState.coupling.self_isolated_countries`**, draw a **red X** on **all** backbone connection segments incident to that country; lines read as **severed** (style distinct from normal **`#00AA88`** dashes — document stroke/color).
+- [ ] **Severed connection lines** — for each country in `GameState.coupling.self_isolated_countries`, change all backbone connection segments incident to that country from `#00AA88` → `#4A5568` dashed; route-blocked changes a single edge; self-isolated changes all edges from that country; no polygon or border change on the country node; spec locked in GDD §9.5.
 - [ ] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 
 - [ ] **Formal Review** — on affected **`country_id`** (Phase 6 **§6.6** Threshold 1): **amber** outline **`#F5A623`**, stroke width **3px**, **opacity pulse** **0.35 → 1.0**, **1.2s** **ease-in-out** **sine** loop; clear when Formal Review expires.
-- [ ] **Treaty Nation** — distinct indicator on **treaty** country nodes while **Threshold 3** treaty state is active (**§6.6**); art treatment **[DESIGN-TBD]** (icon, border, hatch — lock in GDD / Phase 12).
+- [ ] **Route Blocked / Self-Isolated line states** — when a narrative event triggers a blocked connection or country self-isolation, change affected connection line(s) from `#00AA88` → `#4A5568`; route-blocked affects a single edge; self-isolated affects all edges from that country; no polygon fill or border change on the country node; art treatment locked in GDD §9.5.
 
 ### 2.7 `WorldMap.gd` — simulation tick orchestrator
 
@@ -580,6 +579,7 @@ adversary_runtime.reset()
 - [ ] **Auto-fire `CRS-04`** — **+6%** regulation spike (apply per **Source 3** / direct spike rules — document).
 - [ ] **Treaty Nations** — mark **3** countries **weighted toward high DS** as treaty members; **treaty** countries **block route-timer spread from non-treaty neighbours** (define edge direction / neighbour rule in **InfiltrationEngine**).
 - [ ] **Escalation multipliers** — while treaty window active (or per GDD): **×2.0** regulation **rate** (scope: global vs treaty-only — document); **`DS_effective × 1.5`** in treaty countries (coordinate **§6.4**).
+- [ ] **Treaty mechanic terminology cleanup** — GDD §6.6 / event lines 5108–5123 still reference "Treaty Nations" as a country-level state with DS boost ×1.5 and route-timer spread blocking; reconcile this language with the updated §9.5 model (treaty is a narrative event only, not a polygon state); update GDD prose and any WBS task descriptions that imply a treaty country node visual; tagged `[TREATY-CLEANUP]`.
 
 #### Threshold 4 (80%)
 

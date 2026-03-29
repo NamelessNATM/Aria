@@ -1,12 +1,14 @@
 extends Control
 class_name WorldMapMapCanvas
-## Single paint pass: hex grid → country fills → backbone → route pulses (WBS §2.1).
+## Single paint pass: hex → countries (§2.3) → dots → backbone → route pulses → celebration particles.
+
+const _WorldMapMapCanvasCountries := preload("res://scenes/world_map/WorldMapMapCanvasCountries.gd")
 
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
-const COLOUR_COUNTRY_FILL := Color(0.1, 0.14, 0.18, 0.92)
 const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
 const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
+## Fallback if parent has no §2.3 getters.
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
 
 const HEX_CELL_RADIUS_DATA := 72.0
@@ -20,6 +22,7 @@ const PULSE_RADIUS := 4.0
 
 var _backbone_pairs: Array = []
 
+
 func _ready() -> void:
 	_backbone_pairs = WorldMapGraph.build_deduped_country_pairs()
 
@@ -28,12 +31,17 @@ func _draw() -> void:
 	if size.x < 1.0 or size.y < 1.0:
 		return
 	_draw_hex_grid()
-	_draw_country_fills()
+	_WorldMapMapCanvasCountries.draw_fills_and_borders(
+		self, VIEWBOX_SIZE, size, _data_point_to_local, get_parent()
+	)
 	_draw_infiltration_dots()
 	_draw_backbone()
 	var p: Node = get_parent()
 	if p != null and p.has_method(&"get_route_pulses"):
 		_draw_route_pulses(p.call(&"get_route_pulses") as Array)
+	_WorldMapMapCanvasCountries.draw_celebration_particles(
+		self, VIEWBOX_SIZE, size, _data_point_to_local, get_parent()
+	)
 
 
 func _data_point_to_local(p: Vector2) -> Vector2:
@@ -44,19 +52,6 @@ func _draw_hex_grid() -> void:
 	var grid_colour := Color(1.0, 1.0, 1.0, HEX_GRID_ALPHA)
 	var to_local := _data_point_to_local
 	WorldMapHexGrid.draw_hex_grid(self, VIEWBOX_SIZE, to_local, HEX_CELL_RADIUS_DATA, grid_colour)
-
-
-func _draw_country_fills() -> void:
-	for country_id: String in DataManager.get_all_country_ids():
-		var poly: Dictionary = DataManager.get_country_polygon(country_id)
-		if poly.is_empty():
-			continue
-		var pts_raw: Variant = poly.get("points", [])
-		if typeof(pts_raw) != TYPE_ARRAY:
-			continue
-		var local_pts := _polygon_points_to_local(pts_raw as Array)
-		if local_pts.size() >= 3:
-			draw_colored_polygon(local_pts, COLOUR_COUNTRY_FILL)
 
 
 func _polygon_points_to_local(points: Array) -> PackedVector2Array:
@@ -153,6 +148,9 @@ func _draw_infiltration_dots() -> void:
 	var dots_lit: Dictionary = p.call(&"get_dots_lit") as Dictionary
 	if dot_pools.is_empty() or dots_lit.is_empty():
 		return
+	var lit_colours: Dictionary = {}
+	if p.has_method(&"get_dots_lit_colours"):
+		lit_colours = p.call(&"get_dots_lit_colours") as Dictionary
 	for country_id in dot_pools:
 		var entry: Dictionary = dot_pools[country_id] as Dictionary
 		var pool: PackedVector2Array = entry["pool"] as PackedVector2Array
@@ -160,6 +158,7 @@ func _draw_infiltration_dots() -> void:
 		var radius_px: float = maxf(radius_data * (size.x / VIEWBOX_SIZE.x), 0.5)
 		var lit: int = dots_lit.get(country_id, 0)
 		lit = clampi(lit, 0, pool.size())
+		var dot_colour: Color = lit_colours.get(country_id, COLOUR_DOT_LIT) as Color
 		for i in range(lit):
 			var local_pos: Vector2 = _data_point_to_local(pool[i])
-			draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)
+			draw_circle(local_pos, radius_px, dot_colour)
