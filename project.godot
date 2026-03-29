@@ -17,6 +17,8 @@ config/features=PackedStringArray("4.6")
 [autoload]
 
 GameState="*res://scripts/autoloads/GameState.gd"
+EventBus="*res://autoloads/EventBus.gd"
+DeferredSignalQueue="*res://autoloads/DeferredSignalQueue.gd"
 
 [display]
 

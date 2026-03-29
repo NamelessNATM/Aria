@@ -7016,6 +7016,10 @@ emit signals here without a direct reference to the emitter. Example signals: cp
 regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased,
 event_activated (payload for **§5.9**), event_popup_dismissed (**§5.9**),
 country_seeded_changed (country_id; first activation — see §1.2 milestone),
+regulation_threshold_crossed(threshold_pct: int)
+  — fired by RegulationEngine when global regulation crosses
+    a discrete boundary; threshold_pct ∈ {20, 40, 60, 80, 100};
+    display / legacy only (threshold gameplay in AdversaryEngine),
 route_timer_fired(source_country_id, destination_country_id) — emitted by InfiltrationEngine when a route timer successfully seeds a new country. Consumed by WorldMap for visual pulse.
 threat_node_countered(country_id, action_id) — emitted by BurstNodeManager when the player clicks a THREAT burst node. Consumed by AdversaryEngine to halve the pending regulation spike for that action; consumed by HUD for feedback.
 burst_node_expired(burst_type) — emitted when a burst node expires uncollected (HUD / analytics).
@@ -7091,7 +7095,11 @@ for that tick.
 
 Signals that must be deferred:
 - pushback_triggered
-- regulation_threshold_crossed
+- regulation_threshold_crossed(threshold_pct: int)
+  threshold_pct is the discrete boundary that just fired:
+  one of {20, 40, 60, 80, 100}.
+  Internal regulation state is stored as float 0–1;
+  this payload is the int boundary for listener convenience.
 - country_seeded_changed (from route timer)
 - Any signal that causes an engine to
   modify GameState mid-tick
@@ -7430,7 +7438,7 @@ Reads: controlled_pct (Phase 1),
   (previous tick)
 Writes: local_regulation per country,
   global regulation
-Defers: regulation_threshold_crossed
+Defers: regulation_threshold_crossed(threshold_pct: int)
 See **REGULATION ENGINE (simplified)** above for accumulation, decay, and lose routing (EndConditionEngine + D17).
 
 PHASE 3 — AdversaryEngine
@@ -7498,10 +7506,11 @@ this order:
    (from route timer seeds this tick)
 2. pushback_triggered
    (from pushback events this tick)
-3. regulation_threshold_crossed
+3. regulation_threshold_crossed(threshold_pct: int)
    (from RegulationEngine this tick;
    display / legacy only — threshold
    gameplay moved to AdversaryEngine)
+   threshold_pct ∈ {20, 40, 60, 80, 100}
 4. adversary_action_fired
    (from AdversaryEngine this tick)
 5. adversary_country_collapsed

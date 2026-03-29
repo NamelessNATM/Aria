@@ -59,8 +59,8 @@
 
 ### `DeferredSignalQueue.gd` (autoload or tick owner)
 
-- [ ] **Queue API** — during **sim phases 1–7**, engines enqueue **`(signal_name, args…)`** (typed wrapper or `Callable` list — document) instead of emitting immediately when cross-phase ordering matters.
-- [ ] **Phase 8 flush** — after Phase **7** completes, **drain** in a **documented fixed order** (list matches **GDD §11** tick table / **§2.7** engine order); **emit** each queued signal; **clear** queue; no deferred work carries to next frame unless re-queued.
+- [x] **Queue API** — **`queue_signal(signal_name: StringName, args: Array = [])`** appends an inner-class **`DeferredBusEntry`** (`signal_name`, `args`). During **sim phases 1–7**, callers enqueue instead of emitting on **`EventBus`** when cross-phase ordering matters.
+- [x] **Phase 8 flush** — **`dispatch_deferred_signals()`** drains in fixed order **`_PHASE_8_ORDER`** (seven **GDD §11.5** Phase 8 signals), emitting each entry via **`EventBus.callv("emit_signal", [signal_name] + args)`** (FIFO within each signal name). Queue cleared at end. **WorldMap** tick orchestrator (**§2.7**) will call this after Phase **7**; no production caller yet.
 
 ### `GameState.gd` — Detection tree runtime flags
 

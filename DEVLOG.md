@@ -1,4 +1,11 @@
 ---
+### [v0.8.0] — 29 March 2026 — EventBus + DeferredSignalQueue autoloads
+**WBS ref:** Phase 2 · DeferredSignalQueue.gd (autoload or tick owner)
+**What was built:** Created EventBus.gd (seven Phase 8 deferred signals, no logic) and DeferredSignalQueue.gd (inner-class entry, fixed-order Phase 8 drain via callv unpack). Both registered as autoloads in project.godot with EventBus before DeferredSignalQueue. GDD §11.5 updated with regulation_threshold_crossed(threshold_pct: int) payload across four locations.
+**Test result:** Runtime test confirmed both pushback_triggered and regulation_threshold_crossed dispatched and received correctly via queue → dispatch → EventBus.callv path.
+**Notes:** UNUSED_SIGNAL warnings on EventBus.gd are expected and harmless — signals on a bus node are never emitted from within the class itself. event_fired and event_resolved are no-arg stubs pending EventEngine payload spec. WorldMap (tick orchestrator) does not exist yet — dispatch_deferred_signals() has no caller in production code until Phase 2 §2.7 lands.
+**Next:** WorldMap.gd tick orchestrator (WBS §2.7) — _process(delta) phase order 1–8 with DeferredSignalQueue.dispatch_deferred_signals() as Phase 8.
+---
 ### v0.7.0 — 29 March 2026 — GameState.gd — GI computed property & sim pacing field
 **WBS ref:** Phase 1 · GameState.gd — computed GI & sim pacing
 **What was built:** Added `infiltration_map: Dictionary = {}` (stub for Phase 4 population), `game_speed: float = 1.0` (sim pacing field; Engine.time_scale must never be set to this value per GDD BUG-2), and `get_global_influence() -> float` (computed property averaging controlled_pct across seeded countries; returns 0.0 when no countries are seeded). `game_speed` reset to 1.0 added to `_reset_cp_for_new_run()`. No signals added — GI is a computed property with no tick output per GDD §11.4.
