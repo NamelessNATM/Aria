@@ -206,11 +206,11 @@ adversary_runtime.reset()
 
 *Depends on Phase 1 (`countries.json` `connections`) and **screen positions** (or map-space coordinates) per `country_id` so polylines resolve.*
 
-- [ ] **Country anchor points** — each country has a drawable anchor (centroid / capital node) usable as line endpoints; align with Phase 12 art layout or data-driven positions.
-- [ ] **Country polygon interior** — each country has a **closed polygon** (or equivalent) for **point-in-polygon** tests so infiltration dots can be **pre-scattered** inside the silhouette at layout time.
-- [ ] **`controlled_pct` → map** — WorldMap receives **live** per-country `controlled_pct` (signals from `GameState` / EventBus or polled each frame — document) to drive dot count and visual states.
-- [ ] **Pushback hook** — agreed signal or bus event carrying **`country_id`** when pushback hits a country so WorldMap can run **pushback visuals** (subsection **2.4**) without sim logic in the scene.
-- [ ] **`route_timer_fired` contract** — InfiltrationEngine (Phase 4) emits **`route_timer_fired`** with enough payload for visuals (**source** `country_id`, **destination** `country_id`); WorldMap subscribes without coupling core sim to scene tree details.
+- [x] **Country anchor points** — each country has a drawable anchor (centroid / capital node) usable as line endpoints; align with Phase 12 art layout or data-driven positions.
+- [x] **Country polygon interior** — each country has a **closed polygon** (or equivalent) for **point-in-polygon** tests so infiltration dots can be **pre-scattered** inside the silhouette at layout time.
+- [x] **`controlled_pct` → map** — WorldMap reads `controlled_pct` directly from `GameState.infiltration_map` each tick in `_process(delta)` — poll-based, no signal (Plague Inc pattern; Rule 10 research 29 March 2026). Drives dot count and visual states.
+- [x] **Pushback hook** — satisfied by `adversary_action_fired(country_id: String, action_id: String)` on EventBus; WorldMap subscribes to this signal to run pushback visuals without sim logic in the scene. `pushback_triggered()` removed as dead legacy code (no Plague Inc analogue — Rule 10 research 29 March 2026).
+- [x] **`route_timer_fired` contract** — `route_timer_fired(source_country_id: String, destination_country_id: String)` confirmed present on EventBus; payload satisfies WorldMap visual needs (source + destination country_id). InfiltrationEngine will emit this signal when implemented in Phase 4; WorldMap subscribes without coupling to sim internals.
 
 ### 2.1 `WorldMap.gd`
 
@@ -223,7 +223,7 @@ adversary_runtime.reset()
 
 - [ ] **Per-country pool** — at **layout / map build**, for each country allocate a fixed **`POOL_SIZE`** in the **300–500** range (global or per-country per GDD) of **dot sprites/nodes**.
 - [ ] **Pre-positioning** — place every dot **inside** that country’s polygon (reject/retry samples until inside bounds); cache positions for the session.
-- [ ] **`dots_lit` rule** — `dots_lit = floor(controlled_pct / 100.0 × POOL_SIZE)`; clamp to `POOL_SIZE`; update when `controlled_pct` changes.
+- [ ] **`dots_lit` rule** — `dots_lit = floor(controlled_pct / 100.0 × POOL_SIZE)`; clamp to `POOL_SIZE`; recalculated each tick from `GameState.infiltration_map` (poll — no signal subscription needed).
 - [ ] **Activation order** — light dots **outward from centroid** (sort by distance from centroid ascending or pre-assigned ring index) so rising **Controlled%** “fills” the territory from core to edge.
 
 ### 2.3 `WorldMap.gd` — country visual states & celebration

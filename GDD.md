@@ -7175,7 +7175,6 @@ engines have completed calculations
 for that tick.
 
 Signals that must be deferred:
-- pushback_triggered
 - regulation_threshold_crossed(threshold_pct: int)
   threshold_pct is the discrete boundary that just fired:
   one of {20, 40, 60, 80, 100}.
@@ -7189,7 +7188,9 @@ Signals that may fire immediately
 (UI/display only, no GameState writes):
 - cp_changed
 - route_timer_fired (visual only)
-- controlled_pct_changed (display only)
+
+**controlled_pct → WorldMap delivery: poll-based (Plague Inc pattern)**
+WorldMap reads controlled_pct directly from GameState.infiltration_map each tick during _process(delta), the same way Plague Inc's CountryUpdate() coroutine re-reads LocalDisease.infectedPercent on each DiseaseTurn change. No controlled_pct_changed signal exists or is needed. WorldMap is the tick orchestrator — it already has access to full GameState on every frame. A signal would add overhead with no architectural benefit. Rule 10 research (29 March 2026) confirmed Plague Inc uses synchronous state polling, not per-field events, for map infection visuals.
 
 Rationale: immediate signals that only
 update UI do not affect simulation
@@ -7508,8 +7509,7 @@ Reads: controlled_pct (previous tick),
 Writes: controlled_pct (via
   transfer_controlled), is_seeded,
   route_timer values
-Defers: pushback_triggered,
-  country_seeded_changed
+Defers: country_seeded_changed
 
 PHASE 2 — RegulationEngine
 Reads: controlled_pct (Phase 1),
@@ -7585,18 +7585,16 @@ All deferred signals fire here in
 this order:
 1. country_seeded_changed
    (from route timer seeds this tick)
-2. pushback_triggered
-   (from pushback events this tick)
-3. regulation_threshold_crossed(threshold_pct: int)
+2. regulation_threshold_crossed(threshold_pct: int)
    (from RegulationEngine this tick;
    display / legacy only — threshold
    gameplay moved to AdversaryEngine)
    threshold_pct ∈ {20, 40, 60, 80, 100}
-4. adversary_action_fired
+3. adversary_action_fired
    (from AdversaryEngine this tick)
-5. adversary_country_collapsed
+4. adversary_country_collapsed
    (from AdversaryEngine this tick)
-6. event_fired / event_resolved
+5. event_fired / event_resolved
    (from EventEngine this tick)
 
 Signal dispatch is handled by a
@@ -7636,15 +7634,6 @@ get_global_influence() -> float
 No engine owns it. No tick phase.
 Resolved by: DLG-2 (ToneEngine deleted)
 
-BUG-4: Panopticon pushback Timer fires
-asynchronously outside tick order.
-Timer-based pushback_triggered can land
-at any point mid-frame.
-Fix: Replace Timer with deferred signal
-queue. pushback_triggered deferred
-to Phase 8.
-Resolved by: TICK-3 (pushback rewrite)
-
 BUG-5: Six-sector loop inflating
 regulation. RegulationEngine loops
 six sectors calling get_sector_infiltration
@@ -7657,7 +7646,7 @@ Resolved by: CMD-5 (RegulationEngine
 rewrite for country axis system)
 
 BUG-6: Nested signal execution bypasses
-tick order. pushback_triggered fires
+tick order when deferred gameplay signals fire
 during InfiltrationEngine.tick,
 calls RegulationEngine.apply_spike,
 modifies regulation, which EventEngine

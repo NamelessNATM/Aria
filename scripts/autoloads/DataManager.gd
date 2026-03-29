@@ -1,6 +1,7 @@
 extends Node
 
 var _countries: Dictionary = {}
+var _polygons: Dictionary = {}
 var _upgrades: Dictionary = {}
 var _events_by_id: Dictionary = {}
 var _aria_voice: Dictionary = {}
@@ -30,6 +31,9 @@ func _load_all_files() -> void:
 	var countries_root: Variant = _load_json_variant("res://data/countries.json")
 	assert(countries_root != null)
 	_assign_countries(countries_root)
+	var polygons_root: Variant = _load_json_variant("res://data/country_polygons.json")
+	assert(polygons_root != null, "DataManager: failed to load country_polygons.json")
+	_assign_polygons(polygons_root)
 	var upgrades_root: Variant = _load_json_variant("res://data/upgrades.json")
 	assert(upgrades_root != null)
 	_assign_upgrades(upgrades_root)
@@ -151,6 +155,51 @@ func _assign_countries(root: Variant) -> void:
 				)
 
 
+func _assign_polygons(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = root
+	var countries_raw: Variant = d.get("countries", {})
+	if typeof(countries_raw) != TYPE_DICTIONARY:
+		push_error("DataManager: country_polygons.json 'countries' block is missing or not a Dictionary")
+		return
+	var countries_map: Dictionary = countries_raw
+	for country_id_key in countries_map.keys():
+		var entry_variant: Variant = countries_map[country_id_key]
+		if typeof(entry_variant) != TYPE_DICTIONARY:
+			continue
+		var country_id := str(country_id_key)
+		var ed: Dictionary = entry_variant
+		if not ed.has("points"):
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'points'" % country_id)
+			continue
+		var points_v: Variant = ed["points"]
+		if typeof(points_v) != TYPE_ARRAY:
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'points'" % country_id)
+			continue
+		var points_arr: Array = points_v
+		if points_arr.is_empty():
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'points'" % country_id)
+			continue
+		if not ed.has("anchor"):
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'anchor'" % country_id)
+			continue
+		var anchor_v: Variant = ed["anchor"]
+		if typeof(anchor_v) != TYPE_ARRAY:
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'anchor'" % country_id)
+			continue
+		var anchor_arr: Array = anchor_v
+		if anchor_arr.size() != 2:
+			push_warning("DataManager: polygon entry '%s' missing or invalid field 'anchor'" % country_id)
+			continue
+		_polygons[country_id] = ed
+	for poly_id in _polygons.keys():
+		if not _countries.has(poly_id):
+			push_warning(
+				"DataManager: polygon country_id '%s' has no matching country in countries.json" % poly_id
+			)
+
+
 func _assign_upgrades(root: Variant) -> void:
 	if typeof(root) != TYPE_DICTIONARY:
 		return
@@ -242,6 +291,16 @@ func _populate_nc_cache() -> void:
 
 func get_country(id: String) -> Dictionary:
 	return _countries.get(id, {})
+
+
+func get_country_polygon(country_id: String) -> Dictionary:
+	return _polygons.get(country_id, {})
+
+
+func get_country_anchor(country_id: String) -> Array:
+	if _polygons.has(country_id):
+		return _polygons[country_id]["anchor"]
+	return [0.0, 0.0]
 
 
 func get_upgrade(id: String) -> Dictionary:

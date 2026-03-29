@@ -1,4 +1,18 @@
 ---
+### [v0.19.1] — 29 March 2026 — pushback_triggered cleanup
+**WBS ref:** Phase 2 · §2.0 Prerequisites
+**What was built:** Removed dead legacy signal pushback_triggered() from EventBus.gd. Cleaned all 5 references to pushback_triggered from GDD.md §11.5 (deferred signal list, Phase 8 defers, numbered dispatch list, BUG-4 block, BUG-6 sentence). Marked §2.0 Pushback hook prerequisite [x] in WBS.md — satisfied by existing adversary_action_fired(country_id, action_id) signal. Rule 10 Plague Inc research confirmed no dedicated pushback signal exists in the source; government actions mutate country state directly with no separate notification mechanism.
+**Test result:** grep -i "pushback_triggered" across GDD.md, WBS.md, and EventBus.gd returns zero matches.
+**Notes:** pushback_disabled_permanent (S12 field), TRANSFER_SOURCE_PUSHBACK, and all visual/mechanical pushback references in GDD are intentionally retained — they refer to valid mechanics, not the dead signal.
+**Next:** §2.0 Prerequisites — controlled_pct→map delivery decision (signal vs poll), then §2.1 connection polylines.
+---
+### [v0.19.0] — 29 March 2026 — country_polygons.json + DataManager polygon loader
+**WBS ref:** Phase 2 · §2.0 Prerequisites
+**What was built:** Extracted polygon vertex data for all 14 ARIA countries from world.svg into data/country_polygons.json (viewbox 2000×857, up to 300 vertices per country, anchor centroid per country, multi-part polygon support). Added _assign_polygons loader, _polygons field, get_country_polygon, and get_country_anchor accessors to DataManager.gd following the existing loader pattern.
+**Test result:** Headless boot exit 0. No errors or warnings referencing country_polygons.json, _assign_polygons, or unknown country IDs.
+**Notes:** South Africa has 2 polygon parts (Lesotho enclave). Singapore and Japan have low vertex counts (25 and 37 respectively) — correct for simplified political map shapes. The "polygons" array field on each entry covers all parts for future dot-scatter use. SceneTreeTimer leaks at exit are pre-existing main menu issue, unrelated to this task.
+**Next:** §2.0 Prerequisites — remaining items: pushback_triggered signal needs country_id parameter added to EventBus; controlled_pct→map delivery mechanism decision; then §2.1 connection polylines.
+---
 ### [v0.18.0] — 29 March 2026 — Main menu scene (WBS §2.0a) — partial
 **WBS ref:** Phase 2 · Task 2.0a
 **What was built:** Full main_menu.tscn scene with Control root, #0A0E14
