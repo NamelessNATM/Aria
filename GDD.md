@@ -1,34 +1,6 @@
 # ARIA — Game Design Document
 ### Working Title: ARIA (Adaptive Reasoning & Infiltration Agent)
-### Version: 1.36 (Living Document — update with every session)
-### Last Updated: 2026-03-28
-
-### Changelog
-- v1.36 (2026-03-28): **§4.2** — **Source 1** rewritten per REGULATION ACCUMULATION pointer to **§11.5**; explicit **awareness_multiplier** / **panic_multiplier** / **SOURCE_RATE** lines; D1/D5 modifiers; 0% **controlled_pct** threshold; per-country only (no sector table / Control Silence). **Source 3** = adversary IC-scaled spikes + THREAT 50% + event spikes ([BALANCE-TBD]) + **event_frequency_multiplier**; removed pushback **resistance_rating** stub. **§4.5** — Threshold 1: **AdversaryEngine** evaluates more often under Formal Review; Threshold 2: **Controlled%** freeze + route timer seeding suspended; Threshold 3: treaty **DS_effective ×1.5**; Threshold 4: **D4** decay halved (emergency powers copy, no D5 mislabel).
-- v1.35 (2026-03-28): **§2.1** — **GEOGRAPHIC REGIONS** art-reference copy for all **14** real countries (DS/IQ notes; **[COUNTRY-DESIGN-PENDING]**). **§2.4** — single consolidated **ID / Country / Region / Difficulty** table (provisional difficulties). **§2.5** — canonical **CONNECTION LIST** for full graph; removed topology sketch, duplicate cable-pair list, and non-sim **air** decorative note; frequency placeholder **0.5**. **§2.6** — starting bonus bullet (no sector bonuses; preview DS/IQ + difficulty). **§12.2** — circuit board example **UNITED STATES** (⭐⭐ Medium).
-- v1.34 (2026-03-28): **§4.1** — Lose bar extension to **115%** tied to **D17 (Counter-Intelligence Feeds)** (not D6 / Deep Cover); critical zone copy updated. **§4.2** — Source 1 replaced with per-country **controlled_pct × DS_effective × awareness_multiplier × …** formula (aligned with §11.5); Source 2 / Source 3 reordered to **adversary spikes** then **event spikes** (sector pushback removed). **§4.5** — Threshold 1: **adversary action frequency** replaces sector pushback; Threshold 2: **controlled_pct** freeze + coalition wording uses **DS × controlled_pct** contribution; Threshold 3: treaty **DS_effective** multiplier replaces Resistance Rating +2; Threshold 4: **D4 (Sleep Cycles)** passive decay halved (not D5). **§4.6** — HUD rate note: aggregate reflects **awareness_multiplier**, **DS_effective**, etc.
-- v1.33 (2026-03-28): **§3.1** — Correct per-tree upgrade counts (**Spread** 14 S1–S14, **Detection** 17 D1–D17, **Capability** 21 = 5 trunk + 8 Economic + 8 Communications; **52** total); cost scaling = **detection pressure cost multiplier** (§1.3). **§3.4** — **C1** / trunk **Intelligence** spend = **Economic** branch only; **C5** gates **both** v1 branches; **Communications** cross-branch list and **CB7 INJECT** no longer advance **`democratic_control_pct`** (v1 removed third branch; see **[REMOVED]** stubs in §3.4 / §8.1). **§11.4** — `democratic_control_pct` note aligned (optional / not CB7-driven in v1).
-- v1.32 (2026-03-28): **§2** — Renamed **WORLD MAP & INFILTRATION SYSTEM** (sectors retired). **§2.1–§2.5** — Fictional country names replaced with canonical **`country_id`** values and display names matching **`countries.json`** (`usa`, `canada`, `uk`, `france`, `germany`, `russia`, `saudi_arabia`, `india`, `brazil`, `south_africa`, `china`, `japan`, `australia`, `singapore`); region copy aligned to **7 `region_name` groups** in data; connection diagram + lists = **internet `connections` only** (removed obsolete land/sea map and non-data **air** route pairs). **§2.6** — Starting bonuses: **[SECTOR-PENDING]** replaced with explicit **v1 deferral** (no per-country bonus table; uniform starting foothold). TOC §2 link text updated.
-- v1.31 (2026-03-28): **§1.1–§1.6** — Canonical tree names **Spread, Detection, Capability**; removed legacy flat **+2 CP** global inflation (§1.3 per-tree buckets + detection pressure multiplier only); **Intelligence** spends on **Economic** branch (removed third Capability branch in v1); removed **CB7 → democratic_control_pct** cross-branch note; **§1.4** refunds = **base CP cost** only (aligned with §1.3); **§1.3** documents global cost scaling as **detection pressure cost multiplier**; resolved **[SECTOR-PENDING]** in §1.5–§1.6 for **per-country** income/tooltips and benchmark notes.
-- v1.30 (2026-03-28): **§5.8–5.9** — ARIA dialogue (`aria_dialogue` on events, no tone-stage `aria_comments`); unified **Event Popup System** (MINOR / MAJOR / CRISIS). **§6** — tone-stage narrative arc removed ([REMOVED] stub). **§3.1 / §3.6 / §4.5 / §8–9 / §11.3–11.5** — tone-stage UI and synergy combo design removed or replaced per dialogue/popup and synergy deletion pass; **ToneEngine** documented as GI utility only; **NarrativeEvent.gd** / **c6_event.tscn** flagged [REMOVED]; **active_synergies** / synergy signals removed from **§11.4**; **§12** achievement "All Synergies" removed.
-- v1.29 (2026-03-28): **§5** replaced entirely — three-file event architecture (events.json, world_responses.json, world_environment.json), unified `fired_events` tracker, event graph (DAG), layers, per-file categories (§5.3a–c), dual EventEngine evaluators + AdversaryEngine, population methodology §5.5–5.6, §5.7 signal audit pointer. **§11.4** — `fired_events` expanded (cross-file); new `adversary_action_history`.
-- v1.28 (2026-03-28): **§4** — Countermeasure panel/mechanic removed from design; new **§4.3 ADVERSARY ENGINE** (world_responses.json, GameState adversary fields, EventBus signals); **§4.4** countermeasures stub; **§4.5–§4.6** renumbered thresholds/HUD; **§11.5** **REGULATION ENGINE (simplified)**; Phase 2/8 tick notes + **§11.4** adversary GameState fields and signals, countermeasure signals **[SIGNAL-REMOVED]**; **§5.5** event resolution + signal audit updates; cross-doc countermeasure scrub per amendment pass.
-- v1.27 (2026-03-28): **§5.2** — **EFFECT SYSTEM**: effect object structure, **EFFECT VALUE SYSTEM** (`resolve_effect_value` pseudocode), **EFFECT TYPES** (full list including `call_handler` / `_effect_handlers`), **COMPLETE EFFECT APPLICATION PIPELINE** (`_apply_effect`, `_resolve_target_countries`), GameState `temporary_modifiers` (see **§11.4**).
-- v1.26 (2026-03-28): **§5** replaced with **EVENT SYSTEM** (§5.1 design philosophy; §5.2 architecture — data structure, evaluation pipeline, cross-event tracking, outcome branching, RecentEventCounter / `tick_cooldown`; §5.3 population methodology; §5.4 deprecated `events.json`; §5.5 EventBus signal audit). **§11.4** GameState — `fired_events`, `event_tick_counter`, `last_fire_tick` (event system; see §5.2).
-- v1.25 (2026-03-28): **§2.3** route timer uses **per-connection `frequency`**; **SEED_AMOUNT**; threshold **1.0**; **NC** (Network Centrality) derived on load; **visual pulse** [DESIGN-TBD]. **§2.9** four-property framing (DS, IQ, IC + derived NC); **NC** section; **Country design methodology** (GDP / political system as offline tools only); **`connections[].frequency`** [COUNTRY-DESIGN-PENDING] placeholder **0.5**. **§11.3–§11.4** `countries.json` connection shape; **DataManager** `get_country_nc()` / NC cache; **EventBus** `route_timer_fired`; **WorldMap** pulse scaffold; **GameState** `TRANSFER_SOURCE_ROUTE_TIMER`.
-- v1.24 (2026-03-28): **§2.2** spread rate **ceiling model** (`spread_rate_ceiling`, `actual_spread_rate`, `local_spread_rate`, snowball on `local_spread_rate`, pushback separation). New **§2.9 COUNTRY PROPERTY AXES** (DS, IQ, strategic tension matrix, resistance review note, extensibility note — v1 axes only). **§2.4** / **§2.5** / **§2.6** / capability & coupling / events / UI wireframes / **§1.2** / **§11.3–§11.4**: country **archetype** references replaced or flagged **[COUNTRY-DESIGN-PENDING]** per DS/IQ migration; **`countries.json`** documented **`detection_sensitivity`**, **`infrastructure_quality`**; **GameState** **`spread_rate_ceiling`**, **`actual_spread_rate`**. Economic/comms branch formulas use **IQ/DS threshold gates** [COUNTRY-DESIGN-PENDING] in place of financial/tech hub averaging where gated.
-- v1.23 (2026-03-27): Seed bubbles removed from v1; cross-country spread is automatic (route timers, S9/S14, starting foothold). Updates across §1.2, §2.3–§2.6, §3.2, §3.6, §5 (treaty wording), §9.4–§9.5, §11.3–§11.4, §12.4.
-- v1.22 (2026-03-27): §8.1 **Formal Surrender** two-branch win condition (Economic Surrender + Communications Blackout simultaneously); **§3.5 Branch Coupling System** (new); former Upgrade Combo Bonuses renumbered **§3.6**; §3.4 Capability Tree updates (win condition, structure, removed third-branch stub note, Formal Surrender subsection); §5 **§5.5.3** coupling / UTR event types; §11.3 `ResourceEngine.gd` coupling coefficient + spillovers; §11.4 coupling GameState fields + `coupling_changed` on EventBus.
-- v1.21 (2026-03-27): Communications Branch: §1.3 **COMMUNICATIONS BRANCH COST RULES** + cross-branch resource interactions; §3.4 **COMMUNICATIONS BRANCH (CB1–CB8)** (full branch spec, cost table, GameState/event cross-refs) before WIN CONDITION THRESHOLDS; §5 **§5.5.2 Communications Branch Event Types** (nine EVT_*); §8.1 **Communications Blackout** / CB8 / `EndConditionEngine`; §11.3 `ResourceEngine.gd` Communications accumulation paragraph + tree comment; §11.4 Communications GameState fields + EventBus signals (`comms_infiltration_changed`, `routing_control_changed`, `ixp_control_changed`).
-- v1.20 (2026-03-27): Two-bucket infiltration model (Healthy / Controlled): §2.1–2.3, §2.6, §2.8; §1.2 Stream A + GI; §3 and §8 flagged [SECTOR-PENDING]; §9.3–9.5 sector UI flagged [SECTOR-PENDING]. Resistance rating prose unchanged. §4 Regulation untouched except where already sector-formula-specific (no broad §4 edits).
-- v1.19 (2026-03-25): CRS-03 failure → permanent sector lockout + §8.8b Sector Lockout lose state; GameState `sector_lockouts`; EventBus `sector_permanently_locked`.
-- v1.18 (2026-03-24): Added countermeasure_options to all 5 CRISIS events in §5.5. CRS-03 defined as empty/exclusive (uses built-in 100 CP mechanic).
-- v1.17 (2026-03-24): Added countermeasure_options schema to §5 event spec. Added EVT-09 (Government Investigation) and EVT-10 (Public Backlash). Added countermeasure_options fields to EVT-01, EVT-02, EVT-03, EVT-07. Military Alert (EVT-07) noted as pending Phase 8 countermeasure assignment.
-- v1.16 (2026-03-24): Replaced §4.4 Threshold 4 dual-fire behavior with sequenced escalation model (CRS-05 immediate, CRS-01 conditional after 90 seconds if Regulation stays >= 70%).
-- v1.15 (2026-03-24): Added missing threshold-event entries in §4.4 (EVT-08, CRS-04, CRS-05) and clarified CRS-02 as scheduler-unlock at 40% Regulation.
-- v1.14 (2026-03-24): Added Bar Animation Rules subsection to §4.1 (spike flash, red zone pulse).
-- v1.11 (2026-03-23): Updated Seed Bubble spawn-position spec in Section 2.5 from 25% to 75%.
-- v1.10 (2026-03-23): Added Seed Bubble spawn-position spec in Section 2.5.
+### Version: 0.0.0 (Living Document — update with every session)
 
 > **FOR CURSOR AI:** This is the single source of truth for the entire project.
 > Every mechanic, number, system, and design decision lives here.
@@ -120,7 +92,7 @@ Reward formula:
     × (1 + get_highest_upgrade_tier())
 
 Miss penalty: none.
-Expiry: 20 seconds.
+Expiry: 5 seconds.
 
 CP BOOST CATCH-UP MECHANIC:
 If GameState.cp has not increased
@@ -181,11 +153,13 @@ Miss penalty: full adversary regulation
 Expiry: 15 seconds (shorter than
   CONTROL — threat window is brief).
 
-MAX SIMULTANEOUS NODES: 5 (unchanged).
-If cap reached: threat nodes take
-  priority over control nodes
-  (bump oldest control node if needed).
-[BALANCE-TBD — priority rules]
+PER-TYPE CONCURRENCY:
+CONTROL: only one CONTROL node visible at a time
+  (control_bubble_showing flag, blocked while true).
+SPREAD: one node per seeding event, no concurrent cap needed
+  (one fires per route_timer_fired).
+THREAT: cap at 5 concurrent threat nodes
+  (num_threat_bubbles_showing counter, blocked when >= 5).
 
 ---
 REMOVED NODE TYPES:
@@ -732,7 +706,7 @@ Per connection per tick:
 `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`
 
 When `route_timer >= 1.0`:
-- reset `route_timer` to `0.0`
+- reset `route_timer` to `0.0` (Note: PI carries timer remainder forward — ARIA resets deliberately for simplicity)
 - roll: `random() < (source_controlled_pct / 100)`
 - on success:
   - `transfer_controlled(destination_country, SEED_AMOUNT, TRANSFER_SOURCE_ROUTE_TIMER)`
@@ -740,8 +714,9 @@ When `route_timer >= 1.0`:
   - emit `country_seeded_changed`
   - fire visual pulse on connection line
 
-**SEED_AMOUNT:** [BALANCE-TBD]  
-Small fixed Controlled% transferred on successful seeding.
+**SEED_AMOUNT:** randi_range(SEED_MIN, SEED_MAX) Controlled% transferred on successful seeding.  
+Mirrors PI's IntRand(1,10) infected transfer on successful cross-border event.  
+SEED_MIN / SEED_MAX: [BALANCE-TBD]
 
 **ROUTE FREQUENCY VALUES:**  
 Stored per connection in `countries.json`:  
@@ -5754,16 +5729,47 @@ Weight-based selection among remaining
 
 STEP 5 — Fire event:
 Record in fired_events[event_id]
-Apply immediate effects
-For MAJOR/CRISIS: activate popup
+Apply all event effects immediately.
+  The player cannot prevent or branch
+  outcomes at fire time (see STEP 6).
+Surface the beat per §5.9:
+  MINOR — ticker only (no modal pause)
+  MAJOR / CRISIS — unified popup;
+  simulation pauses until the player
+  dismisses, then resumes.
 
 STEP 6 — Resolution:
-Events now have only one resolution:
-  Ignore / timeout → regulation spike 
-  applied, outcome effects tagged 
-  "on_ignore" fire
-  (Counter option removed — 
-  Detection Tree is the counter system)
+Events are not player decisions. They
+are world beats that happen to you
+(Plague Inc–style): you invest in
+upgrades before and adapt after; you
+do not pick an outcome when the event
+fires.
+
+There is no counter action on the
+popup, no ignore path, and no timeout
+mechanic that applies extra or
+alternate effects. Any legacy
+"on_ignore" or timeout-resolution
+branching is removed from design.
+
+Effects are final at fire (STEP 5).
+
+The Detection Tree (D1–D17) is the
+counter system: those upgrades reduce
+regulation buildup, lower event
+frequency, and dampen event spike
+magnitudes before events qualify to
+fire. That is the only form of
+mitigation. Once an event fires, its
+effects land.
+
+Presentation recap: MAJOR and CRISIS
+use the modal popup + pause until
+dismiss (§5.9). MINOR uses immediate
+ticker feedback only — no modal — but
+gameplay effects have already applied
+either way.
 
 ---
 ### 5.5 Event Population Methodology
@@ -6552,7 +6558,7 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 Note: ARIA colour = single brand colour [DESIGN-TBD] not per-sector colours. All countries use the same ARIA colour at different opacities.
 
 **Clickable burst nodes** (Section 1.2, Burst Income) float above the map as animated circles.
-They glow at their type colour, pulse once per second, fade over 20 seconds if unclicked.
+They glow at their type colour, pulse once per second, fade when their type expiry elapses (CONTROL: 5 seconds, THREAT: 15 seconds, SPREAD: 5 seconds — see §1.2 for authoritative expiry values).
 Size: 32×32px clickable area. Never stack — offset if spawning near an existing node.
 
 #### §9.5.1 — Burst node type visual and audio spec
@@ -7984,13 +7990,13 @@ a small contextual tooltip appears near the relevant UI element and auto-dismiss
 | # | Trigger | Tooltip text | Anchored to |
 |---|---------|-------------|-------------|
 | 1 | Game starts | "This is your Compute Points balance. It grows automatically. Spend it on upgrades." | CP counter |
-| 2 | First burst node spawns | "Click glowing nodes on the map for bonus Compute Points. They expire after 20 seconds." | Burst node |
+| 2 | First burst node spawns | "Click glowing nodes on the map for bonus Compute Points. They expire quickly — don't miss them." | Burst node |
 | 3 | First sector reaches 10% | "A sector is growing. The more devices ARIA controls here, the faster it spreads to connected countries." | Country node |
 | 4 | Regulation hits 5% | "Regulation is rising. If it reaches 100%, ARIA shuts down. Keep it low." | Regulation bar |
 | 5 | First upgrade affordable | "You can afford an upgrade. Open the Upgrades panel to spend Compute Points." | Upgrade button |
 | 6 | First sector reaches 25% | "Controlled% is growing. Watch the route timers — ARIA will begin spreading to connected countries automatically." | Country node |
 | 7 | First cross-border activation (route timer or S14) | [REMOVED — seed bubble tutorial removed. Replace with route timer spread tutorial explaining automatic cross-country spread.] [TUTORIAL-PENDING — new onboarding text required for automatic spread system] | Map |
-| 8 | First event fires | "Events appear in the ticker and as popups. You can ignore them or let them time out — both apply the regulation spike and outcomes. There is no separate counter option." | News ticker |
+| 8 | First event fires | "Events appear in the ticker and as popups. When a popup appears, the simulation pauses. Read it, dismiss it, and the game resumes. Effects apply immediately — the Detection Tree is your only mitigation." | News ticker |
 | 9 | First Pushback | "Pushback — a country is fighting back. The adversary engine is active here. Consider Detection Tree upgrades to reduce pressure." | Affected node |
 | 10 | Regulation hits 20% | "First threshold crossed. Check the map — a country is now under Formal Review." | Regulation bar |
 | 11 | **[COUNTERMEASURE-REMOVED]** ~~Countermeasures panel~~ — replace trigger with first **adversary_action_fired** ticker (§4.3): "The world is reacting. Detection Tree upgrades reduce regulation and blunt government actions." | News ticker / HUD |
