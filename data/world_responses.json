@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "World response events — fired by EventEngine based on global_regulation thresholds and adversary escalation. Population deferred to Phase 7 §7.10–7.11.",
+    "status": "scaffold"
+  },
+  "events": []
+}

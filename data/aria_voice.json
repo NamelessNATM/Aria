@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "ARIA conditional dialogue lines — keyed trigger → dialogue line mapping. Schema is DIALOGUE-SCHEMA-TBD; full schema design deferred to before Phase 7. Raw passthrough only until typed accessor is implemented.",
+    "status": "scaffold"
+  },
+  "dialogue": {}
+}

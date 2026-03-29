@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Upgrade definitions for Spread (S1–S14), Detection (D1–D17), Capability (C1–C5), Economic (E1–E8), and Communications (CB1–CB8) trees. Population deferred to ST-1, DT-1, CT-1.",
+    "status": "scaffold"
+  },
+  "upgrades": []
+}

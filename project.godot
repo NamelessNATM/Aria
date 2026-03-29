@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.6")
 
 [autoload]
 
+DataManager="*res://scripts/autoloads/DataManager.gd"
 GameState="*res://scripts/autoloads/GameState.gd"
 EventBus="*res://autoloads/EventBus.gd"
 DeferredSignalQueue="*res://autoloads/DeferredSignalQueue.gd"

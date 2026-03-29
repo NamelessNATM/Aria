@@ -6889,6 +6889,20 @@ Cursor must follow these exactly. When in doubt, refer to this section before cr
 
 ---
 
+### 11.3.2 Key Learnings / Project Rules
+
+Hard constraints for Cursor and contributors (Godot **4.6**–aligned where noted).
+
+- **`class_name`:** Scripts that expose a global type use `class_name` with a **PascalCase** identifier aligned to the script file name and §11.3.1; required wherever the type is referenced by name outside the scene tree.
+
+- **`Engine.time_scale`:** `Engine.time_scale` must remain **1.0** at all times. Apply game speed only via **`scaled_delta = delta * GameState.game_speed`** inside engine tick code (orchestration detail in §11.5). Never drive speed by assigning `Engine.time_scale`.
+
+- **Variant explicit typing:** `var x := expr` is a warning treated as an error in Godot **4.6** when the right-hand side returns **Variant**. Always use an explicit annotation: `var x: Variant = expr` (or the specific type when known). Applies project-wide to all local variable declarations where the RHS is typed as Variant.
+
+- **`super._ready()` on autoloads:** Do **not** call `super._ready()` in autoload scripts that extend **Node**. **Node** does not declare `_ready()` as a virtual function — calling `super._ready()` is a **parse error** in Godot **4.6**. Only call `super._ready()` when the parent class explicitly defines `_ready()`.
+
+---
+
 ### 11.4 Autoload (Singleton) Architecture
 
 These autoload scripts are registered in Godot Project Settings.
@@ -6990,13 +7004,39 @@ DataManager.gd — serves JSON data to everything
     Functions:
     - get_upgrade(id: String) -> Dictionary
     - get_event(id: String) -> Dictionary
+      # Unified lookup across all three event files (events.json,
+      # world_responses.json, world_environment.json). Returns the
+      # matching Dictionary. EventEngine uses the "type" field on the
+      # returned Dictionary to route to the correct UI component.
+      # Returns {} if id not found.
     - get_country(id: String) -> Dictionary
     - get_country_nc(country_id: String) -> float
     - get_connection_frequency(source_id: String, dest_id: String) -> float
     - get_country_connections(country_id: String) -> Array
-    - get_aria_voice(upgrade_id: String) -> String  ← single flavour line per upgrade; not tone-stage indexed (**§3.1**)
+    - get_aria_voice_raw() -> Dictionary
+      # Raw passthrough of the full aria_voice.json data.
+      # Schema is DIALOGUE-SCHEMA-TBD — keyed trigger → dialogue line
+      # mapping to be designed before Phase 7. Typed accessor deferred.
     - get_theme() -> Dictionary  ← [DESIGN-TBD] optional; not keyed by tone stage in v1
     - get_all_events_of_tier(tier: String) -> Array
+
+    # Event type field (required — all three event files):
+    # Every event entry across events.json, world_responses.json, and
+    # world_environment.json must carry a "type" field:
+    #   "story_event"      — ARIA dialogue / capability milestone events
+    #   "world_response"   — government and institutional responses
+    #   "world_environment" — background world condition events
+    # DataManager injects "type" at load time if missing. EventEngine
+    # uses "type" to route events to the correct UI component (status
+    # bar, news ticker, popup). Schema population deferred to Phase 7.
+    #
+    # Event ID uniqueness (enforced):
+    # All event entries indexed by DataManager._events_by_id must carry a
+    # globally unique "id" value across every event-producing JSON file.
+    # DataManager asserts on duplicate IDs at load time — the game will
+    # refuse to launch if a collision is detected. This constraint applies
+    # to any future file whose events are added to _events_by_id, not only
+    # the current three files.
 
 UpgradeEngine.gd / UpgradeSystem.gd — purchase, refund, effects
     [REMOVED — Synergy system deleted in v1.] No `_check_synergies()`, no synergy combo unlocks, no `synergy_combos` in `upgrades.json` documentation.

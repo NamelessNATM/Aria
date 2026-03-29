@@ -169,9 +169,11 @@ adversary_runtime.reset()
 
 ### `DataManager.gd` — initial scaffold
 
-- [ ] **Create autoload** — `scripts/autoloads/DataManager.gd`; `_ready()` loads all JSON files from `res://data/` on startup; fails fast with assertion if any required file is missing or malformed.
-- [ ] **Initial file set** — load `countries.json`, `upgrades.json`, `events.json`, `world_environment.json`, `world_responses.json`; store each as a typed Dictionary or Array; expose via named accessor functions (`get_country(id)`, `get_upgrade(id)`, etc.).
-- [ ] **`aria_voice.json` load** — load `res://data/aria_voice.json`; expose `get_status_lines() -> Array` for ARIA status bar rotation pool (§9.10).
+- [x] **Create autoload** — `scripts/autoloads/DataManager.gd`; `_ready()` loads all JSON files from `res://data/` on startup; fails fast with assertion if any required file is missing or malformed.
+- [x] **Initial file set** — load `countries.json`, `upgrades.json`, `events.json`, `world_environment.json`, `world_responses.json`; store each as a typed Dictionary or Array; expose via named accessor functions (`get_country(id)`, `get_upgrade(id)`, etc.).
+  - **Note:** All event entries across `events.json`, `world_responses.json`, and `world_environment.json` require a `"type"` field (injected by DataManager at load if absent). See GDD §11.4.
+- [x] **get_event(id)** — unified lookup: maintain a `_events_by_id` Dictionary indexing every event entry from `events.json`, `world_responses.json`, and `world_environment.json`; `get_event` resolves `id` against that index and returns the matching Dictionary (empty if not found).
+- [x] **`aria_voice.json` load** — load `res://data/aria_voice.json`; expose `get_aria_voice_raw() -> Dictionary` as a raw passthrough. Schema is DIALOGUE-SCHEMA-TBD (§9.3); typed accessor and condition-keyed lookup deferred until dialogue schema is locked.
 
 ### `data/endings.json` scaffold
 
@@ -179,7 +181,7 @@ adversary_runtime.reset()
 
 ### `countries.json` & `DataManager.gd`
 
-- [ ] **14 country entries** — `countries.json` contains exactly **14** rows, each keyed or identified consistently with map/UI **`id`** strings used elsewhere.
+- [x] **14 country entries** — `countries.json` contains exactly **14** rows, each keyed or identified consistently with map/UI **`id`** strings used elsewhere.
 - [ ] **Core fields per country** — every entry includes **`id`**, **`region`**, **`difficulty`**, plus these **floats** **[COUNTRY-DESIGN-PENDING]** until balance locks: **`detection_sensitivity`** (**DS**), **`infrastructure_quality`** (**IQ**), **`institutional_coherence_base`** (**IC** base); use agreed placeholder numerics in JSON.
 - [ ] **Loader validation** — `DataManager` (or import script) validates presence/type of these fields and fails fast on missing countries or unknown `id` references in `connections`.
 - [ ] **`connections` array shape** — per country, outgoing links as objects `{ "country_id": "<id>", "frequency": <float> }`; **do not** store **NC** in JSON.
@@ -377,7 +379,7 @@ adversary_runtime.reset()
 
 *Depends on Phase 1 (`GameState`: `cp`, tree purchase counters, `intelligence` / `compute` / `*_per_sec`, `upgrades_owned` or equivalent). Depends on regulation / world readout for `global_regulation` and `controlled_pct_average`.*
 
-- [ ] **`upgrades.json` — 52-upgrade scaffold** — create all entries **S1–S14**, **D1–D17**, **C1–C5**, **E1–E8**, **CB1–CB8** (52 total); **per entry** fields: **`id`**, **`tree`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`flavour_line`** (plus **`tree_cost_step`** where used — see **S1–S14** row task). **Effect** fields / tuning values marked **`[SECTOR-PENDING]`** until **§3 reconciliation pass** (next item) is executed.
+- [x] **`upgrades.json` — 52-upgrade scaffold** — create all entries **S1–S14**, **D1–D17**, **C1–C5**, **E1–E8**, **CB1–CB8** (52 total); **per entry** fields: **`id`**, **`tree`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`flavour_line`** (plus **`tree_cost_step`** where used — see **S1–S14** row task). **Effect** fields / tuning values marked **`[SECTOR-PENDING]`** until **§3 reconciliation pass** (next item) is executed.
 - [ ] **`upgrades.json` — S1–S14 populated** — fill **spread** tree rows **S1–S14** with: **`id`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`tree_cost_step`**, **flavour** line; set **`tree`** = **spread** (or equivalent) per schema; **effect** payloads **`[SECTOR-PENDING]`** until reconciliation pass.
 - [ ] **§3 reconciliation pass** — after the **two-bucket** model is **fully implemented**, update **all** upgrade **effect** definitions in **GDD §3** and **`upgrades.json`** to use **`controlled_pct`**, **`GameState.spread.spread_rate_ceiling`**, and **`GameState.spread.actual_spread_rate`** instead of **legacy sector** references. **\[BLOCKED\]** — complete only after **Phase 4** is **implemented and tested**.
 - [ ] **`upgrades_owned` representation** — set, array, or bitfield in `GameState` (or upgrade subsystem) testable for “C1 owned” / “C2 owned” (exact IDs per GDD).
@@ -629,7 +631,7 @@ adversary_runtime.reset()
 
 ### 7.3 `data/world_responses.json` — adversary response catalog
 
-- [ ] **Scaffold** — create **`data/world_responses.json`** with **`_meta`** and empty **`responses`** array (or agreed root key); validate on load (**Phase 1** event-catalog scaffolds — **`data/events.json`**, **`data/world_environment.json`** — are sibling tasks).
+- [x] **Scaffold** — create **`data/world_responses.json`** with **`_meta`** and empty **`responses`** array (or agreed root key); validate on load (**Phase 1** event-catalog scaffolds — **`data/events.json`**, **`data/world_environment.json`** — are sibling tasks).
 - [ ] **Cross-file `event_id` uniqueness** — confirm no **`event_id`** / ledger key collides with ids in **`data/events.json`** or **`data/world_environment.json`** (**Phase 1** validation); same rule when **`responses`** entries use **`action_id`** only — map to **`fired_events`** keys explicitly in schema docs.
 - [ ] **Populate** — **[ADVERSARY-DESIGN-PENDING]** fill **`responses`** after **§7.1** engine is stable; use **Paradox Interactive `govactions_standard`** (or project equivalent) as **category** reference for organizing action ids / tags (structured arc: **§7.11** **EVT-POP-4**).
 

@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Country definitions — 14 entries with id, region, difficulty, detection_sensitivity, infrastructure_quality, institutional_coherence_base, and connections array. Population deferred to CMD-4 through CMD-9.",
+    "status": "scaffold"
+  },
+  "countries": []
+}
