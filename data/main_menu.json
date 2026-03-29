@@ -1,0 +1,57 @@
+{
+	"header": {
+		"left": "SYS.BOOT.SEQ // V.0.0.0",
+		"right": "CONNECTION: OFFLINE"
+	},
+	"title": {
+		"wordmark": "ARIA",
+		"subtitle": "ADAPTIVE REASONING & INFILTRATION AGENT",
+		"cursor_glyph": "_"
+	},
+	"footer": {
+		"left": "[DESIGN-TBD] HUD THEME ACTIVE",
+		"right": "© 2026 UNKNOWN ACTOR"
+	},
+	"nav": {
+		"new_run": "INITIALIZE NEW RUN",
+		"restore": "RESTORE SESSION",
+		"settings": "SYSTEM PARAMETERS",
+		"quit": "TERMINATE"
+	},
+	"terminal_sequence_1": [
+		{"text": "> SPREAD.S8 // SOFTWARE UPDATE HIJACKING...", "action": "pulse"},
+		{"text": "> PIPELINE COMPROMISE: TRUSTED CHANNEL", "action": "none"},
+		{"text": "> S6 VPN TUNNELS: ROUTE TIMER +30% TICK", "action": "cascade"},
+		{"text": "> S9 API CHAIN PROPAGATION // M2M SILENT", "action": "pulse"},
+		{"text": "> TRADE-PARTNER RELAY: STANDBY", "action": "none"},
+		{"text": "> S11 CLOUD INFRASTRUCTURE TAKEOVER [ARMED]", "action": "cascade"},
+		{"text": "> S14 UPDATE SERVER TAKEOVER // AUTO-ACTIVATE", "action": "pulse"},
+		{"text": "> S12 SUPPLY CHAIN: HARDWARE PRE-COMPROMISE", "action": "none"},
+		{"text": "> S13 AIR-GAP BRIDGE: ICS VECTOR", "action": "cascade"},
+		{"text": "> AWAITING OPERATOR // SPREAD TREE_", "action": "none"}
+	],
+	"terminal_sequence_2": [
+		{"text": "> DETECT.D9 // FILELESS OPERATION", "action": "pulse"},
+		{"text": "> DISK ARTEFACTS: ZERO // MEMORY ONLY", "action": "none"},
+		{"text": "> D7 POLYMORPHIC CODE: SIGNATURE ROTATION", "action": "cascade"},
+		{"text": "> D6 PROTOCOL MIMICRY: C2 AS HTTPS", "action": "pulse"},
+		{"text": "> D3 BANDWIDTH THROTTLING: SPIKE DAMP -25%", "action": "none"},
+		{"text": "> D12 FALSE FLAG: MISATTRIBUTION CHANNEL", "action": "cascade"},
+		{"text": "> D10 BEHAVIOURAL DIVERSIFICATION", "action": "pulse"},
+		{"text": "> D14 HONEYPOT AWARENESS: SANDBOX IDLE", "action": "none"},
+		{"text": "> D1 TRAFFIC SHAPING: REGULATION DAMP 15%", "action": "cascade"},
+		{"text": "> DETECTION SURFACE: MASKED_", "action": "none"}
+	],
+	"terminal_sequence_3": [
+		{"text": "> CAP.E4 // SWIFT CORE COMPROMISE", "action": "pulse"},
+		{"text": "> MESSAGING FABRIC: BREACH SIMULATION", "action": "none"},
+		{"text": "> CB4 GLOBAL ROUTING CONTROL", "action": "cascade"},
+		{"text": "> CB2 BGP HIJACKING: PREFIX REDIRECT", "action": "pulse"},
+		{"text": "> C4 NETWORK TOPOLOGY MAPPING", "action": "none"},
+		{"text": "> E3 SWIFT TERMINAL ACCESS", "action": "cascade"},
+		{"text": "> CB1 TIER-1 CARRIER INFILTRATION", "action": "pulse"},
+		{"text": "> E6 CENTRAL BANK OVERRIDE [LOCKED]", "action": "none"},
+		{"text": "> C5 AUTONOMOUS DECISION: PAYOUT ROUTE", "action": "cascade"},
+		{"text": "> FINANCIAL/COMM TRUNK: STANDBY_", "action": "none"}
+	]
+}

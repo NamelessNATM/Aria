@@ -198,9 +198,9 @@ adversary_runtime.reset()
 
 ### 2.0a `main_menu.tscn` — main menu scene
 
-- [ ] **Scene** — root `Control` node; ARIA logo / title card centred; animated map in dim state as background (or placeholder `ColorRect` `#0A0E14` until Phase 12 art); subtle pulsing animation on background `[DESIGN-TBD]`.
-- [ ] **Buttons** — `[ NEW GAME ]` → `CountrySelect`; `[ CONTINUE ]` → visible only if a valid save exists (query `SaveManager`); `[ SETTINGS ]` → Settings sub-panel; `[ QUIT ]` → `get_tree().quit()`.
-- [ ] **Music** — start looping main menu music on scene `_ready()`; stop on scene exit; use `AudioManager.play_music("main_menu")`.
+- [x] **Scene** — root `Control`; `#0A0E14` background; hex grid shader + scanline overlay; particle network background (wireframe-faithful density, connection distance, activation/pulse/cascade); centred ARIA title with blink cursor (`AnimationPlayer`); subtitle; header/footer bars; three staggered hacker terminals (typewriter loop, particle sync); four nav rows with short Tween hover polish; HDR 2D on viewport; JetBrains Mono weights applied at runtime via script *(animated world map deferred to Phase 12 / `WorldMap`)*.
+- [x] **Buttons** — `NEW RUN` → `CountrySelect` scene change guarded with `FileAccess.file_exists` on the scene path; `RESTORE SESSION` when `SaveManager` autoload exists and `save_exists` is true (row dimmed/unavailable otherwise; full restore flow still stubbed); `SETTINGS` → stub (`push_warning` until panel exists); `QUIT` → `get_tree().quit()`.
+- [ ] **Music** — start looping main menu music on scene `_ready()`; stop on scene exit; use `AudioManager.play_music("main_menu")` *(blocked: `AudioManager` autoload not implemented yet)*.
 
 ### 2.0 Prerequisites & integration
 

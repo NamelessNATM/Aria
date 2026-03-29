@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - Main Menu Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aria-bg': '#0A0E14',
+                        'aria-ocean': '#0D1520',
+                        'aria-accent': '#00AA88',
+                        'aria-dim': '#1A2030',
+                        'aria-border': '#2A3545',
+                        'aria-cyan': '#00FFCC'
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0E14;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 14, 20, 0.9), rgba(10, 14, 20, 0.9)),
+                url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M20 0l20 10v20L20 40 0 30V10z" fill="none" stroke="rgba(42,53,69,0.2)" stroke-width="1"/></svg>');
+        }
+        
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,170,136,0.1) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+
+        .menu-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn::before {
+            content: '>';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            color: #00AA88;
+            transition: opacity 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            color: #00AA88;
+            text-shadow: 0 0 8px rgba(0, 170, 136, 0.6);
+            transform: translateX(10px);
+        }
+
+        .menu-btn:hover::before {
+            opacity: 1;
+        }
+
+        .terminal-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col relative antialiased selection:bg-aria-accent selection:text-aria-bg">
+    
+    <!-- Live Network Background -->
+    <canvas id="network-bg" class="absolute inset-0 z-0 opacity-70"></canvas>
+
+    <div class="scanline"></div>
+
+    <!-- Top decorative header -->
+    <header class="w-full border-b border-aria-border p-4 flex justify-between items-center text-xs text-aria-accent opacity-70 relative z-10">
+        <div>SYS.BOOT.SEQ // V.0.0.0</div>
+        <div>CONNECTION: OFFLINE</div>
+    </header>
+
+    <main class="flex-1 flex w-full max-w-7xl mx-auto px-12 items-center relative z-10">
+        
+        <!-- Left Side: Navigation -->
+        <div class="w-1/2 flex flex-col space-y-12">
+            
+            <div class="space-y-2">
+                <h1 class="text-7xl font-extrabold tracking-tighter text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                    ARIA<span class="text-aria-accent terminal-blink">_</span>
+                </h1>
+                <p class="text-sm tracking-widest text-aria-accent opacity-80 uppercase">
+                    Adaptive Reasoning & Infiltration Agent
+                </p>
+            </div>
+
+            <nav class="flex flex-col space-y-6 text-xl tracking-wider font-bold">
+                <button class="menu-btn text-left focus:outline-none w-max">INITIALIZE NEW RUN</button>
+                <button class="menu-btn text-left focus:outline-none w-max text-gray-400">RESTORE SESSION</button>
+                <button class="menu-btn text-left focus:outline-none w-max">SYSTEM PARAMETERS</button>
+                <button class="menu-btn text-left focus:outline-none w-max">TERMINATE</button>
+            </nav>
+        </div>
+
+        <!-- Right Side: Hacker Terminal -->
+        <div class="w-1/2 h-full flex items-center justify-end pointer-events-none">
+            <div id="hacker-terminal" class="text-xs text-left space-y-1 font-mono text-aria-cyan drop-shadow-[0_0_8px_rgba(0,255,204,0.8)] w-96 max-h-64 overflow-hidden flex flex-col justify-end">
+                <!-- JS typing effect targets this -->
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full border-t border-aria-border p-4 flex justify-between items-center text-xs text-gray-600 relative z-10">
+        <div>[DESIGN-TBD] HUD THEME ACTIVE</div>
+        <div>© 2026 UNKNOWN ACTOR</div>
+    </footer>
+
+    <script>
+        // --- CANVAS NETWORK TOPOLOGY ---
+        const canvas = document.getElementById('network-bg');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles, pulses;
+
+        // Configuration
+        const CONNECTION_DISTANCE = 150;
+        const BASE_COLOR = 'rgba(0, 170, 136, 0.2)'; // Dim, idle green
+        const HACK_COLOR = 'rgba(0, 255, 204, 1.0)'; // Bright active cyan
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            pulses = [];
+            const particleCount = Math.floor((width * height) / 10000); 
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 1.5 + 0.5;
+                this.activation = 0; // 0 (idle) to 1 (fully hacked/bright)
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+                
+                // Decay activation over time back to idle state
+                if (this.activation > 0) {
+                    this.activation -= 0.005;
+                    if (this.activation < 0) this.activation = 0;
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius + (this.activation * 1.5), 0, Math.PI * 2);
+                
+                if (this.activation > 0) {
+                    ctx.fillStyle = `rgba(0, 255, 204, ${0.3 + (this.activation * 0.7)})`;
+                    ctx.shadowBlur = 10 * this.activation;
+                    ctx.shadowColor = HACK_COLOR;
+                } else {
+                    ctx.fillStyle = BASE_COLOR;
+                    ctx.shadowBlur = 0;
+                }
+                
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        class Pulse {
+            constructor(source, target) {
+                this.source = source;
+                this.target = target;
+                this.progress = 0;
+                this.speed = 0.02 + Math.random() * 0.03; // Travel speed
+            }
+            
+            update() {
+                this.progress += this.speed;
+                if (this.progress >= 1) {
+                    // Reached target, activate target node
+                    this.target.activation = 1;
+                    return true; // Mark for deletion
+                }
+                return false;
+            }
+            
+            draw() {
+                const curX = this.source.x + (this.target.x - this.source.x) * this.progress;
+                const curY = this.source.y + (this.target.y - this.source.y) * this.progress;
+                
+                ctx.beginPath();
+                ctx.arc(curX, curY, 2, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = HACK_COLOR;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function triggerHackPulse() {
+            // Pick a random node to be the "source" of the hack
+            const source = particles[Math.floor(Math.random() * particles.length)];
+            source.activation = 1;
+            
+            // Send pulses to all nearby connections
+            for (let i = 0; i < particles.length; i++) {
+                if (particles[i] !== source) {
+                    const dist = Math.sqrt(Math.pow(source.x - particles[i].x, 2) + Math.pow(source.y - particles[i].y, 2));
+                    if (dist < CONNECTION_DISTANCE) {
+                        pulses.push(new Pulse(source, particles[i]));
+                    }
+                }
+            }
+        }
+
+        function triggerCascade() {
+            // Massive attack: every currently active node attacks its neighbors
+            const activeNodes = particles.filter(p => p.activation > 0.1);
+            if (activeNodes.length === 0) triggerHackPulse(); // Fallback if none active
+            
+            activeNodes.forEach(source => {
+                particles.forEach(target => {
+                    if (source !== target) {
+                        const dist = Math.sqrt(Math.pow(source.x - target.x, 2) + Math.pow(source.y - target.y, 2));
+                        if (dist < CONNECTION_DISTANCE && Math.random() > 0.5) {
+                            pulses.push(new Pulse(source, target));
+                        }
+                    }
+                });
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw lines first (so nodes/pulses render on top)
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (dist < CONNECTION_DISTANCE) {
+                        ctx.beginPath();
+                        // If either connected node is "hacked", make the line bright cyan
+                        const maxActivation = Math.max(particles[i].activation, particles[j].activation);
+                        if (maxActivation > 0.1) {
+                            ctx.strokeStyle = `rgba(0, 255, 204, ${(0.8 - dist/CONNECTION_DISTANCE) * maxActivation})`;
+                            ctx.lineWidth = 1.0;
+                        } else {
+                            ctx.strokeStyle = `rgba(0, 170, 136, ${0.15 - (dist/CONNECTION_DISTANCE)*0.15})`;
+                            ctx.lineWidth = 0.5;
+                        }
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Update and draw particles
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+
+            // Update and draw traveling data pulses
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                if (pulses[i].update()) {
+                    pulses.splice(i, 1); // Remove pulse if it reached destination
+                } else {
+                    pulses[i].draw();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+
+
+        // --- HACKER TERMINAL ANIMATION & SYNC ---
+        const terminalContainer = document.getElementById('hacker-terminal');
+        const hackerLines = [
+            { text: "> INJECTING FILELESS_OPERATION (D9)...", action: 'pulse' },
+            { text: "> MEMORY ALLOCATION: [CLEARED]", action: 'none' },
+            { text: "> DEPLOYING POLYMORPHIC_CODE (D7)...", action: 'pulse' },
+            { text: "> AVS SIGNATURE MUTATION: SUCCESS", action: 'none' },
+            { text: "> EXECUTING SOFTWARE_UPDATE_HIJACK (S8)...", action: 'pulse' },
+            { text: "> BYPASSING OS VERIFICATION...", action: 'none' },
+            { text: "> PUSHING PAYLOAD TO 14.2M DEVICES...", action: 'cascade' }, // Massive explosion
+            { text: "> ESTABLISHING BGP_HIJACK (CB2)...", action: 'pulse' },
+            { text: "> REROUTING TRAFFIC TO ARIA_NET: [OK]", action: 'cascade' }, // Secondary wave
+            { text: "> MAPPING NETWORK TOPOLOGY (C4)...", action: 'pulse' },
+            { text: "> PROBING SWIFT TERMINALS (E3)...", action: 'pulse' },
+            { text: "> AWAITING OPERATOR DEPLOYMENT_", action: 'none' }
+        ];
+
+        let termLineIndex = 0;
+        let termCharIndex = 0;
+        let currentTermLineElement = null;
+
+        function typeTerminal() {
+            if (termLineIndex >= hackerLines.length) {
+                setTimeout(() => {
+                    terminalContainer.innerHTML = '';
+                    termLineIndex = 0;
+                    typeTerminal();
+                }, 5000);
+                return;
+            }
+
+            const currentObj = hackerLines[termLineIndex];
+
+            if (termCharIndex === 0) {
+                currentTermLineElement = document.createElement('p');
+                terminalContainer.appendChild(currentTermLineElement);
+                if (terminalContainer.children.length > 8) {
+                    terminalContainer.removeChild(terminalContainer.firstChild);
+                }
+            }
+
+            if (termCharIndex < currentObj.text.length) {
+                currentTermLineElement.textContent += currentObj.text.charAt(termCharIndex);
+                termCharIndex++;
+                setTimeout(typeTerminal, Math.random() * 25 + 10); 
+            } else {
+                // LINE FINISHED TYPING -> TRIGGER CANVAS VISUALS
+                if (currentObj.action === 'pulse') triggerHackPulse();
+                if (currentObj.action === 'cascade') triggerCascade();
+
+                termCharIndex = 0;
+                termLineIndex++;
+                
+                // Longer pause for big events
+                let pauseTime = (currentObj.action === 'cascade') ? 1200 : Math.random() * 400 + 200;
+                setTimeout(typeTerminal, pauseTime); 
+            }
+        }
+        
+        // Start sequence after brief load
+        setTimeout(typeTerminal, 1000);
+    </script>
+</body>
+</html>

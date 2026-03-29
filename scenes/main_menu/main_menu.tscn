@@ -1,6 +1,383 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cbqjltbtj6jw7"]
 
-[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bcvw12jhmt4i7" path="res://scenes/main_menu/main_menu.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cpsav5hthx6ce" path="res://scenes/main_menu/particle_network_background.gd" id="2_particles"]
+[ext_resource type="Script" uid="uid://ccoibtdxt4o6h" path="res://scenes/main_menu/main_menu_terminal.gd" id="3_terminal"]
+[ext_resource type="Shader" uid="uid://bpr65r85tfuji" path="res://scenes/main_menu/hex_grid_background.gdshader" id="4_hex_shader"]
+[ext_resource type="Shader" uid="uid://cp8c2ia4diwo6" path="res://scenes/main_menu/scanline_overlay.gdshader" id="5_scan_shader"]
+[ext_resource type="PackedScene" path="res://scenes/main_menu/menu_nav_row.tscn" id="6_navrow"]
 
-[node name="MainMenu" type="Node"]
+[sub_resource type="Environment" id="Environment_main_menu_glow"]
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hex"]
+shader = ExtResource("4_hex_shader")
+shader_parameter/bg_color = Color(0.039, 0.055, 0.078, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scan"]
+shader = ExtResource("5_scan_shader")
+shader_parameter/viewport_height = 1080.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_header"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.165, 0.208, 0.271, 1)
+
+[sub_resource type="Animation" id="Animation_blink"]
+resource_name = "blink"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TitleCursor:modulate:a")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_blink"]
+_data = {
+&"blink": SubResource("Animation_blink")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_footer"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 0)
+border_width_top = 1
+border_color = Color(0.165, 0.208, 0.271, 1)
+
+[node name="MainMenu" type="Control" unique_id=1928118320]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1963843874]
+environment = SubResource("Environment_main_menu_glow")
+
+[node name="BackgroundFill" type="ColorRect" parent="." unique_id=850113175]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.039, 0.055, 0.078, 1)
+
+[node name="HexGrid" type="ColorRect" parent="." unique_id=1771266572]
+material = SubResource("ShaderMaterial_hex")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ParticleNetworkBackground" type="Control" parent="." unique_id=1328599405]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_particles")
+
+[node name="HubPulseTimer" type="Timer" parent="ParticleNetworkBackground" unique_id=2078959301]
+wait_time = 2.2
+autostart = true
+
+[node name="ScanlineOverlay" type="ColorRect" parent="." unique_id=1503989760]
+unique_name_in_owner = true
+z_index = 10
+material = SubResource("ShaderMaterial_scan")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UILayer" type="Control" parent="." unique_id=375107203]
+z_index = 10
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBar" type="PanelContainer" parent="UILayer" unique_id=1868154317]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_header")
+
+[node name="HeaderInner" type="HBoxContainer" parent="UILayer/HeaderBar" unique_id=810798483]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderLeft" type="Label" parent="UILayer/HeaderBar/HeaderInner" unique_id=1980948508]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="HeaderRight" type="Label" parent="UILayer/HeaderBar/HeaderInner" unique_id=2142929053]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MiddleFill" type="Control" parent="UILayer" unique_id=1524082253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 48.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MiddleHBox" type="HBoxContainer" parent="UILayer/MiddleFill" unique_id=955880123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="LeftGrow" type="Control" parent="UILayer/MiddleFill/MiddleHBox" unique_id=1686833170]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="MainContentMax" type="MarginContainer" parent="UILayer/MiddleFill/MiddleHBox" unique_id=1219174927]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_right = 48
+
+[node name="MainRow" type="HBoxContainer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax" unique_id=317543550]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LeftPanel" type="VBoxContainer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow" unique_id=1309931851]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LeftPanelTopFlex" type="Control" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel" unique_id=232395681]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TitleBlock" type="VBoxContainer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel" unique_id=1389417940]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="TitleRow" type="HBoxContainer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/TitleBlock" unique_id=1502674509]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleAria" type="Label" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/TitleBlock/TitleRow" unique_id=1400025775]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+vertical_alignment = 1
+
+[node name="TitleCursor" type="Label" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/TitleBlock/TitleRow" unique_id=267423168]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+vertical_alignment = 1
+
+[node name="TitleCursorBlink" type="AnimationPlayer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/TitleBlock/TitleRow" unique_id=1507493459]
+libraries/ = SubResource("AnimationLibrary_blink")
+autoplay = &"blink"
+
+[node name="Subtitle" type="Label" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/TitleBlock" unique_id=1785644283]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SpacerTitleToNav" type="Control" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel" unique_id=665038573]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="NavColumn" type="VBoxContainer" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel" unique_id=614444019]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 24
+
+[node name="NavRowNew" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/NavColumn" unique_id=1814944383 instance=ExtResource("6_navrow")]
+unique_name_in_owner = true
+layout_mode = 2
+row_action = &"new_run"
+
+[node name="NavRowRestore" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/NavColumn" unique_id=151293015 instance=ExtResource("6_navrow")]
+unique_name_in_owner = true
+layout_mode = 2
+row_action = &"restore"
+
+[node name="NavRowSettings" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/NavColumn" unique_id=620552715 instance=ExtResource("6_navrow")]
+unique_name_in_owner = true
+layout_mode = 2
+row_action = &"settings"
+
+[node name="NavRowQuit" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel/NavColumn" unique_id=1073710816 instance=ExtResource("6_navrow")]
+unique_name_in_owner = true
+layout_mode = 2
+row_action = &"quit"
+
+[node name="LeftPanelBottomFlex" type="Control" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/LeftPanel" unique_id=595627307]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightPanel" type="Control" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow" unique_id=1311705303]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="TerminalBackdrop1" type="RichTextLabel" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/RightPanel" unique_id=1293669232]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1171.0
+offset_top = 49.0
+offset_right = -821.0
+offset_bottom = 329.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/line_separation = 4
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+script = ExtResource("3_terminal")
+
+[node name="TerminalBackdrop2" type="RichTextLabel" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/RightPanel" unique_id=157343636]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = 240.0
+offset_right = -10.0
+offset_bottom = 520.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/line_separation = 4
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+script = ExtResource("3_terminal")
+
+[node name="TerminalBackdrop3" type="RichTextLabel" parent="UILayer/MiddleFill/MiddleHBox/MainContentMax/MainRow/RightPanel" unique_id=1867180609]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -550.0
+offset_top = -620.0
+offset_right = -200.0
+offset_bottom = -440.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/line_separation = 4
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+script = ExtResource("3_terminal")
+
+[node name="RightGrow" type="Control" parent="UILayer/MiddleFill/MiddleHBox" unique_id=344844474]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="FooterBar" type="PanelContainer" parent="UILayer" unique_id=1011154207]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_footer")
+
+[node name="FooterInner" type="HBoxContainer" parent="UILayer/FooterBar" unique_id=1106779674]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FooterLeft" type="Label" parent="UILayer/FooterBar/FooterInner" unique_id=702910843]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="FooterRight" type="Label" parent="UILayer/FooterBar/FooterInner" unique_id=1988405557]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+vertical_alignment = 1

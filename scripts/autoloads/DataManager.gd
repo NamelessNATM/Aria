@@ -6,6 +6,7 @@ var _events_by_id: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
 var _endings: Dictionary = {}
+var _main_menu_copy: Dictionary = {}
 
 
 func _ready() -> void:
@@ -47,6 +48,16 @@ func _load_all_files() -> void:
 	var endings_root: Variant = _load_json_variant("res://data/endings.json")
 	assert(endings_root != null)
 	_assign_endings(endings_root)
+	var main_menu_root: Variant = _load_json_variant("res://data/main_menu.json")
+	_assign_main_menu(main_menu_root)
+
+
+func _assign_main_menu(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		push_warning("DataManager: main_menu.json missing or invalid; main menu copy empty")
+		_main_menu_copy = {}
+		return
+	_main_menu_copy = root
 
 
 func _assign_countries(root: Variant) -> void:
@@ -305,6 +316,10 @@ func get_ending(id: String) -> Dictionary:
 
 func get_all_endings() -> Dictionary:
 	return _endings
+
+
+func get_main_menu_copy() -> Dictionary:
+	return _main_menu_copy.duplicate(true)
 
 
 func get_all_events_of_tier(tier: String) -> Array:

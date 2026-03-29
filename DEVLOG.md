@@ -1,4 +1,29 @@
 ---
+### [v0.18.0] — 29 March 2026 — Main menu scene (WBS §2.0a) — partial
+**WBS ref:** Phase 2 · Task 2.0a
+**What was built:** Full main_menu.tscn scene with Control root, #0A0E14
+background, hex grid shader, scanline overlay, particle network background
+with wireframe-faithful simulation (207 particles at 1080p, CONNECTION_DISTANCE
+150px, activation/pulse/cascade system), ARIA title with AnimationPlayer blink
+cursor, subtitle, header bar, footer bar, three staggered hacker terminal
+instances with typewriter loop and particle sync, and four nav rows with
+0.2s Tween hover effects. All four buttons wired: NEW RUN guarded with
+FileAccess.file_exists, RESTORE SESSION guarded with has_node("/root/SaveManager")
+and dimmed when unavailable, SETTINGS stub with push_warning, QUIT calls
+get_tree().quit(). HDR 2D enabled on viewport for accent/cyan glow.
+JetBrains Mono Regular/Bold/ExtraBold applied via script at runtime.
+**Test result:** Scene verified manually by developer — layout, hover effects,
+particle system, terminal typewriter, and button guards all confirmed working.
+**Notes:** Music sub-item (AudioManager.play_music("main_menu") on _ready,
+stop on _exit_tree) left incomplete — AudioManager autoload does not exist yet.
+DataManager.get_main_menu_copy() called in main_menu.gd — this method does not
+exist on DataManager yet and must be added as a follow-up WBS item.
+particle_network_background.gd uses delta * GameState.game_speed * 60.0 for
+particle motion — cosmetic-only nodes should use raw delta * 60.0; flagged
+for cleanup.
+**Next:** Add AudioManager stub and play_music("main_menu") call to complete
+§2.0a Music sub-item; add DataManager.get_main_menu_copy() method.
+---
 ### [v0.17.0] — 29 March 2026 — Cross-file event ID uniqueness: enforcement + naming convention
 **WBS ref:** Phase 1 · Event catalog JSON files · Cross-file ID uniqueness
 **What was built:** Confirmed that DataManager._assign_events() already routes all three event JSON files (events.json, world_responses.json, world_environment.json) through _events_by_id and asserts on duplicate id values at load time — no code change required. Documented the per-file prefix convention (EVT-*, CRS-*, WE-*) in GDD §11.3.1 Event and Content IDs, including the fired_events ledger key rule and the M* reservation note.

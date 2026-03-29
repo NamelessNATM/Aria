@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://menu_nav_row"]
+
+[ext_resource type="Script" path="res://scenes/main_menu/menu_nav_row.gd" id="1_script"]
+
+[node name="MenuNavRow" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 28)
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="RowHBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 0
+
+[node name="ChevronLabel" type="Label" parent="RowHBox"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = ">"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="TextLabel" type="Label" parent="RowHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
