@@ -1,17 +1,39 @@
 # Autoload singleton — pure state and invariants only. No tick, no signals.
 extends Node
-class_name GameState
 
 var cp: int = 10
 var cp_accumulator: float = 0.0
 var stream_a_rate: float = 0.0 # [BALANCE-TBD] — no starting value in GDD.
 var cp_per_sec: float = 0.0
 
+# --- Upgrade Tree Purchase Counters ---
+var spread_tree_purchases: int = 0
+var detection_tree_purchases: int = 0
+var capability_tree_purchases: int = 0
+
+# --- Resource Stocks ---
+var intelligence: float = 0.0
+var compute: float = 0.0
+
+# --- Derived Resource Rates ---
+# intelligence_per_sec: set to controlled_pct_average × 0.02 on C1 purchase (ResourceEngine)
+# compute_per_sec:      set to controlled_pct_average × 0.015 on C2 purchase (ResourceEngine)
+# Both are 0.0 until the corresponding capability upgrade is owned.
+var intelligence_per_sec: float = 0.0
+var compute_per_sec: float = 0.0
+
 
 func _reset_cp_for_new_run() -> void:
 	cp = 10
 	cp_accumulator = 0.0
 	stream_a_rate = 0.0
+	spread_tree_purchases = 0
+	detection_tree_purchases = 0
+	capability_tree_purchases = 0
+	intelligence = 0.0
+	compute = 0.0
+	intelligence_per_sec = 0.0
+	compute_per_sec = 0.0
 	_refresh_cp_per_sec()
 
 

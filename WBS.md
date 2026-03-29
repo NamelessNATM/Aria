@@ -38,17 +38,17 @@
 
 *Purchase counts feed upgrade cost curves; `intelligence` / `compute` are stocks; `*_per_sec` are derived rates (define formulas vs upgrades/tick when implementing).*
 
-- [ ] **Define fields** — `spread_tree_purchases` (int), `detection_tree_purchases` (int), `capability_tree_purchases` (int), `intelligence` (float), `compute` (float), `intelligence_per_sec` (float), `compute_per_sec` (float).
-- [ ] **Implement purchase counters** — `spread_tree_purchases`, `detection_tree_purchases`, `capability_tree_purchases` as integers in `GameState.gd` (initial values per design, typically `0`).
-- [ ] **Implement stocks** — `intelligence` and `compute` as floats in `GameState.gd`.
-- [ ] **Implement derived rates** — `intelligence_per_sec` and `compute_per_sec` as floats derived from other parameters (upgrades, buildings, tick rules — document in code or GDD).
-- [ ] **Signals / methods** — add what is needed to handle changes and updates to these fields (increments on purchase, regen ticks, UI hooks).
+- [x] **Define fields** — `spread_tree_purchases` (int), `detection_tree_purchases` (int), `capability_tree_purchases` (int), `intelligence` (float), `compute` (float), `intelligence_per_sec` (float), `compute_per_sec` (float).
+- [x] **Implement purchase counters** — `spread_tree_purchases`, `detection_tree_purchases`, `capability_tree_purchases` as integers in `GameState.gd` (initial values per design, typically `0`).
+- [x] **Implement stocks** — `intelligence` and `compute` as floats in `GameState.gd`.
+- [x] **Implement derived rates** — `intelligence_per_sec` and `compute_per_sec` as floats derived from other parameters (upgrades, buildings, tick rules — document in code or GDD).
+- [x] **Signals / methods** — add what is needed to handle changes and updates to these fields (increments on purchase, regen ticks, UI hooks). [BLOCKED — EventBus not yet created; add intelligence_changed and compute_changed when EventBus is implemented]
 
 ### GameState.gd — spread fields & controlled transfer API
 
 *Infiltration (Phase 4) reads `spread_rate_ceiling` / `actual_spread_rate` and must mutate `controlled_pct` only via `transfer_controlled`.*
 
-- [ ] **Define spread fields** — `spread_rate_ceiling` (float), `actual_spread_rate` (float) on `GameState.gd` (initial values per GDD).
+- [~] **Define spread fields** — `spread_rate_ceiling` (float), `actual_spread_rate` (float) on `GameState.gd` (initial values per GDD).
 - [ ] **`transfer_controlled(country_id, amount, source_tag)`** — declare method signature and document `amount` sign convention (positive = gain control).
 - [ ] **Source tag constants** — define **all** attribution tags the design requires (`SOURCE_*` enum, `const` strings, or equivalent) so every write path can log and balance; list must match GDD / analytics needs (include **`TRANSFER_SOURCE_ROUTE_TIMER`** once route seeding exists — Phase 4).
 

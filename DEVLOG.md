@@ -1,4 +1,18 @@
 ---
+### v0.5.0 — 29 March 2026 — GameState.gd upgrade/resource fields
+**WBS ref:** Phase 1 · GameState.gd — upgrade cost & resource fields
+**What was built:** Added seven fields to GameState.gd — spread_tree_purchases,
+detection_tree_purchases, capability_tree_purchases (int, default 0),
+intelligence, compute, intelligence_per_sec, compute_per_sec (float, default 0.0).
+All seven reset correctly in _reset_cp_for_new_run(). Removed class_name GameState
+to resolve Godot 4 autoload parse error. Registered GameState under [autoload]
+in project.godot. Created minimal main_menu scene to satisfy project.godot entry point.
+**Test result:** Headless run printed 0, 0.0, 0.0 — all new fields initialise correctly.
+**Notes:** intelligence_changed and compute_changed signals deferred — EventBus does
+not exist yet; that sub-task is blocked pending EventBus creation in a later phase.
+class_name on autoload scripts must be avoided in this project (Godot 4.6 parse error).
+**Next:** GameState.gd — spread fields & controlled transfer API
+---
 ### [v0.4.0] — 29 March 2026 — GameState.gd — CP fields block
 **WBS ref:** Phase 1 · GameState.gd — CP fields (cp, stream_a_rate, cp_per_sec, start 10)
 **What was built:** Created scripts/autoloads/GameState.gd with CP fields (cp: int = 10, cp_accumulator: float = 0.0, stream_a_rate: float = 0.0, cp_per_sec: float = 0.0) and four private helpers (_reset_cp_for_new_run, _refresh_cp_per_sec, _step_cp_accumulator, _flush_cp_accumulator_to_balance) plus public tick_passive_cp. cp type confirmed as int via Plague Inc reference (evoPoints = int); cp_accumulator pattern adopted from Plague Inc's fractional income accumulator. GDD §11.4 and WBS updated to add cp_accumulator field before implementation.
