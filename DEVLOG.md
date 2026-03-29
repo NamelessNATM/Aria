@@ -1,4 +1,11 @@
 ---
+### v0.7.0 — 29 March 2026 — GameState.gd — GI computed property & sim pacing field
+**WBS ref:** Phase 1 · GameState.gd — computed GI & sim pacing
+**What was built:** Added `infiltration_map: Dictionary = {}` (stub for Phase 4 population), `game_speed: float = 1.0` (sim pacing field; Engine.time_scale must never be set to this value per GDD BUG-2), and `get_global_influence() -> float` (computed property averaging controlled_pct across seeded countries; returns 0.0 when no countries are seeded). `game_speed` reset to 1.0 added to `_reset_cp_for_new_run()`. No signals added — GI is a computed property with no tick output per GDD §11.4.
+**Test result:** File parses at 153 lines. `infiltration_map`, `game_speed`, and `get_global_influence()` confirmed present. `Engine.time_scale` absent from file. `_reset_cp_for_new_run()` confirmed includes `game_speed = 1.0`.
+**Notes:** `infiltration_map` is an empty stub — Phase 4 (InfiltrationEngine) is responsible for populating and maintaining it. `get_global_influence()` will return 0.0 for all calls until Phase 4 lands. All sim integrators must use `scaled_delta = delta * GameState.game_speed` per GDD §2.7 — wiring deferred to each engine's implementation phase.
+**Next:** GameState.gd — `transfer_controlled` implementation (Phase 1 · Task 4.1)
+---
 ### v0.6.0 — 29 March 2026 — GameState: spread fields, source tags, transfer_controlled stub
 **WBS ref:** Phase 1 · GameState.gd — spread fields & controlled transfer API
 **What was built:** Added BASE_RATE const, spread_rate_ceiling and actual_spread_rate float fields (both defaulting to BASE_RATE), all 11 TRANSFER_SOURCE_* string constants, and the transfer_controlled() stub with full doc comment and sign convention. _reset_cp_for_new_run() updated to reset both spread fields. Parameter prefixed _country_id per GDScript convention (body deferred to Phase 4.1).

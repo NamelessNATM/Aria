@@ -35,6 +35,16 @@ var compute_per_sec: float = 0.0
 var spread_rate_ceiling: float = BASE_RATE
 var actual_spread_rate: float = BASE_RATE
 
+var infiltration_map: Dictionary = {}
+# Keys: country_id (String). Values: Dictionary with at minimum:
+#   controlled_pct (float), is_seeded (bool), local_regulation (float).
+# Populated by Phase 4 (InfiltrationEngine). Empty until then.
+
+var game_speed: float = 1.0
+# Drives sim integration (GDD §2.7). Consumers use: scaled_delta = delta * GameState.game_speed
+# Engine.time_scale must NEVER be set to game_speed — this causes double speed application (GDD BUG-2).
+# Values: 0.0 = paused, 1.0 = normal, 2.0 = fast (Phase 9 §9.12 maps UI to these).
+
 # --- Transfer Source Tags (GDD §2.2 / §11.4) ---
 # Passed to transfer_controlled() as source_tag.
 # Used for debug logging and balance tracing.
@@ -65,6 +75,7 @@ func _reset_cp_for_new_run() -> void:
 	compute_per_sec = 0.0
 	spread_rate_ceiling = BASE_RATE
 	actual_spread_rate = BASE_RATE
+	game_speed = 1.0
 	_refresh_cp_per_sec()
 
 
@@ -92,6 +103,23 @@ func tick_passive_cp(scaled_delta: float) -> int:
 	_refresh_cp_per_sec()
 	_step_cp_accumulator(scaled_delta)
 	return _flush_cp_accumulator_to_balance()
+
+
+func get_global_influence() -> float:
+	# Computed property (GDD §11.4) — never stored, no signal. Average controlled_pct across seeded countries only.
+	# Called directly by HUD / WorldDataPanel on each display refresh (not a tick output).
+	# Returns 0.0 if no countries are seeded (edge case: run start before first seed).
+	var seeded_count: int = 0
+	var total_controlled: float = 0.0
+	for country_id in infiltration_map:
+		var state: Dictionary = infiltration_map[country_id]
+		if state.get("is_seeded", false):
+			total_controlled += state.get("controlled_pct", 0.0)
+			seeded_count += 1
+	if seeded_count == 0:
+		return 0.0
+	return total_controlled / float(seeded_count)
+
 
 # --- Transfer API (GDD §2.2) ---
 

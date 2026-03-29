@@ -54,8 +54,8 @@
 
 ### `GameState.gd` — computed GI & sim pacing
 
-- [ ] **`get_global_influence() -> float`** — **computed property** only: **average** **`controlled_pct`** across countries with **`is_seeded == true`**; **no** stored **`global_influence`** field in **`serialise()`**; **HUD** / panels call **directly** (each refresh or frame — document); edge case **no seeded countries** → **[BALANCE-TBD]** (e.g. **0**).
-- [ ] **`game_speed`** (float) — drives sim integration **without** **`Engine.time_scale`** (**keep `Engine.time_scale` = 1.0** always); map **pause / normal / fast** UI (**Phase 9 §9.12**) to **`game_speed`** (and **`0`** or gate when paused — document); consumers use **`scaled_delta = delta × game_speed`** (**§2.7**).
+- [x] **`get_global_influence() -> float`** — **computed property** only: **average** **`controlled_pct`** across countries with **`is_seeded == true`**; **no** stored **`global_influence`** field in **`serialise()`**; **HUD** / panels call **directly** (each refresh or frame — document); edge case **no seeded countries** → **[BALANCE-TBD]** (e.g. **0**).
+- [x] **`game_speed`** (float) — drives sim integration **without** **`Engine.time_scale`** (**keep `Engine.time_scale` = 1.0** always); map **pause / normal / fast** UI (**Phase 9 §9.12**) to **`game_speed`** (and **`0`** or gate when paused — document); consumers use **`scaled_delta = delta × game_speed`** (**§2.7**).
 
 ### `DeferredSignalQueue.gd` (autoload or tick owner)
 
