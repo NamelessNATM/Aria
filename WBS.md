@@ -48,9 +48,9 @@
 
 *Infiltration (Phase 4) reads `spread_rate_ceiling` / `actual_spread_rate` and must mutate `controlled_pct` only via `transfer_controlled`.*
 
-- [~] **Define spread fields** — `spread_rate_ceiling` (float), `actual_spread_rate` (float) on `GameState.gd` (initial values per GDD).
-- [ ] **`transfer_controlled(country_id, amount, source_tag)`** — declare method signature and document `amount` sign convention (positive = gain control).
-- [ ] **Source tag constants** — define **all** attribution tags the design requires (`SOURCE_*` enum, `const` strings, or equivalent) so every write path can log and balance; list must match GDD / analytics needs (include **`TRANSFER_SOURCE_ROUTE_TIMER`** once route seeding exists — Phase 4).
+- [x] **Define spread fields** — `spread_rate_ceiling` (float), `actual_spread_rate` (float) on `GameState.gd` (initial values per GDD).
+- [x] **`transfer_controlled(country_id, amount, source_tag)`** — declare method signature and document `amount` sign convention (positive = gain control).
+- [x] **Source tag constants** — define **all** attribution tags the design requires (`SOURCE_*` enum, `const` strings, or equivalent) so every write path can log and balance; list must match GDD / analytics needs (include **`TRANSFER_SOURCE_ROUTE_TIMER`** once route seeding exists — Phase 4).
 
 ### `GameState.gd` — computed GI & sim pacing
 

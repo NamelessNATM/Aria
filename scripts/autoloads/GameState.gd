@@ -1,6 +1,10 @@
 # Autoload singleton — pure state and invariants only. No tick, no signals.
 extends Node
 
+# BASE_RATE — starting value for both spread_rate_ceiling and actual_spread_rate.
+# [BALANCE-TBD] — resolve during Phase 14 balance pass (GDD §2.2).
+const BASE_RATE: float = 0.01
+
 var cp: int = 10
 var cp_accumulator: float = 0.0
 var stream_a_rate: float = 0.0 # [BALANCE-TBD] — no starting value in GDD.
@@ -21,6 +25,31 @@ var compute: float = 0.0
 # Both are 0.0 until the corresponding capability upgrade is owned.
 var intelligence_per_sec: float = 0.0
 var compute_per_sec: float = 0.0
+# --- Spread Rate Fields (GDD §2.2) ---
+# spread_rate_ceiling: max spread rate achievable given current upgrades.
+#   default = BASE_RATE. Raised by Spread Tree upgrades; lowered by
+#   AdversaryEngine effects and upgrade refunds.
+# actual_spread_rate: current real spread rate; drifts toward ceiling each tick.
+#   Formula: actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta
+#   Drift runs in both directions. Never snaps instantly. Never exceeds ceiling.
+var spread_rate_ceiling: float = BASE_RATE
+var actual_spread_rate: float = BASE_RATE
+
+# --- Transfer Source Tags (GDD §2.2 / §11.4) ---
+# Passed to transfer_controlled() as source_tag.
+# Used for debug logging and balance tracing.
+# Add TRANSFER_SOURCE_ROUTE_TIMER when route seeding is implemented (Phase 4.3).
+const TRANSFER_SOURCE_INFILTRATION: String = "infiltration"
+const TRANSFER_SOURCE_REMEDIATION:  String = "remediation"
+const TRANSFER_SOURCE_PUSHBACK:     String = "pushback"
+const TRANSFER_SOURCE_S8_CASCADE:   String = "s8_cascade"
+const TRANSFER_SOURCE_S11_CLOUD:    String = "s11_cloud"
+const TRANSFER_SOURCE_S12_SUPPLY:   String = "s12_supply"
+const TRANSFER_SOURCE_S14_UPDATE:   String = "s14_update"
+const TRANSFER_SOURCE_ROUTE_TIMER:  String = "route_timer"
+const TRANSFER_SOURCE_EVENT:        String = "event"
+const TRANSFER_SOURCE_STARTING:     String = "starting"
+const TRANSFER_SOURCE_DEBUG:        String = "debug"
 
 
 func _reset_cp_for_new_run() -> void:
@@ -34,6 +63,8 @@ func _reset_cp_for_new_run() -> void:
 	compute = 0.0
 	intelligence_per_sec = 0.0
 	compute_per_sec = 0.0
+	spread_rate_ceiling = BASE_RATE
+	actual_spread_rate = BASE_RATE
 	_refresh_cp_per_sec()
 
 
@@ -61,3 +92,33 @@ func tick_passive_cp(scaled_delta: float) -> int:
 	_refresh_cp_per_sec()
 	_step_cp_accumulator(scaled_delta)
 	return _flush_cp_accumulator_to_balance()
+
+# --- Transfer API (GDD §2.2) ---
+
+# transfer_controlled — the single method through which ALL Controlled% changes flow.
+#
+# Parameters:
+#   _country_id : String  — target country key (matches infiltration_map key).
+#                           Renamed with _ prefix until Phase 4.1 body is implemented.
+#   amount      : float   — delta to apply.
+#                           Positive = gain control (ARIA expands).
+#                           Negative = lose control (pushback, remediation, etc.)
+#   source_tag  : String  — use a TRANSFER_SOURCE_* constant above; logged in debug builds.
+#
+# Returns:
+#   float — unapplied remainder after clamping to [0, 100].
+#           Positive remainder = overflow above 100 (already at cap).
+#           Negative remainder = underflow below 0 (already at floor).
+#           Callers may discard the return value if they do not need overflow info.
+#
+# Permitted to write controlled_pct directly (bypassing this method):
+#   - reset_state()   — initialisation only
+#   - deserialise()   — save/load only
+#   All other systems MUST call this method.
+#
+# Implementation body: Phase 4.1
+func transfer_controlled(_country_id: String, amount: float, source_tag: String) -> float:
+	# [PHASE-4.1-STUB] — body not yet implemented.
+	# infiltration_map and controlled_pct are defined in Phase 1 country state work.
+	push_warning("transfer_controlled called before Phase 4.1 implementation: " + source_tag)
+	return amount

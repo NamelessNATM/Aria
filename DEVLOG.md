@@ -1,4 +1,11 @@
 ---
+### v0.6.0 — 29 March 2026 — GameState: spread fields, source tags, transfer_controlled stub
+**WBS ref:** Phase 1 · GameState.gd — spread fields & controlled transfer API
+**What was built:** Added BASE_RATE const, spread_rate_ceiling and actual_spread_rate float fields (both defaulting to BASE_RATE), all 11 TRANSFER_SOURCE_* string constants, and the transfer_controlled() stub with full doc comment and sign convention. _reset_cp_for_new_run() updated to reset both spread fields. Parameter prefixed _country_id per GDScript convention (body deferred to Phase 4.1).
+**Test result:** Headless run exit code 0, no parser warnings. IDE linter reports no issues on GameState.gd.
+**Notes:** BASE_RATE is [BALANCE-TBD] — set to 0.01 as placeholder; resolve during Phase 14 balance pass. transfer_controlled body is a Phase 4.1 stub that push_warning()s on any call until implemented.
+**Next:** transfer_controlled() implementation (Phase 4.1) — apply delta, clamp to [0,100], return remainder, debug logging.
+---
 ### v0.5.0 — 29 March 2026 — GameState.gd upgrade/resource fields
 **WBS ref:** Phase 1 · GameState.gd — upgrade cost & resource fields
 **What was built:** Added seven fields to GameState.gd — spread_tree_purchases,
