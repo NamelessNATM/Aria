@@ -17,15 +17,20 @@ const ROUTE_PULSE_FADE_SEC := 0.28
 
 ## Pulse endpoints in country_polygons.json viewbox space; reprojected each frame on MapCanvas.
 var _route_pulses: Array = []
+var _dot_pools: Dictionary = {}
+var _dots_lit: Dictionary = {}
 
 
 func _ready() -> void:
 	_backdrop.color = COLOUR_BACKDROP
 	_ocean.color = COLOUR_OCEAN
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_process(false)
 	EventBus.route_timer_fired.connect(_on_route_timer_fired)
 	_layout_map_area()
+	_dot_pools = InfiltrationDotLatticeLayout.build_country_pools(
+		DataManager.get_all_country_ids()
+	)
+	set_process(true)
 
 
 func _exit_tree() -> void:
@@ -36,6 +41,8 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_layout_map_area()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		set_process(is_visible_in_tree())
 
 
 func get_map_rect() -> Rect2:
@@ -44,6 +51,14 @@ func get_map_rect() -> Rect2:
 
 func get_route_pulses() -> Array:
 	return _route_pulses
+
+
+func get_dot_pools() -> Dictionary:
+	return _dot_pools
+
+
+func get_dots_lit() -> Dictionary:
+	return _dots_lit
 
 
 func _layout_map_area() -> void:
@@ -75,11 +90,34 @@ func _compute_map_rect() -> Rect2:
 
 
 func _process(delta: float) -> void:
-	if _route_pulses.is_empty():
-		set_process(false)
-		return
+	var needs_redraw := false
 	if _advance_route_pulses(delta):
+		needs_redraw = true
+	if _poll_infiltration_dots():
+		needs_redraw = true
+	if needs_redraw:
 		_map_canvas.queue_redraw()
+
+
+func _poll_infiltration_dots() -> bool:
+	var next_lit: Dictionary = {}
+	for country_id: Variant in _dot_pools:
+		var state: Dictionary = GameState.infiltration_map.get(country_id, {})
+		var controlled_pct: float = float(state.get("controlled_pct", 0.0))
+		var pool_size: int = (_dot_pools[country_id] as Dictionary)["pool"].size()
+		var lit: int = clampi(
+			int(floor(controlled_pct / 100.0 * float(pool_size))),
+			0, pool_size
+		)
+		next_lit[country_id] = lit
+	var any_changed := false
+	for country_id: Variant in next_lit:
+		var new_lit: int = int(next_lit[country_id])
+		var prev: int = _dots_lit.get(country_id, -1)
+		if new_lit != prev:
+			any_changed = true
+		_dots_lit[country_id] = new_lit
+	return any_changed
 
 
 func _on_route_timer_fired(source_country_id: String, destination_country_id: String) -> void:
@@ -122,8 +160,6 @@ func _advance_route_pulses(delta: float) -> bool:
 			var nf: float = float(p.get("fade_t", 0.0)) + delta / ROUTE_PULSE_FADE_SEC
 			if nf >= 1.0:
 				_route_pulses.remove_at(i)
-				if _route_pulses.is_empty():
-					set_process(false)
 				changed = true
 				continue
 			p["fade_t"] = nf

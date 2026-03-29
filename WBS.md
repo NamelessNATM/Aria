@@ -223,10 +223,10 @@ adversary_runtime.reset()
 
 ### 2.2 `WorldMap.gd` — infiltration dot lattice
 
-- [ ] **Per-country pool** — at **layout / map build**, for each country allocate a fixed **`POOL_SIZE`** in the **300–500** range (global or per-country per GDD) of **dot sprites/nodes**.
-- [ ] **Pre-positioning** — place every dot **inside** that country’s polygon (reject/retry samples until inside bounds); cache positions for the session.
-- [ ] **`dots_lit` rule** — `dots_lit = floor(controlled_pct / 100.0 × POOL_SIZE)`; clamp to `POOL_SIZE`; recalculated each tick from `GameState.infiltration_map` (poll — no signal subscription needed).
-- [ ] **Activation order** — light dots **outward from centroid** (sort by distance from centroid ascending or pre-assigned ring index) so rising **Controlled%** “fills” the territory from core to edge.
+- [x] **Per-country pool** — at layout / map build, for each country derive pool_size from polygon area using DOT_DENSITY (GDD §2.8); clamp to MIN_POOL_SIZE/MAX_POOL_SIZE. Dot radius derived from DOT_FILL_FACTOR and area (GDD §2.8).
+- [x] **Pre-positioning** — place every dot **inside** that country’s polygon (reject/retry samples until inside bounds); cache positions for the session.
+- [x] **`dots_lit` rule** — `dots_lit = floor(controlled_pct / 100.0 × POOL_SIZE)`; clamp to `POOL_SIZE`; recalculated each tick from `GameState.infiltration_map` (poll — no signal subscription needed).
+- [x] **Activation order** — light dots **outward from centroid** (sort by distance from centroid ascending or pre-assigned ring index) so rising **Controlled%** “fills” the territory from core to edge.
 
 ### 2.3 `WorldMap.gd` — country visual states & celebration
 

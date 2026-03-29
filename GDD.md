@@ -840,9 +840,20 @@ Every country has a **Cybersecurity Rating**.
 
 ### 2.8 Infiltration Visuals (per country node on the map)
 
-Each country polygon contains a **pre-positioned pool of 300–500 dots** (exact `POOL_SIZE` per country **[BALANCE-TBD]**), placed inside the country shape at layout time.
+Each country polygon contains a **pre-positioned dot pool** (pool size derived from polygon area per **Area-derived pool sizing** below — not a fixed global range), placed inside the country shape at layout time.
 
-- **`dots_lit = floor(controlled_pct / 100 × POOL_SIZE)`** — number of dots shown as active (Controlled).
+- **`dots_lit = floor(controlled_pct / 100 × pool_size)`** — number of dots shown as active (Controlled).
+
+---
+
+**Area-derived pool sizing:**
+- `MIN_DOT_RADIUS := 2.5` — dot radius in data space (single global constant).
+- `pool_size = round(polygon_area / (PI * MIN_DOT_RADIUS²))` — exactly enough dots
+  to tile the country polygon with solid coverage at 100% controlled.
+- No MAX_POOL_SIZE cap. No DOT_FILL_FACTOR. Both are removed.
+
+---
+
 - Dots **activate outward from the visual origin point** (starting centroid or first infection point) as **Controlled%** rises; remaining dots stay dim/unlit (Healthy).
 
 **Aggregate visual states (in addition to dot activation):**

@@ -7,6 +7,7 @@ const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 const COLOUR_COUNTRY_FILL := Color(0.1, 0.14, 0.18, 0.92)
 const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
 const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
+const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
 
 const HEX_CELL_RADIUS_DATA := 72.0
 const HEX_GRID_ALPHA := 0.1
@@ -28,6 +29,7 @@ func _draw() -> void:
 		return
 	_draw_hex_grid()
 	_draw_country_fills()
+	_draw_infiltration_dots()
 	_draw_backbone()
 	var p: Node = get_parent()
 	if p != null and p.has_method(&"get_route_pulses"):
@@ -139,3 +141,25 @@ func _draw_route_pulses(pulses: Array) -> void:
 		var c := COLOUR_PULSE
 		c.a = alpha
 		draw_circle(pos, PULSE_RADIUS, c)
+
+
+func _draw_infiltration_dots() -> void:
+	var p: Node = get_parent()
+	if p == null:
+		return
+	if not p.has_method(&"get_dot_pools") or not p.has_method(&"get_dots_lit"):
+		return
+	var dot_pools: Dictionary = p.call(&"get_dot_pools") as Dictionary
+	var dots_lit: Dictionary = p.call(&"get_dots_lit") as Dictionary
+	if dot_pools.is_empty() or dots_lit.is_empty():
+		return
+	for country_id in dot_pools:
+		var entry: Dictionary = dot_pools[country_id] as Dictionary
+		var pool: PackedVector2Array = entry["pool"] as PackedVector2Array
+		var radius_data: float = float(entry["radius"])
+		var radius_px: float = maxf(radius_data * (size.x / VIEWBOX_SIZE.x), 0.5)
+		var lit: int = dots_lit.get(country_id, 0)
+		lit = clampi(lit, 0, pool.size())
+		for i in range(lit):
+			var local_pos: Vector2 = _data_point_to_local(pool[i])
+			draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)

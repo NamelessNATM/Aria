@@ -1,4 +1,28 @@
 ---
+### [v0.22.0] — 2026-03-30 — Infiltration dot lattice (§2.2)
+**WBS ref:** Phase 2 · §2.2
+**What was built:** InfiltrationDotLatticeLayout.gd — area-derived pool sizing
+(pool_size = round(polygon_area / (PI * MIN_DOT_RADIUS²))), shoelace polygon area,
+rejection-sample point-in-polygon placement, deterministic per-country RNG seed
+(country_id.hash()), centroid-sorted outward fill. WorldMap.gd updated to cache
+layout at _ready, poll infiltration_map each tick via _poll_infiltration_dots(),
+fix the set_process gate (always-on while visible via NOTIFICATION_VISIBILITY_CHANGED),
+and expose get_dot_pools/get_dots_lit getters. WorldMapMapCanvas._draw_infiltration_dots
+reads per-country radius and pool from layout dict, converts radius to screen pixels.
+Debug commands: set_controlled and grow_controlled added to DebugCommandRegistry
+and COMMANDS.md.
+**Test result:** Headless boot clean (exit 0, no parse errors). grow_controlled usa 20
+confirmed solid cyan fill animating outward from centroid. Area-derived sizing
+produces correct dot density for all country sizes automatically.
+**Notes:** MIN_DOT_RADIUS (2.5 data-space units) is the single tunable constant —
+adjust after art pass. DOT_DENSITY, DOT_FILL_FACTOR, and MAX_POOL_SIZE were
+considered and removed in favour of the simpler area/circle-packing formula.
+infiltration_map remains a Phase 4 stub; dots show 0 lit until InfiltrationEngine
+populates it. grow_controlled timer parents itself to scene tree root and
+self-frees at 100%.
+**Next:** §2.1 visual polish (map/hex/backbone/fills), then §2.3 country state
+rendering.
+---
 ### [v0.21.0] — 2026-03-30 — Debug console system
 **WBS ref:** Phase 2 · §2.1 (debug tooling)
 **What was built:** Added debug-only console system: DebugConsoleHost.gd (autoload, registered last), scenes/debug/debug_console.tscn + DebugConsole.gd (CanvasLayer overlay, process_mode DISABLED when closed, KEY_QUOTELEFT toggle), DebugCommandLineParser.gd (tokeniser), DebugCommandRegistry.gd (command dict with usage/description/arg_count/handler). First command: route_pulse <source_id> <dest_id> emits EventBus.route_timer_fired. Added COMMANDS.md at repo root. Console does not instantiate or process input in release builds (OS.is_debug_build() gate).
