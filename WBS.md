@@ -158,8 +158,8 @@ adversary_runtime.reset()
 
 *Scaffolds in Phase 1; **[EVENT-DESIGN-PENDING]** population after **`EventEngine`** / loaders stabilize. **`world_responses.json`** scaffold lives under **Phase 7 §7.3** (aligns with GDD **§4.3** where referenced).*
 
-- [~] **`data/events.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate shape on load; **[EVENT-DESIGN-PENDING]** — fill rows (each carries a stable **`event_id`** or equivalent).
-- [ ] **`data/world_environment.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate on load; **[EVENT-DESIGN-PENDING]** — populate world-environment event rows.
+- [x] **`data/events.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate shape on load; **[EVENT-DESIGN-PENDING]** — fill rows (each carries a stable **`event_id`** or equivalent).
+- [x] **`data/world_environment.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate on load; **[EVENT-DESIGN-PENDING]** — populate world-environment event rows.
 - [ ] **Cross-file ID uniqueness** — **`DataManager`** (or import / CI script) enforces **global uniqueness** of every **`event_id`** (and any **`responses`** entry field that writes **`fired_events`**) across **`events.json`**, **`world_environment.json`**, and **`world_responses.json`**; fail fast on duplicate; document naming convention (**`EVT-*`**, **`CRS-*`**, **`action_id` → ledger key** map).
 
 ### `EventBus.gd` — initial scaffold

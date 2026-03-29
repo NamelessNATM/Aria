@@ -1,4 +1,11 @@
 ---
+### [v0.12.1] — 29 March 2026 — events.json and world_environment.json scaffolds
+**WBS ref:** Phase 1 · Event catalog JSON files
+**What was built:** Created data/events.json and data/world_environment.json, each with a _meta block (schema_version, description, status) and an empty events array. Both validated as well-formed JSON via python3 -m json.tool.
+**Test result:** Both files passed json.tool validation with exit code 0. No engine consumes them yet — load validation deferred to DataManager scaffold.
+**Notes:** _meta fields are human-readable only and not consumed by any engine. Full row schema locked in Phase 7 §7.10. Population deferred to §7.11 EVT-POP-3 and EVT-POP-5 respectively.
+**Next:** data/world_responses.json scaffold (Phase 7 §7.3) or DataManager.gd scaffold — whichever is next unblocked in WBS.
+---
 ### [v0.12.0] — 29 March 2026 — GameState: fired_events ledger
 **WBS ref:** Phase 1 · GameState — fired_events
 **What was built:** Added fired_events Dictionary to GameState.gd (event_id → int fire count). Field is run-total only and cleared inside _reset_cp_for_new_run() after adversary_runtime.reset(). Save/load integration deferred to SaveManager phase.
