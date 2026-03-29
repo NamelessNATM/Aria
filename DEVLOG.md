@@ -1,4 +1,11 @@
 ---
+### [v0.9.0] — 29 March 2026 — GameState detection tree runtime flags
+**WBS ref:** Phase 1 · GameState.gd — Detection tree runtime flags
+**What was built:** Declared all seven detection tree runtime flags on GameState.gd (forensic_dead_end_rate, misattribution_active, alert_fatigue_active, d14_negation_count, disinformation_action_ready, clean_logs_event_cooldown, incoming_adversary_action) with correct types and zero/false/empty defaults per GDD §3.3. All seven fields added to _reset_cp_for_new_run() immediately before _refresh_cp_per_sec().
+**Test result:** Runtime debug dump confirmed all seven fields initialise to their correct zero/false/empty values with no identifier or type errors.
+**Notes:** File sits at 185 lines — within the 200-line ceiling. serialise()/deserialise() do not exist yet; these fields will need to be included when that system lands. d14_negation_count threshold for EVT_SUSPICIOUS_DORMANCY is BALANCE-TBD — AdversaryEngine will own that constant.
+**Next:** GameState.gd — Capability trunk (autonomy_active bool for C5)
+---
 ### [v0.8.0] — 29 March 2026 — EventBus + DeferredSignalQueue autoloads
 **WBS ref:** Phase 2 · DeferredSignalQueue.gd (autoload or tick owner)
 **What was built:** Created EventBus.gd (seven Phase 8 deferred signals, no logic) and DeferredSignalQueue.gd (inner-class entry, fixed-order Phase 8 drain via callv unpack). Both registered as autoloads in project.godot with EventBus before DeferredSignalQueue. GDD §11.5 updated with regulation_threshold_crossed(threshold_pct: int) payload across four locations.

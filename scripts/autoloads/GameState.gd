@@ -45,6 +45,30 @@ var game_speed: float = 1.0
 # Engine.time_scale must NEVER be set to game_speed — this causes double speed application (GDD BUG-2).
 # Values: 0.0 = paused, 1.0 = normal, 2.0 = fast (Phase 9 §9.12 maps UI to these).
 
+# --- Detection Tree Runtime Flags (GDD §3.3) ---
+var forensic_dead_end_rate: float = 0.0
+# D9: fraction of investigation events converted to dead ends. Read by AdversaryEngine.
+
+var misattribution_active: bool = false
+# D12: when true, government-response events roll for redirection. Read by AdversaryEngine.
+
+var alert_fatigue_active: bool = false
+# D13: when true, passive regulation decays each turn and adversary event frequency is reduced.
+
+var d14_negation_count: int = 0
+# D14: incremented each time a successful investigation is negated. Triggers EVT_SUSPICIOUS_DORMANCY
+# when threshold is hit (threshold is BALANCE-TBD — AdversaryEngine will own the constant).
+
+var disinformation_action_ready: bool = false
+# D15: BAIT action gate. Set true by AdversaryEngine timer; cleared on player use (HUD §9.4).
+
+var clean_logs_event_cooldown: float = 0.0
+# D16: countdown timer between EVT_CLEAN_LOGS firings. Driven by AdversaryEngine each tick.
+
+var incoming_adversary_action: String = ""
+# D17: populated by AdversaryEngine when D17 owned. Empty string = no warning active.
+# UI reads this each frame; AdversaryEngine is sole writer.
+
 # --- Transfer Source Tags (GDD §2.2 / §11.4) ---
 # Passed to transfer_controlled() as source_tag.
 # Used for debug logging and balance tracing.
@@ -76,6 +100,14 @@ func _reset_cp_for_new_run() -> void:
 	spread_rate_ceiling = BASE_RATE
 	actual_spread_rate = BASE_RATE
 	game_speed = 1.0
+	# Detection tree flags:
+	forensic_dead_end_rate = 0.0
+	misattribution_active = false
+	alert_fatigue_active = false
+	d14_negation_count = 0
+	disinformation_action_ready = false
+	clean_logs_event_cooldown = 0.0
+	incoming_adversary_action = ""
 	_refresh_cp_per_sec()
 
 

@@ -66,13 +66,13 @@
 
 *Consumed by **AdversaryEngine** / **RegulationEngine** / HUD (Phase 6–7, §9.4); reset rules on new run per GDD.*
 
-- [ ] **`forensic_dead_end_rate`** (float) — **D9** dead-end conversion rate for investigations.
-- [ ] **`misattribution_active`** (bool) — **D12** misattribution state.
-- [ ] **`alert_fatigue_active`** (bool) — **D13** alert-fatigue state.
-- [ ] **`d14_negation_count`** (int) — **D14** successful negations toward **`EVT_SUSPICIOUS_DORMANCY`** threshold.
-- [ ] **`disinformation_action_ready`** (bool) — **D15** BAIT recharge gate (HUD §9.4).
-- [ ] **`clean_logs_event_cooldown`** (float) — **D16** `EVT_CLEAN_LOGS` pacing.
-- [ ] **`incoming_adversary_action`** (**String** or typed enum-as-string) — **D17** preview of next adversary action **[BALANCE-TBD]** turns ahead; empty when none.
+- [x] **`forensic_dead_end_rate`** (float) — **D9** dead-end conversion rate for investigations.
+- [x] **`misattribution_active`** (bool) — **D12** misattribution state.
+- [x] **`alert_fatigue_active`** (bool) — **D13** alert-fatigue state.
+- [x] **`d14_negation_count`** (int) — **D14** successful negations toward **`EVT_SUSPICIOUS_DORMANCY`** threshold.
+- [x] **`disinformation_action_ready`** (bool) — **D15** BAIT recharge gate (HUD §9.4).
+- [x] **`clean_logs_event_cooldown`** (float) — **D16** `EVT_CLEAN_LOGS` pacing.
+- [x] **`incoming_adversary_action`** (**String** or typed enum-as-string) — **D17** preview of next adversary action **[BALANCE-TBD]** turns ahead; empty when none.
 
 ### `GameState.gd` — Capability trunk (C-tier)
 
