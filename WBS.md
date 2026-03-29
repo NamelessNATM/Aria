@@ -4,8 +4,8 @@
 
 ### 0.1 Tooling & editor
 
-- [ ] **`.cursorrules`** — add **[BlueBirdBack/godot-cursorrules](https://github.com/BlueBirdBack/godot-cursorrules)** to **project root** as **`.cursorrules`** (copy from upstream; trim or adapt for this repo; document any local overrides).
-- [ ] **Cursor — Godot docs index** — **Cursor Settings → Docs**: add **`https://docs.godotengine.org/en/stable/`** as an **indexed** documentation source for AI context.
+- [x] **`.cursorrules`** — add **[BlueBirdBack/godot-cursorrules](https://github.com/BlueBirdBack/godot-cursorrules)** to **project root** as **`.cursorrules`** (copy from upstream; trim or adapt for this repo; document any local overrides).
+- [x] **Cursor — Godot docs index** — **Cursor Settings → Docs**: add **`https://docs.godotengine.org/en/stable/`** as an **indexed** documentation source for AI context.
 
 ### 0.2 GodotSteam
 
