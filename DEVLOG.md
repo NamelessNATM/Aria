@@ -1,4 +1,18 @@
 ---
+### [v0.11.0] — 29 March 2026 — GameState branch state Resource extraction
+**WBS ref:** Phase 1 · GameState.gd — branch state architecture
+**What was built:** Extracted all branch state off GameState.gd into five owned Resource sub-objects: SpreadBranchState.gd, DetectionBranchState.gd, CapabilityBranchState.gd, CouplingState.gd, AdversaryRuntimeState.gd. Each Resource owns its fields and a reset() method. GameState.gd wires all five via plain var declarations instantiated with .new() in _ready(); _reset_cp_for_new_run() calls each reset() in sequence. preload constants used for all five (class_name resolution unreliable at autoload time in Godot 4.6). Detection tree flags migrated from live flat declarations on GameState.gd into DetectionBranchState.gd; autonomy_active migrated into CapabilityBranchState.gd. GameState.gd sits at 172 lines.
+**Test result:** All five Resources confirmed live via Godot remote inspector. Each Object ID showed correct zero/false/empty defaults for all fields. No flat branch fields visible directly on GameState.
+**Notes:** Resources are owned sub-objects of the GameState autoload — not scene tree nodes. BALANCE-TBD float fields (swift_detection_threshold, comms_detection_threshold, market_disruption_cooldown, currency_crisis_cooldown, satellite_blackout_cooldown, broadcast_injection_cooldown) initialise to 0.0 pending balance pass. self_isolated_countries is COUNTRY-DESIGN-PENDING. _reset_cp_for_new_run() null-guard not yet needed — nothing calls it before _ready() fires — but worth noting for future wiring.
+**Next:** Mark all branch state architecture tasks [x] in WBS and proceed to the E-tier runtime fields declaration task (now targeting CapabilityBranchState.gd).
+---
+### [v0.10.1] — 29 March 2026 — WBS restructure: GameState branch state architecture
+**WBS ref:** Phase 1 · GameState.gd — branch state architecture
+**What was built:** Restructured WBS.md to extract all branch state fields off GameState.gd into five owned Resource sub-objects: SpreadBranchState.gd, DetectionBranchState.gd, CapabilityBranchState.gd, CouplingState.gd, AdversaryRuntimeState.gd. Wiring pattern documented (plain var + .new() in _ready(), reset() calls in _reset_cp_for_new_run()). All downstream GameState field references across WBS updated to namespaced paths.
+**Test result:** WBS structural update only — no runtime code changed. Verified by review of pasted section output.
+**Notes:** Detection tree flags are already implemented flat on GameState.gd — physical migration to DetectionBranchState.gd is tracked as an open task in the new architecture section. comms_control_pct_per_sec added to CapabilityBranchState to match §5.8 CB4. JSON schema keys intentionally left as bare field names (not GDScript paths).
+**Next:** Create the 5 Resource GD files and migrate existing GameState.gd fields into them.
+---
 ### [v0.10.0] — 29 March 2026 — GameState.gd — autonomy_active field declaration
 **WBS ref:** Phase 1 · GameState.gd — Capability trunk (autonomy_active)
 **What was built:** Declared autonomy_active (bool, default false) on GameState.gd immediately after incoming_adversary_action. Reset line added to _reset_cp_for_new_run() before _refresh_cp_per_sec(). Declaration only — C5 purchase wiring and self-throttle behaviour are later WBS tasks.

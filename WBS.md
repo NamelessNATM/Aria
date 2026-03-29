@@ -24,6 +24,42 @@
 
 ## Phase 1 — Core Data & Architecture
 
+### `GameState.gd` — branch state architecture
+
+- [x] Create `SpreadBranchState.gd` (Resource) — owns: `spread_rate_ceiling` (float), `actual_spread_rate` (float). Provide a `reset()` method that restores both fields to their GDD initial values.
+- [x] Create `DetectionBranchState.gd` (Resource) — owns all 7 detection tree flags: `forensic_dead_end_rate`, `misattribution_active`, `alert_fatigue_active`, `d14_negation_count`, `disinformation_action_ready`, `clean_logs_event_cooldown`, `incoming_adversary_action`. Provide a `reset()` method that restores all 7 fields to their GDD initial values.
+- [x] Create `CapabilityBranchState.gd` (Resource) — owns: `autonomy_active` (bool), all E-tier runtime fields (`financial_infiltration_pct`, `credential_pool`, `swift_probe_active`, `swift_detection_threshold`, `economic_control_pct`, `market_disruption_cooldown`, `currency_crisis_cooldown`, `economic_control_pct_per_sec`), all CB-tier runtime fields (`comms_infiltration_pct`, `routing_control`, `ixp_control_pct`, `comms_probe_active`, `comms_detection_threshold`, `comms_control_pct`, `comms_control_pct_per_sec`, `satellite_blackout_cooldown`, `satellite_blackout_active_regions`, `seized_countries`, `backup_comms_active`, `broadcast_injection_cooldown`), and upgrade/crisis flags (`s3_patch_degradation`, `iot_relay_active`, `os_exploited`, `air_gap_breached`, `world_crisis_elevation_turns`, `pushback_disabled_permanent`). Provide a `reset()` method.
+- [x] Create `CouplingState.gd` (Resource) — owns: `coupling_coefficient` (float), `economic_branch_progress` (float), `comms_branch_progress` (float), `unified_threat_response_active` (bool), `utr_event_cooldown` (float), `self_isolated_countries` (Array). Provide a `reset()` method. Placement in the wider system hierarchy is deferred — document as TBD.
+- [x] Create `AdversaryRuntimeState.gd` (Resource) — owns: `adversary_actions_taken` (Dictionary), `adversary_random_bonuses` (Dictionary), `adversary_disabled` (Dictionary). Provide a `reset()` method that clears all three dictionaries.
+- [x] Wire all 5 Resources on `GameState.gd` using plain `var` declarations (not `@export` — `GameState.gd` is an autoload with no editor inspector):
+
+```gdscript
+var spread: SpreadBranchState
+var detection: DetectionBranchState
+var capability: CapabilityBranchState
+var coupling: CouplingState
+var adversary_runtime: AdversaryRuntimeState
+
+func _ready() -> void:
+	spread = SpreadBranchState.new()
+	detection = DetectionBranchState.new()
+	capability = CapabilityBranchState.new()
+	coupling = CouplingState.new()
+	adversary_runtime = AdversaryRuntimeState.new()
+```
+
+- [x] Inside `_reset_cp_for_new_run()`, replace all individual field assignments for moved fields with the corresponding `reset()` calls:
+
+```gdscript
+spread.reset()
+detection.reset()
+capability.reset()
+coupling.reset()
+adversary_runtime.reset()
+```
+
+- Note: these Resources are owned sub-objects of the `GameState` autoload — they are not scene tree nodes and do not appear in the Godot node hierarchy.
+
 ### GameState.gd — CP fields (`cp`, `stream_a_rate`, `cp_per_sec`, start 10)
 
 - [x] **Define CP fields** — `cp` (int), `cp_accumulator` (float, default 0.0), `stream_a_rate` (float), `cp_per_sec` (float, derived); starting value **10** for `cp`.
@@ -46,9 +82,9 @@
 
 ### GameState.gd — spread fields & controlled transfer API
 
-*Infiltration (Phase 4) reads `spread_rate_ceiling` / `actual_spread_rate` and must mutate `controlled_pct` only via `transfer_controlled`.*
+*Infiltration (Phase 4) reads `GameState.spread.spread_rate_ceiling` / `GameState.spread.actual_spread_rate` and must mutate `controlled_pct` only via `transfer_controlled`.*
 
-- [x] **Define spread fields** — `spread_rate_ceiling` (float), `actual_spread_rate` (float) on `GameState.gd` (initial values per GDD).
+- [x] **`spread_rate_ceiling` and `actual_spread_rate` declared on `SpreadBranchState.gd`; accessed via `GameState.spread.*`. Leave `transfer_controlled()` and all source tag constants on `GameState.gd` — these are not branch state.
 - [x] **`transfer_controlled(country_id, amount, source_tag)`** — declare method signature and document `amount` sign convention (positive = gain control).
 - [x] **Source tag constants** — define **all** attribution tags the design requires (`SOURCE_*` enum, `const` strings, or equivalent) so every write path can log and balance; list must match GDD / analytics needs (include **`TRANSFER_SOURCE_ROUTE_TIMER`** once route seeding exists — Phase 4).
 
@@ -64,7 +100,7 @@
 
 ### `GameState.gd` — Detection tree runtime flags
 
-*Consumed by **AdversaryEngine** / **RegulationEngine** / HUD (Phase 6–7, §9.4); reset rules on new run per GDD.*
+*All 7 fields declared on `DetectionBranchState.gd`; accessed via `GameState.detection.*`. All 7 field tasks remain [x] — physical migration to Resource and `_reset_cp_for_new_run()` update are tracked in the branch state architecture section above. Consumed by **AdversaryEngine** / **RegulationEngine** / HUD (Phase 6–7, §9.4); reset rules on new run per GDD.*
 
 - [x] **`forensic_dead_end_rate`** (float) — **D9** dead-end conversion rate for investigations.
 - [x] **`misattribution_active`** (bool) — **D12** misattribution state.
@@ -76,36 +112,40 @@
 
 ### `GameState.gd` — Capability trunk (C-tier)
 
-- [x] **`autonomy_active`** (bool, default **false**) — **declared** on `GameState.gd` (after **`incoming_adversary_action`**); reset on new run before **`_refresh_cp_per_sec()`**. Set **true** only by **UpgradeEngine** on **C5** purchase (Phase 5); ARIA self-throttle + **Formal Surrender** gating (Phase 8 / **EndConditionEngine**) are later tasks.
+- [x] **`autonomy_active`** (bool, default **false**) — **declared** on **`CapabilityBranchState.gd`**; accessed via **`GameState.capability.autonomy_active`**. Reset handled by **`capability.reset()`** in **`_reset_cp_for_new_run()`**. Set **true** only by **UpgradeEngine** on **C5** purchase (Phase 5); ARIA self-throttle + **Formal Surrender** gating (Phase 8 / **EndConditionEngine**) are later tasks.
 
 ### `GameState.gd` — Economic branch (E-tier runtime)
 
-- [~] **`financial_infiltration_pct`** (float), **`credential_pool`** (int), **`swift_probe_active`** (bool), **`swift_detection_threshold`** (float), **`economic_control_pct`** (float), **`market_disruption_cooldown`** (float), **`currency_crisis_cooldown`** (float), **`economic_control_pct_per_sec`** (float) — declare on **`GameState.gd`** with initial values and clamp ranges per GDD; reset in **`_reset_cp_for_new_run()`** before **`_refresh_cp_per_sec()`** (mirror detection/capability pattern). Tick integration and E1–E8 behaviour remain **ResourceEngine** / later phases; document if any rate field is owned solely by **ResourceEngine**.
+- [x] **`financial_infiltration_pct`** (float), **`credential_pool`** (int), **`swift_probe_active`** (bool), **`swift_detection_threshold`** (float), **`economic_control_pct`** (float), **`market_disruption_cooldown`** (float), **`currency_crisis_cooldown`** (float), **`economic_control_pct_per_sec`** (float) — declare on **`CapabilityBranchState.gd`**; accessed via **`GameState.capability.*`** with initial values and clamp ranges per GDD; reset via **`capability.reset()`** in **`_reset_cp_for_new_run()`** (see branch state architecture) before **`_refresh_cp_per_sec()`**. Tick integration and E1–E8 behaviour remain **ResourceEngine** / later phases; document if any rate field is owned solely by **ResourceEngine**.
 
 ### `GameState.gd` — Communications branch (CB-tier runtime)
 
-- [ ] **`comms_infiltration_pct`** (float), **`routing_control`** (int), **`ixp_control_pct`** (float), **`comms_probe_active`** (bool), **`comms_detection_threshold`** (float), **`comms_control_pct`** (float), **`satellite_blackout_cooldown`** (float).
-- [ ] **`satellite_blackout_active_regions`** (**Dictionary**) — region id → turns remaining (or equivalent); schema per GDD.
-- [ ] **`seized_countries`** (**Dictionary**) — country id → seizure state for **CB6**; schema per GDD.
-- [ ] **`backup_comms_active`** (**Dictionary**) — per-region or per-country backup routing for adversary **EVT_BACKUP_COMMS_PROTOCOL**; schema per GDD.
-- [ ] **`broadcast_injection_cooldown`** (float) — **CB7** pacing.
+*All CB-tier runtime fields declared on **`CapabilityBranchState.gd`**; accessed via **`GameState.capability.*`**.*
+
+- [x] **`comms_infiltration_pct`** (float), **`routing_control`** (int), **`ixp_control_pct`** (float), **`comms_probe_active`** (bool), **`comms_detection_threshold`** (float), **`comms_control_pct`** (float), **`satellite_blackout_cooldown`** (float) — on **`CapabilityBranchState.gd`**; **`GameState.capability.*`**.
+- [x] **`satellite_blackout_active_regions`** (**Dictionary**) — region id → turns remaining (or equivalent); schema per GDD; **`CapabilityBranchState.gd`** / **`GameState.capability.satellite_blackout_active_regions`**.
+- [x] **`seized_countries`** (**Dictionary**) — country id → seizure state for **CB6**; schema per GDD; **`CapabilityBranchState.gd`** / **`GameState.capability.seized_countries`**.
+- [x] **`backup_comms_active`** (**Dictionary**) — per-region or per-country backup routing for adversary **EVT_BACKUP_COMMS_PROTOCOL**; schema per GDD; **`CapabilityBranchState.gd`** / **`GameState.capability.backup_comms_active`**.
+- [x] **`broadcast_injection_cooldown`** (float) — **CB7** pacing; **`CapabilityBranchState.gd`** / **`GameState.capability.broadcast_injection_cooldown`**.
 
 ### `GameState.gd` — coupling fields (UTR / branch progress)
 
-- [ ] **`coupling_coefficient`** (float) — global economic–communications coupling; driven by branch progress (see **ResourceEngine** §5.9).
-- [ ] **`economic_branch_progress`** (float) — progress scalar for the economic branch (feeds coupling formula).
-- [ ] **`comms_branch_progress`** (float) — progress scalar for the communications branch (feeds coupling formula).
-- [ ] **`unified_threat_response_active`** (bool) — **UTR** line armed after first coupling threshold crossing (see **AdversaryEngine** §7.8).
-- [ ] **`utr_event_cooldown`** (float) — pacing for **UTR** periodic rolls / events.
-- [ ] **`self_isolated_countries`** (**Array**) — country ids currently in self-isolation (routes severed, excluded from coupling calc — see §7.8).
+*All fields declared on **`CouplingState.gd`**; accessed via **`GameState.coupling.*`**.*
+
+- [x] **`coupling_coefficient`** (float) — global economic–communications coupling; driven by branch progress (see **ResourceEngine** §5.9); **`CouplingState.gd`** / **`GameState.coupling.coupling_coefficient`**.
+- [x] **`economic_branch_progress`** (float) — progress scalar for the economic branch (feeds coupling formula); **`GameState.coupling.economic_branch_progress`**.
+- [x] **`comms_branch_progress`** (float) — progress scalar for the communications branch (feeds coupling formula); **`GameState.coupling.comms_branch_progress`**.
+- [x] **`unified_threat_response_active`** (bool) — **UTR** line armed after first coupling threshold crossing (see **AdversaryEngine** §7.8); **`GameState.coupling.unified_threat_response_active`**.
+- [x] **`utr_event_cooldown`** (float) — pacing for **UTR** periodic rolls / events; **`GameState.coupling.utr_event_cooldown`**.
+- [x] **`self_isolated_countries`** (**Array**) — country ids currently in self-isolation (routes severed, excluded from coupling calc — see §7.8); **`GameState.coupling.self_isolated_countries`**.
 
 ### `GameState.gd` — Adversary runtime state (`world_responses` engine)
 
-*Consumed by **`AdversaryEngine`** **§7.1**; reset / serialize per run rules per GDD.*
+*All fields declared on **`AdversaryRuntimeState.gd`**; accessed via **`GameState.adversary_runtime.*`**. Consumed by **`AdversaryEngine`** **§7.1**; reset / serialize per run rules per GDD.*
 
-- [ ] **`adversary_actions_taken`** (**Dictionary**) — **`country_id` → `Array[String]`** (action ids fired at least once for that country); updated when an action fires (**§7.1** one-shot tracking).
-- [ ] **`adversary_random_bonuses`** (**Dictionary**) — composite key **`action_id:country_id` → `float`**; **+0.01** on failed **`condition_random`** when **`random_increase_flag`** is true; reset on fire (**§7.1**).
-- [ ] **`adversary_disabled`** (**Dictionary**) — **`country_id` → `bool`**; set **true** when **IC collapse** fires **`disable_adversary`** (**§7.1**); excluded from per-country tick evaluation while disabled.
+- [x] **`adversary_actions_taken`** (**Dictionary**) — **`country_id` → `Array[String]`** (action ids fired at least once for that country); updated when an action fires (**§7.1** one-shot tracking); **`AdversaryRuntimeState.gd`** / **`GameState.adversary_runtime.adversary_actions_taken`**.
+- [x] **`adversary_random_bonuses`** (**Dictionary**) — composite key **`action_id:country_id` → `float`**; **+0.01** on failed **`condition_random`** when **`random_increase_flag`** is true; reset on fire (**§7.1**); **`GameState.adversary_runtime.adversary_random_bonuses`**.
+- [x] **`adversary_disabled`** (**Dictionary**) — **`country_id` → `bool`**; set **true** when **IC collapse** fires **`disable_adversary`** (**§7.1**); excluded from per-country tick evaluation while disabled; **`GameState.adversary_runtime.adversary_disabled`**.
 
 ### `GameState.gd` — Event fire ledger (`fired_events`)
 
@@ -197,8 +237,8 @@
 
 ### 2.5 `WorldMap.gd` — self-isolation visual
 
-- [ ] **Red X on severed connections** — for each country in **`self_isolated_countries`**, draw a **red X** on **all** backbone connection segments incident to that country; lines read as **severed** (style distinct from normal **`#00AA88`** dashes — document stroke/color).
-- [ ] **Subscribe to isolation state** — refresh line visuals when **`self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
+- [ ] **Red X on severed connections** — for each country in **`GameState.coupling.self_isolated_countries`**, draw a **red X** on **all** backbone connection segments incident to that country; lines read as **severed** (style distinct from normal **`#00AA88`** dashes — document stroke/color).
+- [ ] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 
@@ -298,10 +338,10 @@
 
 ### 4.0 Prerequisites & integration
 
-*Depends on Phase 1 (`GameState.spread_rate_ceiling`, `actual_spread_rate`, `transfer_controlled`, source tags) and per-country data used in formulas.*
+*Depends on Phase 1 (`GameState.spread.spread_rate_ceiling`, `GameState.spread.actual_spread_rate`, `transfer_controlled`, source tags) and per-country data used in formulas.*
 
 - [ ] **Per-country infiltration inputs** — **`IQ`** / **`DS`** via `DataManager.get_iq` / `get_ds`; **`controlled_pct`** readable for snowball; **DS > 0** enforced at load.
-- [ ] **`DRIFT_SPEED`** — named constant (or data-driven) used in `actual_spread_rate` drift; document expected units vs `delta`.
+- [ ] **`DRIFT_SPEED`** — named constant (or data-driven) used in **`GameState.spread.actual_spread_rate`** drift; document expected units vs `delta`.
 - [ ] **S5 snowball variant** — define how engine detects **S5 owned** (upgrade id / flag) so `final_gain` uses **×5** instead of **×4** in the controlled_pct term.
 - [ ] **Directed connection graph** — runtime list of edges **(source_id, dest_id, frequency)** from `countries.json` + mutable **per-edge `route_timer`** (float), initialized **0.0**.
 - [ ] **Seeding flags** — per-country **`is_seeded`** (bool); set **true** when route-timer seeding succeeds (Phase 4.3).
@@ -317,8 +357,8 @@
 
 ### 4.2 InfiltrationEngine.gd
 
-- [ ] **`actual_spread_rate` drift** — each tick: `actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta` (use `GameState` fields; single authority for time step).
-- [ ] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
+- [ ] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
+- [ ] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
 - [ ] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
 - [ ] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
 - [ ] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
@@ -339,7 +379,7 @@
 
 - [ ] **`upgrades.json` — 52-upgrade scaffold** — create all entries **S1–S14**, **D1–D17**, **C1–C5**, **E1–E8**, **CB1–CB8** (52 total); **per entry** fields: **`id`**, **`tree`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`flavour_line`** (plus **`tree_cost_step`** where used — see **S1–S14** row task). **Effect** fields / tuning values marked **`[SECTOR-PENDING]`** until **§3 reconciliation pass** (next item) is executed.
 - [ ] **`upgrades.json` — S1–S14 populated** — fill **spread** tree rows **S1–S14** with: **`id`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`tree_cost_step`**, **flavour** line; set **`tree`** = **spread** (or equivalent) per schema; **effect** payloads **`[SECTOR-PENDING]`** until reconciliation pass.
-- [ ] **§3 reconciliation pass** — after the **two-bucket** model is **fully implemented**, update **all** upgrade **effect** definitions in **GDD §3** and **`upgrades.json`** to use **`controlled_pct`**, **`spread_rate_ceiling`**, and **`actual_spread_rate`** instead of **legacy sector** references. **\[BLOCKED\]** — complete only after **Phase 4** is **implemented and tested**.
+- [ ] **§3 reconciliation pass** — after the **two-bucket** model is **fully implemented**, update **all** upgrade **effect** definitions in **GDD §3** and **`upgrades.json`** to use **`controlled_pct`**, **`GameState.spread.spread_rate_ceiling`**, and **`GameState.spread.actual_spread_rate`** instead of **legacy sector** references. **\[BLOCKED\]** — complete only after **Phase 4** is **implemented and tested**.
 - [ ] **`upgrades_owned` representation** — set, array, or bitfield in `GameState` (or upgrade subsystem) testable for “C1 owned” / “C2 owned” (exact IDs per GDD).
 - [ ] **`global_regulation`** — single authoritative float (0–100 or as designed) readable by `UpgradeEngine` for `drift_multiplier`.
 - [ ] **`controlled_pct_average`** — defined computation (simple mean over countries, weighted, active-only — document) for ResourceEngine formulas.
@@ -374,7 +414,7 @@
 - [ ] **C2** — on purchase: **unlock Compute**; set **`compute_per_sec = controlled_pct_average × 0.015`**; if **D5** **not** owned, add **+5%** regulation from countries **above 50%** Controlled (coordinate **RegulationEngine** Phase 6).
 - [ ] **C3** — when **C3** owned, split adversary **remediation** events into **full** (baseline) vs **partial** branch: **50%** reduction + **auto-recovery** with **25%** spread boost (timing/stacking per GDD; implement in **`AdversaryEngine`** / **`EventEngine`** with UpgradeEngine owning the gate).
 - [ ] **C4** — on purchase: **unlock high-value target** map layer; **reveal infrastructure nodes** on map (§9.6).
-- [ ] **C5** — on purchase: **`autonomy_active = true`**; **ARIA** self-throttles spread near **regulation** thresholds; **+10%** adversary **pattern recognition** event frequency **permanently** (global multiplier — document).
+- [ ] **C5** — on purchase: **`GameState.capability.autonomy_active = true`**; **ARIA** self-throttles spread near **regulation** thresholds; **+10%** adversary **pattern recognition** event frequency **permanently** (global multiplier — document).
 
 ### 5.2 `ResourceEngine.gd` — intelligence & compute (C1 / C2)
 
@@ -394,14 +434,14 @@
 
 ### 5.4 `GameState.gd` — upgrade / crisis flags
 
-*Add alongside other `GameState` fields; consumed by `EventEngine`, `AdversaryEngine`, `InfiltrationEngine`, and pushback logic per GDD.*
+*Fields declared on **`CapabilityBranchState.gd`**; accessed via **`GameState.capability.*`**. Consumed by `EventEngine`, `AdversaryEngine`, `InfiltrationEngine`, and pushback logic per GDD.*
 
-- [ ] **`s3_patch_degradation`** (float) — S3 patching erosion (see §5.6).
-- [ ] **`iot_relay_active`** (bool) — reserved for IoT relay upgrade behaviour (wire when effects are specified).
-- [ ] **`os_exploited`** (bool) — when true, **AdversaryEngine** runs hotter globally (§7.4).
-- [ ] **`air_gap_breached`** (bool) — reserved for air-gap breach behaviour (wire when effects are specified).
-- [ ] **`world_crisis_elevation_turns`** (int) — crisis-elevation countdown (e.g. S11); **AdversaryEngine** reads each tick (§7.4).
-- [ ] **`pushback_disabled_permanent`** (bool) — set **true** on **S12** purchase; disables ongoing pushback rules per GDD.
+- [x] **`s3_patch_degradation`** (float) — S3 patching erosion (see §5.6); **`CapabilityBranchState.gd`** / **`GameState.capability.s3_patch_degradation`**.
+- [x] **`iot_relay_active`** (bool) — reserved for IoT relay upgrade behaviour (wire when effects are specified); **`GameState.capability.iot_relay_active`**.
+- [x] **`os_exploited`** (bool) — when true, **AdversaryEngine** runs hotter globally (§7.4); **`GameState.capability.os_exploited`**.
+- [x] **`air_gap_breached`** (bool) — reserved for air-gap breach behaviour (wire when effects are specified); **`GameState.capability.air_gap_breached`**.
+- [x] **`world_crisis_elevation_turns`** (int) — crisis-elevation countdown (e.g. S11); **AdversaryEngine** reads each tick (§7.4); **`GameState.capability.world_crisis_elevation_turns`**.
+- [x] **`pushback_disabled_permanent`** (bool) — set **true** on **S12** purchase; disables ongoing pushback rules per GDD; **`GameState.capability.pushback_disabled_permanent`**.
 
 ### 5.5 `InfiltrationEngine.gd` — spread upgrades (S5, S8, S9, S11, S12, S14)
 
@@ -410,43 +450,43 @@
 - [ ] **S5 — snowball ×5** — when upgrade **S5** is in **`upgrades_owned`**, use snowball coefficient **×5** instead of **×4** in `final_gain` (see **§4.2**).
 - [ ] **S8 — one-time cascade** — on **S8** purchase: apply **+10%** Controlled to **all active countries** (GDD definition) via **`transfer_controlled`** with a dedicated **source tag**; emit **global regulation spike +15** (or apply to `global_regulation` per design).
 - [ ] **S9 — silent cross-country layer** — second passive spread along **`countries.json` `connections`**, **slower** than route timers, **no** `route_timer_fired` / pulse (silent); document rate formula vs primary layer.
-- [ ] **S11 — cloud surge** — on purchase: every country tagged **major cloud provider** jumps to **40%** Controlled via **`transfer_controlled`**; fire **Crisis-level** event; set **`world_crisis_elevation_turns`** per GDD.
-- [ ] **S12 — pushback off + double growth** — on purchase: **`pushback_disabled_permanent = true`**; **double** global passive **Controlled%** growth rate (which terms: `final_gain`, `local_spread_rate`, route seeds — **lock in GDD**).
+- [ ] **S11 — cloud surge** — on purchase: every country tagged **major cloud provider** jumps to **40%** Controlled via **`transfer_controlled`**; fire **Crisis-level** event; set **`GameState.capability.world_crisis_elevation_turns`** per GDD.
+- [ ] **S12 — pushback off + double growth** — on purchase: **`GameState.capability.pushback_disabled_permanent = true`**; **double** global passive **Controlled%** growth rate (which terms: `final_gain`, `local_spread_rate`, route seeds — **lock in GDD**).
 - [ ] **S14 — periodic activation** — every **[BALANCE-TBD]** turns, pick **one random** country with **`is_seeded == false`**, apply automatic activation via **`transfer_controlled()`** (amount/tag per GDD); skip if none eligible.
 
 ### 5.6 `EventEngine.gd` — S3 patching & S7 app removal
 
-- [ ] **S3 patching mechanic** — on every **Crisis** event fire: reduce S3’s effective bonus by **5%** (interpret as percentage points or relative factor per GDD); apply **floor** so bonus **≥ +5%**; read/write **`s3_patch_degradation`** on `GameState`.
+- [ ] **S3 patching mechanic** — on every **Crisis** event fire: reduce S3’s effective bonus by **5%** (interpret as percentage points or relative factor per GDD); apply **floor** so bonus **≥ +5%**; read/write **`GameState.capability.s3_patch_degradation`**.
 - [ ] **S7 — `EVT_APP_REMOVAL`** — event type with **periodic roll**; on trigger: choose **one random** country with **Controlled > 50%**, apply **−15%** via **`transfer_controlled`** + **local regulation spike** (magnitude per GDD).
 - [ ] **D7 — S3 patch step** — when **D7** owned, **Crisis**-driven S3 degradation uses **2%** per fire instead of **5%** (§5.6); keep **floor ≥ +5%** rule consistent with GDD.
 
 ### 5.7 `ResourceEngine.gd` — Economic branch (E1–E8)
 
-- [ ] **E1** — when **E1** owned, passively accumulate **`financial_infiltration_pct`**; formula: **avg Controlled%** over countries meeting **IQ/DS threshold** × **`intelligence_per_sec` × 0.5** (time base per GDD).
-- [ ] **E2** — accumulate **`credential_pool`** **per turn** from countries **> 50%** Controlled that also meet **IQ/DS** threshold (rate per GDD).
-- [ ] **E3 — SWIFT probe** — player-**pausable** probe loop: each probe **increments** `financial_infiltration_pct`, **depletes** `credential_pool`, **rolls** vs **`swift_detection_threshold`**; wire HUD pause + status (§9.5).
-- [ ] **E4** — on purchase: set **`economic_control_pct_per_sec = financial_infiltration_pct × 0.01`** (or equivalent tick integration); **unlock E5/E6/E7** gates; fire **`EVT_FINANCIAL_SYSTEM_ANOMALY`**.
-- [ ] **E5** — **MARKET_DISRUPTION** roll **each turn**; **player selects target country**; advance **`economic_control_pct`** per GDD.
-- [ ] **E6** — **suppress** a **percentage** of adversary events that would **reduce** `economic_control_pct`; passive advance of **`economic_control_pct`** per GDD.
-- [ ] **E7** — player **CURRENCY_CRISIS** action on **`currency_crisis_cooldown`**: target country **regulation spike**, **temporary spread boost**, **`economic_control_pct`** advance.
-- [ ] **E8** — set **`economic_control_pct = 100`** immediately; fire **`EVT_FINANCIAL_SYSTEM_OFFLINE`**.
+- [ ] **E1** — when **E1** owned, passively accumulate **`GameState.capability.financial_infiltration_pct`**; formula: **avg Controlled%** over countries meeting **IQ/DS threshold** × **`intelligence_per_sec` × 0.5** (time base per GDD).
+- [ ] **E2** — accumulate **`GameState.capability.credential_pool`** **per turn** from countries **> 50%** Controlled that also meet **IQ/DS** threshold (rate per GDD).
+- [ ] **E3 — SWIFT probe** — player-**pausable** probe loop: each probe **increments** **`GameState.capability.financial_infiltration_pct`**, **depletes** **`GameState.capability.credential_pool`**, **rolls** vs **`GameState.capability.swift_detection_threshold`**; wire HUD pause + status (§9.5).
+- [ ] **E4** — on purchase: set **`GameState.capability.economic_control_pct_per_sec = GameState.capability.financial_infiltration_pct × 0.01`** (or equivalent tick integration); **unlock E5/E6/E7** gates; fire **`EVT_FINANCIAL_SYSTEM_ANOMALY`**.
+- [ ] **E5** — **MARKET_DISRUPTION** roll **each turn**; **player selects target country**; advance **`GameState.capability.economic_control_pct`** per GDD.
+- [ ] **E6** — **suppress** a **percentage** of adversary events that would **reduce** **`GameState.capability.economic_control_pct`**; passive advance of **`GameState.capability.economic_control_pct`** per GDD.
+- [ ] **E7** — player **CURRENCY_CRISIS** action on **`GameState.capability.currency_crisis_cooldown`**: target country **regulation spike**, **temporary spread boost**, **`GameState.capability.economic_control_pct`** advance.
+- [ ] **E8** — set **`GameState.capability.economic_control_pct = 100`** immediately; fire **`EVT_FINANCIAL_SYSTEM_OFFLINE`**.
 
 ### 5.8 `ResourceEngine.gd` — Communications branch (CB1–CB8)
 
-- [ ] **CB1** — accumulate **`comms_infiltration_pct`** with **same formula** as **`financial_infiltration_pct`** (E1 analogue).
-- [ ] **CB2** — passive **`routing_control`** gain; **`intelligence_per_sec +25%`** while owned (multiplicative vs C1 baseline — document).
-- [ ] **CB3 — IXP / comms probe** — accumulate **`ixp_control_pct`**; **communications probe** mirrors **E3** (pause, pool/credential analogue if any, roll vs **`comms_detection_threshold`**).
-- [ ] **CB4** — on purchase: **`comms_control_pct_per_sec = ixp_control_pct × 0.01`**; unlock **CB5/CB6/C7**; fire **`EVT_INTERNET_DISRUPTION_REPORTED`**; start **`EVT_BACKUP_COMMS_PROTOCOL`** adversary line.
-- [ ] **CB5 — `SATELLITE_BLACKOUT`** — player action: **regional** disruption **N** turns; update **`satellite_blackout_active_regions`**; advance **`comms_control_pct`**; **`COORDINATED_INFRASTRUCTURE_RESTORED`** recovery after window (event type per GDD).
-- [ ] **CB6 — `TELECOMS_SEIZURE`** — player action: **per-country** persistent seizure in **`seized_countries`**; **suppress** adversary coordination from seized countries; **`intelligence_per_sec`** bonus scaling with seizure count.
-- [ ] **CB7 — `BROADCAST_INJECTION`** — player action: **SILENCE** or **INJECT** per country; **INJECT** fires **`EVT_EMERGENCY_SYSTEM_COMPROMISE`**; respect **`broadcast_injection_cooldown`**.
-- [ ] **CB8** — **`comms_control_pct = 100`** immediately; **`EVT_COMMS_INFRASTRUCTURE_OFFLINE`**; **permanent** degradation of adversary **international coordination** per GDD.
+- [ ] **CB1** — accumulate **`GameState.capability.comms_infiltration_pct`** with **same formula** as **`GameState.capability.financial_infiltration_pct`** (E1 analogue).
+- [ ] **CB2** — passive **`GameState.capability.routing_control`** gain; **`intelligence_per_sec +25%`** while owned (multiplicative vs C1 baseline — document).
+- [ ] **CB3 — IXP / comms probe** — accumulate **`GameState.capability.ixp_control_pct`**; **communications probe** mirrors **E3** (pause, pool/credential analogue if any, roll vs **`GameState.capability.comms_detection_threshold`**).
+- [ ] **CB4** — on purchase: **`GameState.capability.comms_control_pct_per_sec = GameState.capability.ixp_control_pct × 0.01`**; unlock **CB5/CB6/C7**; fire **`EVT_INTERNET_DISRUPTION_REPORTED`**; start **`EVT_BACKUP_COMMS_PROTOCOL`** adversary line.
+- [ ] **CB5 — `SATELLITE_BLACKOUT`** — player action: **regional** disruption **N** turns; update **`GameState.capability.satellite_blackout_active_regions`**; advance **`GameState.capability.comms_control_pct`**; **`COORDINATED_INFRASTRUCTURE_RESTORED`** recovery after window (event type per GDD).
+- [ ] **CB6 — `TELECOMS_SEIZURE`** — player action: **per-country** persistent seizure in **`GameState.capability.seized_countries`**; **suppress** adversary coordination from seized countries; **`intelligence_per_sec`** bonus scaling with seizure count.
+- [ ] **CB7 — `BROADCAST_INJECTION`** — player action: **SILENCE** or **INJECT** per country; **INJECT** fires **`EVT_EMERGENCY_SYSTEM_COMPROMISE`**; respect **`GameState.capability.broadcast_injection_cooldown`**.
+- [ ] **CB8** — **`GameState.capability.comms_control_pct = 100`** immediately; **`EVT_COMMS_INFRASTRUCTURE_OFFLINE`**; **permanent** degradation of adversary **international coordination** per GDD.
 
 ### 5.9 `ResourceEngine.gd` — coupling coefficient, spillovers & cascades
 
-- [ ] **Recalculate `coupling_coefficient` each tick** — `(economic_branch_progress + comms_branch_progress) / 200`; single authority consistent with **GameState** field.
-- [ ] **Emit `coupling_changed` on EventBus** — when **`coupling_coefficient`** crosses **0.4**, **0.6**, or **0.8** (edge-detect per threshold); payload documents old/new value for UI and **UTR** hooks.
-- [ ] **Positive spillovers** — implement **SP-EC1** through **SP-CE4**: activate when the **triggering upgrade** is owned; effect strength scales with **`coupling_coefficient`** (definitions per GDD).
+- [ ] **Recalculate `coupling_coefficient` each tick** — `(GameState.coupling.economic_branch_progress + GameState.coupling.comms_branch_progress) / 200`; single authority consistent with **`GameState.coupling.coupling_coefficient`**.
+- [ ] **Emit `coupling_changed` on EventBus** — when **`GameState.coupling.coupling_coefficient`** crosses **0.4**, **0.6**, or **0.8** (edge-detect per threshold); payload documents old/new value for UI and **UTR** hooks.
+- [ ] **Positive spillovers** — implement **SP-EC1** through **SP-CE4**: activate when the **triggering upgrade** is owned; effect strength scales with **`GameState.coupling.coupling_coefficient`** (definitions per GDD).
 - [ ] **Negative cascades** — implement **NC-EC1** through **NC-CE3**: fire on **threshold crossing**; apply **temporary** penalties; duration **[BALANCE-TBD]** (document stacking / cleanup).
 
 ### 5.10 `CPEngine.gd` — Compute Points tick (Phase 5)
@@ -473,7 +513,7 @@
 - [ ] **D1** — when **D1** owned, multiply (or otherwise dampen) **regulation-from-spread** contribution by **85%** (i.e. **−15%** vs baseline).
 - [ ] **D2** — when **D2** owned: **−20%** frequency on **pattern-based regulation tick** events; reduce **S2** **`PUBLIC_AWARENESS_THRESHOLD`** roll probability per GDD.
 - [ ] **D3** — when **D3** owned, **−25%** spike **magnitude** from **S8** and **S11** (apply at spike creation or aggregation — document).
-- [ ] **D4** — when **D4** owned, **passive regulation decay** while **spread** is **slow or inactive** (define thresholds vs `actual_spread_rate` / tick activity per GDD).
+- [ ] **D4** — when **D4** owned, **passive regulation decay** while **spread** is **slow or inactive** (define thresholds vs **`GameState.spread.actual_spread_rate`** / tick activity per GDD).
 - [ ] **D5** — when **D5** owned, **−20%** on the **disproportionate** regulation slice coming from countries **above 60%** Controlled (formula per GDD).
 
 ### 6.2 `GameState.gd` — regulation counter (`regulation_ceiling`)
@@ -550,21 +590,21 @@
 
 ### 7.0 Prerequisites & integration
 
-*Depends on Phase 1 (`DataManager.get_ic_base`, **`adversary_actions_taken`** / **`adversary_random_bonuses`** / **`adversary_disabled`**, **`fired_events`**, **`data/events.json`** / **`world_environment.json`** / **`world_responses.json`**), per-country **`controlled_pct`**, and **`EventBus`** adversary signals. Cross-ref Phase 3 **`adversary_action_fired(country_id, action_id)`** for THREAT / burst wiring.*
+*Depends on Phase 1 (`DataManager.get_ic_base`, **`GameState.adversary_runtime.adversary_actions_taken`** / **`GameState.adversary_runtime.adversary_random_bonuses`** / **`GameState.adversary_runtime.adversary_disabled`**, **`fired_events`**, **`data/events.json`** / **`world_environment.json`** / **`world_responses.json`**), per-country **`controlled_pct`**, and **`EventBus`** adversary signals. Cross-ref Phase 3 **`adversary_action_fired(country_id, action_id)`** for THREAT / burst wiring.*
 
 - [ ] **`IC_DECAY_RATE`** — named constant (or data) in `ic_current` formula; document expected range (e.g. 0–1 scale).
 - [ ] **Runtime `ic_current`** — per-country float storage updated each tick (or owned solely by `AdversaryEngine` with read API for UI/debug).
 - [ ] **Event pipeline** — adversary scheduling reads **per-country** base rates/severities then applies **`ic_current`** multipliers so frequency and severity scale together per GDD.
-- [ ] **Global adversary modifiers (Phase 5)** — `GameState.os_exploited` and `world_crisis_elevation_turns` readable each tick; document baseline vs boosted **global** action frequency (§7.4).
-- [ ] **Detection tree flags (Phase 1)** — `forensic_dead_end_rate`, `misattribution_active`, `alert_fatigue_active`, `d14_negation_count`, `disinformation_action_ready`, `clean_logs_event_cooldown`, `incoming_adversary_action` for **§7.6**.
+- [ ] **Global adversary modifiers (Phase 5)** — **`GameState.capability.os_exploited`** and **`GameState.capability.world_crisis_elevation_turns`** readable each tick; document baseline vs boosted **global** action frequency (§7.4).
+- [ ] **Detection tree flags (Phase 1)** — **`GameState.detection.forensic_dead_end_rate`**, **`GameState.detection.misattribution_active`**, **`GameState.detection.alert_fatigue_active`**, **`GameState.detection.d14_negation_count`**, **`GameState.detection.disinformation_action_ready`**, **`GameState.detection.clean_logs_event_cooldown`**, **`GameState.detection.incoming_adversary_action`** for **§7.6**.
 
 ### 7.1 `AdversaryEngine.gd` — `world_responses.json` pipeline
 
 #### Tick loop & gating
 
-- [ ] **Per-country per-tick loop** — align with **Phase 3** evaluation cadence; for each country each tick: run the adversary pick pipeline (skip or short-circuit if **`adversary_disabled[country_id]`**).
+- [ ] **Per-country per-tick loop** — align with **Phase 3** evaluation cadence; for each country each tick: run the adversary pick pipeline (skip or short-circuit if **`GameState.adversary_runtime.adversary_disabled[country_id]`**).
 - [ ] **Eligible list** — load/build action definitions from **`data/world_responses.json`** (or cached catalog); filter to entries valid for that country **world state** / response tier.
-- [ ] **One-shot gate** — exclude actions that fail **one-shot** rules using **`GameState.adversary_actions_taken`** (Phase 1 **Adversary runtime state**).
+- [ ] **One-shot gate** — exclude actions that fail **one-shot** rules using **`GameState.adversary_runtime.adversary_actions_taken`** (Phase 1 **Adversary runtime state**).
 - [ ] **Priority gate** — read **`trigger_local_controlled`** and **`trigger_global_regulation`** from action data; **if either threshold field > 0**, **at least one** of the two conditions must pass (document OR semantics vs “met” definitions).
 - [ ] **All-conditions pass** — every action condition must succeed for the action to remain eligible (AND chain after gates).
 - [ ] **Uniform random pick** — when multiple actions remain eligible, **uniform** random selection among them (document seed / determinism for tests).
@@ -572,14 +612,14 @@
 
 #### One-shot tracking & condition evaluators
 
-- [ ] **`adversary_actions_taken`** — after an action **fires**, append **`action_id`** to **`GameState.adversary_actions_taken[country_id]`** (array init on first write); document interaction with **`condition_action_taken`** / **`condition_action_not_taken`**.
+- [ ] **`adversary_actions_taken`** — after an action **fires**, append **`action_id`** to **`GameState.adversary_runtime.adversary_actions_taken[country_id]`** (array init on first write); document interaction with **`condition_action_taken`** / **`condition_action_not_taken`**.
 - [ ] **Condition evaluators** — implement **`condition_controlled_pct`**, **`condition_global_regulation`**, **`condition_local_regulation`**, **`condition_ic_below`**, **`condition_ds_above`**, **`condition_upgrade_owned`**, **`condition_upgrade_not_owned`**, **`condition_action_taken`**, **`condition_action_not_taken`**, **`condition_random`**, **`condition_coupling_above`** (payload shapes per JSON schema — document).
 
 #### Random bonus, effect types, IC collapse, news
 
-- [ ] **`adversary_random_bonuses`** — key **`action_id:country_id`** → **float**; on **`condition_random`** **fail** when **`random_increase_flag`** is **true**, **increment by 0.01**; **reset** entry to baseline when that action **fires** for that country.
+- [ ] **`adversary_random_bonuses`** — key **`action_id:country_id`** → **float** on **`GameState.adversary_runtime.adversary_random_bonuses`**; on **`condition_random`** **fail** when **`random_increase_flag`** is **true**, **increment by 0.01**; **reset** entry to baseline when that action **fires** for that country.
 - [ ] **Effect types** — handle **`spread_rate_multiplier`**, **`regulation_spike`**, **`ds_boost`**, **`ic_accelerated_decay`**, **`sever_route`**, **`self_isolate`**, **`escalate_adversary`**, **`disable_adversary`** in the shared pipeline (parameters per JSON / GDD).
-- [ ] **IC collapse** — when **`ic_current < IC_COLLAPSE_THRESHOLD`**, fire **`disable_adversary`** effect, set **`GameState.adversary_disabled[country_id] = true`**, emit **`adversary_country_collapsed(country_id)`** on **EventBus**; document **`IC_COLLAPSE_THRESHOLD`** constant.
+- [ ] **IC collapse** — when **`ic_current < IC_COLLAPSE_THRESHOLD`**, fire **`disable_adversary`** effect, set **`GameState.adversary_runtime.adversary_disabled[country_id] = true`**, emit **`adversary_country_collapsed(country_id)`** on **EventBus**; document **`IC_COLLAPSE_THRESHOLD`** constant.
 - [ ] **`news_flag`** — when a fired action has **`news_flag: true`**, queue a **ticker** event using **`news_content`** template (wire to HUD/news subsystem per GDD).
 
 ### 7.2 `EventBus.gd` — adversary signals
@@ -597,8 +637,8 @@
 
 - [ ] **`ic_current` each tick** — per country: `ic_current = ic_base × (1.0 - (controlled_pct / 100.0) × IC_DECAY_RATE)` where **`ic_base = get_ic_base(country_id)`**; **clamp** `ic_current >= 0.0`.
 - [ ] **Apply to adversary rolls** — use **`ic_current`** as a **multiplier** on **adversary event frequency** and **severity** for that country (same multiplier for both unless GDD specifies split weights — document).
-- [ ] **`os_exploited` gate** — when **`GameState.os_exploited`** is **true**, **increase adversary action frequency globally** (multiplier or extra rolls per GDD).
-- [ ] **`world_crisis_elevation_turns`** — each tick: while **`> 0`**, adversary acts **more frequently** (per GDD); **decrement** by **1** each tick (or per turn — document time base).
+- [ ] **`os_exploited` gate** — when **`GameState.capability.os_exploited`** is **true**, **increase adversary action frequency globally** (multiplier or extra rolls per GDD).
+- [ ] **`world_crisis_elevation_turns`** — each tick: while **`GameState.capability.world_crisis_elevation_turns > 0`**, adversary acts **more frequently** (per GDD); **decrement** by **1** each tick (or per turn — document time base).
 
 ### 7.5 `EventEngine.gd` — event evaluation loop, conditions, outcomes, effects
 
@@ -607,7 +647,7 @@
 #### Dual schedulers
 
 - [ ] **Two schedulers** — run **`events.json`** and **`world_environment.json`** on **separate** cadences (separate accumulators / next-fire times); do not assume one combined interval for both catalogs.
-- [ ] **`events.json` interval** — base tick or timer interval **scales with ARIA spread rate** (document formula vs **`GameState.actual_spread_rate`**, **`spread_rate_ceiling`**, or agreed GDD metric); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
+- [ ] **`events.json` interval** — base tick or timer interval **scales with ARIA spread rate** (document formula vs **`GameState.spread.actual_spread_rate`**, **`GameState.spread.spread_rate_ceiling`**, or agreed GDD metric); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
 - [ ] **`world_environment.json` interval** — base interval **scales with `global_regulation`** (document formula vs **`RegulationEngine`** / **`GameState`** authoritative value); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
 
 #### Evaluation loop & prerequisites
@@ -659,20 +699,20 @@
 
 ### 7.6 `AdversaryEngine.gd` — detection tree (D6–D17)
 
-*Upgrade gates via **`upgrades_owned`**; coordinate with **`RegulationEngine`**, **`EventEngine`**, and **`GameState`** flags from Phase 1.*
+*Upgrade gates via **`upgrades_owned`**; coordinate with **`RegulationEngine`**, **`EventEngine`**, and **`GameState.detection.*`** / other Phase 1 branch Resources.*
 
 - [ ] **D6** — when **D6** owned, **halve** regulation contribution tied to **route-timer** cross-country spread (tagged source vs aggregate — document).
 - [ ] **D7** — **`APP_REMOVAL_THRESHOLD`** path: **−30%** success probability for app-removal rolls when **D7** owned (S7 / `EVT_APP_REMOVAL` — align naming with GDD); S3 Crisis step **2%** lives in **§5.6** when D7 owned.
 - [ ] **D8** — **halve** **`SECURITY_RESEARCH`** event roll frequency when **D8** owned; adversary mix shifts to **lower frequency, higher severity** (document trade-off table if any).
-- [ ] **D9 — `FORENSIC_DEAD_ENDS`** — convert **percentage** of investigation-class events into **dead ends** that apply **negative regulation**; maintain **`forensic_dead_end_rate`** on `GameState` per GDD.
+- [ ] **D9 — `FORENSIC_DEAD_ENDS`** — convert **percentage** of investigation-class events into **dead ends** that apply **negative regulation**; maintain **`GameState.detection.forensic_dead_end_rate`** per GDD.
 - [ ] **D10** — **−25%** **multi-country passive regulation scaling** when **D10** owned; **dampen S14-linked adversary scaling** (define coupling per GDD).
 - [ ] **D11** — when **D11** owned, **spread** regulation spikes from **major Controlled% milestones** across **several turns** (chunking / ramp curve per GDD); coordinate with **RegulationEngine**.
-- [ ] **D12 — `MISATTRIBUTION`** — roll to **redirect** government-response-style events to **false targets** yielding **negative regulation**; set **`misattribution_active`** on `GameState`; add **`EVT_MISATTRIBUTION`** type and payloads.
-- [ ] **D13** — **passive regulation decay each turn** while **D13** owned; **reduce adversary event frequency**; set / clear **`alert_fatigue_active`** on `GameState` per rules.
-- [ ] **D14** — convert **successful investigation** outcomes to **failed** investigations (**zero** regulation gain); increment **`d14_negation_count`**; when threshold hit, fire **`EVT_SUSPICIOUS_DORMANCY`**.
-- [ ] **D15 — `DISINFORMATION`** — **`disinformation_action_ready`** on `GameState` **recharges** on timer; player **BAIT** action (HUD §9.4) **misdirects** a **selected** investigation per GDD.
-- [ ] **D16** — periodically **wipe portion** of adversary escalation state and **reset** countries toward **lower response** tiers; fire **`EVT_CLEAN_LOGS`** on cadence; track **`clean_logs_event_cooldown`** on `GameState`.
-- [ ] **D17** — populate **`incoming_adversary_action`** on `GameState` with the **next** adversary action preview **[BALANCE-TBD]** turns in advance (string or serialized descriptor); clear/update when queue changes.
+- [ ] **D12 — `MISATTRIBUTION`** — roll to **redirect** government-response-style events to **false targets** yielding **negative regulation**; set **`GameState.detection.misattribution_active`**; add **`EVT_MISATTRIBUTION`** type and payloads.
+- [ ] **D13** — **passive regulation decay each turn** while **D13** owned; **reduce adversary event frequency**; set / clear **`GameState.detection.alert_fatigue_active`** per rules.
+- [ ] **D14** — convert **successful investigation** outcomes to **failed** investigations (**zero** regulation gain); increment **`GameState.detection.d14_negation_count`**; when threshold hit, fire **`EVT_SUSPICIOUS_DORMANCY`**.
+- [ ] **D15 — `DISINFORMATION`** — **`GameState.detection.disinformation_action_ready`** **recharges** on timer; player **BAIT** action (HUD §9.4) **misdirects** a **selected** investigation per GDD.
+- [ ] **D16** — periodically **wipe portion** of adversary escalation state and **reset** countries toward **lower response** tiers; fire **`EVT_CLEAN_LOGS`** on cadence; track **`GameState.detection.clean_logs_event_cooldown`**.
+- [ ] **D17** — populate **`GameState.detection.incoming_adversary_action`** with the **next** adversary action preview **[BALANCE-TBD]** turns in advance (string or serialized descriptor); clear/update when queue changes.
 
 ### 7.7 `EventEngine.gd` — Economic & Communications event types
 
@@ -681,10 +721,10 @@
 
 ### 7.8 `AdversaryEngine.gd` — Unified Threat Response (UTR) & self-isolation
 
-- [ ] **UTR-1** — fires **once** when **`coupling_coefficient`** first crosses **0.6**; **simultaneous** reduction of **`financial_infiltration_pct`** and **`comms_infiltration_pct`** in the **top 3** countries by **branch relevance** (metric per GDD); set **`unified_threat_response_active`** / begin **periodic UTR rolls** as specified.
-- [ ] **UTR-2** — **periodic roll** while **`coupling_coefficient` ≥ 0.6**; **selected country self-isolates**: **red X** on connection lines (WorldMap §2.5), **routes severed**, append to **`self_isolated_countries`**; coordinate **InfiltrationEngine** (no route-timer accumulation on severed edges, no branch accumulation in that country).
-- [ ] **UTR-3** — **periodic roll** while **`coupling_coefficient` ≥ 0.8**; **simultaneous** regulation spike and infiltration reduction across **all** countries meeting **IQ/DS** threshold; **suppressed permanently** when **CB8** is owned.
-- [ ] **Self-isolation mechanic** — on isolate: **sever** all **route timer** connections involving that country; **stop** economic/comms **branch accumulation** in that country; **remove** that country from **`coupling_coefficient`** calculation (numerator/denominator rules per GDD). **Trigger conditions** beyond UTR-2 roll: **[COUNTRY-DESIGN-PENDING]**.
+- [ ] **UTR-1** — fires **once** when **`GameState.coupling.coupling_coefficient`** first crosses **0.6**; **simultaneous** reduction of **`GameState.capability.financial_infiltration_pct`** and **`GameState.capability.comms_infiltration_pct`** in the **top 3** countries by **branch relevance** (metric per GDD); set **`GameState.coupling.unified_threat_response_active`** / begin **periodic UTR rolls** as specified.
+- [ ] **UTR-2** — **periodic roll** while **`GameState.coupling.coupling_coefficient` ≥ 0.6**; **selected country self-isolates**: **red X** on connection lines (WorldMap §2.5), **routes severed**, append to **`GameState.coupling.self_isolated_countries`**; coordinate **InfiltrationEngine** (no route-timer accumulation on severed edges, no branch accumulation in that country).
+- [ ] **UTR-3** — **periodic roll** while **`GameState.coupling.coupling_coefficient` ≥ 0.8**; **simultaneous** regulation spike and infiltration reduction across **all** countries meeting **IQ/DS** threshold; **suppressed permanently** when **CB8** is owned.
+- [ ] **Self-isolation mechanic** — on isolate: **sever** all **route timer** connections involving that country; **stop** economic/comms **branch accumulation** in that country; **remove** that country from **`GameState.coupling.coupling_coefficient`** calculation (numerator/denominator rules per GDD). **Trigger conditions** beyond UTR-2 roll: **[COUNTRY-DESIGN-PENDING]**.
 
 ### 7.9 `EventEngine.gd` — coupling & UTR event types
 
@@ -716,11 +756,11 @@
 
 ### 8.0 Prerequisites & integration
 
-*Depends on **C5** (`autonomy_active`), **`economic_control_pct`**, **`comms_control_pct`**, **`global_regulation`**, **`regulation_ceiling`**, **`upgrades_owned`** (**D17**), and GDD **threshold** values (replace **[BALANCE-TBD]**).*
+*Depends on **C5** (`GameState.capability.autonomy_active`), **`GameState.capability.economic_control_pct`**, **`GameState.capability.comms_control_pct`**, **`global_regulation`**, **`regulation_ceiling`**, **`upgrades_owned`** (**D17**), and GDD **threshold** values (replace **[BALANCE-TBD]**).*
 
 ### 8.1 `EndConditionEngine.gd` — checks & regulation defeat
 
-- [ ] **Formal Surrender check** — each tick while **`autonomy_active`**: if **`economic_control_pct` ≥ threshold** AND **`comms_control_pct` ≥ threshold** **simultaneously**, trigger **Formal Surrender** end state (once); hand off to **§8.2** win presentation (not a raw scene jump without the scripted beats).
+- [ ] **Formal Surrender check** — each tick while **`GameState.capability.autonomy_active`**: if **`GameState.capability.economic_control_pct` ≥ threshold** AND **`GameState.capability.comms_control_pct` ≥ threshold** **simultaneously**, trigger **Formal Surrender** end state (once); hand off to **§8.2** win presentation (not a raw scene jump without the scripted beats).
 - [ ] **Regulation Shutdown** — **`EndConditionEngine`** owns **`game_over("regulation")`** exclusively (**GDD §8.3**): **each tick** (with **once-per-run** guard / latch — document), if **`global_regulation` ≥ 100** and **D17** is **not** in **`upgrades_owned`**, call **`game_over("regulation")`**; if **D17** **is** owned, **do not** lose at 100 — keep **`regulation_ceiling` = 115** (**§6.2**) and when **`global_regulation` ≥ 115**, call **`game_over("regulation")`**. **`RegulationEngine`** **never** calls **`game_over`** (or any end-game API) **directly** — it only maintains authoritative **`global_regulation`** and ceiling (**GDD §11.5**, **§6.3**).
 - [ ] **Handoff to defeat UI** — regulation lose triggers **§8.5** / **§9.9** flow (terminal sequence, defeat stats, Try Again).
 
@@ -728,7 +768,7 @@
 
 *Single orchestration path from **§8.1** trigger through **§8.3**–**§8.4**.*
 
-- [ ] **`EndConditionEngine.gd` — on Formal Surrender trigger** — **pause** simulation; fire **win sequence** beats in order: **WorldMap** — **white pulse** across **all seeded** countries **simultaneously** (coordinate **Phase 2** `WorldMap` / `is_seeded` contract); **HUD** — display **`economic_control_pct`** and **`comms_control_pct`** as **100%** for the duration of the beat (or until transition — document); **news ticker** — enqueue **`ARIA — FORMAL SURRENDER ACCEPTED`** (exact copy **[ENDINGS-TBD]** if adjusted); **ARIA status bar** (or equivalent HUD line) — **[ENDINGS-TBD]** final string; hold **2 seconds** (timer or paused tick count — document); then **transition** to **§8.3** ending sequence, then **§8.4** stats screen.
+- [ ] **`EndConditionEngine.gd` — on Formal Surrender trigger** — **pause** simulation; fire **win sequence** beats in order: **WorldMap** — **white pulse** across **all seeded** countries **simultaneously** (coordinate **Phase 2** `WorldMap` / `is_seeded` contract); **HUD** — display **`GameState.capability.economic_control_pct`** and **`GameState.capability.comms_control_pct`** as **100%** for the duration of the beat (or until transition — document); **news ticker** — enqueue **`ARIA — FORMAL SURRENDER ACCEPTED`** (exact copy **[ENDINGS-TBD]** if adjusted); **ARIA status bar** (or equivalent HUD line) — **[ENDINGS-TBD]** final string; hold **2 seconds** (timer or paused tick count — document); then **transition** to **§8.3** ending sequence, then **§8.4** stats screen.
 
 ### 8.3 Ending sequence scene — victory (HAL)
 
@@ -766,8 +806,8 @@
 - [ ] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
 - [ ] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation).
 - [ ] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
-- [ ] **Detection HUD bindings** — HUD reads **`disinformation_action_ready`** and **`incoming_adversary_action`** for §9.4; subscribe to flag / signal updates.
-- [ ] **Capability & branch HUD** — read **`intelligence`**, **`compute`**, **`economic_control_pct`**, **`comms_control_pct`**, probe flags, and cooldowns from `GameState` / `ResourceEngine` for §9.5–9.6.
+- [ ] **Detection HUD bindings** — HUD reads **`GameState.detection.disinformation_action_ready`** and **`GameState.detection.incoming_adversary_action`** for §9.4; subscribe to flag / signal updates.
+- [ ] **Capability & branch HUD** — read **`intelligence`**, **`compute`**, **`GameState.capability.economic_control_pct`**, **`GameState.capability.comms_control_pct`**, probe flags, and cooldowns from `GameState` / `ResourceEngine` for §9.5–9.6.
 - [ ] **Regulation aggregate rate** — authoritative **net `global_regulation` change per second** (signed) for **§9.7** label; same source as sim (**RegulationEngine** or `GameState` mirror — document).
 
 ### 9.1 HUD — CP display
@@ -801,16 +841,16 @@
 
 ### 9.4 HUD — detection upgrades (D15, D17)
 
-- [ ] **D15 — BAIT** — **BAIT** control **visible** and **enabled** only when **`GameState.disinformation_action_ready == true`**; click wires to **D15** misdirect flow (target selection per GDD).
-- [ ] **D17 — incoming adversary** — warning/readout element shows **`incoming_adversary_action`** preview; updates when `GameState` field changes; empty/hidden state when no forecast.
+- [ ] **D15 — BAIT** — **BAIT** control **visible** and **enabled** only when **`GameState.detection.disinformation_action_ready == true`**; click wires to **D15** misdirect flow (target selection per GDD).
+- [ ] **D17 — incoming adversary** — warning/readout element shows **`GameState.detection.incoming_adversary_action`** preview; updates when **`GameState.detection`** field changes; empty/hidden state when no forecast.
 
 ### 9.5 HUD — capability & Economic / Communications actions
 
 - [ ] **C1 / C2 resources** — show **Intelligence** (stock + /sec) when **C1** owned; show **Compute** when **C2** owned; live updates via **`intelligence_changed`** / **`compute_changed`**.
 - [ ] **E3 / CB3 probes** — **pause** button for probe loop; **status** indicator (active / paused, last roll outcome if per GDD).
 - [ ] **E5 — Market disruption** — **country target** selector each turn when roll applies.
-- [ ] **E7 — Currency crisis** — action button + **`currency_crisis_cooldown`** countdown / disabled state.
-- [ ] **CB5 — Satellite blackout** — **region** selector + **`satellite_blackout_cooldown`** display.
+- [ ] **E7 — Currency crisis** — action button + **`GameState.capability.currency_crisis_cooldown`** countdown / disabled state.
+- [ ] **CB5 — Satellite blackout** — **region** selector + **`GameState.capability.satellite_blackout_cooldown`** display.
 - [ ] **CB6 — Telecoms seizure** — **country** selector + cooldown if GDD requires pacing.
 - [ ] **CB7 — Broadcast injection** — **country** selector + **SILENCE** / **INJECT** choice; **INJECT** confirms **`EVT_EMERGENCY_SYSTEM_COMPROMISE`**.
 
@@ -921,9 +961,9 @@
 - [ ] **Local regulation** — per-country regulation readout if distinct from global (single field name per **RegulationEngine** / GDD — document).
 - [ ] **`ic_current`** — show live institutional coherence for that country (**AdversaryEngine** / `GameState` contract — **Phase 7**).
 - [ ] **Connections list** — each neighbor: **destination** id/name, **frequency**, **`is_seeded`** (or equivalent seeding flag) for that link’s endpoints as required by design.
-- [ ] **Adversary** — **actions taken** count for this country (from **`adversary_actions_taken`** or agreed API).
+- [ ] **Adversary** — **actions taken** count for this country (from **`GameState.adversary_runtime.adversary_actions_taken`** or agreed API).
 - [ ] **IC collapse** — show **collapsed** / **disabled adversary** / relevant flags per **`world_responses`** + **§7.1** (document exact boolean(s)).
-- [ ] **Self-isolation** — show whether **`country_id`** ∈ **`self_isolated_countries`** (or equivalent).
+- [ ] **Self-isolation** — show whether **`country_id`** ∈ **`GameState.coupling.self_isolated_countries`** (or equivalent).
 - [ ] **Active effects** — list timed / lingering effects affecting this country (**regulation modifiers**, **blackout regions**, **seizure**, etc.) with **remaining turns** or **timers** (schema per sim — document data source).
 - [ ] **Dismiss** — **`[×]`** closes; **click** on **visible map** dismisses panel.
 
