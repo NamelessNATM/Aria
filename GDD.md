@@ -6876,8 +6876,27 @@ Cursor must follow these exactly. When in doubt, refer to this section before cr
 
 #### Event and Content IDs
 
-- Narrative events: prefix + zero-padded number — `M01`, `M02`, `EVT-01`, `CRS-01`
+- Narrative events: prefix + zero-padded number — `EVT-01`, `CRS-01`, `WE-01`
+  (`M01`/`M02` style IDs are reserved for internal milestone markers; do not use `M*` as a JSON event id prefix)
 - These are data keys in JSON files, not Godot identifiers
+
+**Per-file prefix assignment (enforced — no cross-file reuse):**
+| Prefix | File | Example |
+|--------|------|---------|
+| `EVT-` | `data/events.json` (ARIA story and capability milestone events) | `EVT-01`, `EVT-12` |
+| `CRS-` | `data/world_responses.json` (institutional and adversary response events) | `CRS-01`, `CRS-08` |
+| `WE-`  | `data/world_environment.json` (background world condition events) | `WE-01`, `WE-07` |
+
+**`fired_events` ledger key rule:**
+All three event files are indexed by `DataManager._events_by_id` using the `"id"` field from each entry.
+When any event fires, `GameState.fired_events[event_id]` is incremented using that same `"id"` string.
+There is no separate `action_id` key space for `world_responses.json` entries —
+the `"id"` field (e.g. `"CRS-01"`) is the single canonical ledger key for prerequisite resolution.
+
+**Enforcement:**
+`DataManager._assign_events()` asserts on duplicate `id` values across all three files at load time.
+The game will refuse to launch if any two entries across any combination of event files share the same `id`.
+This constraint applies to any future file whose entries are passed to `_assign_events()`.
 
 #### The Short Rules (for quick reference)
 

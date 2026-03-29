@@ -14,7 +14,7 @@
 ### 0.3 Godot project setup [x]
 
 - [x] **Create `project.godot`** — initialise a new Godot 4 project at the repo root; set project name `ARIA`; set `application/run/main_scene` to `res://scenes/main_menu.tscn` (placeholder until scene exists); set `display/window/size/viewport_width` = `1920`, `display/window/size/viewport_height` = `1080`; set `rendering/renderer/rendering_method` = `gl_compatibility` (2D only — no 3D overhead).
-- [ ] **Autoload registration** (deferred to Phase 1 — scripts do not exist yet) — register in `project.godot` `[autoload]` section in this order: `DataManager`, `GameState`, `EventBus`, `AudioManager`, `SaveManager`; each prefixed with `*`; paths to be confirmed once scripts exist.
+- [ ] **Autoload registration** (deferred to Phase 2 — scripts do not exist yet) — register in `project.godot` `[autoload]` section in this order: `DataManager`, `GameState`, `EventBus`, `AudioManager`, `SaveManager`; each prefixed with `*`; paths to be confirmed once scripts exist.
 - [x] **Input map** — register input actions: `pause_toggle` (Space), `speed_normal` (1), `speed_fast` (2), `ui_cancel` (Escape); document any additional actions needed per HUD.
 - [x] **Audio buses** — create `Master`, `Music`, `SFX` buses in `default_bus_layout.tres`; `Music` and `SFX` as children of `Master`; volume controls in Settings sub-panel (§9.19) target these buses.
 - [x] **Folder structure** — create empty directories: `res://scenes/`, `res://scripts/`, `res://data/`, `res://assets/icons/`, `res://assets/audio/sfx/`, `res://assets/audio/music/`, `res://assets/map/`; add `.gitkeep` in each empty folder.
@@ -152,7 +152,7 @@ adversary_runtime.reset()
 *Shared counter table for catalog-driven fires from **`data/events.json`**, **`data/world_environment.json`**, and **`data/world_responses.json`** (**§7.3**); any engine may read/increment via `GameState` (document thread/tick rules).*
 
 - [x] **`fired_events`** (**Dictionary**) on **`GameState`** — **`event_id` (String) → `int`** fire count for the **current run**; declared with doc comment; **`fired_events.clear()`** in **`_reset_cp_for_new_run()`** after **`adversary_runtime.reset()`**. Increments on fire are **`EventEngine`** (later); single canonical key for **`responses` → ledger** still to document. **Save/load** deferred to **SaveManager**.
-- [ ] **`fired_events` persistence (save/load)** — include ledger in **save/load** when **SaveManager** lands (replays / balance tools); **new-run clear** and **run-total** semantics are already implemented on **`GameState`**.
+- [ ] **`fired_events` persistence (save/load)** (deferred to Phase 2) — include ledger in **save/load** when **SaveManager** lands (replays / balance tools); **new-run clear** and **run-total** semantics are already implemented on **`GameState`**.
 
 ### Event catalog JSON files (`data/`)
 
@@ -160,7 +160,7 @@ adversary_runtime.reset()
 
 - [x] **`data/events.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate shape on load; **[EVENT-DESIGN-PENDING]** — fill rows (each carries a stable **`event_id`** or equivalent).
 - [x] **`data/world_environment.json`** — scaffold: **`_meta`** block, empty **`events`** array; validate on load; **[EVENT-DESIGN-PENDING]** — populate world-environment event rows.
-- [ ] **Cross-file ID uniqueness** — **`DataManager`** (or import / CI script) enforces **global uniqueness** of every **`event_id`** (and any **`responses`** entry field that writes **`fired_events`**) across **`events.json`**, **`world_environment.json`**, and **`world_responses.json`**; fail fast on duplicate; document naming convention (**`EVT-*`**, **`CRS-*`**, **`action_id` → ledger key** map).
+- [x] **Cross-file ID uniqueness** — **`DataManager`** (or import / CI script) enforces **global uniqueness** of every **`event_id`** (and any **`responses`** entry field that writes **`fired_events`**) across **`events.json`**, **`world_environment.json`**, and **`world_responses.json`**; fail fast on duplicate; document naming convention (**`EVT-*`**, **`CRS-*`**, **`action_id` → ledger key** map).
 
 ### `EventBus.gd` — initial scaffold
 
