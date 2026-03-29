@@ -14,6 +14,7 @@ const FONT_BOLD := "res://assets/fonts/jetbrains_mono/JetBrainsMono-Bold.ttf"
 const FONT_EXTRABOLD := "res://assets/fonts/jetbrains_mono/JetBrainsMono-ExtraBold.ttf"
 
 const COUNTRY_SELECT_SCENE := "res://scenes/country_select/country_select.tscn"
+const WORLD_MAP_SCENE := "res://scenes/world_map/world_map.tscn"
 
 @onready var _scanline: ColorRect = %ScanlineOverlay
 @onready var _title_cursor: Label = %TitleCursor
@@ -205,10 +206,10 @@ func _save_exists() -> bool:
 func _on_nav_row(action: StringName) -> void:
 	match action:
 		&"new_run":
-			if FileAccess.file_exists(COUNTRY_SELECT_SCENE):
-				get_tree().change_scene_to_file(COUNTRY_SELECT_SCENE)
+			if FileAccess.file_exists(WORLD_MAP_SCENE):
+				get_tree().change_scene_to_file(WORLD_MAP_SCENE)
 			else:
-				push_warning("Country select scene missing: %s" % COUNTRY_SELECT_SCENE)
+				push_warning("World map scene missing: %s" % WORLD_MAP_SCENE)
 		&"restore":
 			if _save_exists():
 				push_warning("Restore session not yet implemented")

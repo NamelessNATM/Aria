@@ -1,4 +1,18 @@
 ---
+### [v0.21.0] — 2026-03-30 — Debug console system
+**WBS ref:** Phase 2 · §2.1 (debug tooling)
+**What was built:** Added debug-only console system: DebugConsoleHost.gd (autoload, registered last), scenes/debug/debug_console.tscn + DebugConsole.gd (CanvasLayer overlay, process_mode DISABLED when closed, KEY_QUOTELEFT toggle), DebugCommandLineParser.gd (tokeniser), DebugCommandRegistry.gd (command dict with usage/description/arg_count/handler). First command: route_pulse <source_id> <dest_id> emits EventBus.route_timer_fired. Added COMMANDS.md at repo root. Console does not instantiate or process input in release builds (OS.is_debug_build() gate).
+**Test result:** Headless boot clean. Tilde toggles console open/closed. route_pulse usa canada fires EventBus.route_timer_fired and produces visible pulse on world map. Unknown commands print error message. No crashes.
+**Notes:** class_name omitted on DebugConsoleHost (autoload parse rule). DebugConsoleHost references DebugConsole via has_method/call() to avoid cross-autoload class_name resolution. super() omitted in _ready() on Node/CanvasLayer base scripts per Godot 4.6 rule.
+**Next:** §2.1 visual polish pass (map design, hex grid sizing, backbone styling, country fill colours), then §2.2 country state rendering.
+---
+### [v0.20.0] — 2026-03-29 — WorldMap §2.1 — map scene, backbone, route pulses
+**WBS ref:** Phase 2 · §2.1
+**What was built:** Created world_map.tscn and WorldMap.gd (root orchestrator), WorldMapMapCanvas.gd (single _draw pass: hex grid → country fills → backbone → route pulses), WorldMapGraph.gd (deduped edge list), WorldMapHexGrid.gd (flat-top hex geometry). Added DataManager.get_all_country_ids(). Wired main menu NEW RUN button to load world_map.tscn via WORLD_MAP_SCENE constant. Fixed super._ready() → super() → removed entirely (not needed when extending built-in Control with no script parent). Added class_name to WorldMapGraph and WorldMapHexGrid for static access. Fixed pre-ready NOTIFICATION_RESIZED null crash with is_node_ready() guard in _layout_map_area().
+**Test result:** Headless boot clean (exit 0). NEW RUN from main menu loads world map scene. Hex grid, country fills, and backbone lines render. Route pulse travels and fades on route_timer_fired emit. Resize reprojects correctly.
+**Notes:** UI visual design flagged as unsatisfactory — tracked as separate polish task. super() rule in .cursorrules applies only when inheriting another GDScript class, not bare engine nodes. WorldMapHexGrid HEX_CELL_RADIUS_DATA = 72 viewbox units, adjustable for art pass.
+**Next:** §2.1 UI/visual polish pass, then §2.2 country state rendering.
+---
 ### [v0.19.1] — 29 March 2026 — pushback_triggered cleanup
 **WBS ref:** Phase 2 · §2.0 Prerequisites
 **What was built:** Removed dead legacy signal pushback_triggered() from EventBus.gd. Cleaned all 5 references to pushback_triggered from GDD.md §11.5 (deferred signal list, Phase 8 defers, numbered dispatch list, BUG-4 block, BUG-6 sentence). Marked §2.0 Pushback hook prerequisite [x] in WBS.md — satisfied by existing adversary_action_fired(country_id, action_id) signal. Rule 10 Plague Inc research confirmed no dedicated pushback signal exists in the source; government actions mutate country state directly with no separate notification mechanism.

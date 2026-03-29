@@ -1,0 +1,141 @@
+extends Control
+class_name WorldMapMapCanvas
+## Single paint pass: hex grid → country fills → backbone → route pulses (WBS §2.1).
+
+const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
+
+const COLOUR_COUNTRY_FILL := Color(0.1, 0.14, 0.18, 0.92)
+const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
+const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
+
+const HEX_CELL_RADIUS_DATA := 72.0
+const HEX_GRID_ALPHA := 0.1
+
+const BACKBONE_WIDTH := 1.25
+const BACKBONE_DASH := 10.0
+const BACKBONE_GAP := 6.0
+
+const PULSE_RADIUS := 4.0
+
+var _backbone_pairs: Array = []
+
+func _ready() -> void:
+	_backbone_pairs = WorldMapGraph.build_deduped_country_pairs()
+
+
+func _draw() -> void:
+	if size.x < 1.0 or size.y < 1.0:
+		return
+	_draw_hex_grid()
+	_draw_country_fills()
+	_draw_backbone()
+	var p: Node = get_parent()
+	if p != null and p.has_method(&"get_route_pulses"):
+		_draw_route_pulses(p.call(&"get_route_pulses") as Array)
+
+
+func _data_point_to_local(p: Vector2) -> Vector2:
+	return Vector2(p.x / VIEWBOX_SIZE.x * size.x, p.y / VIEWBOX_SIZE.y * size.y)
+
+
+func _draw_hex_grid() -> void:
+	var grid_colour := Color(1.0, 1.0, 1.0, HEX_GRID_ALPHA)
+	var to_local := _data_point_to_local
+	WorldMapHexGrid.draw_hex_grid(self, VIEWBOX_SIZE, to_local, HEX_CELL_RADIUS_DATA, grid_colour)
+
+
+func _draw_country_fills() -> void:
+	for country_id: String in DataManager.get_all_country_ids():
+		var poly: Dictionary = DataManager.get_country_polygon(country_id)
+		if poly.is_empty():
+			continue
+		var pts_raw: Variant = poly.get("points", [])
+		if typeof(pts_raw) != TYPE_ARRAY:
+			continue
+		var local_pts := _polygon_points_to_local(pts_raw as Array)
+		if local_pts.size() >= 3:
+			draw_colored_polygon(local_pts, COLOUR_COUNTRY_FILL)
+
+
+func _polygon_points_to_local(points: Array) -> PackedVector2Array:
+	var out: PackedVector2Array = PackedVector2Array()
+	for v in points:
+		if typeof(v) != TYPE_ARRAY:
+			continue
+		var arr: Array = v
+		if arr.size() < 2:
+			continue
+		var x: Variant = arr[0]
+		var y: Variant = arr[1]
+		if typeof(x) != TYPE_FLOAT and typeof(x) != TYPE_INT:
+			continue
+		if typeof(y) != TYPE_FLOAT and typeof(y) != TYPE_INT:
+			continue
+		out.append(_data_point_to_local(Vector2(float(x), float(y))))
+	return out
+
+
+func _draw_backbone() -> void:
+	for edge_variant in _backbone_pairs:
+		if typeof(edge_variant) != TYPE_DICTIONARY:
+			continue
+		var edge: Dictionary = edge_variant
+		var a := str(edge.get("a", ""))
+		var b := str(edge.get("b", ""))
+		if a.is_empty() or b.is_empty():
+			continue
+		var pa := DataManager.get_country_anchor(a)
+		var pb := DataManager.get_country_anchor(b)
+		if pa.size() < 2 or pb.size() < 2:
+			continue
+		var from := _data_point_to_local(Vector2(float(pa[0]), float(pa[1])))
+		var to := _data_point_to_local(Vector2(float(pb[0]), float(pb[1])))
+		_draw_dashed_line(from, to, BACKBONE_DASH, BACKBONE_GAP, COLOUR_BACKBONE, BACKBONE_WIDTH)
+
+
+func _draw_dashed_line(
+	from: Vector2, to: Vector2, dash_len: float, gap_len: float, colour: Color, width: float
+) -> void:
+	var dir := to - from
+	var seg_len_total := dir.length()
+	if seg_len_total < 0.0001:
+		return
+	dir /= seg_len_total
+	var t := 0.0
+	var draw_on := true
+	while t < seg_len_total:
+		var chunk := dash_len if draw_on else gap_len
+		var t_end: float = minf(t + chunk, seg_len_total)
+		var p0 := from + dir * t
+		var p1 := from + dir * t_end
+		if draw_on:
+			draw_line(p0, p1, colour, width, true)
+		t = t_end
+		draw_on = not draw_on
+
+
+func _draw_route_pulses(pulses: Array) -> void:
+	for p_variant in pulses:
+		if typeof(p_variant) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = p_variant
+		var fd: Variant = p.get("from_data", Vector2.ZERO)
+		var td: Variant = p.get("to_data", Vector2.ZERO)
+		if typeof(fd) != TYPE_VECTOR2 or typeof(td) != TYPE_VECTOR2:
+			continue
+		var from := _data_point_to_local(fd as Vector2)
+		var to := _data_point_to_local(td as Vector2)
+		var travel: float = float(p.get("travel_t", 0.0))
+		travel = clampf(travel, 0.0, 1.0)
+		var pos := from.lerp(to, travel)
+		var alpha := 1.0
+		var phase: int = int(p.get("phase", 0))
+		if phase != 0:
+			var fade: float = float(p.get("fade_t", 0.0))
+			fade = clampf(fade, 0.0, 1.0)
+			alpha = 1.0 - fade
+		if alpha <= 0.01:
+			continue
+		var c := COLOUR_PULSE
+		c.a = alpha
+		draw_circle(pos, PULSE_RADIUS, c)

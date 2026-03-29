@@ -293,6 +293,15 @@ func get_country(id: String) -> Dictionary:
 	return _countries.get(id, {})
 
 
+## Stable iteration order for map graph / rendering (lexicographic by id).
+func get_all_country_ids() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for k in _countries.keys():
+		out.append(str(k))
+	out.sort()
+	return out
+
+
 func get_country_polygon(country_id: String) -> Dictionary:
 	return _polygons.get(country_id, {})
 

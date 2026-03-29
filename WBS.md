@@ -214,10 +214,12 @@ adversary_runtime.reset()
 
 ### 2.1 `WorldMap.gd`
 
-- [ ] **Map backdrop** — base **near-black** **`#0A0E14`**; **ocean** / non-land negative space **`#0D1520`**; **hex grid** overlay at **10%** opacity (hex size / alignment **[DESIGN-TBD]**); backdrop + grid **below** country polygon fills.
-- [ ] **Internet backbone lines** — read `connections` (via `DataManager` / same source as game sim) and draw **source → destination** segments; style: stroke **`#00AA88`**, **short regular dashes**, line width **1.25px** (scale for viewport/DPI if required).
-- [ ] **Draw order** — backdrop → grid → country fills → backbone → route pulses → **HUD** (map chrome vs gameplay overlay documented per scene tree).
-- [ ] **Route pulse animation** — on **`route_timer_fired`**, spawn/move a **small dot** along the matching connection segment **source → destination**; **fade out** on arrival (duration/easing per polish); z-order **above** backbone strokes so pulses read clearly.
+- [x] **Map backdrop** — base **near-black** **`#0A0E14`**; **ocean** / non-land negative space **`#0D1520`**; **hex grid** overlay at **10%** opacity (hex size / alignment **[DESIGN-TBD]**); backdrop + grid **below** country polygon fills.
+- [x] **Internet backbone lines** — read `connections` (via `DataManager` / same source as game sim) and draw **source → destination** segments; style: stroke **`#00AA88`**, **short regular dashes**, line width **1.25px** (scale for viewport/DPI if required).
+- [x] **Draw order** — backdrop → grid → country fills → backbone → route pulses → **HUD** (map chrome vs gameplay overlay documented per scene tree).
+- [x] **Route pulse animation** — on **`route_timer_fired`**, spawn/move a **small dot** along the matching connection segment **source → destination**; **fade out** on arrival (duration/easing per polish); z-order **above** backbone strokes so pulses read clearly.
+- [x] **Debug console** — tilde toggle, DebugCommandRegistry, route_pulse command, COMMANDS.md
+- [ ] **Visual polish pass** — map design, hex grid sizing, backbone styling, country fill colours [DESIGN-TBD]
 
 ### 2.2 `WorldMap.gd` — infiltration dot lattice
 
