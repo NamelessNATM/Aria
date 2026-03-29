@@ -1,4 +1,11 @@
 ---
+### [v0.13.0] — 29 March 2026 — EventBus.gd initial signal set
+**WBS ref:** Phase 1 · EventBus.gd initial scaffold
+**What was built:** Added 10 missing typed signals to autoloads/EventBus.gd to complete the initial signal set defined in GDD §11.4. Signals cover CP updates, regulation (global and per-country), upgrade purchases, route seeding, burst node expiry, threat node countering, branch coupling, and event popup lifecycle. GDD §11.4 and WBS signal signatures updated with full typed parameters prior to implementation. Redundant [SIGNAL-REMOVED] lines for deleted systems (countermeasures, synergies, sectors) were removed from GDD §11.4.
+**Test result:** No Godot runtime test required — EventBus.gd is a pure signal declaration file with no logic. Cursor linter reported no issues on the file after changes.
+**Notes:** Cursor incorrectly assigned Phase 8 deferred step numbers to cp_changed, route_timer_fired, and burst_node_expired in comments — corrected before logging. WBS file path for EventBus.gd was also wrong (scripts/autoloads/ → autoloads/) and was corrected in WBS.
+**Next:** DataManager.gd initial scaffold — load all JSON files from res://data/ on startup and expose typed accessor functions.
+---
 ### [v0.12.1] — 29 March 2026 — events.json and world_environment.json scaffolds
 **WBS ref:** Phase 1 · Event catalog JSON files
 **What was built:** Created data/events.json and data/world_environment.json, each with a _meta block (schema_version, description, status) and an empty events array. Both validated as well-formed JSON via python3 -m json.tool.

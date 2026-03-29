@@ -7012,26 +7012,48 @@ EventManager.gd — the event engine
     - event_queue: Array            ← events waiting to display
 
 EventBus.gd — Declares all global signals. No logic. Any script can connect to or
-emit signals here without a direct reference to the emitter. Example signals: cp_changed,
-regulation_changed, burst_collected, stage_advanced, event_fired, upgrade_purchased,
-event_activated (payload for **§5.9**), event_popup_dismissed (**§5.9**),
-country_seeded_changed (country_id; first activation — see §1.2 milestone),
+emit signals here without a direct reference to the emitter. Signals are added
+incrementally as each phase requires them — do not pre-declare signals for systems
+not yet implemented.
+
+Signals (typed, canonical):
+cp_changed(new_cp: int)
+  — emitted immediately after CP update each tick; UI display contract; §5.10.
+regulation_changed(new_value: float)
+  — emitted by RegulationEngine each tick; global regulation; UI display contract.
+local_regulation_changed(country_id: String, new_value: float)
+  — emitted by RegulationEngine each tick; per-country regulation; UI display contract.
+upgrade_purchased(upgrade_id: String)
+  — emitted by UpgradeEngine when a purchase is confirmed; consumers update derived state.
+country_seeded_changed(country_id: String)
+  — deferred Phase 8; first activation of a country — see §1.2 milestone.
+route_timer_fired(source_country_id: String, destination_country_id: String)
+  — emitted by InfiltrationEngine when a route timer successfully seeds a new country;
+  consumed by WorldMap for visual pulse; immediate (UI only).
+adversary_action_fired(country_id: String, action_id: String)
+  — deferred Phase 8; §4.3.
+adversary_country_collapsed(country_id: String)
+  — deferred Phase 8; §4.3.
+threat_node_countered(country_id: String, action_id: String)
+  — emitted by BurstNodeManager when the player clicks a THREAT burst node;
+  consumed by AdversaryEngine to halve the pending regulation spike for that action;
+  consumed by HUD for feedback.
+burst_node_expired(burst_type: String)
+  — emitted when a burst node expires uncollected; consumed by HUD and analytics.
+coupling_changed(old_value: float, new_value: float)
+  — emitted by ResourceEngine when coupling_coefficient crosses 0.4, 0.6, or 0.8;
+  payload carries old and new value for UI and UTR hooks; §3.5.
 regulation_threshold_crossed(threshold_pct: int)
-  — fired by RegulationEngine when global regulation crosses
-    a discrete boundary; threshold_pct ∈ {20, 40, 60, 80, 100};
-    display / legacy only (threshold gameplay in AdversaryEngine),
-route_timer_fired(source_country_id, destination_country_id) — emitted by InfiltrationEngine when a route timer successfully seeds a new country. Consumed by WorldMap for visual pulse.
-threat_node_countered(country_id, action_id) — emitted by BurstNodeManager when the player clicks a THREAT burst node. Consumed by AdversaryEngine to halve the pending regulation spike for that action; consumed by HUD for feedback.
-burst_node_expired(burst_type) — emitted when a burst node expires uncollected (HUD / analytics).
-adversary_action_fired(country_id, action_id) — deferred Phase 8; §4.3.
-adversary_country_collapsed(country_id) — deferred Phase 8; §4.3.
-intelligence_changed, compute_changed (Capability trunk resources; §3.4),
-financial_infiltration_changed, credential_pool_changed (Economic branch; §3.4),
-comms_infiltration_changed, routing_control_changed, ixp_control_changed (Communications branch; §3.4),
-coupling_changed (Branch Coupling System; §3.5 — emitted when `coupling_coefficient` crosses 0.4, 0.6, or 0.8).
-**[SIGNAL-REMOVED]:** countermeasure_used, countermeasure_cooldown_changed, countermeasure_backfired (CountermeasureEngine deleted).
-**[SIGNAL-REMOVED]:** synergy_unlocked (synergy combos deleted in v1 — **§3.6**). narrative_event_dismissed, narrative_event_effect_requested (NarrativeEvent.gd deleted — **§5.9**).
-    **[SIGNAL-REMOVED] — sector_permanently_locked:** sector lockout lose state removed with sector system. Sector lockout EndConditionEngine path deleted.
+  — deferred Phase 8; fired by RegulationEngine when global regulation crosses a
+  discrete boundary; threshold_pct ∈ {20, 40, 60, 80, 100};
+  display / legacy only (threshold gameplay in AdversaryEngine).
+event_activated(event_id: String, tier: int, popup_data: Dictionary)
+  — emitted by EventEngine when an event fires; payload carries popup content; §5.9.
+event_popup_dismissed(event_id: String)
+  — emitted by EventPopup when the player dismisses an event popup; §5.9.
+intelligence_changed, compute_changed (Capability trunk resources; §3.4)
+financial_infiltration_changed, credential_pool_changed (Economic branch; §3.4)
+comms_infiltration_changed, routing_control_changed, ixp_control_changed (Communications branch; §3.4)
 
 AudioManager.gd — Wraps all AudioStreamPlayers. Provides play_sfx(key: String) and
 play_music(key: String). Reads filenames from a future audio_config.json. On startup,

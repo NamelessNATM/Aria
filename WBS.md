@@ -164,8 +164,8 @@ adversary_runtime.reset()
 
 ### `EventBus.gd` — initial scaffold
 
-- [ ] **Create autoload** — `scripts/autoloads/EventBus.gd`; declare all signals referenced across phases as a single source of truth; signals added here as each phase requires them (do not pre-declare signals for systems not yet implemented — add incrementally).
-- [ ] **Initial signal set** — `cp_changed`, `regulation_changed`, `local_regulation_changed`, `upgrade_purchased`, `country_seeded_changed`, `route_timer_fired(source_id, dest_id)`, `adversary_action_fired(country_id, action_id)`, `adversary_country_collapsed(country_id)`, `threat_node_countered(country_id, action_id)`, `burst_node_expired(burst_type)`, `coupling_changed`, `regulation_threshold_crossed(threshold_pct)`, `event_activated(event_id, tier, popup_data)`, `event_popup_dismissed(event_id)`.
+- [x] **Create autoload** — `autoloads/EventBus.gd`; declare all signals referenced across phases as a single source of truth; signals added here as each phase requires them (do not pre-declare signals for systems not yet implemented — add incrementally).
+- [x] **Initial signal set** — `cp_changed(new_cp: int)`, `regulation_changed(new_value: float)`, `local_regulation_changed(country_id: String, new_value: float)`, `upgrade_purchased(upgrade_id: String)`, `country_seeded_changed(country_id: String)`, `route_timer_fired(source_country_id: String, destination_country_id: String)`, `adversary_action_fired(country_id: String, action_id: String)`, `adversary_country_collapsed(country_id: String)`, `threat_node_countered(country_id: String, action_id: String)`, `burst_node_expired(burst_type: String)`, `coupling_changed(old_value: float, new_value: float)`, `regulation_threshold_crossed(threshold_pct: int)`, `event_activated(event_id: String, tier: int, popup_data: Dictionary)`, `event_popup_dismissed(event_id: String)`.
 
 ### `DataManager.gd` — initial scaffold
 
