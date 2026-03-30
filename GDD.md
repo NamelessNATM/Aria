@@ -864,7 +864,31 @@ Each country polygon contains a **pre-positioned dot pool** (pool size derived f
 | Active / growing | Lit dot count rises; border may brighten; optional pulse |
 | Near full control | Most pool dots lit; strong fill / glow |
 | Fully Controlled (100% Controlled%) | Full celebration — bright fill, ARIA watermark optional, steady glow |
-| Pushback active | Dots shift from `#00FFD9` → `#E74C3C`; polygon fill remains `#1A2030`; border `#E74C3C` |
+| Pushback active | Dots freed by a controlled_pct reduction do NOT go dark — they turn `#E74C3C` (red). Red dots = territory ARIA had and the adversary reclaimed. Cyan dot count = floor(controlled_pct / 100 × pool_size). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan dot count. Dark dots = never reached by ARIA. Polygon fill remains `#1A2030`; border `#E74C3C`. Red dots animate in the same fashion as cyan dots activate (outward from centroid, same timing). Triggered by AdversaryEngine reducing controlled_pct. Clears (red dots go dark) only if controlled_pct recovers to match peak_controlled_pct. |
+
+**Dot state model:**
+
+Each dot in a country's pool is in exactly one of three states at any time:
+
+| Dot state | Colour | Meaning |
+|-----------|--------|---------|
+| Unlit | Dark (`#1A2030`) | ARIA has never reached this dot — controlled_pct has never been high enough |
+| Controlled | Cyan (`#00FFD9`) | ARIA currently owns this territory |
+| Pushback | Red (`#E74C3C`) | ARIA previously owned this, adversary reclaimed it |
+
+Counts:
+- `dots_cyan = floor(controlled_pct / 100 × pool_size)`
+- `dots_red = floor(peak_controlled_pct / 100 × pool_size) − dots_cyan`
+- `dots_dark = pool_size − dots_cyan − dots_red`
+
+`peak_controlled_pct` per country: highest value `controlled_pct` has reached
+this run. Initialises to 0. Updated each tick — if `controlled_pct > peak`,
+`peak = controlled_pct`. Never decreases. Stored on GameState.infiltration_map
+alongside controlled_pct as `"peak_controlled_pct": float`.
+
+Red dot animation: when `controlled_pct` drops, the newly freed dots animate
+to red in the same outward-from-centroid fashion that cyan dots animate in
+when controlled_pct rises. Not instant — animated at the same rate.
 
 **Fully Controlled Celebration — Animation Spec**
 
@@ -6562,7 +6586,7 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 | Growing 10–50% | `#1A2030` | ARIA colour | Medium pulse 2s |
 | Dominant 50–90% | `#1A2030` | ARIA colour bright | Fast pulse 1s |
 | Controlled 90–100% | `#1A2030` | Full bright | Steady glow |
-| Pushback active | `#1A2030` | `#E74C3C` | Dots shift from `#00FFD9` → `#E74C3C` |
+| Pushback active | `#1A2030` | `#E74C3C` | Freed dots animate to red (not dark). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan dot count. Same outward-from-centroid animation as cyan activation. Driven by controlled_pct dropping below peak_controlled_pct. |
 | Route Blocked | n/a — line state only | n/a | See connection line states below |
 | Self-Isolated | n/a — line state only | n/a | See connection line states below |
 

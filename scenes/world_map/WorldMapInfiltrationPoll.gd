@@ -9,6 +9,7 @@ const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebratio
 func poll_lit_and_celebration(
 	dot_pools: Dictionary,
 	dots_lit: Dictionary,
+	dots_pushback: Dictionary,
 	canvas_size: Vector2,
 	celeb: _CelebrationPushback
 ) -> bool:
@@ -23,6 +24,16 @@ func poll_lit_and_celebration(
 			0, pool_size
 		)
 		next_lit[cid] = lit
+		var peak: float = float(state.get("peak_controlled_pct", 0.0))
+		if controlled_pct > peak:
+			peak = controlled_pct
+			GameState.infiltration_map[cid]["peak_controlled_pct"] = peak
+		var peak_lit: int = clampi(
+			int(floor(peak / 100.0 * float(pool_size))),
+			0, pool_size
+		)
+		var red: int = clampi(peak_lit - lit, 0, pool_size - lit)
+		dots_pushback[cid] = red
 	var any_changed := false
 	for country_id: Variant in next_lit:
 		var cid: String = str(country_id)
@@ -42,7 +53,7 @@ func refresh_tiers_and_dot_colours(
 	dot_pools: Dictionary,
 	country_tiers: Dictionary,
 	dots_lit_colours: Dictionary,
-	celeb: _CelebrationPushback,
+	dots_pushback: Dictionary,
 	any_tier_pulses: bool
 ) -> Dictionary:
 	if dot_pools.is_empty():
@@ -59,7 +70,7 @@ func refresh_tiers_and_dot_colours(
 		var period: float = _CountryMapVisualState.pulse_period_seconds(tier)
 		if period > 0.0001:
 			pulse_any = true
-		var push_active: bool = celeb.pushback_remaining_sec.has(cid)
+		var push_active: bool = int(dots_pushback.get(cid, 0)) > 0
 		var dot_col: Color = (
 			_CountryMapVisualState.COLOUR_DOT_PUSHBACK
 			if push_active

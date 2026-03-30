@@ -25,6 +25,7 @@ var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
+var _dots_pushback: Dictionary = {}
 
 var _country_tiers: Dictionary = {}
 var _border_pulse_acc_sec: Dictionary = {}
@@ -39,7 +40,6 @@ func _ready() -> void:
 	_ocean.color = COLOUR_OCEAN
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EventBus.route_timer_fired.connect(_on_route_timer_fired)
-	EventBus.adversary_action_fired.connect(_on_adversary_action_fired)
 	_layout_map_area()
 	_dot_pools = InfiltrationDotLatticeLayout.build_country_pools(
 		DataManager.get_all_country_ids()
@@ -55,8 +55,6 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if EventBus.route_timer_fired.is_connected(_on_route_timer_fired):
 		EventBus.route_timer_fired.disconnect(_on_route_timer_fired)
-	if EventBus.adversary_action_fired.is_connected(_on_adversary_action_fired):
-		EventBus.adversary_action_fired.disconnect(_on_adversary_action_fired)
 
 
 func _notification(what: int) -> void:
@@ -81,14 +79,17 @@ func get_dots_lit() -> Dictionary:
 func get_dots_lit_colours() -> Dictionary:
 	return _dots_lit_colours
 
+func get_dots_pushback() -> Dictionary:
+	return _dots_pushback
+
 func get_country_tiers() -> Dictionary:
 	return _country_tiers
 
 func get_border_pulse_accum_sec() -> Dictionary:
 	return _border_pulse_acc_sec
 
-func get_pushback_remaining_sec() -> Dictionary:
-	return _celebration_pushback.pushback_remaining_sec
+func get_pushback_active() -> Dictionary:
+	return _dots_pushback
 
 func get_celebration_fill_t() -> Dictionary:
 	return _celebration_pushback.get_celebration_fill_t()
@@ -127,8 +128,6 @@ func _process(delta: float) -> void:
 	var needs_redraw := false
 	if _route_lane.advance(delta):
 		needs_redraw = true
-	if _celebration_pushback.step_pushback(delta):
-		needs_redraw = true
 	if _celebration_pushback.step_celebrations(delta):
 		needs_redraw = true
 	if _advance_border_pulse_accum(delta):
@@ -144,7 +143,7 @@ func _process(delta: float) -> void:
 func _ambient_visuals_need_frame() -> bool:
 	return (
 		_any_tier_pulses
-		or not _celebration_pushback.pushback_remaining_sec.is_empty()
+		or _any_pushback_visual_active()
 		or not _celebration_pushback.celebration_states.is_empty()
 		or not _route_lane.pulses.is_empty()
 	)
@@ -162,7 +161,7 @@ func _advance_border_pulse_accum(delta: float) -> bool:
 
 func _poll_infiltration_dots() -> bool:
 	return _infiltration_poll.poll_lit_and_celebration(
-		_dot_pools, _dots_lit, _map_canvas.size, _celebration_pushback
+		_dot_pools, _dots_lit, _dots_pushback, _map_canvas.size, _celebration_pushback
 	)
 
 
@@ -171,7 +170,7 @@ func _refresh_country_visuals_from_game_state() -> bool:
 		_dot_pools,
 		_country_tiers,
 		_dots_lit_colours,
-		_celebration_pushback,
+		_dots_pushback,
 		_any_tier_pulses
 	)
 	var pulse_any: bool = bool(r.get("pulse_any", false))
@@ -185,7 +184,8 @@ func _on_route_timer_fired(source_country_id: String, destination_country_id: St
 	_map_canvas.queue_redraw()
 
 
-func _on_adversary_action_fired(country_id: String, action_id: String) -> void:
-	_celebration_pushback.on_adversary_action_fired(country_id, action_id)
-	set_process(true)
-	_map_canvas.queue_redraw()
+func _any_pushback_visual_active() -> bool:
+	for v: Variant in _dots_pushback.values():
+		if int(v) > 0:
+			return true
+	return false

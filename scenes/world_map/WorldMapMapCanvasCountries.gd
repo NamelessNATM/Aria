@@ -1,7 +1,7 @@
 extends RefCounted
 class_name WorldMapMapCanvasCountries
 ## Country fill, border (§9.5), celebration fill lerp + particles — keeps WorldMapMapCanvas smaller.
-## Pushback: if `get_pushback_remaining_sec` has the country, border uses #E74C3C and tier pulse is skipped (GDD §9.5).
+## Pushback: if `get_pushback_active` is true for the country, border uses #E74C3C and tier pulse is skipped (GDD §9.5).
 
 const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
 const _WorldMapCelebrationFX := preload("res://scenes/world_map/WorldMapCelebrationFX.gd")
@@ -41,7 +41,7 @@ static func draw_fills_and_borders(
 		return
 	var tiers: Dictionary = parent.call(&"get_country_tiers") as Dictionary
 	var pulse_acc: Dictionary = parent.call(&"get_border_pulse_accum_sec") as Dictionary
-	var push_rem: Dictionary = parent.call(&"get_pushback_remaining_sec") as Dictionary
+	var push_active_by_country: Dictionary = parent.call(&"get_pushback_active") as Dictionary
 	var celeb_fill: Dictionary = parent.call(&"get_celebration_fill_t") as Dictionary
 	var scale_px: float = canvas_size.x / maxf(viewbox_size.x, 1.0)
 	var border_width: float = maxf(1.25 * scale_px, 1.0)
@@ -62,7 +62,7 @@ static func draw_fills_and_borders(
 			fill_col = fill_col.lerp(Color(1.0, 1.0, 1.0, fill_col.a), e)
 		canvas.draw_colored_polygon(local_pts, fill_col)
 		var tier: int = int(tiers.get(country_id, 0))
-		var push_active: bool = push_rem.has(country_id)
+		var push_active: bool = bool(push_active_by_country.get(country_id, false))
 		var bcol: Color
 		if push_active:
 			bcol = _CountryMapVisualState.COLOUR_PUSHBACK

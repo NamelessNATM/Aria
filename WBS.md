@@ -235,8 +235,8 @@ adversary_runtime.reset()
 
 ### 2.4 `WorldMap.gd` — pushback visual
 
-- [ ] **Pushback visual** — on pushback fire: shift all lit dots in that country from `#00FFD9` → `#E74C3C` and border to `#E74C3C`; revert both when pushback clears; polygon fill stays `#1A2030` throughout.
-- [ ] **Dot count drop** — animate or snap lit-dot count down to match the new (lower) `controlled_pct` when pushback fires; dot pool is the sole infiltration readout per §2.2.
+- [x] **Three-state dot renderer** — extend WorldMapMapCanvas dot draw to support three dot states per country: dark (unlit), cyan (controlled), red (pushback). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan count. Render red dots from the same pre-positioned pool, outward-from-centroid order, immediately after cyan dots in the activation sequence.
+- [x] **Peak tracking** — add `peak_controlled_pct` field to `GameState.infiltration_map` per country (alongside `controlled_pct`). Update each tick: if `controlled_pct > peak_controlled_pct`, set `peak = controlled_pct`. Expose in `WorldMapInfiltrationPoll` so renderer can read both values. Update debug commands: `fire_pushback usa 20` snaps `controlled_pct` to 20 (adversary reclaim sim); `grow_pushback usa 15` reduces `controlled_pct` by 15 over time animated (timer-based, mirrors grow_controlled). Neither command touches peak — peak only ever rises.
 
 ### 2.5 `WorldMap.gd` — self-isolation visual
 

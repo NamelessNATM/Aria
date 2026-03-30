@@ -5,9 +5,7 @@ class_name WorldMapCelebrationPushback
 const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
 const _WorldMapCelebrationFX := preload("res://scenes/world_map/WorldMapCelebrationFX.gd")
 
-const PUSHBACK_VISUAL_DURATION_SEC := 5.0
 
-var pushback_remaining_sec: Dictionary = {}
 var celebration_done: Dictionary = {}
 ## country_id -> { "fill_t": float, "particles": Array }
 var celebration_states: Dictionary = {}
@@ -18,29 +16,7 @@ var prev_controlled_pct: Dictionary = {}
 func reset_session() -> void:
 	celebration_done.clear()
 	celebration_states.clear()
-	pushback_remaining_sec.clear()
 	prev_controlled_pct.clear()
-
-
-func on_adversary_action_fired(country_id: String, _action_id: String) -> void:
-	# TODO: replace with canonical action_id allowlist from world_responses.json
-	pushback_remaining_sec[country_id] = PUSHBACK_VISUAL_DURATION_SEC
-
-
-func step_pushback(delta: float) -> bool:
-	if pushback_remaining_sec.is_empty():
-		return false
-	var changed := false
-	var keys: Array = pushback_remaining_sec.keys()
-	for k: Variant in keys:
-		var cid: String = str(k)
-		var t: float = float(pushback_remaining_sec[cid]) - delta
-		if t <= 0.0:
-			pushback_remaining_sec.erase(cid)
-		else:
-			pushback_remaining_sec[cid] = t
-		changed = true
-	return changed
 
 
 func step_celebrations(delta: float) -> bool:

@@ -10,6 +10,7 @@ const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
 const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
 ## Fallback if parent has no §2.3 getters.
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
+const COLOUR_DOT_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 0.72)
 
 const HEX_CELL_RADIUS_DATA := 72.0
 const HEX_GRID_ALPHA := 0.1
@@ -148,17 +149,22 @@ func _draw_infiltration_dots() -> void:
 	var dots_lit: Dictionary = p.call(&"get_dots_lit") as Dictionary
 	if dot_pools.is_empty() or dots_lit.is_empty():
 		return
-	var lit_colours: Dictionary = {}
-	if p.has_method(&"get_dots_lit_colours"):
-		lit_colours = p.call(&"get_dots_lit_colours") as Dictionary
+	var dots_pushback: Dictionary = {}
+	if p.has_method(&"get_dots_pushback"):
+		dots_pushback = p.call(&"get_dots_pushback") as Dictionary
+	var scale_px: float = size.x / VIEWBOX_SIZE.x
 	for country_id in dot_pools:
 		var entry: Dictionary = dot_pools[country_id] as Dictionary
 		var pool: PackedVector2Array = entry["pool"] as PackedVector2Array
 		var radius_data: float = float(entry["radius"])
-		var radius_px: float = maxf(radius_data * (size.x / VIEWBOX_SIZE.x), 0.5)
-		var lit: int = dots_lit.get(country_id, 0)
-		lit = clampi(lit, 0, pool.size())
-		var dot_colour: Color = lit_colours.get(country_id, COLOUR_DOT_LIT) as Color
+		var radius_px: float = maxf(radius_data * scale_px, 0.5)
+		var lit: int = clampi(dots_lit.get(country_id, 0), 0, pool.size())
+		var red: int = clampi(int(dots_pushback.get(country_id, 0)), 0, pool.size() - lit)
+		# Cyan slice: indices 0 .. lit-1
 		for i in range(lit):
 			var local_pos: Vector2 = _data_point_to_local(pool[i])
-			draw_circle(local_pos, radius_px, dot_colour)
+			draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)
+		# Red slice: indices lit .. lit+red-1
+		for i in range(lit, lit + red):
+			var local_pos: Vector2 = _data_point_to_local(pool[i])
+			draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)

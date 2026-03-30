@@ -56,6 +56,8 @@ var game_speed: float = 1.0
 # Engine.time_scale must NEVER be set to game_speed — this causes double speed application (GDD BUG-2).
 # Values: 0.0 = paused, 1.0 = normal, 2.0 = fast (Phase 9 §9.12 maps UI to these).
 
+var pushback_disabled_permanent: bool = false
+
 # --- Branch State Resources ---
 var spread: SpreadBranchState
 var detection: DetectionBranchState
@@ -99,6 +101,7 @@ func _reset_cp_for_new_run() -> void:
 	compute_per_sec = 0.0
 	spread.reset(BASE_RATE)
 	game_speed = 1.0
+	pushback_disabled_permanent = false
 	detection.reset()
 	capability.reset()
 	coupling.reset()

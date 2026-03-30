@@ -26,16 +26,77 @@ static func _build_registry() -> void:
 		"handler": Callable(DebugCommandRegistry, "_set_controlled"),
 	}
 	_registry["grow_controlled"] = {
-		"usage": "grow_controlled <country_id> <rate_per_sec>",
-		"description": "Increments controlled_pct for a country at rate_per_sec each second until 100%.",
+		"usage": "grow_controlled <country_id> <target_pct>",
+		"description": "Animates controlled_pct up to target_pct for a country. grow_controlled usa 50 grows to 50%.",
 		"arg_count": 2,
 		"handler": Callable(DebugCommandRegistry, "_grow_controlled"),
+	}
+	_registry["fire_pushback"] = {
+		"usage": "fire_pushback <country_id> <0-100>",
+		"description": "Snaps controlled_pct for a country DOWN to the given value in GameState.infiltration_map — triggers pushback visual if value is lower than current.",
+		"arg_count": 2,
+		"handler": Callable(DebugCommandRegistry, "_fire_pushback"),
+	}
+	_registry["grow_pushback"] = {
+		"usage": "grow_pushback <country_id> <amount>",
+		"description": "Animates controlled_pct DOWN by amount for a country. grow_pushback usa 20 reduces by 20%.",
+		"arg_count": 2,
+		"handler": Callable(DebugCommandRegistry, "_grow_pushback"),
 	}
 
 
 static func _route_pulse(args: PackedStringArray) -> String:
 	EventBus.route_timer_fired.emit(args[0], args[1])
 	return ""
+
+
+static func _fire_pushback(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	var pct: float = clampf(float(args[1]), 0.0, 100.0)
+	if not GameState.infiltration_map.has(country_id):
+		GameState.infiltration_map[country_id] = {}
+	var current: float = float(GameState.infiltration_map[country_id].get("controlled_pct", 0.0))
+	if pct >= current:
+		return "fire_pushback: %s -> %.1f ignored (not lower than current %.1f)" % [country_id, pct, current]
+	GameState.infiltration_map[country_id]["controlled_pct"] = pct
+	return "fire_pushback: %s controlled_pct %.1f -> %.1f" % [country_id, current, pct]
+
+
+static func _grow_pushback(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	var amount: float = absf(float(args[1]))
+	if amount <= 0.0:
+		return "grow_pushback: amount must be positive"
+	if not GameState.infiltration_map.has(country_id):
+		GameState.infiltration_map[country_id] = {}
+	var current: float = float(GameState.infiltration_map[country_id].get("controlled_pct", 0.0))
+	if current <= 0.0:
+		return "grow_pushback: %s already at 0" % country_id
+	var target: float = maxf(0.0, current - amount)
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return "SceneTree unavailable"
+	var interval: float = 0.05
+	var step: float = (current - target) / 40.0
+	var timer_ref: Array = [null]
+	var t: Timer = Timer.new()
+	t.wait_time = interval
+	t.one_shot = false
+	t.autostart = false
+	tree.root.add_child(t)
+	timer_ref[0] = t
+	t.timeout.connect(func() -> void:
+		var s: Dictionary = GameState.infiltration_map.get(country_id, {})
+		var cur: float = float(s.get("controlled_pct", 0.0))
+		var next_pct: float = maxf(cur - step, target)
+		GameState.infiltration_map[country_id]["controlled_pct"] = next_pct
+		if next_pct <= target:
+			var tm: Timer = timer_ref[0] as Timer
+			tm.stop()
+			tm.queue_free()
+	)
+	t.start()
+	return "pushback on %s by %.1f%%" % [country_id, amount]
 
 
 static func _set_controlled(args: PackedStringArray) -> String:
@@ -49,20 +110,17 @@ static func _set_controlled(args: PackedStringArray) -> String:
 
 static func _grow_controlled(args: PackedStringArray) -> String:
 	var country_id: String = args[0]
-	var rate: float = absf(float(args[1]))
-	if rate <= 0.0:
-		return "rate_per_sec must be > 0"
+	var target: float = clampf(float(args[1]), 0.0, 100.0)
 	if not GameState.infiltration_map.has(country_id):
 		GameState.infiltration_map[country_id] = {}
-	var state: Dictionary = GameState.infiltration_map[country_id]
-	if float(state.get("controlled_pct", 0.0)) >= 100.0:
-		return "%s is already at 100%%" % country_id
+	var current: float = float(GameState.infiltration_map[country_id].get("controlled_pct", 0.0))
+	if current >= target:
+		return "grow_controlled: %s already at or above %.1f%%" % [country_id, target]
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if tree == null:
 		return "SceneTree unavailable"
 	var interval: float = 0.05
-	var steps: int = ceili(100.0 / (rate * interval))
-	var step_count: Array = [0]
+	var step: float = (target - current) / 40.0
 	var timer_ref: Array = [null]
 	var t: Timer = Timer.new()
 	t.wait_time = interval
@@ -71,15 +129,14 @@ static func _grow_controlled(args: PackedStringArray) -> String:
 	tree.root.add_child(t)
 	timer_ref[0] = t
 	t.timeout.connect(func() -> void:
-		step_count[0] += 1
 		var s: Dictionary = GameState.infiltration_map.get(country_id, {})
 		var cur: float = float(s.get("controlled_pct", 0.0))
-		var next_pct: float = minf(cur + rate * interval, 100.0)
+		var next_pct: float = minf(cur + step, target)
 		GameState.infiltration_map[country_id]["controlled_pct"] = next_pct
-		if next_pct >= 100.0 or step_count[0] >= steps + 10:
+		if next_pct >= target:
 			var tm: Timer = timer_ref[0] as Timer
 			tm.stop()
 			tm.queue_free()
 	)
 	t.start()
-	return "growing %s at %.1f%%/sec" % [country_id, rate]
+	return "growing %s to %.1f%%" % [country_id, target]
