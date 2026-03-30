@@ -9,6 +9,7 @@ extends Control
 const _RouteLane := preload("res://scenes/world_map/WorldMapRoutePulseLane.gd")
 const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebrationPushback.gd")
 const _InfiltrationPoll := preload("res://scenes/world_map/WorldMapInfiltrationPoll.gd")
+const _CPEngine := preload("res://scripts/systems/CPEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKDROP := Color(0.0392157, 0.054902, 0.0784314, 1.0)
@@ -22,6 +23,7 @@ const COLOUR_OCEAN := Color(0.0509804, 0.0823529, 0.12549, 1.0)
 var _route_lane: _RouteLane = _RouteLane.new()
 var _celebration_pushback: _CelebrationPushback = _CelebrationPushback.new()
 var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
+var _cp_engine: _CPEngine = _CPEngine.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
@@ -142,7 +144,7 @@ func _run_simulation_tick(delta: float) -> void:
 	# TODO: ResourceEngine.tick(delta)
 
 	# Phase 5 — CPEngine (CP income, accumulator)
-	# TODO: CPEngine.tick(delta)
+	_cp_engine.tick(delta)
 
 	# Phase 6 — EventEngine (event evaluation)
 	# TODO: EventEngine.tick(delta)

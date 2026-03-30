@@ -1,4 +1,11 @@
 ---
+### [v0.29.0] — 2026-03-30 — CPEngine.gd — Stream A passive CP income (§3.2)
+**WBS ref:** Phase 3 · §3.2 Stream A
+**What was built:** Created scripts/systems/CPEngine.gd (extends RefCounted). tick(delta) applies game_speed internally to get scaled_delta, delegates to GameState.tick_passive_cp(scaled_delta), then emits EventBus.cp_changed(GameState.cp) every Phase 5 tick per GDD §11.4. WorldMap._run_simulation_tick Phase 5 stub replaced with _cp_engine.tick(delta); CPEngine preloaded via const and instantiated as a member var.
+**Test result:** Headless Godot boot — exit 0, no new parse or linter errors.
+**Notes:** WBS §3.2 Stream A tasks were listed under ResourceEngine.gd but GDD §11.5 assigns CP income to Phase 5 (CPEngine), not Phase 4 (ResourceEngine). Task correctly landed in CPEngine. stream_a_rate remains 0.0 (BALANCE-TBD) — Stream A will produce no CP until a balance pass sets a non-zero starting value or a Spread upgrade raises it. scripts/systems/ folder created as part of this task.
+**Next:** Phase 3 §3.2 — Stream B infiltration passive income (per-country controlled_pct × country_cp_multiplier, summed across active countries, emits cp_changed).
+---
 ### [v0.28.0] — 2026-03-30 — Phase 3 §3.0 prerequisites complete
 **WBS ref:** Phase 3 · §3.0 / §3.1
 **What was built:** Resolved two GDD/WBS doc mismatches via Rule 10 (SPREAD expiry corrected 20s → 5s; burst_node_expired payload type confirmed String). Added country_cp_multiplier: 1.0 to all 14 entries in countries.json (placeholder; tagged BALANCE-TBD for CMD-9). Added get_highest_upgrade_tier() stub to GameState.gd returning 0 (tagged for Phase 5 replacement). All five §3.0 prerequisite signals confirmed live in EventBus.gd; §3.1 signals (threat_node_countered, burst_node_expired) confirmed already declared.

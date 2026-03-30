@@ -272,13 +272,13 @@ adversary_runtime.reset()
 - [x] **Signal `threat_node_countered(country_id, action_id)`** — declare, document payload types, and emit from the THREAT click/counter path when regulation spike is reduced.
 - [x] **Signal `burst_node_expired(burst_type)`** — declare, document `burst_type` enum or string convention, and emit when any burst node hits expiry (CONTROL / SPREAD / THREAT as applicable).
 
-### 3.2 ResourceEngine.gd
+### 3.2 CPEngine.gd
 
 #### Stream A — flat passive income
 
-- [ ] **Tick-driven income** — advance income on the same tick/timeline the game uses for simulation (consistent delta or fixed tick).
-- [ ] **Source rate** — read passive rate from `GameState.stream_a_rate` (no duplicate magic numbers).
-- [ ] **Emit on grant** — on each Stream A income application, emit `cp_changed` on EventBus (per contract in §3.0).
+- [x] **Tick-driven income** — advance income on the same tick/timeline the game uses for simulation (consistent delta or fixed tick).
+- [x] **Source rate** — read passive rate from `GameState.stream_a_rate` (no duplicate magic numbers).
+- [x] **Emit on grant** — on each Stream A income application, emit `cp_changed` on EventBus (per contract in §3.0).
 
 #### Stream B — infiltration passive income
 
