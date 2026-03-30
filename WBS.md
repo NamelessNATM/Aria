@@ -262,15 +262,15 @@ adversary_runtime.reset()
 
 *Depends on Phase 1 (`GameState` CP fields, `stream_a_rate`, tick or time authority if shared). Add these if not already true in the codebase. **CP tick authority:** reconcile **§5.10 `CPEngine`** vs Stream A/B below — single writer to **`cp`** / **`cp_per_sec`** per frame.*
 
-- [ ] **EventBus — `cp_changed`** — ensure a single, documented `cp_changed` (or equivalent) signal exists and carries whatever payload UI/engine agree on (e.g. new total, delta); **CPEngine** (**§5.10**), **ResourceEngine** (if retained), and BurstNodeManager must use the same contract.
-- [ ] **Country / world model** — per-country data for Stream B: `controlled_pct`, `country_cp_multiplier`; stable `country_id`; centroid (or equivalent) for THREAT targeting.
-- [ ] **Route & adversary hooks** — `route_timer_fired` and `adversary_action_fired` are emitted from the correct systems (or stubbed emitters) so SPREAD/THREAT can subscribe.
-- [ ] **Upgrades — `highest_upgrade_tier`** — readable source for CONTROL reward scaling (real upgrade tree or temporary accessor until upgrades exist).
+- [x] **EventBus — `cp_changed`** — ensure a single, documented `cp_changed` (or equivalent) signal exists and carries whatever payload UI/engine agree on (e.g. new total, delta); **CPEngine** (**§5.10**), **ResourceEngine** (if retained), and BurstNodeManager must use the same contract.
+- [~] **Country / world model** — per-country data for Stream B: `controlled_pct`, `country_cp_multiplier`; stable `country_id`; centroid (or equivalent) for THREAT targeting. In progress — `country_cp_multiplier` added; centroid deferred to CMD-9.
+- [x] **Route & adversary hooks** — `route_timer_fired` and `adversary_action_fired` are emitted from the correct systems (or stubbed emitters) so SPREAD/THREAT can subscribe.
+- [x] **Upgrades — `highest_upgrade_tier`** — readable source for CONTROL reward scaling (real upgrade tree or temporary accessor until upgrades exist).
 
 ### 3.1 EventBus.gd — burst & threat signals
 
-- [ ] **Signal `threat_node_countered(country_id, action_id)`** — declare, document payload types, and emit from the THREAT click/counter path when regulation spike is reduced.
-- [ ] **Signal `burst_node_expired(burst_type)`** — declare, document `burst_type` enum or string convention, and emit when any burst node hits expiry (CONTROL / SPREAD / THREAT as applicable).
+- [x] **Signal `threat_node_countered(country_id, action_id)`** — declare, document payload types, and emit from the THREAT click/counter path when regulation spike is reduced.
+- [x] **Signal `burst_node_expired(burst_type)`** — declare, document `burst_type` enum or string convention, and emit when any burst node hits expiry (CONTROL / SPREAD / THREAT as applicable).
 
 ### 3.2 ResourceEngine.gd
 

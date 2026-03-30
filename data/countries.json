@@ -7,6 +7,7 @@
   "countries": [
     {
       "id": "usa",
+      "country_cp_multiplier": 1.0,
       "region": "North America",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -22,6 +23,7 @@
     },
     {
       "id": "canada",
+      "country_cp_multiplier": 1.0,
       "region": "North America",
       "difficulty": "easy",
       "detection_sensitivity": 0.5,
@@ -33,6 +35,7 @@
     },
     {
       "id": "uk",
+      "country_cp_multiplier": 1.0,
       "region": "Europe",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -48,6 +51,7 @@
     },
     {
       "id": "france",
+      "country_cp_multiplier": 1.0,
       "region": "Europe",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -60,6 +64,7 @@
     },
     {
       "id": "germany",
+      "country_cp_multiplier": 1.0,
       "region": "Europe",
       "difficulty": "hard",
       "detection_sensitivity": 0.5,
@@ -73,6 +78,7 @@
     },
     {
       "id": "russia",
+      "country_cp_multiplier": 1.0,
       "region": "Eurasia",
       "difficulty": "hard",
       "detection_sensitivity": 0.5,
@@ -85,6 +91,7 @@
     },
     {
       "id": "saudi_arabia",
+      "country_cp_multiplier": 1.0,
       "region": "Middle East",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -98,6 +105,7 @@
     },
     {
       "id": "india",
+      "country_cp_multiplier": 1.0,
       "region": "South Asia",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -112,6 +120,7 @@
     },
     {
       "id": "brazil",
+      "country_cp_multiplier": 1.0,
       "region": "Latin America",
       "difficulty": "easy",
       "detection_sensitivity": 0.5,
@@ -124,6 +133,7 @@
     },
     {
       "id": "south_africa",
+      "country_cp_multiplier": 1.0,
       "region": "Africa",
       "difficulty": "easy",
       "detection_sensitivity": 0.5,
@@ -136,6 +146,7 @@
     },
     {
       "id": "china",
+      "country_cp_multiplier": 1.0,
       "region": "East Asia",
       "difficulty": "very_hard",
       "detection_sensitivity": 0.5,
@@ -149,6 +160,7 @@
     },
     {
       "id": "japan",
+      "country_cp_multiplier": 1.0,
       "region": "East Asia",
       "difficulty": "hard",
       "detection_sensitivity": 0.5,
@@ -163,6 +175,7 @@
     },
     {
       "id": "australia",
+      "country_cp_multiplier": 1.0,
       "region": "Oceania",
       "difficulty": "medium",
       "detection_sensitivity": 0.5,
@@ -175,6 +188,7 @@
     },
     {
       "id": "singapore",
+      "country_cp_multiplier": 1.0,
       "region": "Southeast Asia",
       "difficulty": "hard",
       "detection_sensitivity": 0.5,

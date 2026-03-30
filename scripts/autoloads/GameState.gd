@@ -155,6 +155,13 @@ func get_global_influence() -> float:
 	return total_controlled / float(seeded_count)
 
 
+# [STUB] Returns 0 until Phase 5 upgrade tree is implemented.
+# Phase 5 will replace this with a real lookup against upgrades_owned.
+# Used by BurstNodeManager for CONTROL reward scaling (GDD §1.2).
+func get_highest_upgrade_tier() -> int:
+	return 0
+
+
 # --- Transfer API (GDD §2.2) ---
 
 # transfer_controlled — the single method through which ALL Controlled% changes flow.

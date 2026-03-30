@@ -52,6 +52,7 @@ CP accumulates from three runtime streams:
 - `country_cp = controlled_pct × country_cp_multiplier`
 - Summed across all **active** countries (see §2.3 — a country is **active** once it is accumulating Controlled%; inactive countries contribute `0`).
 - `country_cp_multiplier` varies per country based on economic and strategic weight. [BALANCE-TBD — values to be set in balance pass]
+- Placeholder default: 1.0 for all countries until CMD-9 balance pass. [BALANCE-TBD] — tuned per country alongside DS/IQ values in data/countries.json.
 - Higher multipliers on high-**IQ** countries (see §2.9) reward prioritising those targets. **[COUNTRY-DESIGN-PENDING — `cp_multiplier` tuning aligned to IQ/DS during country design pass]**
 - Multipliers can be boosted by Capability tree upgrades (see Section 3).
 
@@ -127,7 +128,7 @@ Represents ARIA harvesting the moment
 of successful cross-country propagation.
 
 Miss penalty: none.
-Expiry: 20 seconds.
+Expiry: 5 seconds. *(matched to CONTROL; Plague Inc showTime analogue (5f default for non-vampire disease).)*
 
 ---
 THREAT NODES (adversary response):
@@ -187,7 +188,7 @@ threat_node_countered(
   reduce regulation spike.
   Consumed by HUD for visual feedback.
 
-burst_node_expired(burst_type: int)
+burst_node_expired(burst_type: String) *(String retained — EventBus.gd already live; GDScript readability preferred over int enum.)*
   Already exists — keep.
 
 ---

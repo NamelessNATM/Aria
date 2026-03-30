@@ -1,4 +1,11 @@
 ---
+### [v0.28.0] — 2026-03-30 — Phase 3 §3.0 prerequisites complete
+**WBS ref:** Phase 3 · §3.0 / §3.1
+**What was built:** Resolved two GDD/WBS doc mismatches via Rule 10 (SPREAD expiry corrected 20s → 5s; burst_node_expired payload type confirmed String). Added country_cp_multiplier: 1.0 to all 14 entries in countries.json (placeholder; tagged BALANCE-TBD for CMD-9). Added get_highest_upgrade_tier() stub to GameState.gd returning 0 (tagged for Phase 5 replacement). All five §3.0 prerequisite signals confirmed live in EventBus.gd; §3.1 signals (threat_node_countered, burst_node_expired) confirmed already declared.
+**Test result:** Headless boot via ~/Applications/Godot --headless --quit — no script parse errors, clean exit. Known ObjectDB leak warning unrelated (logged since v0.27.0).
+**Notes:** Centroid field intentionally deferred — BurstNodeManager will use a private _get_country_centroid() helper returning Vector2.ZERO with a CMD-9 TODO comment rather than polluting countries.json prematurely. country_cp_multiplier value 1.0 is a neutral placeholder; real per-country tuning blocked until CMD-9.
+**Next:** Phase 3 §3.2 — ResourceEngine.gd (Stream A and Stream B passive CP income)
+---
 ### [v0.27.0] — 2026-03-30 — WorldMap simulation tick orchestrator (§2.7)
 **WBS ref:** Phase 2 · §2.7
 **What was built:** Added _run_simulation_tick(delta) to WorldMap.gd as a private helper called at the top of _process(delta). The method defines the canonical 9-phase simulation tick order: phases 1–6 are TODO stubs for InfiltrationEngine through EventEngine (raw delta passed through, no game_speed scaling here); phase 7 is intentionally empty (get_global_influence() is on-demand); phase 8 calls DeferredSignalQueue.dispatch_deferred_signals() (live); phase 9 is a TODO stub for EndConditionEngine, placed after signal dispatch so deferred signals are emitted before win/lose checks.
