@@ -128,7 +128,36 @@ func _compute_map_rect() -> Rect2:
 	return Rect2(x, y, w, h)
 
 
+func _run_simulation_tick(delta: float) -> void:
+	# Phase 1 — InfiltrationEngine (spread, route timers, transfer_controlled)
+	# TODO: InfiltrationEngine.tick(delta)
+
+	# Phase 2 — RegulationEngine (local/global regulation accumulation)
+	# TODO: RegulationEngine.tick(delta)
+
+	# Phase 3 — AdversaryEngine (ic_current, adversary state)
+	# TODO: AdversaryEngine.tick(delta)
+
+	# Phase 4 — ResourceEngine (intelligence/compute rates, coupling, spread rates)
+	# TODO: ResourceEngine.tick(delta)
+
+	# Phase 5 — CPEngine (CP income, accumulator)
+	# TODO: CPEngine.tick(delta)
+
+	# Phase 6 — EventEngine (event evaluation)
+	# TODO: EventEngine.tick(delta)
+
+	# Phase 7 — intentionally empty (get_global_influence() is on-demand, not tick-written)
+
+	# Phase 8 — flush all deferred gameplay signals in _PHASE_8_ORDER
+	DeferredSignalQueue.dispatch_deferred_signals()
+
+	# Phase 9 — EndConditionEngine (checks lose/win after deferred signals are emitted)
+	# TODO: EndConditionEngine.tick(delta)
+
+
 func _process(delta: float) -> void:
+	_run_simulation_tick(delta)
 	var needs_redraw := false
 	if _route_lane.advance(delta):
 		needs_redraw = true

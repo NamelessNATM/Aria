@@ -250,9 +250,9 @@ adversary_runtime.reset()
 
 ### 2.7 `WorldMap.gd` — simulation tick orchestrator
 
-- [~] **`_process(delta)`** — single **tick driver**: invoke **engine** **`tick`** (or agreed entry) in **strict phase order 1 → 8** (document **phase → script** map: e.g. infiltration = **4**, **CPEngine** = **5**, **RegulationEngine** = **6**, … **`DeferredSignalQueue` flush** = **8**).
-- [~] **Unscaled `delta`** — pass **raw** Godot **`delta`** into each phase; **`Engine.time_scale`** stays **1.0** (do **not** use tree time scale for sim pacing).
-- [~] **Per-engine `scaled_delta`** — each engine applies **`scaled_delta = delta × GameState.game_speed`** (and pause gating per **§9.12** — document) for **integration** steps only.
+- [x] **`_process(delta)`** — single **tick driver**: calls **`_run_simulation_tick(delta)`** first, then the **visual band** (route pulses, celebrations, pulse accumulators, dot poll, country visual refresh, ambient redraw). **`_run_simulation_tick`** defines the canonical **9-phase** sim order: **1–6** TODO stubs (**InfiltrationEngine** → **RegulationEngine** → **AdversaryEngine** → **ResourceEngine** → **CPEngine** → **EventEngine**); **7** empty (on-demand **`get_global_influence()`**); **8** **`DeferredSignalQueue.dispatch_deferred_signals()`**; **9** TODO (**EndConditionEngine**, after deferred emits for win/lose).
+- [x] **Unscaled `delta`** — pass **raw** Godot **`delta`** into **`_run_simulation_tick`** (and into each phase stub); **`Engine.time_scale`** stays **1.0** (project rule; no tree time scale for sim pacing).
+- [x] **Per-engine `scaled_delta`** — orchestrator does **not** multiply by **`game_speed`**; each future engine **`tick`** applies **`scaled_delta = delta × GameState.game_speed`** internally for integration steps (and pause gating per **§9.12** when wired).
 
 ---
 
