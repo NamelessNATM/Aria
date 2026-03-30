@@ -29,7 +29,7 @@ func _ready() -> void:
 	_backbone_pairs = WorldMapGraph.build_deduped_country_pairs()
 	EventBus.isolation_state_changed.connect(_on_isolation_or_state_reset_redraw)
 	EventBus.formal_review_state_changed.connect(_on_isolation_or_state_reset_redraw)
-	GameState.state_reset.connect(_on_isolation_or_state_reset_redraw)
+	EventBus.state_reset.connect(_on_isolation_or_state_reset_redraw)
 
 
 func _exit_tree() -> void:
@@ -37,8 +37,8 @@ func _exit_tree() -> void:
 		EventBus.isolation_state_changed.disconnect(_on_isolation_or_state_reset_redraw)
 	if EventBus.formal_review_state_changed.is_connected(_on_isolation_or_state_reset_redraw):
 		EventBus.formal_review_state_changed.disconnect(_on_isolation_or_state_reset_redraw)
-	if GameState.state_reset.is_connected(_on_isolation_or_state_reset_redraw):
-		GameState.state_reset.disconnect(_on_isolation_or_state_reset_redraw)
+	if EventBus.state_reset.is_connected(_on_isolation_or_state_reset_redraw):
+		EventBus.state_reset.disconnect(_on_isolation_or_state_reset_redraw)
 
 
 func _on_isolation_or_state_reset_redraw() -> void:

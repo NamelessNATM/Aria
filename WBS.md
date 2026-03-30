@@ -290,50 +290,50 @@ adversary_runtime.reset()
 
 #### Burst node visuals & audio
 
-- [ ] **Click target** — **32×32px** interactive hit area per node.
-- [ ] **Icon & ring** — **24×24px** **Lucide** SVG icon centered in a **circular ring**; icon **stroke** = **type colour**; ring **stroke** = type colour at **45%** opacity; ring **fill** = type colour at **12%** opacity.
+- [ ] **Click target** — **56×56px** interactive hit area per node. [BALANCE-TBD — to be adjusted after playtesting on live map]
+- [ ] **Animated composition** — fully code-driven geometry per type (no SVG icons); CONTROL: rotating dashed ring + solid core dot; SPREAD: dual staggered radar rings + solid core dot; THREAT: spinning two-arc ring + flashing diamond core. Full per-type spec in GDD §9.5.1.
 - [ ] **Type colours** — **CONTROL** **`#4A90D9`**; **SPREAD** **`#5DBF6A`**; **THREAT** **`#D94A4A`**.
-- [ ] **Expiry durations** — **CONTROL** **5s**, **SPREAD** **5s**, **THREAT** **15s** (GDD **§1.2**); keep logic in spawn/expiry paths consistent with **CONTROL** / **SPREAD** / **THREAT** subsections below.
+- [ ] **Expiry durations** — **CONTROL** **5s**, **SPREAD** **5s**, **THREAT** **5s** (GDD **§1.2**); keep logic in spawn/expiry paths consistent with **CONTROL** / **SPREAD** / **THREAT** subsections below.
 - [ ] **Spawn de-overlap** — do **not** stack nodes on the same point: if a new spawn would overlap an existing node’s footprint, **offset** (minimum separation, spiral, or jitter — document).
-- [ ] **Appear SFX** — one shared **`burst_appear.wav`**; on node **`_ready()`**, play **before** pulse intro animation, with **`pitch_scale`**: CONTROL **1.20**, SPREAD **1.40**, THREAT **0.75**.
+- [ ] **Appear SFX** — three separate files, one per type: **`burst_appear_control.wav`**, **`burst_appear_spread.wav`**, **`burst_appear_threat.wav`**; on node **`_ready()`**, play the matching file **before** animation begins. Files to be sourced — see GDD §11.3.
 
 #### Scaffold
 
-- [ ] **Node pool** — pool burst UI/nodes (acquire/release, cap growth, reset on scene change if needed).
-- [ ] **EventBus wiring** — subscribe to `route_timer_fired`, `adversary_action_fired`, and any other bus signals this manager owns; emit documented signals on collect/expiry/counter.
-- [ ] **`control_bubble_showing` flag** — bool (or state) true while a CONTROL burst bubble is active; enforce exclusivity if design requires only one CONTROL at a time.
-- [ ] **`num_threat_bubbles_showing` counter** — increment on THREAT spawn, decrement on expiry/collect/cleanup; use for concurrent cap.
+- [x] **Node pool** — pool burst UI/nodes (acquire/release, cap growth, reset on scene change if needed).
+- [x] **EventBus wiring** — subscribe to `route_timer_fired`, `adversary_action_fired`, and any other bus signals this manager owns; emit documented signals on collect/expiry/counter.
+- [x] **`control_bubble_showing` flag** — bool (or state) true while a CONTROL burst bubble is active; enforce exclusivity if design requires only one CONTROL at a time.
+- [x] **`num_threat_bubbles_showing` counter** — increment on THREAT spawn, decrement on expiry/collect/cleanup; use for concurrent cap.
 
 #### CONTROL node
 
-- [ ] **Heartbeat spawn** — spawn on a repeating interval using the agreed **interval formula** (document formula in code or GDD cross-ref).
-- [ ] **Reward** — `randi_range(1, 3) × (1 + highest_upgrade_tier)`; clamp tier if needed.
-- [ ] **5-second expiry** — timer or tick-based expiry; on expiry emit `burst_node_expired` with CONTROL type and clear `control_bubble_showing`.
-- [ ] **`control_bubble_showing`** — set true when CONTROL becomes active; clear on collect/expiry.
-- [ ] **No miss penalty** — expiring without click does not apply extra penalties beyond losing the node (explicitly verify no hidden CP/regulation hit).
+- [x] **Heartbeat spawn** — spawn on a repeating interval using the agreed **interval formula** (document formula in code or GDD cross-ref).
+- [x] **Reward** — `randi_range(1, 3) × (1 + highest_upgrade_tier)`; clamp tier if needed.
+- [x] **5-second expiry** — timer or tick-based expiry; on expiry emit `burst_node_expired` with CONTROL type and clear `control_bubble_showing`.
+- [x] **`control_bubble_showing`** — set true when CONTROL becomes active; clear on collect/expiry.
+- [x] **No miss penalty** — expiring without click does not apply extra penalties beyond losing the node (explicitly verify no hidden CP/regulation hit).
 
 #### CP boost catch-up mechanic
 
-- [ ] **`_stale_cp_counter`** — track time/ticks since last CONTROL collection (or equivalent staleness definition).
-- [ ] **`_cp_boost` calculation** — derive boost magnitude from staleness (document formula).
-- [ ] **Interval modifier** — apply boost to CONTROL heartbeat interval (faster spawns when stale, or as specified).
-- [ ] **Reset on collect** — on CONTROL collection, reset `_stale_cp_counter` and `_cp_boost` to baseline.
+- [x] **`_stale_cp_counter`** — track time/ticks since last CONTROL collection (or equivalent staleness definition).
+- [x] **`_cp_boost` calculation** — derive boost magnitude from staleness (document formula).
+- [x] **Interval modifier** — apply boost to CONTROL heartbeat interval (faster spawns when stale, or as specified).
+- [x] **Reset on collect** — on CONTROL collection, reset `_stale_cp_counter` and `_cp_boost` to baseline.
 
 #### SPREAD node
 
-- [ ] **Spawn trigger** — spawn on `route_timer_fired`.
-- [ ] **Target** — position/move toward **destination centroid** (route destination’s centroid or pooled target).
-- [ ] **Flat CP reward** — grant fixed CP on collect; value **[BALANCE-TBD]**; emit `cp_changed`.
-- [ ] **5-second expiry** — same pattern as CONTROL; emit `burst_node_expired` for SPREAD on expiry.
+- [x] **Spawn trigger** — spawn on `route_timer_fired`.
+- [x] **Target** — position/move toward **destination centroid** (route destination’s centroid or pooled target).
+- [x] **Flat CP reward** — grant fixed CP on collect; value **[BALANCE-TBD]**; emit `cp_changed`.
+- [x] **5-second expiry** — same pattern as CONTROL; emit `burst_node_expired` for SPREAD on expiry.
 
 #### THREAT node
 
-- [ ] **Spawn trigger** — spawn on `adversary_action_fired` (payload must identify country/context for centroid).
-- [ ] **Target** — position/move toward **country centroid**.
-- [ ] **Click effect** — on click, apply **50% regulation spike reduction** (define base spike source and stacking rules).
-- [ ] **15-second expiry** — longer than CONTROL/SPREAD; emit `burst_node_expired` for THREAT on expiry.
-- [ ] **Concurrent cap** — maximum **5** THREAT nodes via `num_threat_bubbles_showing`; drop spawn or queue if at cap (document chosen behavior).
-- [ ] **Counter signal** — when countering/reducing spike from click, emit `threat_node_countered(country_id, action_id)` on EventBus.
+- [x] **Spawn trigger** — spawn on `adversary_action_fired` (payload must identify country/context for centroid).
+- [x] **Target** — position/move toward **country centroid**.
+- [x] **Click effect** — on click, apply **50% regulation spike reduction** (define base spike source and stacking rules).
+- [x] **5-second expiry** — same duration as CONTROL/SPREAD; emit `burst_node_expired` for THREAT on expiry.
+- [x] **Concurrent cap** — maximum **5** THREAT nodes via `num_threat_bubbles_showing`; drop spawn or queue if at cap (document chosen behavior).
+- [x] **Counter signal** — when countering/reducing spike from click, emit `threat_node_countered(country_id, action_id)` on EventBus.
 
 ---
 
@@ -1055,7 +1055,7 @@ adversary_runtime.reset()
 
 ### 11.3 SFX assets
 
-- [ ] **Burst node appear** — `assets/audio/sfx/burst_appear.wav`; one base file; `pitch_scale` per burst type (CONTROL 1.20, SPREAD 1.40, THREAT 0.75) applied at play time in `BurstNodeManager` (§3.3).
+- [ ] **Burst node appear SFX** — load and play per-type appear file (`burst_appear_control.wav` / `burst_appear_spread.wav` / `burst_appear_threat.wav`) on node `_ready()` in `BurstNodeManager` (§3.3).
 - [ ] **Regulation spike** — `assets/audio/sfx/regulation_spike.wav`; plays on Source 2 / Source 3 spike application; `[AUDIO-PENDING — source file]`.
 - [ ] **Event major** — `assets/audio/sfx/event_major.wav`; plays when MAJOR tier event popup opens; `[AUDIO-PENDING]`.
 - [ ] **Event crisis** — `assets/audio/sfx/event_crisis.wav`; plays when CRISIS tier popup opens; `[AUDIO-PENDING]`.

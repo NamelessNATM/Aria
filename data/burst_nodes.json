@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Burst node balance — GDD §1.2 / §9.5.1. BASE_INTERVAL [BALANCE-TBD].",
+    "status": "populated"
+  },
+  "base_interval_sec": 12.0,
+  "cp_stale_ticks": 3,
+  "burst_lifetime_sec": 5.0,
+  "spread_reward_cp": 5,
+  "control_reward_min": 1,
+  "control_reward_max": 3,
+  "type_control": "CONTROL",
+  "type_spread": "SPREAD",
+  "type_threat": "THREAT",
+  "pool_hard_cap": 16,
+  "pool_prewarm": 10,
+  "jitter_data_units": 40.0,
+  "stack_offset_data_units": 80.0,
+  "node_size_px": 56,
+  "appear_sfx_control": "res://assets/audio/sfx/burst_appear_control.wav",
+  "appear_sfx_spread": "res://assets/audio/sfx/burst_appear_spread.wav",
+  "appear_sfx_threat": "res://assets/audio/sfx/burst_appear_threat.wav"
+}

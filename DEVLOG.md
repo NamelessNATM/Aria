@@ -1,4 +1,46 @@
 ---
+### [v0.31.0] — 2026-03-30 — BurstNodeManager implemented
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager.gd
+**What was built:** Full BurstNodeManager system implemented across 6 new/modified files. data/burst_nodes.json — balance keys (BASE_INTERVAL=10.0s, CP_STALE_TICKS=3, burst_lifetime=5s, SPREAD reward formula, pool sizes, jitter/stack offsets, SFX paths). DataManager.gd — loads burst_nodes.json and exposes get_burst_nodes_config(). BurstNodeManager.gd — Phase-6 tick(), pooling (acquire/release), CONTROL heartbeat + CP boost catch-up (§1.2), SPREAD/THREAT spawn on EventBus signals, concurrency flags (control_bubble_showing, num_threat_bubbles_showing cap 5), centroid from anchors + VIEWBOX mapping, stack avoidance, emits burst_node_expired / threat_node_countered / cp_changed. BurstNode.gd + burst_node.tscn — pooled Control (56×56), _gui_input collect, AudioStreamPlayer, scaled_delta visuals. BurstNodeVisuals.gd — code-drawn §9.5.1 geometric compositions (CONTROL: rotating dashed ring + core; SPREAD: dual staggered radar rings + core; THREAT: spinning two-arc ring + flashing diamond core), lifetime fade. WorldMap.gd — BurstNodes Control (z_index=5) added to scene; Phase 6 tick wired; phases 7–10 comments updated. Architecture fix: state_reset signal moved from GameState to EventBus; GameState emits via EventBus.state_reset.emit(); BurstNodeManager.gd and WorldMapMapCanvas.gd updated to connect from EventBus.
+**Test result:** Headless boot exit 0. ObjectDB leak warning on quit is expected in headless runs and unrelated to this system.
+**Notes:** SFX files (burst_appear_control.wav, burst_appear_spread.wav, burst_appear_threat.wav) not yet in repo — audio paths are wired, nodes function without sound until assets are added. CONTROL nodes only spawn when at least one seeded country exists in GameState.infiltration_map. Node size 56×56px flagged [BALANCE-TBD] for live map playtesting.
+**Next:** WBS §3.3 visual tasks — verify animated compositions render correctly in-engine on live map; audio assets to be sourced (GDD §11.3).
+---
+### [v0.30.5] — 2026-03-30 — BASE_INTERVAL resolved, all pre-build balance keys complete
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager (pre-implementation spec pass)
+**What was built:** Applied Rule 10 to investigate BASE_INTERVAL. Found no Plague Inc analogue — DNA bubble spawning is turn-based probabilistic (10% base chance per disease turn on a d100), not a timer. BASE_INTERVAL is an ARIA-native design decision. Set BASE_INTERVAL = 10.0 seconds [BALANCE-TBD]. Updated GDD §1.2 with value, design rationale, and Rule 10 note. All pre-build balance keys now resolved: CP_STALE_TICKS = 3 (v0.30.3), SPREAD reward formula (v0.30.4), BASE_INTERVAL = 10.0s (this entry).
+**Test result:** Documentation-only pass — no headless boot required.
+**Notes:** At BASE_INTERVAL = 10.0s: GI=0% → node every 10s; GI=50% → ~6.7s; GI=100% → 5s (matches expiry, near-constant presence at full infiltration). Flagged [BALANCE-TBD] for playtesting. showTime = 5f confirmed from Plague Inc EBonusIconType.cs — consistent with ARIA 5s expiry already in GDD.
+**Next:** BurstNodeManager architecture plan is fully resolved — click build to proceed with implementation.
+---
+### [v0.30.4] — 2026-03-30 — SPREAD reward formula resolved via Rule 10
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager (pre-implementation spec pass)
+**What was built:** Applied Rule 10 to derive the SPREAD node reward formula. Searched Plague Inc source (SPDisease.cs OnBonusIconClicked, EBonusIconType.INFECT) for the INFECT bubble grant formula. Found: max(1, round(U(0.4,1) × ln(globalSeverity) + 1)) ± redBubbleMult. Mapped globalSeverity to get_global_influence() (same semantic role — spread metric 0–100, already used in CONTROL interval formula). redBubbleMult omitted (no gene mechanic in ARIA). Formula ported as: reward = max(1, roundi(randf_range(0.4, 1.0) × log(max(1.0, get_global_influence())) + 1)). log() guard added for first-seeding edge case. Updated GDD §1.2 lines 125–136 to replace flat CP bonus [BALANCE-TBD] with the derived formula.
+**Test result:** Documentation-only pass — no headless boot required.
+**Notes:** Practical range: GI=10 → 1–3 CP; GI=40 → 2–4 CP; GI=80 → 2–5 CP. Flagged [BALANCE-TBD] for playtesting. Formula is coherent with CONTROL reward (same integer floor, same GI scaling input) and intentionally omits upgrade tier multiplier to distinguish seeding bonus from primary heartbeat income.
+**Next:** Resolve BASE_INTERVAL via Rule 10, then proceed to BurstNodeManager build.
+---
+### [v0.30.3] — 2026-03-30 — CP_STALE_TICKS resolved via Rule 10
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager (pre-implementation spec pass)
+**What was built:** Applied Rule 10 to resolve CP_STALE_TICKS. Searched Plague Inc source (SPDisease.cs) for the evoBoost mechanic. Found: numTurnsWithoutEvoChange threshold = 3 turns, evoBoost increments by 1 per step, resets on DNA bubble collect, no cap. Mapped to ARIA: CP_STALE_TICKS = 3 [BALANCE-TBD]. Updated GDD §1.2 line 100 to replace the undefined CP_STALE_TICKS constant reference with the confirmed value and source attribution.
+**Test result:** Documentation-only pass — no headless boot required.
+**Notes:** ARIA's boost effect (interval divisor) differs from Plague Inc's (spawn probability +1) — GDD intentionally overrides the mechanism, only the threshold value (3) is adopted from the reference. No cap on _cp_boost confirmed by source inspection.
+**Next:** Resolve BurstNodeManager architecture blockers (autoload vs scene child, tick phase), then proceed to build.
+---
+### [v0.30.2] — 2026-03-30 — Burst node spec corrections (expiry + SFX)
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager (pre-implementation spec pass)
+**What was built:** Corrected THREAT expiry from 15s to 5s across all locations in GDD.md (§1.2, §9.5) and WBS.md (§3.3 visual tasks, THREAT node subsection). Replaced single shared burst_appear.wav with three per-type audio files (burst_appear_control.wav, burst_appear_spread.wav, burst_appear_threat.wav) in GDD §9.5.1 and WBS §3.3 and §11.3.
+**Test result:** Documentation-only pass — no headless boot required.
+**Notes:** All three node types now share a uniform 5s expiry. Audio files flagged as to-be-sourced in GDD §11.3.
+**Next:** WBS §3.3 BurstNodeManager.gd implementation — begin with Rule 9 Architecture Checkpoint.
+---
+### [v0.30.1] — 2026-03-30 — Burst node visual spec corrected
+**WBS ref:** Phase 3 · §3.3 BurstNodeManager (pre-implementation spec pass)
+**What was built:** Updated GDD §9.5.1 and WBS §3.3 to remove all Lucide SVG icon references. Burst nodes are now fully code-driven animated geometric compositions per type (no SVG assets). Click target size updated from 32×32px to 56×56px [BALANCE-TBD]. Per-type animation specs (CONTROL: rotating dashed ring + core dot; SPREAD: dual staggered radar rings + core dot; THREAT: spinning two-arc ring + flashing diamond core) locked into GDD §9.5.1.
+**Test result:** Documentation-only pass — no headless boot required.
+**Notes:** Node size is flagged [BALANCE-TBD] pending playtesting on the live map. Ring visual direction (Godot AnimationPlayer vs shader) deferred to §3.3 implementation.
+**Next:** WBS §3.3 BurstNodeManager.gd implementation — begin with Rule 9 Architecture Checkpoint.
+---
 ### [v0.30.0] — 2026-03-30 — Stream B infiltration passive income + seed_country debug command
 **WBS ref:** Phase 3 · §3.2 Stream B
 **What was built:** Added stream_b_rate field to GameState.gd. Added _calculate_stream_b_rate() private helper — iterates infiltration_map, sums (controlled_pct / 100.0) × country_cp_multiplier for each is_seeded country, reads multiplier via DataManager.get_country().get("country_cp_multiplier", 1.0). Updated _refresh_cp_per_sec() to set stream_b_rate = _calculate_stream_b_rate() and cp_per_sec = stream_a_rate + stream_b_rate. Added stream_b_rate = 0.0 to _reset_cp_for_new_run(). Added seed_country debug command to DebugCommandRegistry.gd and documented it in COMMANDS.md.

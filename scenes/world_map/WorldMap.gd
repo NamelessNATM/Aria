@@ -18,6 +18,7 @@ const COLOUR_OCEAN := Color(0.0509804, 0.0823529, 0.12549, 1.0)
 @onready var _backdrop: ColorRect = $Backdrop as ColorRect
 @onready var _ocean: ColorRect = $Ocean as ColorRect
 @onready var _map_canvas: WorldMapMapCanvas = $MapCanvas as WorldMapMapCanvas
+@onready var _burst_node_manager: BurstNodeManager = $BurstNodes as BurstNodeManager
 @onready var _hud: Control = $HUD as Control ## Placeholder for later HUD chrome (§2.7+).
 
 var _route_lane: _RouteLane = _RouteLane.new()
@@ -114,6 +115,9 @@ func _layout_map_area() -> void:
 	_map_canvas.position = r.position
 	_map_canvas.size = r.size
 	_map_canvas.queue_redraw()
+	_burst_node_manager.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_burst_node_manager.position = r.position
+	_burst_node_manager.size = r.size
 
 
 func _compute_map_rect() -> Rect2:
@@ -146,15 +150,18 @@ func _run_simulation_tick(delta: float) -> void:
 	# Phase 5 — CPEngine (CP income, accumulator)
 	_cp_engine.tick(delta)
 
-	# Phase 6 — EventEngine (event evaluation)
+	# Phase 6 — BurstNodeManager (GDD §1.2 — heartbeat, lifetimes, CP boost catch-up)
+	_burst_node_manager.tick(delta)
+
+	# Phase 7 — EventEngine (event evaluation)
 	# TODO: EventEngine.tick(delta)
 
-	# Phase 7 — intentionally empty (get_global_influence() is on-demand, not tick-written)
+	# Phase 8 — intentionally empty (get_global_influence() is on-demand, not tick-written)
 
-	# Phase 8 — flush all deferred gameplay signals in _PHASE_8_ORDER
+	# Phase 9 — flush all deferred gameplay signals in _PHASE_8_ORDER
 	DeferredSignalQueue.dispatch_deferred_signals()
 
-	# Phase 9 — EndConditionEngine (checks lose/win after deferred signals are emitted)
+	# Phase 10 — EndConditionEngine (checks lose/win after deferred signals are emitted)
 	# TODO: EndConditionEngine.tick(delta)
 
 

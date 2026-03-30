@@ -8,6 +8,7 @@ var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
 var _endings: Dictionary = {}
 var _main_menu_copy: Dictionary = {}
+var _burst_nodes: Dictionary = {}
 
 
 func _ready() -> void:
@@ -54,6 +55,9 @@ func _load_all_files() -> void:
 	_assign_endings(endings_root)
 	var main_menu_root: Variant = _load_json_variant("res://data/main_menu.json")
 	_assign_main_menu(main_menu_root)
+	var burst_root: Variant = _load_json_variant("res://data/burst_nodes.json")
+	assert(burst_root != null, "DataManager: failed to load burst_nodes.json")
+	_assign_burst_nodes(burst_root)
 
 
 func _assign_main_menu(root: Variant) -> void:
@@ -388,6 +392,19 @@ func get_all_endings() -> Dictionary:
 
 func get_main_menu_copy() -> Dictionary:
 	return _main_menu_copy.duplicate(true)
+
+
+func _assign_burst_nodes(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		push_error("DataManager: burst_nodes.json root must be a Dictionary")
+		_burst_nodes = {}
+		return
+	_burst_nodes = root
+
+
+## Balance and type strings for BurstNodeManager (GDD §1.2). Read-only snapshot.
+func get_burst_nodes_config() -> Dictionary:
+	return _burst_nodes.duplicate(true)
 
 
 func get_all_events_of_tier(tier: String) -> Array:

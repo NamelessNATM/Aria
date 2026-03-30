@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - Burst Node Concepts (Round 3)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aria-bg': '#0A0E14',
+                        'control-blue': '#4A90D9',
+                        'spread-green': '#5DBF6A',
+                        'threat-red': '#D94A4A',
+                    },
+                    fontFamily: { mono: ['"JetBrains Mono"', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0E14; color: #ffffff; font-family: 'JetBrains Mono', monospace; }
+        
+        /* Base Node Styles */
+        .burst-node {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .burst-node:active { transform: scale(0.9) !important; }
+
+        /* Outer Glows */
+        .glow-control { box-shadow: 0 0 15px rgba(74, 144, 217, 0.3); background-color: rgba(74, 144, 217, 0.05); border: 1px solid rgba(74, 144, 217, 0.2); }
+        .glow-spread { box-shadow: 0 0 15px rgba(93, 191, 106, 0.3); background-color: rgba(93, 191, 106, 0.05); border: 1px solid rgba(93, 191, 106, 0.2); }
+        .glow-threat { box-shadow: 0 0 15px rgba(217, 74, 74, 0.3); background-color: rgba(217, 74, 74, 0.05); border: 1px solid rgba(217, 74, 74, 0.2); }
+
+        /* FINAL NODE ANIMATIONS */
+        @keyframes pulse-radar {
+            0% { transform: scale(0.1); opacity: 1; border-width: 2px; }
+            100% { transform: scale(1.5); opacity: 0; border-width: 1px; }
+        }
+        .radar-ring { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #5DBF6A; box-shadow: 0 0 8px #5DBF6A inset, 0 0 8px #5DBF6A; animation: pulse-radar 1.5s linear infinite; }
+        .radar-ring:nth-child(2) { animation-delay: 0.75s; }
+
+        @keyframes rotate-slow { 100% { transform: rotate(360deg); } }
+        .hud-dashed-ring { width: 32px; height: 32px; border-radius: 50%; border: 2px dashed #4A90D9; animation: rotate-slow 4s linear infinite; box-shadow: 0 0 5px #4A90D9; }
+        .hud-solid-core { position: absolute; width: 8px; height: 8px; background-color: #4A90D9; border-radius: 50%; box-shadow: 0 0 10px #4A90D9; }
+
+        @keyframes hazard-spin { 100% { transform: rotate(-360deg); } }
+        @keyframes hazard-flash { 
+            0%, 100% { transform: rotate(45deg) scale(0.8); opacity: 0.7; box-shadow: 0 0 5px #D94A4A; } 
+            50% { transform: rotate(45deg) scale(1.3); opacity: 1; box-shadow: 0 0 15px #D94A4A; } 
+        }
+
+        .hybrid-threat-ring {
+            position: absolute;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-left: 2px solid #D94A4A;
+            border-right: 2px solid #D94A4A;
+            animation: hazard-spin 0.6s linear infinite;
+            box-shadow: 0 0 8px rgba(217, 74, 74, 0.5) inset;
+        }
+        .hybrid-threat-core {
+            position: absolute;
+            width: 10px; height: 10px;
+            background-color: #D94A4A;
+            animation: hazard-flash 0.5s ease-in-out infinite;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-8">
+
+    <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-white mb-2">FINAL BURST NODES</h1>
+        <p class="text-gray-400 text-sm">GDD §1.2 & §9.5.1 Visual Prototyping</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-12 w-full max-w-2xl">
+        <div class="bg-gray-900 rounded-lg p-10 flex flex-col items-center border border-gray-800 shadow-2xl">
+            <div class="flex flex-row space-x-16">
+                <!-- Control -->
+                <div class="flex flex-col items-center">
+                    <span class="text-control-blue text-xs mb-4 font-bold uppercase tracking-wider">Control</span>
+                    <div class="burst-node glow-control">
+                        <div class="hud-dashed-ring"></div>
+                        <div class="hud-solid-core"></div>
+                    </div>
+                </div>
+                
+                <!-- Spread -->
+                <div class="flex flex-col items-center">
+                    <span class="text-spread-green text-xs mb-4 font-bold uppercase tracking-wider">Spread</span>
+                    <div class="burst-node glow-spread">
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring"></div>
+                        <div class="w-2 h-2 rounded-full bg-spread-green shadow-[0_0_8px_#5DBF6A]"></div>
+                    </div>
+                </div>
+                
+                <!-- Threat -->
+                <div class="flex flex-col items-center">
+                    <span class="text-threat-red text-xs mb-4 font-bold uppercase tracking-wider">Threat</span>
+                    <div class="burst-node glow-threat">
+                        <div class="hybrid-threat-ring"></div>
+                        <div class="hybrid-threat-core"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

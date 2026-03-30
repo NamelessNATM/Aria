@@ -37,3 +37,4 @@ signal event_resolved()
 signal event_activated(event_id: String, tier: int, popup_data: Dictionary)
 # GDD §11.5 Phase 8 (16) — event popup closed; §5.9; §11.4 EventBus.
 signal event_popup_dismissed(event_id: String)
+signal state_reset

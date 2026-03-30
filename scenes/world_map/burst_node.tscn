@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://burstnode01"]
+
+[ext_resource type="Script" path="res://scenes/world_map/BurstNode.gd" id="1_bn"]
+
+[node name="BurstNode" type="Control"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("1_bn")
+
+[node name="AppearSfx" type="AudioStreamPlayer" parent="."]
+bus = &"Master"

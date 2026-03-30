@@ -84,7 +84,11 @@ At 50% global control:
   BASE_INTERVAL / 1.5
 At 100% global control:
   BASE_INTERVAL / 2.0
-BASE_INTERVAL: [BALANCE-TBD]
+BASE_INTERVAL: 10.0 seconds [BALANCE-TBD]
+Note: no Plague Inc analogue — Plague Inc uses a per-turn probability roll (10% base
+  chance on a d100 per disease turn), not a timer. BASE_INTERVAL is an ARIA-native
+  design decision. At 0% GI: one node every 10s; at 50% GI: ~6.7s; at 100% GI: 5s
+  (matches expiry duration — near-constant node presence at full infiltration).
 
 Spawn position: random seeded country centroid ± jitter.
 
@@ -97,7 +101,7 @@ Expiry: 5 seconds.
 
 CP BOOST CATCH-UP MECHANIC:
 If GameState.cp has not increased
-for CP_STALE_TICKS ticks:
+for 3 ticks (CP_STALE_TICKS = 3, sourced from Plague Inc evoBoost mechanic — numTurnsWithoutEvoChange threshold) [BALANCE-TBD]:
   _stale_cp_counter increments.
 When _stale_cp_counter >= 3:
   _cp_boost increments.
@@ -122,8 +126,18 @@ Spawn position: the newly seeded
   destination country centroid.
 One node per seeding event maximum.
 
-Reward formula: flat CP bonus
-  [BALANCE-TBD].
+Reward formula:
+  reward = max(1, roundi(
+    randf_range(0.4, 1.0)
+    × log(max(1.0, get_global_influence()))
+    + 1))
+Scales with global influence (average controlled_pct across seeded countries).
+log() guard: max(1.0, GI) prevents log(0) on first seeding event.
+No upgrade tier multiplier — SPREAD is a seeding event bonus, not primary income.
+Sourced from Plague Inc INFECT bubble formula (SPDisease.cs OnBonusIconClicked,
+  EBonusIconType.INFECT) via Rule 10. globalSeverity mapped to get_global_influence().
+  redBubbleMult omitted (no gene mechanic in ARIA).
+Practical range: GI=10 → 1–3 CP; GI=40 → 2–4 CP; GI=80 → 2–5 CP. [BALANCE-TBD]
 Represents ARIA harvesting the moment
 of successful cross-country propagation.
 
@@ -151,8 +165,7 @@ Miss penalty: full adversary regulation
   clicking threat nodes and other
   player actions.
 
-Expiry: 15 seconds (shorter than
-  CONTROL — threat window is brief).
+Expiry: 5 seconds.
 
 PER-TYPE CONCURRENCY:
 CONTROL: only one CONTROL node visible at a time
@@ -6657,30 +6670,48 @@ Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd
 Note: Route Blocked and Self-Isolated share the same line colour `#4A5568`. No country polygon fill or border changes for either state — the connection line is the sole visual indicator. Treaty Nation is a narrative event only; its mechanical effects are documented in §6.6 and the event graph.
 
 **Clickable burst nodes** (Section 1.2, Burst Income) float above the map as animated circles.
-They glow at their type colour, pulse once per second, fade when their type expiry elapses (CONTROL: 5 seconds, THREAT: 15 seconds, SPREAD: 5 seconds — see §1.2 for authoritative expiry values).
-Size: 32×32px clickable area. Never stack — offset if spawning near an existing node.
+They glow at their type colour, pulse once per second, fade when their type expiry elapses (CONTROL: 5 seconds, THREAT: 5 seconds, SPREAD: 5 seconds — see §1.2 for authoritative expiry values).
+Size: 56×56px clickable area [BALANCE-TBD — to be adjusted after playtesting on live map]. Never stack — offset if spawning near an existing node.
 
 #### §9.5.1 — Burst node type visual and audio spec
 
-Each burst node type has a fixed icon, colour, and appear-sound pitch.
-All colours are sourced from §1.2. All icons are Lucide SVGs stored in assets/icons/.
+Each burst node type has a fixed animated geometric composition, colour, and appear-sound pitch.
+There are no SVG icons. All node visuals are fully code-driven geometry and animation in Godot (AnimationPlayer or shader — implementation detail deferred to §3.3).
+All colours are sourced from §1.2.
 
-| BurstType | Icon | Colour | Pitch | Reward |
-|-----------|------|--------|-------|--------|
-| CONTROL | database.svg | #4A90D9 | 1.20 | randi_range(1,3) × (1 + tier) |
-| SPREAD | route or arrow icon [DESIGN-TBD] | #5DBF6A | 1.40 | Flat [BALANCE-TBD] |
-| THREAT | warning or shield icon [DESIGN-TBD] | #D94A4A | 0.75 | Small flat [BALANCE-TBD] |
+| BurstType | Colour | Pitch | Reward |
+|-----------|--------|-------|--------|
+| CONTROL | #4A90D9 | 1.20 | randi_range(1,3) × (1 + tier) |
+| SPREAD | #5DBF6A | 1.40 | Flat [BALANCE-TBD] |
+| THREAT | #D94A4A | 0.75 | No CP — regulation spike reduction |
 
-**Icon rendering rules:**
-- All icons rendered at 24×24px inside a 32×32px circular ring
-- Icon stroke colour set via node modulate matching the type colour above
-- Ring border: type colour at 45% opacity
-- Ring fill: type colour at 12% opacity
+**Per-type visual composition:**
+
+CONTROL — Rotating dashed ring (outer) + solid filled centre dot.
+- Dashed ring rotates clockwise at a slow continuous rate.
+- Ring colour: #4A90D9. Ring has a soft glow (box-shadow equivalent in Godot).
+- Solid core: small filled circle, #4A90D9, centre of node.
+- Outer container: 56×56px [BALANCE-TBD], subtle fill (type colour ~5% opacity), border (type colour ~20% opacity), ambient glow.
+
+SPREAD — Dual expanding radar rings (staggered) + solid filled centre dot.
+- Two concentric rings animate outward from centre and fade out on loop (1.5s linear, second ring delayed 0.75s).
+- Ring colour: #5DBF6A. Rings have inset and outset glow.
+- Solid core: small filled circle, #5DBF6A, centre of node.
+- Outer container: 56×56px [BALANCE-TBD], same ambient glow pattern as CONTROL.
+
+THREAT — Spinning two-arc ring (fast) + flashing diamond core.
+- Two-arc ring (border on left and right sides only, top and bottom transparent) spins counter-clockwise at 0.6s per rotation.
+- Ring colour: #D94A4A. Inset glow on ring.
+- Diamond core: small square rotated 45°, #D94A4A, pulses in scale and opacity (0.5s ease-in-out loop, scale 0.8→1.3, opacity 0.7→1.0).
+- Outer container: 56×56px [BALANCE-TBD], same ambient glow pattern as CONTROL.
 
 **Appear sound rules:**
-- One base audio file: assets/audio/sfx/burst_appear.wav (to be sourced — see §11.3)
-- Pitch varied per type using AudioStreamPlayer.pitch_scale from the **Pitch** column in the table above
-- Sound plays on node _ready(), before pulse animation begins
+- Three separate audio files, one per type:
+  - CONTROL: assets/audio/sfx/burst_appear_control.wav
+  - SPREAD: assets/audio/sfx/burst_appear_spread.wav
+  - THREAT: assets/audio/sfx/burst_appear_threat.wav
+- Each file to be sourced — see §11.3.
+- Sound plays on node _ready(), before animation begins.
 
 ---
 

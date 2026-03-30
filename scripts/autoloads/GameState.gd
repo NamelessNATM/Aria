@@ -1,8 +1,6 @@
 # Autoload singleton — pure state and invariants only. No tick; state_reset only (GDD §9.5).
 extends Node
 
-signal state_reset
-
 const SpreadBranchState = preload("res://scripts/autoloads/SpreadBranchState.gd")
 const DetectionBranchState = preload("res://scripts/autoloads/DetectionBranchState.gd")
 const CapabilityBranchState = preload("res://scripts/autoloads/CapabilityBranchState.gd")
@@ -113,7 +111,7 @@ func _reset_cp_for_new_run() -> void:
 	adversary_runtime.reset()
 	fired_events.clear()
 	_refresh_cp_per_sec()
-	state_reset.emit()
+	EventBus.state_reset.emit()
 
 
 func _calculate_stream_b_rate() -> float:
