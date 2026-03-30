@@ -2,6 +2,7 @@ extends RefCounted
 class_name WorldMapMapCanvasCountries
 ## Country fill, border (§9.5), celebration fill lerp + particles — keeps WorldMapMapCanvas smaller.
 ## Pushback: if `get_pushback_active` is true for the country, border uses #E74C3C and tier pulse is skipped (GDD §9.5).
+## Formal Review: amber pulsing outline replaces tier border when listed in GameState.coupling.formal_review_countries (unless pushback).
 
 const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
 const _WorldMapCelebrationFX := preload("res://scenes/world_map/WorldMapCelebrationFX.gd")
@@ -45,6 +46,11 @@ static func draw_fills_and_borders(
 	var celeb_fill: Dictionary = parent.call(&"get_celebration_fill_t") as Dictionary
 	var scale_px: float = canvas_size.x / maxf(viewbox_size.x, 1.0)
 	var border_width: float = maxf(1.25 * scale_px, 1.0)
+	var formal_width: float = maxf(3.0 * scale_px, 1.0)
+	var formal_review: Array = GameState.coupling.formal_review_countries
+	var fr_pulse: float = 0.0
+	if parent.has_method(&"get_formal_review_pulse_accum_sec"):
+		fr_pulse = float(parent.call(&"get_formal_review_pulse_accum_sec"))
 	for country_id: String in DataManager.get_all_country_ids():
 		var poly: Dictionary = DataManager.get_country_polygon(country_id)
 		if poly.is_empty():
@@ -64,14 +70,18 @@ static func draw_fills_and_borders(
 		var tier: int = int(tiers.get(country_id, 0))
 		var push_active: bool = bool(push_active_by_country.get(country_id, false))
 		var bcol: Color
+		var line_width: float = border_width
 		if push_active:
 			bcol = _CountryMapVisualState.COLOUR_PUSHBACK
+		elif formal_review.has(country_id):
+			bcol = _CountryMapVisualState.formal_review_border_colour(fr_pulse)
+			line_width = formal_width
 		else:
 			bcol = _CountryMapVisualState.base_border_colour(tier)
 			bcol = _CountryMapVisualState.apply_pulse_to_border_colour(
 				bcol, tier, float(pulse_acc.get(country_id, 0.0))
 			)
-		_draw_closed_polyline_on(canvas, local_pts, bcol, border_width)
+		_draw_closed_polyline_on(canvas, local_pts, bcol, line_width)
 
 
 static func _draw_fallback_fill_only(canvas: CanvasItem, to_local: Callable, _parent: Node) -> void:

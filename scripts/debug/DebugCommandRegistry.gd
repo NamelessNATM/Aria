@@ -49,6 +49,12 @@ static func _build_registry() -> void:
 		"arg_count": 1,
 		"handler": Callable(DebugCommandRegistry, "_isolate"),
 	}
+	_registry["formal_review"] = {
+		"usage": "formal_review <country_id>",
+		"description": "Toggle Formal Review map outline for a country. Mutates formal_review_countries and re-emits formal_review_state_changed.",
+		"arg_count": 1,
+		"handler": Callable(DebugCommandRegistry, "_formal_review"),
+	}
 
 
 static func _route_pulse(args: PackedStringArray) -> String:
@@ -159,4 +165,18 @@ static func _isolate(args: PackedStringArray) -> String:
 		isolated.append(country_id)
 		message = "%s: self-isolated" % country_id
 	EventBus.isolation_state_changed.emit()
+	return message
+
+
+static func _formal_review(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	var fr: Array = GameState.coupling.formal_review_countries
+	var message: String
+	if fr.has(country_id):
+		fr.erase(country_id)
+		message = "%s: Formal Review outline cleared" % country_id
+	else:
+		fr.append(country_id)
+		message = "%s: Formal Review outline on" % country_id
+	EventBus.formal_review_state_changed.emit()
 	return message

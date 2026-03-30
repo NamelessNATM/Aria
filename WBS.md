@@ -245,14 +245,14 @@ adversary_runtime.reset()
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 
-- [ ] **Formal Review** — on affected **`country_id`** (Phase 6 **§6.6** Threshold 1): **amber** outline **`#F5A623`**, stroke width **3px**, **opacity pulse** **0.35 → 1.0**, **1.2s** **ease-in-out** **sine** loop; clear when Formal Review expires.
-- [ ] **Route Blocked / Self-Isolated line states** — when a narrative event triggers a blocked connection or country self-isolation, change affected connection line(s) from `#00AA88` → `#4A5568`; route-blocked affects a single edge; self-isolated affects all edges from that country; no polygon fill or border change on the country node; art treatment locked in GDD §9.5.
+- [x] **Formal Review** — on affected **`country_id`** (Phase 6 **§6.6** Threshold 1): **amber** outline **`#F5A623`**, stroke width **3px**, **opacity pulse** **0.35 → 1.0**, **1.2s** **ease-in-out** **sine** loop; clear when Formal Review expires. *(Implemented this session: amber outline, pulse, EventBus signal, debug command.)*
+- [x] **Route Blocked / Self-Isolated line states** — when a narrative event triggers a blocked connection or country self-isolation, change affected connection line(s) from `#00AA88` → `#4A5568`; route-blocked affects a single edge; self-isolated affects all edges from that country; no polygon fill or border change on the country node; art treatment locked in GDD §9.5. *(Covered by §2.5 implementation.)*
 
 ### 2.7 `WorldMap.gd` — simulation tick orchestrator
 
-- [ ] **`_process(delta)`** — single **tick driver**: invoke **engine** **`tick`** (or agreed entry) in **strict phase order 1 → 8** (document **phase → script** map: e.g. infiltration = **4**, **CPEngine** = **5**, **RegulationEngine** = **6**, … **`DeferredSignalQueue` flush** = **8**).
-- [ ] **Unscaled `delta`** — pass **raw** Godot **`delta`** into each phase; **`Engine.time_scale`** stays **1.0** (do **not** use tree time scale for sim pacing).
-- [ ] **Per-engine `scaled_delta`** — each engine applies **`scaled_delta = delta × GameState.game_speed`** (and pause gating per **§9.12** — document) for **integration** steps only.
+- [~] **`_process(delta)`** — single **tick driver**: invoke **engine** **`tick`** (or agreed entry) in **strict phase order 1 → 8** (document **phase → script** map: e.g. infiltration = **4**, **CPEngine** = **5**, **RegulationEngine** = **6**, … **`DeferredSignalQueue` flush** = **8**).
+- [~] **Unscaled `delta`** — pass **raw** Godot **`delta`** into each phase; **`Engine.time_scale`** stays **1.0** (do **not** use tree time scale for sim pacing).
+- [~] **Per-engine `scaled_delta`** — each engine applies **`scaled_delta = delta × GameState.game_speed`** (and pause gating per **§9.12** — document) for **integration** steps only.
 
 ---
 
@@ -567,6 +567,11 @@ adversary_runtime.reset()
 - [ ] **Auto-fire `EVT-08`** — on first **20%** crossing, enqueue or fire **`EVT-08`** per GDD registry.
 - [ ] **Formal Review** — select **1** random country **weighted toward high DS**; apply **Formal Review** state (infiltration rate **halved** in that country for **90 seconds**); **increase `AdversaryEngine` evaluation frequency** globally or for affected scope (document multiplier / duration).
 - [ ] **Expiry** — after **90 seconds**, clear Formal Review modifiers; coordinate **WorldMap** **§2.6** (outline off).
+- [ ] **Detection roll (per tick)** — implement per-tick detection roll for each country in `formal_review_countries`: `r = randf() × 100.0`; `threshold = (DS_effective × (controlled_pct / 100.0) × FORMAL_REVIEW_SENSITIVITY + FORMAL_REVIEW_BASE) × detection_reduction_multiplier`; if `r < threshold + suspicion_accum` → fire detection event. Constants `FORMAL_REVIEW_SENSITIVITY`, `FORMAL_REVIEW_BASE` **[BALANCE-TBD]** locked Phase 14.
+- [ ] **suspicion_accum per country** — each failed tick adds `SUSPICION_ACCUM_RATE` **[BALANCE-TBD]** to that country's `suspicion_accum` float; resolve storage location (**[IMPLEMENTATION-TBD]** in GDD — candidate: `infiltration_map` entry or `CouplingState`); cleared on Formal Review expiry and run reset.
+- [ ] **detection_reduction_multiplier** — compose from Detection Tree upgrades D1, D2, D5, D7 owned; document each upgrade's contribution to the multiplier; recomputed each tick.
+- [ ] **Detection fires** — route through `AdversaryEngine` as a standard adversary action (`world_responses.json` prerequisites and cooldown rules apply); payload: dual regulation spike to `local_regulation` of that country **and** direct `global_regulation` spike; pushback follows from action payload; THREAT burst node intercept applies (50% spike reduction); S12 suppresses pushback component only — regulation spike still fires.
+- [ ] **Expiry clears suspicion_accum** — when Formal Review 90s timer expires, clear `suspicion_accum` for that country alongside removing it from `formal_review_countries`; coordinate with **§2.6** WorldMap outline clear.
 
 #### Threshold 2 (40%)
 

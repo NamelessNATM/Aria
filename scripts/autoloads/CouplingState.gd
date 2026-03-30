@@ -23,6 +23,8 @@ var utr_event_cooldown: float = 0.0
 var self_isolated_countries: Array = []
 # Country ids currently self-isolated. [COUNTRY-DESIGN-PENDING]
 # Populated by adversary self_isolate effect (duration BALANCE-TBD turns).
+var formal_review_countries: Array = []
+# Country ids under Formal Review (GDD §6.6 / §9.5 map outline). Mutators emit formal_review_state_changed.
 
 func reset() -> void:
 	coupling_coefficient = 0.0
@@ -31,3 +33,4 @@ func reset() -> void:
 	unified_threat_response_active = false
 	utr_event_cooldown = 0.0
 	self_isolated_countries = []
+	formal_review_countries = []

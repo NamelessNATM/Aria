@@ -32,6 +32,7 @@ var _border_pulse_acc_sec: Dictionary = {}
 var _dots_lit_colours: Dictionary = {}
 
 var _any_tier_pulses: bool = false
+var _formal_review_pulse_acc_sec: float = 0.0
 
 
 func _ready() -> void:
@@ -88,6 +89,9 @@ func get_country_tiers() -> Dictionary:
 func get_border_pulse_accum_sec() -> Dictionary:
 	return _border_pulse_acc_sec
 
+func get_formal_review_pulse_accum_sec() -> float:
+	return _formal_review_pulse_acc_sec
+
 func get_pushback_active() -> Dictionary:
 	return _dots_pushback
 
@@ -132,6 +136,8 @@ func _process(delta: float) -> void:
 		needs_redraw = true
 	if _advance_border_pulse_accum(delta):
 		needs_redraw = true
+	if _advance_formal_review_pulse_accum(delta):
+		needs_redraw = true
 	if _poll_infiltration_dots():
 		needs_redraw = true
 	if _refresh_country_visuals_from_game_state():
@@ -143,6 +149,7 @@ func _process(delta: float) -> void:
 func _ambient_visuals_need_frame() -> bool:
 	return (
 		_any_tier_pulses
+		or _any_formal_review_visual_active()
 		or _any_pushback_visual_active()
 		or not _celebration_pushback.celebration_states.is_empty()
 		or not _route_lane.pulses.is_empty()
@@ -157,6 +164,17 @@ func _advance_border_pulse_accum(delta: float) -> bool:
 		var acc: float = float(_border_pulse_acc_sec.get(cid, 0.0)) + delta
 		_border_pulse_acc_sec[cid] = acc
 	return _any_tier_pulses
+
+
+func _advance_formal_review_pulse_accum(delta: float) -> bool:
+	if GameState.coupling.formal_review_countries.is_empty():
+		return false
+	_formal_review_pulse_acc_sec += delta
+	return true
+
+
+func _any_formal_review_visual_active() -> bool:
+	return not GameState.coupling.formal_review_countries.is_empty()
 
 
 func _poll_infiltration_dots() -> bool:

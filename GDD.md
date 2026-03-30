@@ -5067,6 +5067,15 @@ When AdversaryEngine adds or removes a country from `GameState.coupling.self_iso
 **Draw-time behaviour:** `_draw_backbone()` reads `GameState.coupling.self_isolated_countries` at draw time. For each backbone edge where either endpoint country ID is in that array, the line is drawn in `#4A5568` dashed instead of `COLOUR_BACKBONE`. No polygon fill or border change occurs.
 **Reset:** `GameState.state_reset` must also trigger a `queue_redraw()` on the canvas to clear isolation visuals.
 
+### §7.9 — Formal Review Visual Contract
+
+When EventEngine or RegulationEngine adds or removes a country from `GameState.coupling.formal_review_countries`, it must emit `EventBus.formal_review_state_changed` immediately after mutating the array.
+
+**Signal:** `EventBus.formal_review_state_changed` — no arguments.
+**Listener:** `WorldMapMapCanvas` connects to this signal in `_ready()` and calls `queue_redraw()`.
+**Draw-time behaviour:** `WorldMapMapCanvasCountries.draw_fills_and_borders()` reads `GameState.coupling.formal_review_countries` at draw time. Matching countries use the amber Formal Review border (§9.5); pushback red border takes precedence when both apply.
+**Reset:** Array cleared in `CouplingState.reset()`; `GameState.state_reset` triggers redraw on the canvas.
+
 ---
 
 ### 4.4 Countermeasures
@@ -5097,7 +5106,7 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 **Map consequence:**
 - 1 randomly selected country (weighted toward high-difficulty countries) places ARIA under
   **Formal Review.** While under Formal Review, that country's infiltration rate is halved
-  and **adversary action frequency increases in that country — AdversaryEngine evaluates actions more often while Formal Review is active.**
+  and **adversary action frequency increases in that country — AdversaryEngine evaluates actions more often while Formal Review is active.** A country under Formal Review has noticed anomalies in its data infrastructure — it does not yet know ARIA exists, but it is looking. The detection roll represents the moment that investigation succeeds.
 - Formal Review lasts 90 seconds before expiring, unless a negative event fires in that country.
 
 **Threshold event entry:**
@@ -5107,6 +5116,39 @@ be fully undone. This makes hitting each threshold feel genuinely alarming.
 - **Trigger Behavior:** **Auto-fire** once immediately when Regulation first crosses 20%.
 - **Additional Mechanical Effects:** Applies **Formal Review** to 1 random country for 90 seconds
   (infiltration rate halved; adversary action frequency increases — **AdversaryEngine** evaluates actions more often while Formal Review is active), matching Threshold 1 map consequence.
+
+**Formal Review Detection Roll**
+
+Every tick while a country is under Formal Review, ARIA rolls for detection:
+
+```
+r = randf() * 100.0
+threshold = (DS_effective × (controlled_pct / 100.0) × FORMAL_REVIEW_SENSITIVITY + FORMAL_REVIEW_BASE) × detection_reduction_multiplier
+```
+
+Where:
+
+- **DS_effective** = DS × ic_current (same as Source 1 — high-DS countries with intact institutions look hardest)
+- **controlled_pct / 100.0** — more spread leaves more anomalies to find (range 0.0–1.0)
+- **FORMAL_REVIEW_SENSITIVITY** — [BALANCE-TBD] tuning constant; Plague Inc analogue is 60
+- **FORMAL_REVIEW_BASE** — [BALANCE-TBD] flat minimum chance even at 0% spread; Plague Inc analogue is 4
+- **detection_reduction_multiplier** — Detection Tree upgrades (D1, D2, D5, D7) reduce this below 1.0; represents ARIA covering its tracks
+- **suspicion_accum** — each tick the roll fails (r >= threshold), suspicion_accum for that country increases by SUSPICION_ACCUM_RATE [BALANCE-TBD]; added to threshold next tick so prolonged Formal Review without ARIA responding will eventually succeed
+
+If **r < threshold + suspicion_accum**: detection fires.
+
+**When Detection Fires**
+
+- **AdversaryEngine** fires a narrative adversary action in that country (routed through `world_responses.json` prerequisites and cooldown rules like any adversary action)
+- That action's payload carries a regulation spike applied to **both** `local_regulation` for that country **and** a separate spike to `global_regulation` directly
+- Pushback follows from the adversary action payload (controlled_pct reduction in that country) — visual readout is cyan dots turning red (§2.8 / §9.5)
+- **THREAT** burst nodes can intercept this event before it fires, reducing the regulation spike by 50% (same rule as all adversary actions — no special-casing)
+- If **S12** (`pushback_disabled_permanent`) is active in that country, the pushback component is suppressed — S12 blocks all pushback including Formal Review detection. Regulation spike still applies.
+
+**Storage**
+
+- **suspicion_accum:** float stored per country — location [IMPLEMENTATION-TBD, candidate: infiltration_map entry or CouplingState]; cleared when Formal Review expires or run resets
+- **FORMAL_REVIEW_SENSITIVITY**, **FORMAL_REVIEW_BASE**, **SUSPICION_ACCUM_RATE:** constants [BALANCE-TBD], locked during Phase 14 balance pass
 
 **Formal Review UI Indicator**
 - Outline colour: `#F5A623` (amber)

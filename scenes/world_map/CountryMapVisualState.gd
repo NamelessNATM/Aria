@@ -19,8 +19,10 @@ const COLOUR_ARIA_BRIGHT := Color(0.2, 1.0, 0.92, 1.0)
 const COLOUR_DOT_ARIA := Color(0.0, 1.0, 0.85, 0.72)
 const COLOUR_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 1.0) # #E74C3C
 const COLOUR_DOT_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 0.72)
+const COLOUR_FORMAL_REVIEW := Color("#F5A623")
 
 const CELEBRATION_FILL_SEC := 0.6
+const FORMAL_REVIEW_PULSE_SEC := 1.2
 
 
 static func tier_from_infiltration_state(state: Dictionary) -> InfiltrationTier:
@@ -87,6 +89,15 @@ static func apply_pulse_to_border_colour(
 	var out := base
 	out.a = lerpf(0.35, 1.0, w)
 	return out
+
+
+## GDD §9.5 Formal Review border: shared phase, 1.2s sine alpha 0.35→1.0.
+static func formal_review_border_colour(pulse_accum_sec: float) -> Color:
+	var phase: float = fmod(pulse_accum_sec, FORMAL_REVIEW_PULSE_SEC) / FORMAL_REVIEW_PULSE_SEC
+	var w: float = 0.5 + 0.5 * sin(TAU * phase)
+	var c := COLOUR_FORMAL_REVIEW
+	c.a = lerpf(0.35, 1.0, w)
+	return c
 
 
 static func ease_in_out(t: float) -> float:
