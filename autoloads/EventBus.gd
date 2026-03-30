@@ -26,6 +26,7 @@ signal threat_node_countered(country_id: String, action_id: String)
 signal adversary_country_collapsed(country_id: String)
 # GDD §11.5 Phase 8 (14) — branch coupling; §3.5; §11.4 EventBus.
 signal coupling_changed(old_value: float, new_value: float)
+signal isolation_state_changed
 # GDD §11.5 Phase 8 (6) — deferred from EventEngine; §11.4 EventBus.
 signal event_fired()
 # GDD §11.5 Phase 8 (6) — deferred from EventEngine; §11.4 EventBus.

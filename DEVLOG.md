@@ -1,4 +1,11 @@
 ---
+### [v0.25.0] — 2026-03-30 — Self-isolation backbone line visuals (§2.5)
+**WBS ref:** Phase 2 · Task 2.5
+**What was built:** WorldMapMapCanvas now draws backbone edges incident to any self-isolated country in #4A5568 (grey dashed) instead of COLOUR_BACKBONE (teal). Added EventBus.isolation_state_changed signal, GDD §7.8 isolation contract, GameState.state_reset signal emitted after _reset_cp_for_new_run(), and isolate <country_id> debug command to toggle isolation and trigger a redraw. Fixed super() calls on Control subclass to satisfy Godot 4.6 static analyser.
+**Test result:** Manual console tests passed — isolate brazil greys all Brazil incident lines, second isolate brazil restores teal, isolate usa + isolate brazil greys both simultaneously, run reset clears all isolation visuals without a console command.
+**Notes:** super._ready() / super._exit_tree() are invalid syntax on built-in roots like Control in Godot 4.6 — bare super() also rejected; solution is to omit super() calls entirely for engine-native bases. GDD §7.8 is the first §7 subsection in the file (no prior §7.x existed).
+**Next:** §2.6 or §2.7 tick orchestrator.
+---
 ### [v0.24.0] — 2026-03-30 — Pushback visual system + three-state dot renderer (§2.4)
 **WBS ref:** Phase 2 · Task 2.4
 **What was built:** Three-state dot renderer — dots are now dark (unlit), cyan (ARIA controlled), or red (adversary reclaimed). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan count. Peak tracking added to GameState.infiltration_map per country (peak_controlled_pct float, never decreases, updated each poll tick). WorldMapMapCanvas._draw_infiltration_dots extended to draw cyan slice then red slice from the same pre-positioned pool in outward-from-centroid order. WorldMapCelebrationPushback timer-based pushback stub removed entirely — pushback is now poll-driven from controlled_pct direction. pushback_disabled_permanent field added to GameState for S12. Debug commands updated: grow_controlled and grow_pushback now animate to a target/by an amount over ~2s (40 steps × 0.05s), fire_pushback snaps controlled_pct down. GDD §2.8 and §9.5 updated with dot state model and three-state spec. COMMANDS.md updated.

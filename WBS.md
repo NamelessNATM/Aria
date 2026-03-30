@@ -240,8 +240,8 @@ adversary_runtime.reset()
 
 ### 2.5 `WorldMap.gd` — self-isolation visual
 
-- [ ] **Severed connection lines** — for each country in `GameState.coupling.self_isolated_countries`, change all backbone connection segments incident to that country from `#00AA88` → `#4A5568` dashed; route-blocked changes a single edge; self-isolated changes all edges from that country; no polygon or border change on the country node; spec locked in GDD §9.5.
-- [ ] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
+- [x] **Severed connection lines** — for each country in `GameState.coupling.self_isolated_countries`, change all backbone connection segments incident to that country from `#00AA88` → `#4A5568` dashed; route-blocked changes a single edge; self-isolated changes all edges from that country; no polygon or border change on the country node; spec locked in GDD §9.5.
+- [x] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 

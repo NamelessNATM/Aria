@@ -7,6 +7,7 @@ const _WorldMapMapCanvasCountries := preload("res://scenes/world_map/WorldMapMap
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
+const COLOUR_BACKBONE_SELF_ISOLATED := Color("#4A5568")
 const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
 ## Fallback if parent has no §2.3 getters.
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
@@ -26,6 +27,19 @@ var _backbone_pairs: Array = []
 
 func _ready() -> void:
 	_backbone_pairs = WorldMapGraph.build_deduped_country_pairs()
+	EventBus.isolation_state_changed.connect(_on_isolation_or_state_reset_redraw)
+	GameState.state_reset.connect(_on_isolation_or_state_reset_redraw)
+
+
+func _exit_tree() -> void:
+	if EventBus.isolation_state_changed.is_connected(_on_isolation_or_state_reset_redraw):
+		EventBus.isolation_state_changed.disconnect(_on_isolation_or_state_reset_redraw)
+	if GameState.state_reset.is_connected(_on_isolation_or_state_reset_redraw):
+		GameState.state_reset.disconnect(_on_isolation_or_state_reset_redraw)
+
+
+func _on_isolation_or_state_reset_redraw() -> void:
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -74,6 +88,7 @@ func _polygon_points_to_local(points: Array) -> PackedVector2Array:
 
 
 func _draw_backbone() -> void:
+	var isolated: Array = GameState.coupling.self_isolated_countries
 	for edge_variant in _backbone_pairs:
 		if typeof(edge_variant) != TYPE_DICTIONARY:
 			continue
@@ -88,7 +103,12 @@ func _draw_backbone() -> void:
 			continue
 		var from := _data_point_to_local(Vector2(float(pa[0]), float(pa[1])))
 		var to := _data_point_to_local(Vector2(float(pb[0]), float(pb[1])))
-		_draw_dashed_line(from, to, BACKBONE_DASH, BACKBONE_GAP, COLOUR_BACKBONE, BACKBONE_WIDTH)
+		var line_colour := (
+			COLOUR_BACKBONE_SELF_ISOLATED
+			if isolated.has(a) or isolated.has(b)
+			else COLOUR_BACKBONE
+		)
+		_draw_dashed_line(from, to, BACKBONE_DASH, BACKBONE_GAP, line_colour, BACKBONE_WIDTH)
 
 
 func _draw_dashed_line(

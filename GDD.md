@@ -5058,6 +5058,17 @@ adversary_country_collapsed(
 
 ---
 
+### §7.8 — Self-Isolation Visual Contract
+
+When AdversaryEngine adds or removes a country from `GameState.coupling.self_isolated_countries`, it must emit `EventBus.isolation_state_changed` immediately after mutating the array.
+
+**Signal:** `EventBus.isolation_state_changed` — no arguments.
+**Listener:** `WorldMapMapCanvas` connects to this signal in `_ready()` and calls `queue_redraw()`.
+**Draw-time behaviour:** `_draw_backbone()` reads `GameState.coupling.self_isolated_countries` at draw time. For each backbone edge where either endpoint country ID is in that array, the line is drawn in `#4A5568` dashed instead of `COLOUR_BACKBONE`. No polygon fill or border change occurs.
+**Reset:** `GameState.state_reset` must also trigger a `queue_redraw()` on the canvas to clear isolation visuals.
+
+---
+
 ### 4.4 Countermeasures
 
 [REMOVED — Countermeasure system 

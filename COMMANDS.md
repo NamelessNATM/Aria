@@ -13,6 +13,7 @@ Optional: release export presets can use **exclude filters** for `res://scenes/d
 | `grow_controlled` | `<country_id> <target_pct>` | Animates `controlled_pct` up to `target_pct`. `grow_controlled usa 50` grows to 50%. | `grow_controlled usa 50` |
 | `fire_pushback` | `<country_id> <0-100>` | Snaps `controlled_pct` DOWN to the given value — triggers pushback visual (dots turn red) if value is lower than current. Ignored if value is >= current. | `fire_pushback usa 20` |
 | `grow_pushback` | `<country_id> <amount>` | Animates `controlled_pct` DOWN by `amount`. `grow_pushback usa 20` reduces by 20%, turning freed dots red. | `grow_pushback usa 20` |
+| `isolate` | `<country_id>` | Toggle self-isolation for a country. Turns all its backbone lines grey and re-emits `EventBus.isolation_state_changed`. | `isolate brazil` |
 
 ### `set_controlled`
 

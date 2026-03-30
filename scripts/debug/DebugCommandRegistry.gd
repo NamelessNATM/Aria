@@ -43,6 +43,12 @@ static func _build_registry() -> void:
 		"arg_count": 2,
 		"handler": Callable(DebugCommandRegistry, "_grow_pushback"),
 	}
+	_registry["isolate"] = {
+		"usage": "isolate <country_id>",
+		"description": "Toggle self-isolation for a country. Turns all its backbone lines grey and re-emits isolation_state_changed.",
+		"arg_count": 1,
+		"handler": Callable(DebugCommandRegistry, "_isolate"),
+	}
 
 
 static func _route_pulse(args: PackedStringArray) -> String:
@@ -140,3 +146,17 @@ static func _grow_controlled(args: PackedStringArray) -> String:
 	)
 	t.start()
 	return "growing %s to %.1f%%" % [country_id, target]
+
+
+static func _isolate(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	var isolated: Array = GameState.coupling.self_isolated_countries
+	var message: String
+	if isolated.has(country_id):
+		isolated.erase(country_id)
+		message = "%s: isolation cleared" % country_id
+	else:
+		isolated.append(country_id)
+		message = "%s: self-isolated" % country_id
+	EventBus.isolation_state_changed.emit()
+	return message
