@@ -16,6 +16,8 @@ const BASE_RATE: float = 0.01
 var cp: int = 10
 var cp_accumulator: float = 0.0
 var stream_a_rate: float = 0.0 # [BALANCE-TBD] — no starting value in GDD.
+# Computed each tick by _refresh_cp_per_sec. Sum of (controlled_pct × country_cp_multiplier) across all seeded countries. [BALANCE-TBD]
+var stream_b_rate: float = 0.0
 var cp_per_sec: float = 0.0
 
 # --- Upgrade Tree Purchase Counters ---
@@ -94,6 +96,7 @@ func _reset_cp_for_new_run() -> void:
 	cp = 10
 	cp_accumulator = 0.0
 	stream_a_rate = 0.0
+	stream_b_rate = 0.0
 	spread_tree_purchases = 0
 	detection_tree_purchases = 0
 	capability_tree_purchases = 0
@@ -113,13 +116,28 @@ func _reset_cp_for_new_run() -> void:
 	state_reset.emit()
 
 
+func _calculate_stream_b_rate() -> float:
+	var total: float = 0.0
+	for country_id in infiltration_map:
+		var state: Dictionary = infiltration_map.get(country_id, {})
+		if not state.get("is_seeded", false):
+			continue
+		var controlled_pct: float = state.get("controlled_pct", 0.0)
+		var country_cp_multiplier: float = float(
+			DataManager.get_country(String(country_id)).get("country_cp_multiplier", 1.0)
+		)
+		total += (controlled_pct / 100.0) * country_cp_multiplier
+	return total
+
+
 func _refresh_cp_per_sec() -> void:
-	# Stream A only until Stream B exists.
-	cp_per_sec = stream_a_rate
+	# Stream A (flat) + Stream B (infiltration) combined rate.
+	stream_b_rate = _calculate_stream_b_rate()
+	cp_per_sec = stream_a_rate + stream_b_rate
 
 
 func _step_cp_accumulator(scaled_delta: float) -> void:
-	# cp_per_sec used as integrand — equals stream_a_rate until Stream B lands.
+	# cp_per_sec used as integrand — Stream A + Stream B combined (see _refresh_cp_per_sec).
 	cp_accumulator += cp_per_sec * scaled_delta
 
 

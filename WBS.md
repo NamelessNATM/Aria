@@ -282,9 +282,9 @@ adversary_runtime.reset()
 
 #### Stream B — infiltration passive income
 
-- [ ] **Per-country income** — for each active country: `controlled_pct × country_cp_multiplier` (define “active country” if not all rows participate).
-- [ ] **Sum per tick** — aggregate Stream B income each tick and apply to `cp` once per tick (or as designed).
-- [ ] **Emit on grant** — emit `cp_changed` on EventBus when Stream B income is applied.
+- [x] **Per-country income** — for each **seeded** country (`is_seeded`): `(controlled_pct / 100.0) × country_cp_multiplier` with multiplier from `DataManager.get_country()` (default **1.0**).
+- [x] **Sum per tick** — `GameState._refresh_cp_per_sec()` sets `stream_b_rate` to the sum across seeded countries and `cp_per_sec = stream_a_rate + stream_b_rate`; **CPEngine** applies combined passive CP on the simulation tick.
+- [x] **Emit on grant** — `cp_changed` emitted on the same Phase 5 tick as Stream A when passive CP is applied (Stream B folded into `cp_per_sec`).
 
 ### 3.3 BurstNodeManager.gd
 

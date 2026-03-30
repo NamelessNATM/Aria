@@ -1,4 +1,11 @@
 ---
+### [v0.30.0] — 2026-03-30 — Stream B infiltration passive income + seed_country debug command
+**WBS ref:** Phase 3 · §3.2 Stream B
+**What was built:** Added stream_b_rate field to GameState.gd. Added _calculate_stream_b_rate() private helper — iterates infiltration_map, sums (controlled_pct / 100.0) × country_cp_multiplier for each is_seeded country, reads multiplier via DataManager.get_country().get("country_cp_multiplier", 1.0). Updated _refresh_cp_per_sec() to set stream_b_rate = _calculate_stream_b_rate() and cp_per_sec = stream_a_rate + stream_b_rate. Added stream_b_rate = 0.0 to _reset_cp_for_new_run(). Added seed_country debug command to DebugCommandRegistry.gd and documented it in COMMANDS.md.
+**Test result:** Headless boot clean (exit 0). Runtime console: set_controlled usa 60 + seed_country usa → stream_b_rate = 0.6, cp_per_sec = 0.6. set_controlled germany 80 (unseeded) → stream_b_rate unchanged at 0.6. All expected values confirmed.
+**Notes:** stream_a_rate remains 0.0 (BALANCE-TBD) so cp_per_sec equals stream_b_rate during testing. country_cp_multiplier is 1.0 for all 14 countries (BALANCE-TBD, tuned at CMD-9). seed_country command exists for Stream B testing only — real seeding goes through InfiltrationEngine route timers (Phase 4.3).
+**Next:** Phase 3 §3.3 — BurstNodeManager.gd scaffold and visuals.
+---
 ### [v0.29.0] — 2026-03-30 — CPEngine.gd — Stream A passive CP income (§3.2)
 **WBS ref:** Phase 3 · §3.2 Stream A
 **What was built:** Created scripts/systems/CPEngine.gd (extends RefCounted). tick(delta) applies game_speed internally to get scaled_delta, delegates to GameState.tick_passive_cp(scaled_delta), then emits EventBus.cp_changed(GameState.cp) every Phase 5 tick per GDD §11.4. WorldMap._run_simulation_tick Phase 5 stub replaced with _cp_engine.tick(delta); CPEngine preloaded via const and instantiated as a member var.

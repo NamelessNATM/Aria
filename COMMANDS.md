@@ -15,6 +15,7 @@ Optional: release export presets can use **exclude filters** for `res://scenes/d
 | `grow_pushback` | `<country_id> <amount>` | Animates `controlled_pct` DOWN by `amount`. `grow_pushback usa 20` reduces by 20%, turning freed dots red. | `grow_pushback usa 20` |
 | `isolate` | `<country_id>` | Toggle self-isolation for a country. Turns all its backbone lines grey and re-emits `EventBus.isolation_state_changed`. | `isolate brazil` |
 | `formal_review` | `<country_id>` | Toggle Formal Review amber pulsing border on `GameState.coupling.formal_review_countries`; re-emits `EventBus.formal_review_state_changed`. | `formal_review brazil` |
+| `seed_country` | `<country_id>` | Sets `is_seeded = true` for a country in `GameState.infiltration_map` (creates the entry if absent). For Stream B income testing without waiting for route timers. | `seed_country USA` |
 
 ### `set_controlled`
 
@@ -52,3 +53,12 @@ Optional: release export presets can use **exclude filters** for `res://scenes/d
 - Animates the reduction over ~2s (40 steps × 0.05s timer). Freed dots animate to red progressively as `controlled_pct` drops.
 - Does not touch `peak_controlled_pct` — peak only ever rises.
 - Returns a short confirmation string, e.g. `pushback on usa by 20.0%`.
+
+### `seed_country`
+
+**Handler:** `DebugCommandRegistry._seed_country(args: PackedStringArray) -> String`
+
+- Usage: `seed_country <country_id>`.
+- Ensures `GameState.infiltration_map[country_id]` exists (creates `{}` if missing), then sets `is_seeded` to `true`.
+- Intended for Stream B income testing: set `controlled_pct` first with `set_controlled`, then call `seed_country` so the country is active for income without waiting for route timers.
+- Returns a short confirmation string, e.g. `seeded USA (is_seeded = true)`.

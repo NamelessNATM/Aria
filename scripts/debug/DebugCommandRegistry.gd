@@ -55,6 +55,12 @@ static func _build_registry() -> void:
 		"arg_count": 1,
 		"handler": Callable(DebugCommandRegistry, "_formal_review"),
 	}
+	_registry["seed_country"] = {
+		"usage": "seed_country <country_id>",
+		"description": "Sets is_seeded = true for a country in GameState.infiltration_map. Creates the entry if absent. Used to test Stream B income without waiting for route timers.",
+		"arg_count": 1,
+		"handler": Callable(DebugCommandRegistry, "_seed_country"),
+	}
 
 
 static func _route_pulse(args: PackedStringArray) -> String:
@@ -180,3 +186,11 @@ static func _formal_review(args: PackedStringArray) -> String:
 		message = "%s: Formal Review outline on" % country_id
 	EventBus.formal_review_state_changed.emit()
 	return message
+
+
+static func _seed_country(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	if not GameState.infiltration_map.has(country_id):
+		GameState.infiltration_map[country_id] = {}
+	GameState.infiltration_map[country_id]["is_seeded"] = true
+	return "seeded %s (is_seeded = true)" % country_id
