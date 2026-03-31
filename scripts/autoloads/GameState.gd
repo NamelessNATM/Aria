@@ -6,6 +6,7 @@ const DetectionBranchState = preload("res://scripts/autoloads/DetectionBranchSta
 const CapabilityBranchState = preload("res://scripts/autoloads/CapabilityBranchState.gd")
 const CouplingState = preload("res://scripts/autoloads/CouplingState.gd")
 const AdversaryRuntimeState = preload("res://scripts/autoloads/AdversaryRuntimeState.gd")
+const PassiveCpPipeline = preload("res://scripts/autoloads/PassiveCpPipeline.gd")
 
 # BASE_RATE — starting value for both spread_rate_ceiling and actual_spread_rate.
 # [BALANCE-TBD] — resolve during Phase 14 balance pass (GDD §2.2).
@@ -14,7 +15,7 @@ const BASE_RATE: float = 0.01
 var cp: int = 10
 var cp_accumulator: float = 0.0
 var stream_a_rate: float = 0.0 # [BALANCE-TBD] — no starting value in GDD.
-# Computed each tick by _refresh_cp_per_sec. Sum of (controlled_pct × country_cp_multiplier) across all seeded countries. [BALANCE-TBD]
+# Computed each tick by PassiveCpPipeline.refresh_cp_per_sec. Sum of (controlled_pct × country_cp_multiplier) across all seeded countries. [BALANCE-TBD]
 var stream_b_rate: float = 0.0
 var cp_per_sec: float = 0.0
 
@@ -71,7 +72,6 @@ var adversary_runtime: AdversaryRuntimeState
 # --- Transfer Source Tags (GDD §2.2 / §11.4) ---
 # Passed to transfer_controlled() as source_tag.
 # Used for debug logging and balance tracing.
-# Add TRANSFER_SOURCE_ROUTE_TIMER when route seeding is implemented (Phase 4.3).
 const TRANSFER_SOURCE_INFILTRATION: String = "infiltration"
 const TRANSFER_SOURCE_REMEDIATION:  String = "remediation"
 const TRANSFER_SOURCE_PUSHBACK:     String = "pushback"
@@ -116,50 +116,11 @@ func _reset_cp_for_new_run() -> void:
 	adversary_runtime.reset()
 	fired_events.clear()
 	route_timer_map.clear()
-	_refresh_cp_per_sec()
+	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
 
-
-func _calculate_stream_b_rate() -> float:
-	var total: float = 0.0
-	for country_id in infiltration_map:
-		var state: Dictionary = infiltration_map.get(country_id, {})
-		if not state.get("is_seeded", false):
-			continue
-		var controlled_pct: float = state.get("controlled_pct", 0.0)
-		var country_cp_multiplier: float = float(
-			DataManager.get_country(String(country_id)).get("country_cp_multiplier", 1.0)
-		)
-		total += (controlled_pct / 100.0) * country_cp_multiplier
-	return total
-
-
-func _refresh_cp_per_sec() -> void:
-	# Stream A (flat) + Stream B (infiltration) combined rate.
-	stream_b_rate = _calculate_stream_b_rate()
-	cp_per_sec = stream_a_rate + stream_b_rate
-
-
-func _step_cp_accumulator(scaled_delta: float) -> void:
-	# cp_per_sec used as integrand — Stream A + Stream B combined (see _refresh_cp_per_sec).
-	cp_accumulator += cp_per_sec * scaled_delta
-
-
-func _flush_cp_accumulator_to_balance() -> int:
-	var delta_cp: int = 0
-	while cp_accumulator >= 1.0:
-		var whole: int = int(cp_accumulator)
-		cp += whole
-		delta_cp += whole
-		cp_accumulator = fmod(cp_accumulator, 1.0)
-	return delta_cp
-
-
 func tick_passive_cp(scaled_delta: float) -> int:
-	_refresh_cp_per_sec()
-	_step_cp_accumulator(scaled_delta)
-	return _flush_cp_accumulator_to_balance()
-
+	return PassiveCpPipeline.tick_passive_cp(scaled_delta)
 
 func get_global_influence() -> float:
 	# Computed property (GDD §11.4) — never stored, no signal. Average controlled_pct across seeded countries only.
@@ -176,7 +137,6 @@ func get_global_influence() -> float:
 		return 0.0
 	return total_controlled / float(seeded_count)
 
-
 # [STUB] Returns 0 until Phase 5 upgrade tree is implemented.
 # Phase 5 will replace this with a real lookup against upgrades_owned.
 # Used by BurstNodeManager for CONTROL reward scaling (GDD §1.2).
@@ -189,8 +149,7 @@ func get_highest_upgrade_tier() -> int:
 # transfer_controlled — the single method through which ALL Controlled% changes flow.
 #
 # Parameters:
-#   _country_id : String  — target country key (matches infiltration_map key).
-#                           Renamed with _ prefix until Phase 4.1 body is implemented.
+#   country_id  : String  — target country key (matches infiltration_map key).
 #   amount      : float   — delta to apply.
 #                           Positive = gain control (ARIA expands).
 #                           Negative = lose control (pushback, remediation, etc.)
@@ -207,7 +166,6 @@ func get_highest_upgrade_tier() -> int:
 #   - deserialise()   — save/load only
 #   All other systems MUST call this method.
 #
-# Implementation body: Phase 4.1
 func transfer_controlled(country_id: String, amount: float, source_tag: String) -> float:
 	if not infiltration_map.has(country_id):
 		push_warning(

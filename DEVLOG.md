@@ -1,4 +1,11 @@
 ---
+### [v0.34.0] — 2026-03-31 — Phase 4 §4.1a — GameState.gd refactor
+**WBS ref:** Phase 4 · Task 4.1a
+**What was built:** Extracted Stream B / passive CP pipeline (_calculate_stream_b_rate, _refresh_cp_per_sec, _step_cp_accumulator, _flush_cp_accumulator_to_balance, tick_passive_cp) into a new RefCounted static helper PassiveCpPipeline.gd (42 lines). GameState.gd now preloads the helper via const and delegates tick_passive_cp and reset refresh calls to it. GameState.gd brought from 238 to 195 lines. Fixed transfer_controlled doc block: renamed _country_id → country_id, removed stale rename note and "Implementation body: Phase 4.1" line, removed stale TRANSFER_SOURCE_ROUTE_TIMER forward-reference comment. All four direct controlled_pct writes in DebugCommandRegistry.gd routed through GameState.transfer_controlled with TRANSFER_SOURCE_DEBUG and signed deltas.
+**Test result:** Headless boot exit 0; known ObjectDB quit warning only.
+**Notes:** PassiveCpPipeline.gd has no class_name per Godot 4.6 autoload rule; accessed via preload const. No further extraction required to reach < 200 lines — trim candidates b/c/d were not needed.
+**Next:** Phase 4 §4.2 — InfiltrationEngine.gd (actual_spread_rate drift, local_spread_rate per country, final_gain snowball, apply gains via transfer_controlled)
+---
 ### [v0.33.0] — 2026-03-31 — Phase 4 §4.1 — transfer_controlled implementation
 **WBS ref:** Phase 4 · Task 4.1
 **What was built:** Implemented the `transfer_controlled` body in `GameState.gd` — replaces the Phase 4.1 stub with guard (missing country_id), read/clamp/write of `controlled_pct`, signed remainder return, and `OS.is_debug_build()`-gated audit logging. Parameter renamed from `_country_id` to `country_id`.

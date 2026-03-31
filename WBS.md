@@ -360,7 +360,7 @@ adversary_runtime.reset()
 
 ### 4.1a GameState.gd refactor (follow-up)
 
-- [~] **§4.1a — GameState.gd refactor** — Extract Stream B / passive CP logic into a separate helper to bring GameState.gd under 200 lines. Correct `_country_id` → `country_id` in the transfer_controlled doc block. Audit DebugCommandRegistry.gd for direct `controlled_pct` writes that bypass `transfer_controlled` and route them through the single write path per GDD §2.2.
+- [x] **§4.1a — GameState.gd refactor** — Extract Stream B / passive CP into `scripts/autoloads/PassiveCpPipeline.gd` (RefCounted helper, no `class_name`; `GameState` preloads via const and delegates `tick_passive_cp` and CP-rate refresh on reset). Bring `GameState.gd` under 200 lines (achieved ~195). Correct `transfer_controlled` doc block (`country_id`, no stale Phase 4.1 / forward-ref comments). Route all `DebugCommandRegistry.gd` `controlled_pct` mutations through `GameState.transfer_controlled` with `TRANSFER_SOURCE_DEBUG` and signed deltas.
 
 ### 4.2 InfiltrationEngine.gd
 

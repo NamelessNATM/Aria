@@ -76,7 +76,7 @@ static func _fire_pushback(args: PackedStringArray) -> String:
 	var current: float = float(GameState.infiltration_map[country_id].get("controlled_pct", 0.0))
 	if pct >= current:
 		return "fire_pushback: %s -> %.1f ignored (not lower than current %.1f)" % [country_id, pct, current]
-	GameState.infiltration_map[country_id]["controlled_pct"] = pct
+	GameState.transfer_controlled(country_id, pct - current, GameState.TRANSFER_SOURCE_DEBUG)
 	return "fire_pushback: %s controlled_pct %.1f -> %.1f" % [country_id, current, pct]
 
 
@@ -107,7 +107,7 @@ static func _grow_pushback(args: PackedStringArray) -> String:
 		var s: Dictionary = GameState.infiltration_map.get(country_id, {})
 		var cur: float = float(s.get("controlled_pct", 0.0))
 		var next_pct: float = maxf(cur - step, target)
-		GameState.infiltration_map[country_id]["controlled_pct"] = next_pct
+		GameState.transfer_controlled(country_id, next_pct - cur, GameState.TRANSFER_SOURCE_DEBUG)
 		if next_pct <= target:
 			var tm: Timer = timer_ref[0] as Timer
 			tm.stop()
@@ -122,7 +122,8 @@ static func _set_controlled(args: PackedStringArray) -> String:
 	var pct: float = clampf(float(args[1]), 0.0, 100.0)
 	if not GameState.infiltration_map.has(country_id):
 		GameState.infiltration_map[country_id] = {}
-	GameState.infiltration_map[country_id]["controlled_pct"] = pct
+	var current_set: float = float(GameState.infiltration_map[country_id].get("controlled_pct", 0.0))
+	GameState.transfer_controlled(country_id, pct - current_set, GameState.TRANSFER_SOURCE_DEBUG)
 	return "set %s controlled_pct -> %.1f" % [country_id, pct]
 
 
@@ -150,7 +151,7 @@ static func _grow_controlled(args: PackedStringArray) -> String:
 		var s: Dictionary = GameState.infiltration_map.get(country_id, {})
 		var cur: float = float(s.get("controlled_pct", 0.0))
 		var next_pct: float = minf(cur + step, target)
-		GameState.infiltration_map[country_id]["controlled_pct"] = next_pct
+		GameState.transfer_controlled(country_id, next_pct - cur, GameState.TRANSFER_SOURCE_DEBUG)
 		if next_pct >= target:
 			var tm: Timer = timer_ref[0] as Timer
 			tm.stop()
