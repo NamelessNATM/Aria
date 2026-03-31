@@ -242,6 +242,7 @@ adversary_runtime.reset()
 
 - [x] **Severed connection lines** — for each country in `GameState.coupling.self_isolated_countries`, change all backbone connection segments incident to that country from `#00AA88` → `#4A5568` dashed; route-blocked changes a single edge; self-isolated changes all edges from that country; no polygon or border change on the country node; spec locked in GDD §9.5.
 - [x] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
+- [~] **Ambient traffic pulses** — always-on yellow travelling dots on all active connection lines; purely cosmetic; no signal dependency; fires continuously regardless of game state. Colour: yellow [DESIGN-TBD exact hex]. Implementation in WorldMap.gd.
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 
@@ -372,9 +373,9 @@ adversary_runtime.reset()
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [~] **Timer accumulation** — each tick, for **each connection** (directed edge): `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`; when **`route_timer >= 1.0`**, treat as **fire**, then **reset** that edge’s timer to **0.0** (handle overshoot: subtract 1.0 or hard reset per GDD).
-- [~] **Emit `route_timer_fired`** — on fire, emit **`route_timer_fired(source_country_id, destination_country_id)`** (or equivalent) **before** roll so WorldMap can animate even on failed roll — **or** emit only on success if GDD prefers; **document** chosen behavior.
-- [~] **Success roll** — on fire, if **`random() < (source_controlled_pct / 100)`**: call **`transfer_controlled(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_ROUTE_TIMER)`**, set destination **`is_seeded = true`**, emit **`country_seeded_changed`**; on failed roll, no transfer (timers still reset per fire rule above).
+- [x] **Timer accumulation** — each tick, for **each connection** (directed edge): `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`; when **`route_timer >= 1.0`**, treat as **fire**, then **reset** that edge’s timer to **0.0** (handle overshoot: subtract 1.0 or hard reset per GDD).
+- [x] **Emit `route_timer_fired`** — on fire, emit **`route_timer_fired(source_country_id, destination_country_id)`** (or equivalent) **before** roll so WorldMap can animate even on failed roll — **or** emit only on success if GDD prefers; **document** chosen behavior.
+- [x] **Success roll** — on fire, if **`random() < (source_controlled_pct / 100)`**: call **`transfer_controlled(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_ROUTE_TIMER)`**, set destination **`is_seeded = true`**, emit **`country_seeded_changed`**; on failed roll, no transfer (timers still reset per fire rule above).
 
 ---
 

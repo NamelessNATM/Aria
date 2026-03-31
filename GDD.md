@@ -750,7 +750,15 @@ NC is a derived read-only property — not stored in `countries.json` directly. 
 Countries with many high-frequency connections have high NC — they seed neighbours faster and get seeded faster. NC is used for display and strategy purposes only — the simulation uses individual `connection_frequency` values directly, not the aggregate NC.
 
 **VISUAL PULSE:**  
-When a route timer fires successfully and seeds a destination country: A small dot travels along the connection line from source country to destination country on the map. Travel time: [BALANCE-TBD] seconds. Appearance: small bright dot, fades on arrival. Direction: source → destination only. One pulse per successful seeding event. [DESIGN-TBD — visual design pass required]
+Two distinct pulse types travel along connection lines:
+
+**Ambient traffic pulses (always-on):**
+Constant yellow pulses travel along all active connection lines at all times, representing normal internet traffic. These are purely cosmetic — they fire continuously regardless of game state and carry no gameplay meaning. Colour: yellow. No signal dependency.
+
+**ARIA seed pulse (success only):**
+When a route timer fires successfully and seeds a destination country, a single cyan pulse travels along that connection line from source to destination. Colour: same cyan as the dot lattice. Emitted via `route_timer_fired` (success only — no pulse fires on a failed roll). Travel time: [BALANCE-TBD] seconds. One pulse per successful seeding event.
+
+Design rationale: ambient yellow pulses keep the map alive at all times. The cyan pulse is immediately readable as ARIA activity — players learn to associate cyan with spread.
 
 [REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9, S14).]
 
@@ -6666,6 +6674,8 @@ Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd
 | State | Trigger | Stroke colour | Pattern |
 |-------|---------|---------------|---------|
 | Active (default) | Normal operation | `#00AA88` | Short regular dashes, 1.25 px |
+| Ambient traffic pulse | Always-on | Yellow | Travelling dot, continuous |
+| ARIA seed pulse | `route_timer_fired` (success only) | Cyan (dot lattice colour) | Travelling dot, source → destination, one per seeding event |
 | Route Blocked | Single connection severed by narrative event | `#4A5568` | Dashed |
 | Self-Isolated | All connections from a country severed | `#4A5568` | Dashed |
 

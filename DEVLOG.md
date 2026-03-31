@@ -1,4 +1,11 @@
 ---
+### [v0.36.0] — 2026-03-31 — Phase 4 §4.3 — Route timer seeding complete; pulse visual design locked
+**WBS ref:** Phase 4 · §4.3
+**What was built:** §4.3 implementation confirmed complete in InfiltrationEngine.gd (timer accumulation, route_timer_fired emit, success roll all present and correct). GDD §2.3 and §2.5 updated to document the two-pulse visual design: ambient yellow pulses (always-on, cosmetic, no signal) and ARIA cyan seed pulse (route_timer_fired success only, same cyan as dot lattice). Emit-on-success-only confirmed as correct behaviour — no pulse fires on a failed roll.
+**Test result:** No code changes made this session; headless boot result from v0.35.0 still valid (exit 0, no script errors).
+**Notes:** Ambient traffic pulse system (always-on yellow dots on all active connection lines) is a new visual sub-task added to WBS under §2.5. Hex value for yellow ambient pulse flagged [DESIGN-TBD] — exact shade not yet specified.
+**Next:** Implement ambient traffic pulse system in WorldMap.gd (new §2.5 visual sub-task), then proceed to Phase 3 §3.2 ResourceEngine.gd.
+---
 ### [v0.35.0] — 2026-03-31 — Phase 4 §4.2 — InfiltrationEngine.gd
 **WBS ref:** Phase 4 · Task 4.2
 **What was built:** Created InfiltrationEngine.gd (105 lines, extends RefCounted) with five private helpers: _tick_drift_actual_spread_rate, _compute_local_spread_rate, _snowball_k, _apply_infiltration_gains, _tick_route_timers. Wired into WorldMap.gd — initialise() called in _ready(), tick(delta) called in Phase 1 of _run_simulation_tick. _build_route_timer_map() populates GameState.route_timer_map from countries.json connections on run start. Infiltration gains gated to seeded countries only (is_seeded == true). _snowball_k stubs at 4 pending UpgradeEngine ([PHASE-5-STUB]). Resistance divisor omitted pending [RESISTANCE-DESIGN-PENDING].
