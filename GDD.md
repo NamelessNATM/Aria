@@ -623,7 +623,7 @@ Inspired by Plague Inc's global stat architecture: upgrades do not directly set 
 
    `actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta`
 
-   **`DRIFT_SPEED`:** [BALANCE-TBD]
+   **`DRIFT_SPEED`:** `2.0` [BALANCE-TBD] — Plague Inc analogue: localHumanCombatStrength uses (ceiling − current) × 10 × rand × 0.001 per tick; no direct constant maps to ARIA's delta-scaled form, so 2.0 is an ARIA-original placeholder.
 
    Works in both directions: if the ceiling rises, `actual_spread_rate` drifts upward toward the new ceiling; if the ceiling falls (refund, adversary spread modifiers), `actual_spread_rate` drifts downward toward the new lower ceiling.
 
@@ -730,7 +730,7 @@ When `route_timer >= 1.0`:
 
 **SEED_AMOUNT:** randi_range(SEED_MIN, SEED_MAX) Controlled% transferred on successful seeding.  
 Mirrors PI's IntRand(1,10) infected transfer on successful cross-border event.  
-SEED_MIN / SEED_MAX: [BALANCE-TBD]
+SEED_MIN = 1 / SEED_MAX = 10 [BALANCE-TBD] — matches Plague Inc IntRand(1, 10) used consistently across air, sea, and land route transfer success paths.
 
 **ROUTE FREQUENCY VALUES:**  
 Stored per connection in `countries.json`:  
@@ -1339,6 +1339,8 @@ faster because devices are physically proximate.
 Risk: Almost none. The safest Tier 1 upgrade. However it has
 zero cross-country value — if S5 is the only spread investment,
 growth stalls at borders.
+
+Detection mechanism: upgrade id string "s5_wifi_proximity" in upgrades.json.
 
 ---
 #### TIER 2 — Medium Volume, Medium Resistance
@@ -7639,6 +7641,7 @@ Reads: controlled_pct (previous tick),
 Writes: controlled_pct (via
   transfer_controlled), is_seeded,
   route_timer values
+Runtime structure: flat Dictionary on GameState named route_timer_map, keyed "source_id:dest_id" (e.g. "usa:uk"), value float initialised 0.0. Built at game start from countries.json connections.
 Defers: country_seeded_changed
 
 PHASE 2 — RegulationEngine

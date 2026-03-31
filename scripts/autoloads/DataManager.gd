@@ -98,6 +98,11 @@ func _assign_countries(root: Variant) -> void:
 				"DataManager: country '%s' missing or invalid field 'detection_sensitivity'" % id_value
 			)
 			continue
+		if detection_v <= 0.0:
+			push_error(
+				"DataManager: country '%s' has detection_sensitivity <= 0 — must be positive" % id_value
+			)
+			continue
 		var infra_v: Variant = ed.get("infrastructure_quality", null)
 		var infra_t := typeof(infra_v)
 		if infra_t != TYPE_FLOAT and infra_t != TYPE_INT:

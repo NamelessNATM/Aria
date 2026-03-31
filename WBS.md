@@ -343,13 +343,13 @@ adversary_runtime.reset()
 
 *Depends on Phase 1 (`GameState.spread.spread_rate_ceiling`, `GameState.spread.actual_spread_rate`, `transfer_controlled`, source tags) and per-country data used in formulas.*
 
-- [ ] **Per-country infiltration inputs** — **`IQ`** / **`DS`** via `DataManager.get_iq` / `get_ds`; **`controlled_pct`** readable for snowball; **DS > 0** enforced at load.
-- [ ] **`DRIFT_SPEED`** — named constant (or data-driven) used in **`GameState.spread.actual_spread_rate`** drift; document expected units vs `delta`.
-- [ ] **S5 snowball variant** — define how engine detects **S5 owned** (upgrade id / flag) so `final_gain` uses **×5** instead of **×4** in the controlled_pct term.
-- [ ] **Directed connection graph** — runtime list of edges **(source_id, dest_id, frequency)** from `countries.json` + mutable **per-edge `route_timer`** (float), initialized **0.0**.
-- [ ] **Seeding flags** — per-country **`is_seeded`** (bool); set **true** when route-timer seeding succeeds (Phase 4.3).
-- [ ] **`SEED_MIN` / `SEED_MAX`** — named constants for `randi_range` on successful route seed.
-- [ ] **`country_seeded_changed`** — signal or EventBus emission when `is_seeded` flips (payload: `country_id` at minimum) for UI/save.
+- [x] **Per-country infiltration inputs** — **`IQ`** / **`DS`** via `DataManager.get_iq` / `get_ds`; **`controlled_pct`** readable for snowball; **DS > 0** enforced at load.
+- [x] **`DRIFT_SPEED`** — named constant (or data-driven) used in **`GameState.spread.actual_spread_rate`** drift; document expected units vs `delta`.
+- [x] **S5 snowball variant** — define how engine detects **S5 owned** (upgrade id / flag) so `final_gain` uses **×5** instead of **×4** in the controlled_pct term.
+- [x] **Directed connection graph** — runtime list of edges **(source_id, dest_id, frequency)** from `countries.json` + mutable **per-edge `route_timer`** (float), initialized **0.0**.
+- [x] **Seeding flags** — per-country **`is_seeded`** (bool); set **true** when route-timer seeding succeeds (Phase 4.3).
+- [x] **`SEED_MIN` / `SEED_MAX`** — named constants for `randi_range` on successful route seed.
+- [x] **`country_seeded_changed`** — signal or EventBus emission when `is_seeded` flips (payload: `country_id` at minimum) for UI/save.
 
 ### 4.1 GameState.gd — `transfer_controlled` implementation
 
@@ -360,11 +360,11 @@ adversary_runtime.reset()
 
 ### 4.2 InfiltrationEngine.gd
 
-- [ ] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
-- [ ] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
-- [ ] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
-- [ ] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
-- [ ] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
+- [~] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
+- [~] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
+- [~] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
+- [~] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
+- [~] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 

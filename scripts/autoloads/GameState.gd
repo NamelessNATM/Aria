@@ -42,6 +42,7 @@ var compute_per_sec: float = 0.0
 #   Drift runs in both directions. Never snaps instantly. Never exceeds ceiling.
 
 var infiltration_map: Dictionary = {}
+var route_timer_map: Dictionary = {}   # keyed "source_id:dest_id" e.g. "usa:uk", value float; populated by InfiltrationEngine at game start; GDD §2.3
 # Keys: country_id (String). Values: Dictionary with at minimum:
 #   controlled_pct (float), is_seeded (bool), local_regulation (float).
 # Populated by Phase 4 (InfiltrationEngine). Empty until then.
@@ -82,6 +83,10 @@ const TRANSFER_SOURCE_ROUTE_TIMER:  String = "route_timer"
 const TRANSFER_SOURCE_EVENT:        String = "event"
 const TRANSFER_SOURCE_STARTING:     String = "starting"
 const TRANSFER_SOURCE_DEBUG:        String = "debug"
+const DRIFT_SPEED: float = 2.0          # [BALANCE-TBD] — spread rate exponential approach speed; GDD §2.2
+const SEED_MIN: int = 1                 # [BALANCE-TBD] — min controlled_pct seeded on route fire; GDD §2.3
+const SEED_MAX: int = 10               # [BALANCE-TBD] — max controlled_pct seeded on route fire; GDD §2.3
+const S5_UPGRADE_ID: String = "s5_wifi_proximity"  # upgrade id for S5 snowball ×5 detection; GDD §3.2
 
 func _ready() -> void:
 	spread = SpreadBranchState.new()
@@ -110,6 +115,7 @@ func _reset_cp_for_new_run() -> void:
 	coupling.reset()
 	adversary_runtime.reset()
 	fired_events.clear()
+	route_timer_map.clear()
 	_refresh_cp_per_sec()
 	EventBus.state_reset.emit()
 
