@@ -1,4 +1,11 @@
 ---
+### [v0.33.0] — 2026-03-31 — Phase 4 §4.1 — transfer_controlled implementation
+**WBS ref:** Phase 4 · Task 4.1
+**What was built:** Implemented the `transfer_controlled` body in `GameState.gd` — replaces the Phase 4.1 stub with guard (missing country_id), read/clamp/write of `controlled_pct`, signed remainder return, and `OS.is_debug_build()`-gated audit logging. Parameter renamed from `_country_id` to `country_id`.
+**Test result:** Headless boot exit 0; only known ObjectDB warning on quit. No new errors or warnings.
+**Notes:** `GameState.gd` is now 237 lines — over the 200-line ceiling. A follow-up refactor task (§4.1a) is added to WBS to extract Stream B passive CP logic and bring the file back under 200 lines. Doc block above `transfer_controlled` still references `_country_id` parameter name — to be corrected in §4.1a. `DebugCommandRegistry.gd` writes `controlled_pct` directly, bypassing `transfer_controlled` — flagged as a follow-up in §4.1a scope.
+**Next:** Phase 4 §4.1a — GameState.gd refactor (Stream B extraction, doc block correction, DebugCommandRegistry audit).
+---
 ### [v0.32.0] — 2026-03-31 — Phase 4 §4.0 prerequisites complete
 **WBS ref:** Phase 4 · §4.0
 **What was built:** Added DRIFT_SPEED (2.0), SEED_MIN (1), SEED_MAX (10), and S5_UPGRADE_ID ("s5_wifi_proximity") as named constants on GameState.gd. Added route_timer_map Dictionary (keyed "source_id:dest_id") as runtime state on GameState with clear() in _reset_cp_for_new_run(). Added DS > 0 enforcement in DataManager._assign_countries() with push_error and continue. All four values documented in GDD §2.2, §2.3, §3.2 with [BALANCE-TBD] flags. GameState.gd is at 215 lines — pre-existing Code Smell noted, no refactor this session.

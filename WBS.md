@@ -353,10 +353,14 @@ adversary_runtime.reset()
 
 ### 4.1 GameState.gd — `transfer_controlled` implementation
 
-- [ ] **Apply delta** — add `amount` to the country’s `controlled_pct` (or equivalent storage).
-- [ ] **Clamp** — keep result in **0–100**; any overflow/underflow becomes **unapplied remainder** (return value contract documented).
-- [ ] **Return remainder** — return the portion of `amount` not applied after clamp (signed consistently with `amount`).
-- [ ] **Debug logging** — in debug builds, log `source_tag` (and country, delta, remainder) for balance tracing; no-op or stripped in release per project rules.
+- [x] **Apply delta** — add `amount` to the country’s `controlled_pct` (or equivalent storage).
+- [x] **Clamp** — keep result in **0–100**; any overflow/underflow becomes **unapplied remainder** (return value contract documented).
+- [x] **Return remainder** — return the portion of `amount` not applied after clamp (signed consistently with `amount`).
+- [x] **Debug logging** — in debug builds, log `source_tag` (and country, delta, remainder) for balance tracing; no-op or stripped in release per project rules.
+
+### 4.1a GameState.gd refactor (follow-up)
+
+- [~] **§4.1a — GameState.gd refactor** — Extract Stream B / passive CP logic into a separate helper to bring GameState.gd under 200 lines. Correct `_country_id` → `country_id` in the transfer_controlled doc block. Audit DebugCommandRegistry.gd for direct `controlled_pct` writes that bypass `transfer_controlled` and route them through the single write path per GDD §2.2.
 
 ### 4.2 InfiltrationEngine.gd
 

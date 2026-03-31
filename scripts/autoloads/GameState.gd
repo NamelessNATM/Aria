@@ -208,8 +208,30 @@ func get_highest_upgrade_tier() -> int:
 #   All other systems MUST call this method.
 #
 # Implementation body: Phase 4.1
-func transfer_controlled(_country_id: String, amount: float, source_tag: String) -> float:
-	# [PHASE-4.1-STUB] — body not yet implemented.
-	# infiltration_map and controlled_pct are defined in Phase 1 country state work.
-	push_warning("transfer_controlled called before Phase 4.1 implementation: " + source_tag)
-	return amount
+func transfer_controlled(country_id: String, amount: float, source_tag: String) -> float:
+	if not infiltration_map.has(country_id):
+		push_warning(
+			"transfer_controlled: country_id not in infiltration_map: " + country_id + " (source: " + source_tag + ")"
+		)
+		return amount
+	var current: float = infiltration_map[country_id].get("controlled_pct", 0.0)
+	var raw: float = current + amount
+	var next: float = clampf(raw, 0.0, 100.0)
+	infiltration_map[country_id]["controlled_pct"] = next
+	var remainder: float = raw - next
+	if OS.is_debug_build():
+		print(
+			"transfer_controlled: ",
+			country_id,
+			" ",
+			source_tag,
+			" amount=",
+			amount,
+			" current=",
+			current,
+			" next=",
+			next,
+			" remainder=",
+			remainder
+		)
+	return remainder
