@@ -364,17 +364,17 @@ adversary_runtime.reset()
 
 ### 4.2 InfiltrationEngine.gd
 
-- [~] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
-- [~] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
-- [~] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
-- [~] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
-- [~] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
+- [x] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
+- [x] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
+- [x] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
+- [x] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
+- [x] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [ ] **Timer accumulation** — each tick, for **each connection** (directed edge): `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`; when **`route_timer >= 1.0`**, treat as **fire**, then **reset** that edge’s timer to **0.0** (handle overshoot: subtract 1.0 or hard reset per GDD).
-- [ ] **Emit `route_timer_fired`** — on fire, emit **`route_timer_fired(source_country_id, destination_country_id)`** (or equivalent) **before** roll so WorldMap can animate even on failed roll — **or** emit only on success if GDD prefers; **document** chosen behavior.
-- [ ] **Success roll** — on fire, if **`random() < (source_controlled_pct / 100)`**: call **`transfer_controlled(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_ROUTE_TIMER)`**, set destination **`is_seeded = true`**, emit **`country_seeded_changed`**; on failed roll, no transfer (timers still reset per fire rule above).
+- [~] **Timer accumulation** — each tick, for **each connection** (directed edge): `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`; when **`route_timer >= 1.0`**, treat as **fire**, then **reset** that edge’s timer to **0.0** (handle overshoot: subtract 1.0 or hard reset per GDD).
+- [~] **Emit `route_timer_fired`** — on fire, emit **`route_timer_fired(source_country_id, destination_country_id)`** (or equivalent) **before** roll so WorldMap can animate even on failed roll — **or** emit only on success if GDD prefers; **document** chosen behavior.
+- [~] **Success roll** — on fire, if **`random() < (source_controlled_pct / 100)`**: call **`transfer_controlled(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_ROUTE_TIMER)`**, set destination **`is_seeded = true`**, emit **`country_seeded_changed`**; on failed roll, no transfer (timers still reset per fire rule above).
 
 ---
 

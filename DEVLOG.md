@@ -1,4 +1,11 @@
 ---
+### [v0.35.0] — 2026-03-31 — Phase 4 §4.2 — InfiltrationEngine.gd
+**WBS ref:** Phase 4 · Task 4.2
+**What was built:** Created InfiltrationEngine.gd (105 lines, extends RefCounted) with five private helpers: _tick_drift_actual_spread_rate, _compute_local_spread_rate, _snowball_k, _apply_infiltration_gains, _tick_route_timers. Wired into WorldMap.gd — initialise() called in _ready(), tick(delta) called in Phase 1 of _run_simulation_tick. _build_route_timer_map() populates GameState.route_timer_map from countries.json connections on run start. Infiltration gains gated to seeded countries only (is_seeded == true). _snowball_k stubs at 4 pending UpgradeEngine ([PHASE-5-STUB]). Resistance divisor omitted pending [RESISTANCE-DESIGN-PENDING].
+**Test result:** Headless boot exit 0. No script errors or InfiltrationEngine warnings. Known ObjectDB quit warning only.
+**Notes:** infiltration_map is not pre-populated for all 14 countries at run start — transfer_controlled and route timer helpers degrade gracefully via .get() guards. infiltration_map bootstrap is a separate untracked concern; flag for run-start wiring pass. upgrades_owned not yet on CapabilityBranchState — _snowball_k always returns 4 until Phase 5.
+**Next:** Phase 4 §4.3 — route timer seeding audit and single write path grep (no direct controlled_pct assignments outside transfer_controlled).
+---
 ### [v0.34.0] — 2026-03-31 — Phase 4 §4.1a — GameState.gd refactor
 **WBS ref:** Phase 4 · Task 4.1a
 **What was built:** Extracted Stream B / passive CP pipeline (_calculate_stream_b_rate, _refresh_cp_per_sec, _step_cp_accumulator, _flush_cp_accumulator_to_balance, tick_passive_cp) into a new RefCounted static helper PassiveCpPipeline.gd (42 lines). GameState.gd now preloads the helper via const and delegates tick_passive_cp and reset refresh calls to it. GameState.gd brought from 238 to 195 lines. Fixed transfer_controlled doc block: renamed _country_id → country_id, removed stale rename note and "Implementation body: Phase 4.1" line, removed stale TRANSFER_SOURCE_ROUTE_TIMER forward-reference comment. All four direct controlled_pct writes in DebugCommandRegistry.gd routed through GameState.transfer_controlled with TRANSFER_SOURCE_DEBUG and signed deltas.

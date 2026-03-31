@@ -10,6 +10,7 @@ const _RouteLane := preload("res://scenes/world_map/WorldMapRoutePulseLane.gd")
 const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebrationPushback.gd")
 const _InfiltrationPoll := preload("res://scenes/world_map/WorldMapInfiltrationPoll.gd")
 const _CPEngine := preload("res://scripts/systems/CPEngine.gd")
+const _InfiltrationEngine := preload("res://scripts/systems/InfiltrationEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKDROP := Color(0.0392157, 0.054902, 0.0784314, 1.0)
@@ -25,6 +26,7 @@ var _route_lane: _RouteLane = _RouteLane.new()
 var _celebration_pushback: _CelebrationPushback = _CelebrationPushback.new()
 var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
 var _cp_engine: _CPEngine = _CPEngine.new()
+var _infiltration_engine: _InfiltrationEngine = _InfiltrationEngine.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
@@ -53,6 +55,7 @@ func _ready() -> void:
 		if not _border_pulse_acc_sec.has(cid):
 			_border_pulse_acc_sec[cid] = 0.0
 	_refresh_country_visuals_from_game_state()
+	_infiltration_engine.initialise()
 	set_process(true)
 
 
@@ -136,7 +139,7 @@ func _compute_map_rect() -> Rect2:
 
 func _run_simulation_tick(delta: float) -> void:
 	# Phase 1 — InfiltrationEngine (spread, route timers, transfer_controlled)
-	# TODO: InfiltrationEngine.tick(delta)
+	_infiltration_engine.tick(delta)
 
 	# Phase 2 — RegulationEngine (local/global regulation accumulation)
 	# TODO: RegulationEngine.tick(delta)
