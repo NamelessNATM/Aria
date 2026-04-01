@@ -26,6 +26,10 @@ var detection_tree_purchases: int = 0
 var detection_bar: float = 0.0
 var detection_fired: Dictionary = {}
 var capability_tree_purchases: int = 0
+var upgrades_owned: Dictionary = {}
+# Set-pattern: { upgrade_id: true }. Use .has("C1") to test ownership.
+var global_regulation: float = 0.0
+# 0–100. Written by UpgradeEngine / AdversaryEngine. Read by cost drift formula.
 
 # --- Resource Stocks ---
 var intelligence: float = 0.0
@@ -152,6 +156,27 @@ func get_global_influence() -> float:
 	if seeded_count == 0:
 		return 0.0
 	return total_controlled / float(seeded_count)
+
+
+func get_spread_pct_average() -> float:
+	var total: float = 0.0
+	var count: int = 0
+	for country_id in infiltration_map:
+		var entry: Variant = infiltration_map[country_id]
+		if entry.get("is_seeded", false):
+			total += entry.get("spread_pct", 0.0)
+			count += 1
+	if count == 0:
+		return 0.0
+	return total / float(count)
+
+
+# Named alias for get_global_influence().
+# controlled_pct_average = mean controlled_pct across seeded countries.
+# Used by ResourceEngine (C1/C2 formulas) and Stream B CP income.
+func get_controlled_pct_average() -> float:
+	return get_global_influence()
+
 
 # [STUB] Returns 0 until Phase 5 upgrade tree is implemented.
 # Phase 5 will replace this with a real lookup against upgrades_owned.

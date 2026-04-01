@@ -1,5 +1,13 @@
 ---
 
+### [v0.44.0] — 2026-04-01 — GameState §5.0 prerequisite fields
+**WBS ref:** Phase 5 · §5.0 Prerequisites
+**What was built:** Added `upgrades_owned` (Dictionary, set-pattern) and `global_regulation` (float 0–100) var declarations to GameState.gd. Added `get_spread_pct_average()` and `get_controlled_pct_average()` methods; the latter is a named alias for `get_global_influence()` with no duplicated logic.
+**Test result:** Headless boot `--quit-after 1` exit 0; pre-existing ObjectDB leak only.
+**Notes:** GameState.gd is now 247 lines — above the 200-line Code Smell ceiling. No refactor warranted yet (all additions are declarations and simple iterators); flagged for a dedicated refactor pass once Phase 5 core fields stabilise.
+**Next:** Phase 5 §5.0 — EventBus signals (`upgrade_purchased`, `intelligence_changed`, `compute_changed`).
+---
+
 ### [v0.43.0] — 2026-04-01 — DetectionCheckpointEngine §4.5
 **WBS ref:** Phase 4 · Task 4.5
 **What was built:** DetectionCheckpointEngine.gd (122 lines, extends RefCounted) created and wired into WorldMap.gd as Phase 3 in the tick pipeline. GameState.gd received detection_bar (float, default 0.0) and detection_fired (Dictionary, default {}) fields; detection_fired.clear() added to _reset_cp_for_new_run(). GDD §11.5 PHASE ORDER updated to 12-phase ladder with ControlEngine as Phase 2 and DetectionCheckpointEngine as Phase 3; all deferred signal dispatch references updated to Phase 11. Engine runs spread and control checkpoint rolls at [25, 50, 75, 100] thresholds per seeded country using roll_required = spread_pct × DS (spread) and controlled_pct × DS × 2.0 (control); queues adversary_action_fired via DeferredSignalQueue on failure. One-shot tracking via nested detection_fired[country_id].spread|control arrays with prune-on-drop-below. Prior-tick crossing detection via engine-held _prev_spread_pct/_prev_controlled_pct dictionaries. Two [PHASE-5-STUB] markers on detection_bar reads pending UpgradeEngine.
