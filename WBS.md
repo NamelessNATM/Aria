@@ -358,7 +358,7 @@ adversary_runtime.reset()
 - [x] **Clamp** — keep result in **0–100**; any overflow/underflow becomes **unapplied remainder** (return value contract documented).
 - [x] **Return remainder** — return the portion of `amount` not applied after clamp (signed consistently with `amount`).
 - [x] **Debug logging** — in debug builds, log `source_tag` (and country, delta, remainder) for balance tracing; no-op or stripped in release per project rules.
-- [ ] **`transfer_spread(country_id, amount, source_tag) -> float`** — parallel method to `transfer_controlled`; all changes to `spread_pct` go through this method; clamps to 0–100; returns unapplied remainder. Source tags: `TRANSFER_SOURCE_SPREAD_INFILTRATION`, `TRANSFER_SOURCE_SPREAD_PUSHBACK`, `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER`, `TRANSFER_SOURCE_SPREAD_EVENT`, `TRANSFER_SOURCE_SPREAD_STARTING`, `TRANSFER_SOURCE_SPREAD_DEBUG`.
+- [x] **`transfer_spread(country_id, amount, source_tag) -> float`** — parallel method to `transfer_controlled`; all changes to `spread_pct` go through this method; clamps to 0–100; returns unapplied remainder. Source tags: `TRANSFER_SOURCE_SPREAD_INFILTRATION`, `TRANSFER_SOURCE_SPREAD_PUSHBACK`, `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER`, `TRANSFER_SOURCE_SPREAD_EVENT`, `TRANSFER_SOURCE_SPREAD_STARTING`, `TRANSFER_SOURCE_SPREAD_DEBUG`.
 
 ### 4.1a GameState.gd refactor (follow-up)
 

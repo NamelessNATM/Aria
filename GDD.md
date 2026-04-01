@@ -605,7 +605,12 @@ Each country has two separate infiltration values:
 
 2. **`controlled_pct`** (0–100) — ARIA is actively controlling devices. Driven by `ControlEngine.gd` per tick. Ceiling: `spread_pct` — ARIA can only control what she has already spread to.
 
-Neither value can exceed its ceiling. Neither value moves without the corresponding tree having at least one upgrade purchased.
+**Starting values and growth gates:**
+- Default value: 0.0 on all countries at game start, including the seed country.
+- `spread_pct` only grows after at least one Spread tree upgrade is purchased.
+- `controlled_pct` only grows after at least one Capabilities tree upgrade is purchased.
+
+**Invariant:** `controlled_pct` ≤ `spread_pct` ≤ 100.0 at all times; `transfer_controlled` enforces the `spread_pct` ceiling at write time.
 
 ---
 
@@ -861,7 +866,7 @@ Note: This connection list is provisional — adjust during country design pass 
 
 ### 2.6 Starting Country Selection
 
-The player selects a starting country before the run begins. That country starts at a small fixed Controlled% **[BALANCE-TBD]** representing ARIA's initial foothold. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S14.
+The player selects a starting country before the run begins. Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S14.
 
 Before each game, the player picks **one starting country** from the **full 14-country map.**
 All countries are available from the start — no unlocks required.
@@ -871,7 +876,7 @@ Each starting country shows a preview card with:
 - **[COUNTRY-DESIGN-PENDING — archetype labels replaced by DS/IQ axis values during country design pass]** (strategic summary; replaces categorical "type" line)
 - Difficulty rating
 - A one-line flavour description
-- **Starting bonus:** The starting country begins at a small fixed Controlled% **[BALANCE-TBD]** representing ARIA's initial foothold. No sector bonuses — two-bucket model only. Preview card shows DS/IQ axis values and difficulty rating.
+- **Starting bonus:** Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No sector bonuses — two-bucket model only. Preview card shows DS/IQ axis values and difficulty rating.
 
 ---
 
@@ -5181,6 +5186,7 @@ GameState.gd — the single source of runtime truth
         - local_regulation (float) — per-country regulation reservoir.
         - is_seeded (bool) — set by route timer on first Controlled% gain.
         - controlled_pct (float) — single Controlled% value replacing 6-sector infiltration map.
+        - spread_pct (float) — sleeper presence per country; range 0–100; default 0.0; ceiling 100.0; controlled_pct may never exceed this value.
         - ic_current (float) — computed each tick by AdversaryEngine from ic_base and controlled_pct. Not persisted in save.
         [REMOVED — SeedBubbleManager.gd removed. Country activation handled by InfiltrationEngine route timer system.]
         **COUNTRY_IDS** hardcoded list should be replaced with dynamic load from countries.json during country design pass. Currently maintained manually — must stay in sync with JSON.

@@ -1,4 +1,18 @@
 ---
+
+### [v0.39.0] — 2025-01-04 — transfer_spread + controlled_pct ceiling fix
+
+**WBS ref:** Phase 4 · GameState transfer layer
+
+**What was built:** Added `transfer_spread(country_id, amount, source_tag) -> float` to `GameState.gd` — a parallel guard method to `transfer_controlled`; clamps `spread_pct` to 0–100, returns unapplied remainder, warns on unknown country. Added six `TRANSFER_SOURCE_SPREAD_*` constants. Fixed a pre-existing bug in `transfer_controlled` where the upper clamp was hardcoded to 100.0 instead of `spread_pct`; now reads `spread_pct` from the map entry (fallback 100.0 if absent). GDD §11.4 updated to add `spread_pct` to the CountryState schema; §2.2 updated with starting values, growth gates, and the controlled_pct ≤ spread_pct invariant; §2.6 corrected to remove the stale non-zero starting controlled_pct.
+
+**Test result:** Headless boot passed clean (exit 0) both after adding transfer_spread and after the ceiling fix. No parse errors. ObjectDB leak warning is engine-level noise, pre-existing and unrelated.
+
+**Notes:** GameState.gd is now 214 lines — past the 200-line Code Smell ceiling. A `[REFACTOR-DEFERRED]` comment is in place above the TRANSFER_SOURCE_SPREAD_* block; a WBS cleanup task should be added for TransferEngine extraction when the file grows further. `transfer_controlled` ceiling fix was not a planned task — discovered during Rule 2 read and fixed in the same session pass.
+
+**Next:** ResourceEngine.gd implementation (Phase 3 §3.2) — GDD cross-check on controlled_pct_average / controlled_pct intersection first.
+
+---
 ### [v0.38.0] — 2026-04-01 — Three-bar model design + upgrade tree restructure
 **WBS ref:** Phase 5 · §5.0 Prerequisites — upgrades.json population + §3 reconciliation pass
 **What was built:** Major design session establishing the three-bar model (spread_pct / detection_bar / controlled_pct). Full upgrade tree restructure: Spread tree reduced to 10 upgrades (S1–S10, fully linear), Detection tree reduced to 16 upgrades (D1–D16, fully linear), Capability tree reordered (C1–C5 trunk + E1–E8 Economic + CB1–CB8 Communications), 47 total down from 52. New mechanics locked: spread_pct per country as sleeper presence, controlled_pct ceiling = spread_pct, ControlEngine.gd as new engine, transfer_spread / transfer_controlled as dual write paths, per-country detection checkpoint rolls (spread and control phases, control rolls harder). Effect schema confirmed from Plague Inc Rule 10 research — additive change_to_spread_rate / change_to_detection_rating / change_to_control_rate deltas, placeholder values 0.05 (T1) / 0.10 (T2) / 0.15 (T3). GDD §2.2 rewritten for new infiltration model. GDD §3.1–§3.4 fully rewritten. WBS Phase 4 §4.2/§4.3 marked undone for rework. WBS §4.4 (ControlEngine) and §4.5 (Detection Checkpoints) added as new tasks. upgrades.json replaced with 47 populated entries, schema_version 2.0, all effect fields populated.

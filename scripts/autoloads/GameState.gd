@@ -83,6 +83,14 @@ const TRANSFER_SOURCE_ROUTE_TIMER:  String = "route_timer"
 const TRANSFER_SOURCE_EVENT:        String = "event"
 const TRANSFER_SOURCE_STARTING:     String = "starting"
 const TRANSFER_SOURCE_DEBUG:        String = "debug"
+# spread_pct transfer sources — parallel to TRANSFER_SOURCE_* above
+# [REFACTOR-DEFERRED: GameState approaching 200-line ceiling — consider TransferEngine extraction]
+const TRANSFER_SOURCE_SPREAD_INFILTRATION: String = "spread_infiltration"
+const TRANSFER_SOURCE_SPREAD_PUSHBACK:     String = "spread_pushback"
+const TRANSFER_SOURCE_SPREAD_ROUTE_TIMER:  String = "spread_route_timer"
+const TRANSFER_SOURCE_SPREAD_EVENT:        String = "spread_event"
+const TRANSFER_SOURCE_SPREAD_STARTING:     String = "spread_starting"
+const TRANSFER_SOURCE_SPREAD_DEBUG:        String = "spread_debug"
 const DRIFT_SPEED: float = 2.0          # [BALANCE-TBD] — spread rate exponential approach speed; GDD §2.2
 const SEED_MIN: int = 1                 # [BALANCE-TBD] — min controlled_pct seeded on route fire; GDD §2.3
 const SEED_MAX: int = 10               # [BALANCE-TBD] — max controlled_pct seeded on route fire; GDD §2.3
@@ -174,7 +182,8 @@ func transfer_controlled(country_id: String, amount: float, source_tag: String) 
 		return amount
 	var current: float = infiltration_map[country_id].get("controlled_pct", 0.0)
 	var raw: float = current + amount
-	var next: float = clampf(raw, 0.0, 100.0)
+	var spread_ceil: float = infiltration_map[country_id].get("spread_pct", 100.0)
+	var next: float = clampf(raw, 0.0, spread_ceil)
 	infiltration_map[country_id]["controlled_pct"] = next
 	var remainder: float = raw - next
 	if OS.is_debug_build():
@@ -193,3 +202,13 @@ func transfer_controlled(country_id: String, amount: float, source_tag: String) 
 			remainder
 		)
 	return remainder
+
+func transfer_spread(country_id: String, amount: float, source_tag: String) -> float:
+	if not infiltration_map.has(country_id):
+		push_warning("transfer_spread: unknown country_id '%s' (source: %s)" % [country_id, source_tag])
+		return amount
+	var current: float = infiltration_map[country_id].get("spread_pct", 0.0)
+	var raw: float = current + amount
+	var next: float = clampf(raw, 0.0, 100.0)
+	infiltration_map[country_id]["spread_pct"] = next
+	return raw - next
