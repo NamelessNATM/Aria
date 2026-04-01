@@ -474,9 +474,7 @@ adversary_runtime.reset()
 
 *Panel chrome, tabs, and map-dismiss behaviour: **Phase 9 §9.14**.*
 
-- [ ] **Per-purchased-upgrade [Refund] control** — each owned upgrade row (or card) shows a **Refund** button.
-- [ ] **Cascade disable** — button **disabled** when `UpgradeEngine` reports refund blocked (dependent upgrade still owned); optional tooltip / copy explaining why.
-- [ ] **Confirmation before execute** — clicking Refund opens a **confirmation dialog** (wired to the signal pattern agreed in §5.1); only on **accept** call `refund_upgrade(upgrade_id)`; on cancel, no engine call.
+> Merged into Phase 9 §9.14 — refund button, cascade disable, and confirmation dialog are implemented as part of the UpgradePanel scene build.
 
 ### 5.4 `GameState.gd` — upgrade / crisis flags
 
@@ -997,7 +995,7 @@ adversary_runtime.reset()
 - [ ] **Motion & chrome** — slides in from **left** over **150ms** **ease-out**; **max width** **420px**; overlays **map** without resizing it (GDD **§9.4**).
 - [ ] **Tabs** — three tabs: **SPREAD**, **DETECTION**, **CAPABILITY**; switch tree content without losing panel open state (document default tab on open).
 - [ ] **Detection Pressure Multiplier** — readout at **panel top** on **all** tabs (authoritative **`drift_multiplier`** or agreed label from **`UpgradeEngine`** / `GameState` — same value as evolve costing).
-- [ ] **Per-upgrade node** — **name**; **cost** = **`get_evolve_cost(upgrade_id)`** (multiplier applied — not raw **`base_cost`** alone); **status** ∈ **PURCHASE** / **OWNED** / **LOCKED** (derive LOCKED from prerequisites / tree gates per **§5.1**); **REFUND** control on **OWNED** nodes only (**§5.3** cascade disable + confirmation); **one** **ARIA** description line per node (e.g. **`flavour_line`** or GDD copy source — document).
+- [ ] **Per-upgrade node** — **name**; **cost** = **`get_evolve_cost(upgrade_id)`** (multiplier applied — not raw **`base_cost`** alone); **status** ∈ **PURCHASE** / **OWNED** / **LOCKED** (derive LOCKED from prerequisites / tree gates per **§5.1**); **REFUND** control on **OWNED** nodes only (cascade disable: button disabled when UpgradeEngine._refund_blocked_by_dependent returns true; confirmation dialog: UI-local, no EventBus; on accept call refund_upgrade(upgrade_id); on cancel no engine call); **one** **ARIA** description line per node (e.g. **`flavour_line`** or GDD copy source — document).
 - [ ] **Dismiss** — **`[×]`** closes panel; **click** on **visible map** area (not obscured by panel) **dismisses** panel (slide out — same duration/easing or document).
 
 ### 9.15 `CountryDetailPanel` scene (slide-in)

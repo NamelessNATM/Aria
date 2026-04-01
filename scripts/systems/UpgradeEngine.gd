@@ -127,13 +127,11 @@ func _apply_capability_purchase_hooks(upgrade_id: String) -> void:
 	match upgrade_id:
 		"C2":
 			# GDD §3.2 — C2 unlocks Intelligence resource
-			GameState.intelligence_per_sec = GameState.get_controlled_pct_average() * 0.02
 			EventBus.intelligence_changed.emit(GameState.intelligence)
 			# C2 regulation side-effect (D5 gate) deferred to RegulationEngine
 			# [PHASE-6-TODO] if not upgrades_owned.has("D5"): apply +5% regulation
 		"C4":
 			# GDD §3.4 — C4 unlocks Compute resource and sets autonomy_active
-			GameState.compute_per_sec = GameState.get_controlled_pct_average() * 0.015
 			GameState.capability.autonomy_active = true
 			EventBus.compute_changed.emit(GameState.compute)
 

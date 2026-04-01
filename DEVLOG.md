@@ -1,5 +1,13 @@
 ---
 
+### [v0.50.1] — 2026-04-02 — Remove redundant *_per_sec purchase-time writes
+**WBS ref:** Phase 5 · Task 5.1 (cleanup)
+**What was built:** Removed two redundant lines from UpgradeEngine._apply_capability_purchase_hooks: the intelligence_per_sec and compute_per_sec snapshot writes on C2/C4 purchase. ResourceEngine is the authoritative tick writer for both fields and recalculates them every tick from controlled_pct_average; the one-time purchase-time writes were immediately stale. Refund hooks (zero-writes on C2/C4 refund) retained — they close the one-tick stale window between refund and next ResourceEngine tick.
+**Test result:** Headless --quit-after 2 → exit 0. Pre-existing ObjectDB leak unchanged.
+**Notes:** No behavioural change at runtime — ResourceEngine overwrote the values on the next tick anyway. Clean single-writer pattern now enforced for both resource rate fields.
+**Next:** Phase 5 §5.3 — Upgrade Panel UI (Refund control, cascade disable, confirmation dialog).
+---
+
 ### [v0.50.0] — 2026-04-02 — ResourceEngine.gd (Phase 5 §5.2)
 **WBS ref:** Phase 5 · Task 5.2
 **What was built:** ResourceEngine.gd created (RefCounted, no class_name, ~76 lines); accumulates intelligence (C2) and compute (C4) each tick using controlled_pct_average × GDD §3.4 rates; coupling_coefficient recalculated every tick with coupling_changed emitted on 0.4/0.6/0.8 threshold crossings (stub returns 0.0 until E/CB ships, tagged [PHASE-E-STUB]); wired into WorldMap Phase 6 slot. GameState.gd: is_seeded = true set on DEFAULT_RUN_ENTRY_COUNTRY_ID ("usa") during _reset_cp_for_new_run(); stale C1/C2 comments corrected to C2/C4. Dead preload consts (_GameStateScript, _EventBusScript) exist in ResourceEngine.gd — not used, flagged for cleanup. UpgradeEngine purchase-time write to *_per_sec fields is now redundant (ResourceEngine is authoritative tick writer); removal deferred.
