@@ -434,9 +434,11 @@ adversary_runtime.reset()
 - [x] **`upgrades.json` — C1–C5 (capability trunk)** — populate **C1–C5** with **`base_cost`**, **`prerequisites`**, **resource unlocks** (flags / unlock ids per GDD), **`flavour_line`** (and **`tree`** = capability); align **`tier`** with evolve cost if used.
 - [x] **`upgrades.json` — E1–E8 (Economic branch)** — populate with **base CP**, **Intelligence**, and **Compute** cost columns (or nested cost object), **`prerequisites`**, **unlock gates**; flavour text per GDD.
 - [x] **`upgrades.json` — CB1–CB8 (Communications branch)** — same multi-resource cost pattern as **E**; **`prerequisites`**, **unlock gates**; flavour per GDD.
-- [~] **IQ / DS threshold helpers** — data or queries for “countries meeting IQ/DS threshold” used by **E1–E3** / **CB** formulas (cross-ref `DataManager`).
+- [x] **IQ / DS threshold helpers** — `DataManager.get_countries_meeting_thresholds(iq_min, ds_min)` returns country ids meeting both minima; `get_country_count_meeting_thresholds` delegates to that (callers may use `.size()` on the array instead). Fully parameterised — no IQ/DS literals in DataManager; **UpgradeEngine** (or other callers) pass agreed thresholds once **CMD-9** locks country data. Consumed by **E1–E3** / **CB** formulas.
 
 ### 5.1 UpgradeEngine.gd
+
+- [~] **UpgradeEngine.gd** — costing, purchase/refund, and C1–C5 capability hooks per subsections below; current Phase 5 implementation focus.
 
 #### Costing
 

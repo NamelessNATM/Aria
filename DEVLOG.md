@@ -1,5 +1,13 @@
 ---
 
+### [v0.48.0] — 2026-04-01 — IQ/DS threshold helpers (DataManager)
+**WBS ref:** Phase 5 · §5.0 IQ/DS threshold helpers
+**What was built:** Added `get_countries_meeting_thresholds(iq_min, ds_min) -> Array` and `get_country_count_meeting_thresholds(iq_min, ds_min) -> int` to DataManager.gd. Both helpers are fully parameterised — no threshold values hardcoded — so UpgradeEngine can supply the correct constants once CMD-9 locks country design. DataManager.gd is now 458 lines.
+**Test result:** Headless `--quit-after 1` exit 0. Pre-existing ObjectDB leak warning unchanged.
+**Notes:** Thresholds (IQ ≥ 3.5, DS ≥ 3.0) remain `[COUNTRY-DESIGN-PENDING]`; callers hold the constants. `get_country_count_meeting_thresholds` delegates to the array helper — callers can use `.size()` directly if they prefer the Array.
+**Next:** Phase 5 §5.1 — UpgradeEngine.gd
+---
+
 ### [v0.47.1] — 2026-04-01 — C5 removal + GDD/JSON sync
 **WBS ref:** Phase 5 · §5.0 Prerequisites
 **What was built:** Removed C5 (Autonomous Decision Making) from upgrades.json; C4 (Compute Aggregation) inherits autonomy_active flag and gates both E and CB branches; E1 and CB1 prerequisites updated to C4; GDD §3.4 and 11 stale C5/47-upgrade references corrected across GDD.md to reflect 46-upgrade trunk C1–C4.

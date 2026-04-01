@@ -377,6 +377,21 @@ func get_ic_base(country_id: String) -> float:
 	return float(v)
 
 
+func get_countries_meeting_thresholds(iq_min: float, ds_min: float) -> Array:
+	if _countries.is_empty():
+		return []
+	var out: Array = []
+	for country_id in _countries:
+		var id_str: String = str(country_id)
+		if get_iq(id_str) >= iq_min and get_ds(id_str) >= ds_min:
+			out.append(id_str)
+	return out
+
+
+func get_country_count_meeting_thresholds(iq_min: float, ds_min: float) -> int:
+	return get_countries_meeting_thresholds(iq_min, ds_min).size()
+
+
 func get_connection_frequency(source_id: String, dest_id: String) -> float:
 	var source: Dictionary = _countries.get(source_id, {})
 	var conns_raw: Variant = source.get("connections", [])
