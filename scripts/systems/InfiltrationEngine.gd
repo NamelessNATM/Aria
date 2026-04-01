@@ -89,18 +89,18 @@ func _tick_route_timers(scaled_delta: float) -> void:
 		var source: String = str(parts[0])
 		var dest: String = str(parts[1])
 		var source_state: Dictionary = GameState.infiltration_map.get(source, {}) as Dictionary
-		var source_controlled: float = float(source_state.get("controlled_pct", 0.0))
+		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
 		var t: float = float(GameState.route_timer_map[key])
-		t += (source_controlled / 100.0) * freq * scaled_delta
+		t += (source_spread / 100.0) * freq * scaled_delta
 		if t < 1.0:
 			GameState.route_timer_map[key] = t
 			continue
 		GameState.route_timer_map[key] = 0.0
-		if randf() >= (source_controlled / 100.0):
+		EventBus.route_timer_fired.emit(source, dest)
+		if randf() >= (source_spread / 100.0):
 			continue
 		var seed_amount: float = float(randi_range(GameState.SEED_MIN, GameState.SEED_MAX))
-		GameState.transfer_controlled(dest, seed_amount, GameState.TRANSFER_SOURCE_ROUTE_TIMER)
+		GameState.transfer_spread(dest, seed_amount, GameState.TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)
 		GameState.infiltration_map[dest]["is_seeded"] = true
 		DeferredSignalQueue.queue_signal(&"country_seeded_changed", [dest])
-		EventBus.route_timer_fired.emit(source, dest)

@@ -1,5 +1,13 @@
 ---
 
+### [v0.41.0] — 2026-04-01 — InfiltrationEngine §4.3 route timer & seeding rework
+**WBS ref:** Phase 4 · Task 4.3
+**What was built:** `_tick_route_timers` reworked to use `source_spread_pct` as the accumulation and roll driver (replacing `source_controlled_pct`); `transfer_spread` / `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER` replace stale `transfer_controlled` / `TRANSFER_SOURCE_ROUTE_TIMER`; `route_timer_fired` moved before the roll so WorldMap can animate on failed rolls. GDD §2.3 updated to match (three lines corrected: formula, roll condition, success transfer). Stale `TRANSFER_SOURCE_ROUTE_TIMER` reference remains elsewhere in GDD pseudocode appendix — flagged for cleanup.
+**Test result:** Headless boot exit 0; no parse errors; ObjectDB leak warning is pre-existing noise.
+**Notes:** `InfiltrationEngine.gd` is 106 lines. `[RESISTANCE-DESIGN-PENDING]` and `[PHASE-5-STUB]` stubs in `_apply_infiltration_gains` are unchanged and still pending.
+**Next:** Phase 4 §4.4 ControlEngine — drives `controlled_pct` from `spread_pct`; requires Rule 9 Architecture Checkpoint before starting.
+
+---
 ### [v0.40.0] — 2026-04-01 — InfiltrationEngine §4.2 spread rework
 **WBS ref:** Phase 4 · Task 4.2
 **What was built:** Reworked _apply_infiltration_gains to drive spread_pct instead of controlled_pct — snowball now uses spread_pct, final gain calls transfer_spread with TRANSFER_SOURCE_SPREAD_INFILTRATION. Fixed S5_UPGRADE_ID → S2_UPGRADE_ID on GameState and updated all references in InfiltrationEngine. Corrected snowball comment attribution from S5 to S2 (WiFi Proximity). [RESISTANCE-DESIGN-PENDING] stub preserved in place.

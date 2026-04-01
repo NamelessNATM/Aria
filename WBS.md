@@ -378,11 +378,11 @@ adversary_runtime.reset()
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [~] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
+- [x] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
 
-- [~] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
+- [x] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
 
-- [~] **Success roll** — on fire, if `random() < (source_spread_pct / 100)`: call `transfer_spread(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`, set destination `is_seeded = true`, emit `country_seeded_changed`; on failed roll, no transfer.
+- [x] **Success roll** — on fire, if `random() < (source_spread_pct / 100)`: call `transfer_spread(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`, set destination `is_seeded = true`, emit `country_seeded_changed`; on failed roll, no transfer.
 
 ### 4.4 ControlEngine.gd
 

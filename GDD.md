@@ -748,13 +748,13 @@ A country becomes active when the route timer system successfully transfers spre
 Each internet connection between two countries has its own timer and its own frequency value. The frequency value represents how much internet traffic flows through that connection — modelling the real-world difference between a high-traffic transatlantic cable and a low-traffic regional connection.
 
 Per connection per tick:  
-`route_timer += (source_controlled_pct / 100) × connection_frequency × delta`
+`route_timer += (source_spread_pct / 100) × connection_frequency × delta`
 
 When `route_timer >= 1.0`:
 - reset `route_timer` to `0.0` (Note: PI carries timer remainder forward — ARIA resets deliberately for simplicity)
-- roll: `random() < (source_controlled_pct / 100)`
+- roll: `random() < (source_spread_pct / 100)`
 - on success:
-  - `transfer_controlled(destination_country, SEED_AMOUNT, TRANSFER_SOURCE_ROUTE_TIMER)`
+  - `transfer_spread(destination_country, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`
   - set `is_seeded = true` on destination
   - emit `country_seeded_changed`
   - fire visual pulse on connection line
