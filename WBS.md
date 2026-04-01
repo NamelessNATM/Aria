@@ -366,23 +366,23 @@ adversary_runtime.reset()
 
 ### 4.2 InfiltrationEngine.gd
 
-- [ ] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
+- [x] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
 
-- [ ] **`local_spread_rate` per country** — `local_spread_rate = GameState.spread.actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
+- [x] **`local_spread_rate` per country** — `local_spread_rate = GameState.spread.actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
 
-- [ ] **`final_spread_gain` snowball** — `local_spread_rate × (1 - spread_pct / 100) × (1 + spread_pct / 100 × k)` with `k = 4` default and `k = 5` when upgrade S2 is in `upgrades_owned`. NOTE: snowball now references `spread_pct` not `controlled_pct` — InfiltrationEngine drives spread_pct only.
+- [x] **`final_spread_gain` snowball** — `local_spread_rate × (1 - spread_pct / 100) × (1 + spread_pct / 100 × k)` with `k = 4` default and `k = 5` when upgrade S2 is in `upgrades_owned`. NOTE: snowball now references `spread_pct` not `controlled_pct` — InfiltrationEngine drives spread_pct only.
 
-- [ ] **Apply gains** — convert `final_spread_gain` into a `transfer_spread` call with `TRANSFER_SOURCE_SPREAD_INFILTRATION` source tag. InfiltrationEngine never calls `transfer_controlled`.
+- [x] **Apply gains** — convert `final_spread_gain` into a `transfer_spread` call with `TRANSFER_SOURCE_SPREAD_INFILTRATION` source tag. InfiltrationEngine never calls `transfer_controlled`.
 
-- [ ] **Single write path** — no direct `spread_pct` assignments outside `transfer_spread`; all spread changes go through `transfer_spread(country_id, amount, source_tag)`.
+- [x] **Single write path** — no direct `spread_pct` assignments outside `transfer_spread`; all spread changes go through `transfer_spread(country_id, amount, source_tag)`.
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [ ] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
+- [~] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
 
-- [ ] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
+- [~] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
 
-- [ ] **Success roll** — on fire, if `random() < (source_spread_pct / 100)`: call `transfer_spread(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`, set destination `is_seeded = true`, emit `country_seeded_changed`; on failed roll, no transfer.
+- [~] **Success roll** — on fire, if `random() < (source_spread_pct / 100)`: call `transfer_spread(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`, set destination `is_seeded = true`, emit `country_seeded_changed`; on failed roll, no transfer.
 
 ### 4.4 ControlEngine.gd
 

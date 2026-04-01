@@ -1,5 +1,13 @@
 ---
 
+### [v0.40.0] — 2026-04-01 — InfiltrationEngine §4.2 spread rework
+**WBS ref:** Phase 4 · Task 4.2
+**What was built:** Reworked _apply_infiltration_gains to drive spread_pct instead of controlled_pct — snowball now uses spread_pct, final gain calls transfer_spread with TRANSFER_SOURCE_SPREAD_INFILTRATION. Fixed S5_UPGRADE_ID → S2_UPGRADE_ID on GameState and updated all references in InfiltrationEngine. Corrected snowball comment attribution from S5 to S2 (WiFi Proximity). [RESISTANCE-DESIGN-PENDING] stub preserved in place.
+**Test result:** Headless boot exit 0. No parse errors. Known ObjectDB leak noise only.
+**Notes:** _tick_drift_actual_spread_rate and _compute_local_spread_rate were already correct and untouched. _tick_route_timers still uses controlled_pct and transfer_controlled — that is Phase 4 §4.3 scope.
+**Next:** Phase 4 §4.3 — route timer & seeding rework (source_spread_pct, transfer_spread, TRANSFER_SOURCE_SPREAD_ROUTE_TIMER). Confirm GDD §2.3 / WBS §4.3 alignment on source_spread_pct vs source_controlled_pct before starting.
+
+---
 ### [v0.39.0] — 2025-01-04 — transfer_spread + controlled_pct ceiling fix
 
 **WBS ref:** Phase 4 · GameState transfer layer
