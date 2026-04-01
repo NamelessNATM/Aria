@@ -102,10 +102,11 @@ const TRANSFER_SOURCE_SPREAD_ROUTE_TIMER:  String = "spread_route_timer"
 const TRANSFER_SOURCE_SPREAD_EVENT:        String = "spread_event"
 const TRANSFER_SOURCE_SPREAD_STARTING:     String = "spread_starting"
 const TRANSFER_SOURCE_SPREAD_DEBUG:        String = "spread_debug"
+const TRANSFER_SOURCE_SPREAD_S9: String = "spread_s9"
 const DRIFT_SPEED: float = 2.0          # [BALANCE-TBD] — spread rate exponential approach speed; GDD §2.2
 const SEED_MIN: int = 1                 # [BALANCE-TBD] — min controlled_pct seeded on route fire; GDD §2.3
 const SEED_MAX: int = 10               # [BALANCE-TBD] — max controlled_pct seeded on route fire; GDD §2.3
-const S2_UPGRADE_ID: String = "S2"  # upgrade id for S5 snowball ×5 detection; GDD §3.2
+const S2_UPGRADE_ID: String = "S2"  # upgrade id for S2 (WiFi Proximity) snowball ×5; GDD §3.2
 
 func _ready() -> void:
 	spread = SpreadBranchState.new()

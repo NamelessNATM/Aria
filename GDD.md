@@ -757,6 +757,52 @@ Each internet connection between two countries has its own timer and its own fre
 Per connection per tick:  
 `route_timer += (source_spread_pct / 100) × connection_frequency × delta`
 
+---
+**S6 — Route timer acceleration (VPN Tunnels)**
+When S6 is in `upgrades_owned`, the route timer accumulation formula gains a
+named multiplier on the frequency term:
+
+  t += (source_spread / 100.0) × freq × S6_ROUTE_TIMER_MULT × scaled_delta
+
+`S6_ROUTE_TIMER_MULT` is a named GDScript constant in `InfiltrationEngine.gd`.
+Default value: **[BALANCE-TBD]** — set during balance pass.
+When S6 is not owned, the multiplier is effectively 1.0 (omitted from formula).
+The success roll and seed amount are unchanged by S6.
+
+---
+**S8 — Silent cross-country spread layer (API Chain Propagation)**
+When S8 is in `upgrades_owned`, a second passive spread pass runs each tick
+along the same `countries.json` `connections` edges used by the route timer.
+This layer is completely silent — no `route_timer_fired` emission, no pulse.
+
+Rate formula:
+  silent_t += (source_spread / 100.0) * freq * S8_SILENT_RATE_SCALAR * scaled_delta
+
+When `silent_t >= 1.0`: reset to 0.0, run success roll and `transfer_spread`
+identical to the primary route timer — same roll, same seed range, same
+`is_seeded` flip, same `country_seeded_changed` queue. No signal emitted.
+
+`S8_SILENT_RATE_SCALAR` = **0.3** [BALANCE-TBD] — defined as a named constant
+in `InfiltrationEngine.gd`.
+
+---
+**S9 — Periodic auto-activation (Update Server Takeover)**
+When S9 is in `upgrades_owned`, a turn counter increments each tick. Every
+`S9_ACTIVATION_INTERVAL` ticks, one random country where `is_seeded == false`
+is selected and receives `transfer_spread()` with source tag
+`TRANSFER_SOURCE_SPREAD_S9`. If no eligible country exists, the tick is
+skipped silently (counter still resets).
+
+After `transfer_spread`, set `is_seeded = true` and queue
+`country_seeded_changed` via DeferredSignalQueue — identical to route timer
+seeding.
+
+`S9_ACTIVATION_INTERVAL` = **30** ticks [BALANCE-TBD]
+`S9_SEED_AMOUNT` = **5.0** (spread_pct points) [BALANCE-TBD]
+
+Both defined as named constants in `InfiltrationEngine.gd`.
+---
+
 When `route_timer >= 1.0`:
 - reset `route_timer` to `0.0` (Note: PI carries timer remainder forward — ARIA resets deliberately for simplicity)
 - roll: `random() < (source_spread_pct / 100)`

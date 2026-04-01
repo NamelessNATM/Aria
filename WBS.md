@@ -487,16 +487,41 @@ adversary_runtime.reset()
 - [x] **`world_crisis_elevation_turns`** (int) — crisis-elevation countdown (e.g. S11); **AdversaryEngine** reads each tick (§7.4); **`GameState.capability.world_crisis_elevation_turns`**.
 - [x] **`pushback_disabled_permanent`** (bool) — set **true** on **S12** purchase; disables ongoing pushback rules per GDD; **`GameState.capability.pushback_disabled_permanent`**.
 
-### 5.5 `InfiltrationEngine.gd` — spread upgrades (S5, S8, S9, S11, S12, S14)
+### 5.5 [x] `InfiltrationEngine.gd` — spread upgrade sim hooks (S2, S6, S8, S9)
 
-*Implementation lives with infiltration sim (Phase 4); purchase triggers invoked from `UpgradeEngine` / bus after **`upgrade_purchased`**.*
+*All hooks are gated behind `UpgradeEngine` being live and `upgrades_owned`
+being reliably populated. Upgrades not listed here (S1, S3–S5, S7, S10) are
+handled entirely by additive `change_to_spread_rate` accumulation in
+`UpgradeEngine` — no `InfiltrationEngine` changes required.*
 
-- [ ] **S5 — snowball ×5** — when upgrade **S5** is in **`upgrades_owned`**, use snowball coefficient **×5** instead of **×4** in `final_gain` (see **§4.2**).
-- [ ] **S8 — one-time cascade** — on **S8** purchase: apply **+10%** Controlled to **all active countries** (GDD definition) via **`transfer_controlled`** with a dedicated **source tag**; emit **global regulation spike +15** (or apply to `global_regulation` per design).
-- [ ] **S9 — silent cross-country layer** — second passive spread along **`countries.json` `connections`**, **slower** than route timers, **no** `route_timer_fired` / pulse (silent); document rate formula vs primary layer.
-- [ ] **S11 — cloud surge** — on purchase: every country tagged **major cloud provider** jumps to **40%** Controlled via **`transfer_controlled`**; fire **Crisis-level** event; set **`GameState.capability.world_crisis_elevation_turns`** per GDD.
-- [ ] **S12 — pushback off + double growth** — on purchase: **`GameState.capability.pushback_disabled_permanent = true`**; **double** global passive **Controlled%** growth rate (which terms: `final_gain`, `local_spread_rate`, route seeds — **lock in GDD**).
-- [ ] **S14 — periodic activation** — every **[BALANCE-TBD]** turns, pick **one random** country with **`is_seeded == false`**, apply automatic activation via **`transfer_controlled()`** (amount/tag per GDD); skip if none eligible.
+- [x] **S2 — snowball stub removal** — `_snowball_k()` already checks
+  `S2_UPGRADE_ID` and returns 5; remove `[PHASE-5-STUB]` guard and fallback
+  once `UpgradeEngine` is wired and `upgrades_owned` is reliably populated.
+  No formula change.
+
+- [x] **S6 — route timer acceleration** — when S6 is in `upgrades_owned`,
+  apply `S6_ROUTE_TIMER_MULT` constant to the freq term in
+  `_tick_route_timers()` (see GDD §2.3); value **[BALANCE-TBD]**; constant
+  defined in `InfiltrationEngine.gd`.
+
+- [x] **S8 — silent cross-country spread layer** — when S8 is in
+  `upgrades_owned`, run a second passive spread pass each tick along
+  `countries.json` `connections` (same edges as route timer, trade-partner
+  context); slower than primary layer; no `route_timer_fired` emission; no
+  pulse; rate formula and scalar vs primary layer **[BALANCE-TBD]** — lock in
+  GDD §2.3 before implementing.
+
+- [x] **S9 — periodic auto-activation** — when S9 is in `upgrades_owned`,
+  every **[BALANCE-TBD]** turns pick one random country where
+  `is_seeded == false`, call `transfer_spread()` with dedicated source tag
+  `TRANSFER_SOURCE_SPREAD_S9`; skip tick if no eligible country; turn interval
+  and seed amount **[BALANCE-TBD]** — lock in GDD §2.3 before implementing.
+
+*Out of scope for §5.5 (handled elsewhere):*
+- *S3 crisis degradation → `EventEngine.gd` §5.6*
+- *S4 SECURITY_RESEARCH frequency → `AdversaryEngine.gd` Phase 7*
+- *S7 APP_REMOVAL → `EventEngine.gd` §5.6*
+- *S10 `air_gap_breached` flag → `UpgradeEngine.gd` §5.1 (set on purchase)*
 
 ### 5.6 `EventEngine.gd` — S3 patching & S7 app removal
 

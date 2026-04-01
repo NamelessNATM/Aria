@@ -1,5 +1,29 @@
 ---
 
+### [v0.52.0] — 2026-04-02 — InfiltrationEngine §5.5 S6/S8/S9 sim hooks
+**WBS ref:** Phase 5 · §5.5 — S6, S8, S9 spread upgrade sim hooks
+**What was built:** Added S6 route timer acceleration (_s6_mult() helper, S6_ROUTE_TIMER_MULT = 1.5 [BALANCE-TBD]), S8 silent cross-country spread layer (_tick_silent_spread_layer(), S8_SILENT_RATE_SCALAR = 0.3 [BALANCE-TBD], _silent_timer_map local var tagged [SAVE-PENDING]), and S9 periodic auto-activation (_tick_s9_auto_activation(), S9_ACTIVATION_INTERVAL = 30 [BALANCE-TBD], S9_SEED_AMOUNT = 5.0 [BALANCE-TBD], _s9_turn_counter). Added TRANSFER_SOURCE_SPREAD_S9 = "spread_s9" to GameState.gd. tick() extended with owned-gated calls for S8 and S9 after _tick_route_timers(). InfiltrationEngine.gd is 167 lines.
+**Test result:** Headless boot --quit-after 1 exit 0. No ERR/ERROR/SCRIPT ERROR lines. Pre-existing ObjectDB leak warning only.
+**Notes:** All four new constants are [BALANCE-TBD] — set during balance pass. _silent_timer_map is local to InfiltrationEngine (not on GameState) to avoid growing GameState further past its 200-line ceiling; tagged [SAVE-PENDING] for future serialisation pass. S8 silent layer uses TRANSFER_SOURCE_SPREAD_S9 source tag — intentional, both S8 and S9 share the same tag as they represent the same activation pathway.
+**Next:** Phase 5 §5.5 complete — all four tasks done. Next: §5.6 EventEngine.gd — S3 patching mechanic and S7 APP_REMOVAL
+---
+
+### [v0.51.1] — 2026-04-02 — _snowball_k stub removal + S2_UPGRADE_ID comment fix
+**WBS ref:** Phase 5 · §5.5 — S2 snowball stub removal
+**What was built:** Removed [PHASE-5-STUB] guard from _snowball_k() in InfiltrationEngine.gd — replaced Variant intermediate and typeof early-return with a clean capability.get("upgrades_owned", []) call; logic unchanged. Fixed stale inline comment on S2_UPGRADE_ID in GameState.gd (previously said "S5", now correctly says "S2 (WiFi Proximity)").
+**Test result:** Headless boot --quit-after 1 exit 0. No ERR/ERROR/SCRIPT ERROR lines. Pre-existing ObjectDB leak warning only.
+**Notes:** _snowball_k() now relies on upgrades_owned being reliably populated by UpgradeEngine. If UpgradeEngine is not yet wired at boot, capability.get returns [] and the function correctly falls back to k=4 — safe default.
+**Next:** Phase 5 §5.5 — S6 route timer acceleration; requires S6_ROUTE_TIMER_MULT balance value locked in GDD §2.3 before implementation.
+---
+
+### [v0.51.0] — 2026-04-02 — WBS §5.5 rewrite + GDD §2.3 S6 formula
+**WBS ref:** Phase 5 · §5.5
+**What was built:** Rewrote WBS §5.5 entirely — old six-task block (S5/S8/S9/S11/S12/S14, referencing the pre-restructure 14-upgrade spread tree) replaced with four accurate tasks (S2/S6/S8/S9) aligned to the current S1–S10 tree. Two mechanics removed outright (S11 cloud surge, S12 pushback disable — both gone from GDD since v0.47.0). Two renumbered and corrected (S8 silent layer, S9 periodic auto-activation). S6 route timer acceleration added as a new sim hook not previously tracked. GDD §2.3 updated with S6_ROUTE_TIMER_MULT formula slot and constant description.
+**Test result:** Documentation-only — no code changes, no headless boot required.
+**Notes:** Rule 10 research on Plague Inc confirmed no portable multiplier value exists for the route timer accumulation term — Plague Inc separates timer tick rate from transfer success probability. S6_ROUTE_TIMER_MULT value remains [BALANCE-TBD]. S8 silent layer rate formula and S9 turn interval/seed amount also remain [BALANCE-TBD] — both need GDD §2.3 entries before implementation.
+**Next:** Phase 5 §5.5 — implement S2 stub removal (first, as UpgradeEngine is now live), then S6/S8/S9 in order once [BALANCE-TBD] values are locked.
+---
+
 ### [v0.50.1] — 2026-04-02 — Remove redundant *_per_sec purchase-time writes
 **WBS ref:** Phase 5 · Task 5.1 (cleanup)
 **What was built:** Removed two redundant lines from UpgradeEngine._apply_capability_purchase_hooks: the intelligence_per_sec and compute_per_sec snapshot writes on C2/C4 purchase. ResourceEngine is the authoritative tick writer for both fields and recalculates them every tick from controlled_pct_average; the one-time purchase-time writes were immediately stale. Refund hooks (zero-writes on C2/C4 refund) retained — they close the one-tick stale window between refund and next ResourceEngine tick.

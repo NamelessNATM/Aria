@@ -4,6 +4,14 @@ extends RefCounted
 #
 # Constants: DRIFT_SPEED — use GameState.DRIFT_SPEED (GDD §2.2). SEED_MIN, SEED_MAX, S2_UPGRADE_ID live on GameState.
 
+const S6_ROUTE_TIMER_MULT: float = 1.5    # [BALANCE-TBD] GDD §2.3
+const S8_SILENT_RATE_SCALAR: float = 0.3  # [BALANCE-TBD] GDD §2.3
+const S9_ACTIVATION_INTERVAL: int = 30    # [BALANCE-TBD] GDD §2.3
+const S9_SEED_AMOUNT: float = 5.0         # [BALANCE-TBD] GDD §2.3
+
+var _silent_timer_map: Dictionary = {}  # [SAVE-PENDING] S8 parallel timers, same keys as route_timer_map
+var _s9_turn_counter: int = 0           # S9 ticks since last auto-activation
+
 func initialise() -> void:
 	_build_route_timer_map()
 
@@ -13,6 +21,11 @@ func tick(delta: float) -> void:
 	_tick_drift_actual_spread_rate(scaled_delta)
 	_apply_infiltration_gains(scaled_delta)
 	_tick_route_timers(scaled_delta)
+	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
+	if "S8" in owned:
+		_tick_silent_spread_layer(scaled_delta)
+	if "S9" in owned:
+		_tick_s9_auto_activation()
 
 
 # GDD §2.3 — route timer keys and initial timer values per directed edge.
@@ -30,6 +43,7 @@ func _build_route_timer_map() -> void:
 				continue
 			var key: String = source_id + ":" + dest_id
 			GameState.route_timer_map[key] = 0.0
+			_silent_timer_map[key] = 0.0
 
 
 # GDD §2.2 — actual_spread_rate drift toward spread_rate_ceiling.
@@ -53,14 +67,17 @@ func _compute_local_spread_rate(country_id: String, scaled_delta: float) -> floa
 
 # GDD §2.2 — snowball multiplier uses k=4 or k=5 with S2 (WiFi Proximity).
 func _snowball_k() -> int:
-	var owned_variant: Variant = GameState.capability.get("upgrades_owned")
-	if typeof(owned_variant) != TYPE_ARRAY:
-		# [PHASE-5-STUB] replace when UpgradeEngine is wired
-		return 4
-	var owned: Array = owned_variant as Array
+	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
 	if GameState.S2_UPGRADE_ID in owned:
 		return 5
 	return 4
+
+
+func _s6_mult() -> float:
+	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
+	if "S6" in owned:
+		return S6_ROUTE_TIMER_MULT
+	return 1.0
 
 
 # GDD §2.2 — passive Controlled% gain from infiltration (seeded countries only).
@@ -92,7 +109,7 @@ func _tick_route_timers(scaled_delta: float) -> void:
 		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
 		var t: float = float(GameState.route_timer_map[key])
-		t += (source_spread / 100.0) * freq * scaled_delta
+		t += (source_spread / 100.0) * freq * _s6_mult() * scaled_delta
 		if t < 1.0:
 			GameState.route_timer_map[key] = t
 			continue
@@ -104,3 +121,47 @@ func _tick_route_timers(scaled_delta: float) -> void:
 		GameState.transfer_spread(dest, seed_amount, GameState.TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)
 		GameState.infiltration_map[dest]["is_seeded"] = true
 		DeferredSignalQueue.queue_signal(&"country_seeded_changed", [dest])
+
+
+func _tick_silent_spread_layer(scaled_delta: float) -> void:
+	for key_variant in _silent_timer_map:
+		var key: String = str(key_variant)
+		var parts: PackedStringArray = key.split(":", false, 1)
+		if parts.size() < 2:
+			continue
+		var source: String = str(parts[0])
+		var dest: String = str(parts[1])
+		var source_state: Dictionary = GameState.infiltration_map.get(source, {}) as Dictionary
+		var source_spread: float = float(source_state.get("spread_pct", 0.0))
+		var freq: float = DataManager.get_connection_frequency(source, dest)
+		var t: float = float(_silent_timer_map[key])
+		t += (source_spread / 100.0) * freq * S8_SILENT_RATE_SCALAR * scaled_delta
+		if t < 1.0:
+			_silent_timer_map[key] = t
+			continue
+		_silent_timer_map[key] = 0.0
+		if randf() >= (source_spread / 100.0):
+			continue
+		var seed_amount: float = float(randi_range(GameState.SEED_MIN, GameState.SEED_MAX))
+		GameState.transfer_spread(dest, seed_amount, GameState.TRANSFER_SOURCE_SPREAD_S9)
+		GameState.infiltration_map[dest]["is_seeded"] = true
+		DeferredSignalQueue.queue_signal(&"country_seeded_changed", [dest])
+
+
+func _tick_s9_auto_activation() -> void:
+	_s9_turn_counter += 1
+	if _s9_turn_counter < S9_ACTIVATION_INTERVAL:
+		return
+	_s9_turn_counter = 0
+	var eligible: Array = []
+	for country_id_variant in GameState.infiltration_map:
+		var country_id: String = str(country_id_variant)
+		var entry: Dictionary = GameState.infiltration_map[country_id]
+		if entry.get("is_seeded", false) == false:
+			eligible.append(country_id)
+	if eligible.is_empty():
+		return
+	var target: String = eligible[randi() % eligible.size()]
+	GameState.transfer_spread(target, S9_SEED_AMOUNT, GameState.TRANSFER_SOURCE_SPREAD_S9)
+	GameState.infiltration_map[target]["is_seeded"] = true
+	DeferredSignalQueue.queue_signal(&"country_seeded_changed", [target])
