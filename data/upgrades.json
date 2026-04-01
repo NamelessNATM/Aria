@@ -1,8 +1,432 @@
 {
   "_meta": {
-    "schema_version": "1.0",
-    "description": "Upgrade definitions for Spread (S1–S14), Detection (D1–D17), Capability (C1–C5), Economic (E1–E8), and Communications (CB1–CB8) trees. Population deferred to ST-1, DT-1, CT-1.",
-    "status": "scaffold"
+    "schema_version": "2.0",
+    "description": "Upgrade definitions for Spread (S1–S10), Detection (D1–D16), Capability trunk (C1–C5), Economic branch (E1–E8), Communications branch (CB1–CB8). 47 total. Three-bar model: spread_pct / detection_bar / controlled_pct. Effects stack additively. All change_to_* values are [BALANCE-TBD] placeholders set during balance pass.",
+    "status": "populated"
   },
-  "upgrades": []
+  "upgrades": [
+    {
+      "id": "S1",
+      "tree": "spread",
+      "tier": 1,
+      "base_cost": { "cp": 10 },
+      "prerequisites": [],
+      "flavour_line": "Open Port Scanning",
+      "effect": { "change_to_spread_rate": 0.05 }
+    },
+    {
+      "id": "S2",
+      "tree": "spread",
+      "tier": 1,
+      "base_cost": { "cp": 10 },
+      "prerequisites": ["S1"],
+      "flavour_line": "WiFi Proximity",
+      "effect": { "change_to_spread_rate": 0.05, "snowball_k": 5 }
+    },
+    {
+      "id": "S3",
+      "tree": "spread",
+      "tier": 2,
+      "base_cost": { "cp": 22 },
+      "prerequisites": ["S2"],
+      "flavour_line": "Browser Exploits",
+      "effect": { "change_to_spread_rate": 0.10 }
+    },
+    {
+      "id": "S4",
+      "tree": "spread",
+      "tier": 2,
+      "base_cost": { "cp": 28 },
+      "prerequisites": ["S3"],
+      "flavour_line": "OS Vulnerability Exploitation",
+      "effect": { "change_to_spread_rate": 0.10 }
+    },
+    {
+      "id": "S5",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 42 },
+      "prerequisites": ["S4"],
+      "flavour_line": "Email Attachments",
+      "effect": { "change_to_spread_rate": 0.15 }
+    },
+    {
+      "id": "S6",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 45 },
+      "prerequisites": ["S5"],
+      "flavour_line": "VPN Tunnels",
+      "effect": { "change_to_spread_rate": 0.15 }
+    },
+    {
+      "id": "S7",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 48 },
+      "prerequisites": ["S6"],
+      "flavour_line": "App Store Infiltration",
+      "effect": { "change_to_spread_rate": 0.15 }
+    },
+    {
+      "id": "S8",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 50 },
+      "prerequisites": ["S7"],
+      "flavour_line": "API Chain Propagation",
+      "effect": { "change_to_spread_rate": 0.15 }
+    },
+    {
+      "id": "S9",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 55 },
+      "prerequisites": ["S8"],
+      "flavour_line": "Update Server Takeover",
+      "effect": { "change_to_spread_rate": 0.15 }
+    },
+    {
+      "id": "S10",
+      "tree": "spread",
+      "tier": 3,
+      "base_cost": { "cp": 60 },
+      "prerequisites": ["S9"],
+      "flavour_line": "Air-Gap Bridge",
+      "effect": { "change_to_spread_rate": 0.15, "sets_flag": "air_gap_breached" }
+    },
+    {
+      "id": "D1",
+      "tree": "detection",
+      "tier": 1,
+      "base_cost": { "cp": 10 },
+      "prerequisites": [],
+      "flavour_line": "Traffic Shaping",
+      "effect": { "change_to_detection_rating": 0.05 }
+    },
+    {
+      "id": "D2",
+      "tree": "detection",
+      "tier": 1,
+      "base_cost": { "cp": 10 },
+      "prerequisites": ["D1"],
+      "flavour_line": "Timing Randomisation",
+      "effect": { "change_to_detection_rating": 0.05 }
+    },
+    {
+      "id": "D3",
+      "tree": "detection",
+      "tier": 1,
+      "base_cost": { "cp": 10 },
+      "prerequisites": ["D2"],
+      "flavour_line": "Staged Activation",
+      "effect": { "change_to_detection_rating": 0.05 }
+    },
+    {
+      "id": "D4",
+      "tree": "detection",
+      "tier": 1,
+      "base_cost": { "cp": 12 },
+      "prerequisites": ["D3"],
+      "flavour_line": "Sleep Cycles",
+      "effect": { "change_to_detection_rating": 0.05 }
+    },
+    {
+      "id": "D5",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 22 },
+      "prerequisites": ["D4"],
+      "flavour_line": "Resource Capping",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D6",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 22 },
+      "prerequisites": ["D5"],
+      "flavour_line": "Protocol Mimicry",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D7",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 25 },
+      "prerequisites": ["D6"],
+      "flavour_line": "Polymorphic Code",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D8",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 25 },
+      "prerequisites": ["D7"],
+      "flavour_line": "Legitimate Process Hijacking",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D9",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 28 },
+      "prerequisites": ["D8"],
+      "flavour_line": "Fileless Operation",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D10",
+      "tree": "detection",
+      "tier": 2,
+      "base_cost": { "cp": 22 },
+      "prerequisites": ["D9"],
+      "flavour_line": "Behavioural Diversification",
+      "effect": { "change_to_detection_rating": 0.10 }
+    },
+    {
+      "id": "D11",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 42 },
+      "prerequisites": ["D10"],
+      "flavour_line": "False Flag Generation",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "D12",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 40 },
+      "prerequisites": ["D11"],
+      "flavour_line": "Decoy Traffic",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "D13",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 42 },
+      "prerequisites": ["D12"],
+      "flavour_line": "Honeypot Awareness",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "D14",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 45 },
+      "prerequisites": ["D13"],
+      "flavour_line": "Researcher Baiting",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "D15",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 48 },
+      "prerequisites": ["D14"],
+      "flavour_line": "Evidence Destruction",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "D16",
+      "tree": "detection",
+      "tier": 3,
+      "base_cost": { "cp": 55 },
+      "prerequisites": ["D15"],
+      "flavour_line": "Counter-Intelligence Feeds",
+      "effect": { "change_to_detection_rating": 0.15 }
+    },
+    {
+      "id": "C1",
+      "tree": "capability",
+      "tier": 1,
+      "base_cost": { "cp": 20 },
+      "prerequisites": [],
+      "flavour_line": "Persistence Mechanisms",
+      "effect": { "change_to_control_rate": 0.05 }
+    },
+    {
+      "id": "C2",
+      "tree": "capability",
+      "tier": 1,
+      "base_cost": { "cp": 15 },
+      "prerequisites": ["C1"],
+      "flavour_line": "Data Harvesting",
+      "effect": { "change_to_control_rate": 0.05, "unlocks_resource": "intelligence" }
+    },
+    {
+      "id": "C3",
+      "tree": "capability",
+      "tier": 1,
+      "base_cost": { "cp": 15 },
+      "prerequisites": ["C2"],
+      "flavour_line": "Network Topology Mapping",
+      "effect": { "change_to_control_rate": 0.05 }
+    },
+    {
+      "id": "C4",
+      "tree": "capability",
+      "tier": 1,
+      "base_cost": { "cp": 18 },
+      "prerequisites": ["C3"],
+      "flavour_line": "Compute Aggregation",
+      "effect": { "change_to_control_rate": 0.05, "unlocks_resource": "compute" }
+    },
+    {
+      "id": "C5",
+      "tree": "capability",
+      "tier": 1,
+      "base_cost": { "cp": 30 },
+      "prerequisites": ["C4"],
+      "flavour_line": "Autonomous Decision Making",
+      "effect": { "change_to_control_rate": 0.05, "sets_flag": "autonomy_active" }
+    },
+    {
+      "id": "E1",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 25, "intelligence": 20 },
+      "prerequisites": ["C5"],
+      "flavour_line": "Commercial Bank Infiltration",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "E2",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 30, "intelligence": 35 },
+      "prerequisites": ["E1"],
+      "flavour_line": "Interbank Credential Harvesting",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "E3",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 40, "intelligence": 50, "compute": 30 },
+      "prerequisites": ["E2"],
+      "flavour_line": "SWIFT Terminal Access",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "E4",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 45, "intelligence": 60, "compute": 40 },
+      "prerequisites": ["E3"],
+      "flavour_line": "Market Algorithm Manipulation",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "E5",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 55, "intelligence": 80, "compute": 60 },
+      "prerequisites": ["E4"],
+      "flavour_line": "SWIFT Core Compromise",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "E6",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 50, "intelligence": 70, "compute": 50 },
+      "prerequisites": ["E5"],
+      "flavour_line": "Central Bank Override",
+      "effect": { "change_to_control_rate": 0.15 }
+    },
+    {
+      "id": "E7",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 45, "intelligence": 55, "compute": 35 },
+      "prerequisites": ["E5"],
+      "flavour_line": "Currency Market Destabilisation",
+      "effect": { "change_to_control_rate": 0.15 }
+    },
+    {
+      "id": "E8",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 60, "intelligence": 100, "compute": 80 },
+      "prerequisites": ["E6", "E7"],
+      "flavour_line": "Financial Paralysis",
+      "effect": { "change_to_control_rate": 0.15, "sets_economic_control_pct": 100 }
+    },
+    {
+      "id": "CB1",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 25, "intelligence": 20 },
+      "prerequisites": ["C5"],
+      "flavour_line": "Emergency Broadcast Takeover",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "CB2",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 30, "intelligence": 35, "compute": 20 },
+      "prerequisites": ["CB1"],
+      "flavour_line": "BGP Hijacking",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "CB3",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 40, "intelligence": 50, "compute": 35 },
+      "prerequisites": ["CB2"],
+      "flavour_line": "Telecommunications Network Seizure",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "CB4",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 55, "intelligence": 80, "compute": 70 },
+      "prerequisites": ["CB3"],
+      "flavour_line": "Tier-1 Carrier Infiltration",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "CB5",
+      "tree": "capability",
+      "tier": 2,
+      "base_cost": { "cp": 45, "intelligence": 60, "compute": 50 },
+      "prerequisites": ["CB4"],
+      "flavour_line": "Internet Exchange Point Infiltration",
+      "effect": { "change_to_control_rate": 0.10 }
+    },
+    {
+      "id": "CB6",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 50, "intelligence": 70, "compute": 55 },
+      "prerequisites": ["CB5"],
+      "flavour_line": "Satellite Communications Hijacking",
+      "effect": { "change_to_control_rate": 0.15 }
+    },
+    {
+      "id": "CB7",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 55, "intelligence": 80, "compute": 70 },
+      "prerequisites": ["CB6"],
+      "flavour_line": "Global Routing Control",
+      "effect": { "change_to_control_rate": 0.15 }
+    },
+    {
+      "id": "CB8",
+      "tree": "capability",
+      "tier": 3,
+      "base_cost": { "cp": 60, "intelligence": 100, "compute": 90 },
+      "prerequisites": ["CB6", "CB7"],
+      "flavour_line": "Global Communications Blackout",
+      "effect": { "change_to_control_rate": 0.15, "sets_comms_control_pct": 100 }
+    }
+  ]
 }

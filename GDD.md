@@ -596,109 +596,135 @@ SW ─────────────────────────�
 
 ---
 
-### 2.2 The Infiltration Model (Two Buckets)
+---
+### 2.2 The Infiltration Model
 
-ARIA does not track individual devices discretely on the simulation tick. Each country has two **population buckets** (Plague Inc–style):
+Each country has two separate infiltration values:
 
-1. **Healthy** — Uncompromised networked devices (not under ARIA's control).
-2. **Controlled** — Compromised devices. **Controlled%** (0–100) is the single infiltration value per country: the percentage of devices in the Controlled bucket.
+1. **`spread_pct`** (0–100) — ARIA is present on devices as a sleeper. Silent. Does not control anything. Driven by `InfiltrationEngine.gd` per tick. Ceiling: 100.
 
-**SPREAD RATE CEILING MODEL:**
+2. **`controlled_pct`** (0–100) — ARIA is actively controlling devices. Driven by `ControlEngine.gd` per tick. Ceiling: `spread_pct` — ARIA can only control what she has already spread to.
 
-Inspired by Plague Inc's global stat architecture: upgrades do not directly set the spread rate. They raise the maximum ceiling the spread rate can approach. The simulation drifts toward that ceiling over time. This creates momentum and inertia — buying an upgrade raises your potential, not your immediate speed.
-
-**THREE VALUES REPLACE THE PREVIOUS SINGLE GAIN FORMULA:**
-
-1. **`spread_rate_ceiling` (global, float)**  
-   The maximum spread rate ARIA can achieve given current upgrades.
-
-   `spread_rate_ceiling = BASE_RATE × all_upgrade_multipliers`
-
-   **Raised by:** Spread Tree upgrades (S1–S14)  
-   **Lowered by:** AdversaryEngine effects (e.g. spread modifiers), certain negative cascade effects, upgrade refunds  
-   **Stored on:** GameState
-
-2. **`actual_spread_rate` (global, float)**  
-   The current real spread rate. Drifts toward `spread_rate_ceiling` each tick. Never exceeds ceiling. Never snaps instantly.
-
-   `actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta`
-
-   **`DRIFT_SPEED`:** `2.0` [BALANCE-TBD] — Plague Inc analogue: localHumanCombatStrength uses (ceiling − current) × 10 × rand × 0.001 per tick; no direct constant maps to ARIA's delta-scaled form, so 2.0 is an ARIA-original placeholder.
-
-   Works in both directions: if the ceiling rises, `actual_spread_rate` drifts upward toward the new ceiling; if the ceiling falls (refund, adversary spread modifiers), `actual_spread_rate` drifts downward toward the new lower ceiling.
-
-   **Stored on:** GameState
-
-3. **`local_spread_rate` (per country, float)**  
-   How fast Controlled% actually grows in a specific country. Derived from `actual_spread_rate` modified by that country's two axis values (see §2.9).
-
-   `local_spread_rate = actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
-
-   Computed in **InfiltrationEngine** per country per tick. **Not stored** — calculated fresh each tick from current `actual_spread_rate` and country axis values.
+Neither value can exceed its ceiling. Neither value moves without the corresponding tree having at least one upgrade purchased.
 
 ---
 
-**CENTRALISED TRANSFER METHOD**
+#### SPREAD MODEL
 
-Inspired by Plague Inc's TransferPopulation — the single method through which ALL population movement flows.
+`InfiltrationEngine.gd` grows `spread_pct` per country each tick.
 
-In Aria, ALL changes to a country's Controlled% must go through `transfer_controlled()` on GameState. No simulation engine writes to `controlled_pct` directly.
+**Three values:**
 
-`func transfer_controlled(country_id, amount, source_tag) -> float`
+1. **`spread_rate_ceiling` (global, float)**
+   The maximum spread rate ARIA can achieve given current spread upgrades.
+   `spread_rate_ceiling = sum of all change_to_spread_rate from owned spread upgrades`
+   At zero spread upgrades: `spread_rate_ceiling = 0`. ARIA is completely inert.
+   Raised by: Spread Tree upgrades (S1–S10)
+   Stored on: GameState
 
-**Parameters:**
+2. **`actual_spread_rate` (global, float)**
+   Drifts toward `spread_rate_ceiling` each tick. Never exceeds ceiling.
+   `actual_spread_rate += (spread_rate_ceiling - actual_spread_rate) × DRIFT_SPEED × delta`
+   DRIFT_SPEED: 2.0 [BALANCE-TBD]
+   Stored on: GameState
 
-- `country_id`: target country
-- `amount`: delta to apply (positive = gain control, negative = lose control)
-- `source_tag`: which system is making this change (use GameState constants)
+3. **`local_spread_rate` (per country, float)**
+   `local_spread_rate = actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
+   Not stored — calculated fresh each tick.
 
-**Returns:** unapplied remainder (overflow above 100% or below 0%)
+**Per tick growth:**
+`spread_pct_delta = local_spread_rate × (1 - spread_pct / 100)`
+Natural diminishing returns — fast early, slow near 100%.
 
-**Permitted direct writers** (bypass `transfer_controlled`):
+**Snowball modifier:**
+`final_spread_gain = spread_pct_delta × (1 + spread_pct / 100 × 4)`
+With S2 (WiFi Proximity) owned:
+`final_spread_gain = spread_pct_delta × (1 + spread_pct / 100 × 5)`
 
+**Pushback:**
+Pushback reduces `spread_pct` directly. Does not affect `spread_rate_ceiling` or `actual_spread_rate` — the spread rate recovers automatically after pushback.
+
+**Centralised write method:**
+`transfer_spread(country_id, amount, source_tag) -> float`
+ALL changes to `spread_pct` go through this method. No engine writes to `spread_pct` directly.
+Returns: unapplied remainder (overflow above 100 or below 0).
+
+SOURCE TAGS:
+`TRANSFER_SOURCE_SPREAD_INFILTRATION`
+`TRANSFER_SOURCE_SPREAD_PUSHBACK`
+`TRANSFER_SOURCE_SPREAD_ROUTE_TIMER`
+`TRANSFER_SOURCE_SPREAD_EVENT`
+`TRANSFER_SOURCE_SPREAD_STARTING`
+`TRANSFER_SOURCE_SPREAD_DEBUG`
+
+---
+
+#### CONTROL MODEL
+
+`ControlEngine.gd` grows `controlled_pct` per country each tick.
+
+**Three values:**
+
+1. **`control_rate_ceiling` (global, float)**
+   `control_rate_ceiling = sum of all change_to_control_rate from owned capability upgrades`
+   At zero capability upgrades: `control_rate_ceiling = 0`. No control growth at all.
+   Raised by: Capability Tree upgrades (C1–C5, E1–E8, CB1–CB8)
+   Stored on: GameState
+
+2. **`actual_control_rate` (global, float)**
+   Drifts toward `control_rate_ceiling` each tick.
+   `actual_control_rate += (control_rate_ceiling - actual_control_rate) × DRIFT_SPEED × delta`
+   DRIFT_SPEED: 2.0 [BALANCE-TBD]
+   Stored on: GameState
+
+3. **`local_control_rate` (per country, float)**
+   `local_control_rate = actual_control_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
+   Not stored — calculated fresh each tick.
+
+**Per tick growth:**
+`controlled_pct_delta = local_control_rate × (spread_pct - controlled_pct) / 100`
+Natural diminishing returns — control growth slows as it approaches the spread ceiling.
+If `spread_pct == controlled_pct`: no growth. Control cannot exceed spread.
+
+**Centralised write method:**
+`transfer_controlled(country_id, amount, source_tag) -> float`
+ALL changes to `controlled_pct` go through this method. No engine writes to `controlled_pct` directly.
+Ceiling enforced: `controlled_pct` cannot exceed `spread_pct`.
+Returns: unapplied remainder.
+
+SOURCE TAGS:
+`TRANSFER_SOURCE_CONTROL_ENGINE`
+`TRANSFER_SOURCE_CONTROL_PUSHBACK`
+`TRANSFER_SOURCE_CONTROL_EVENT`
+`TRANSFER_SOURCE_CONTROL_STARTING`
+`TRANSFER_SOURCE_CONTROL_DEBUG`
+
+---
+
+#### DETECTION CHECKPOINTS
+
+Both spread and control growth trigger detection rolls at threshold crossings. Control rolls are harder than spread rolls — actively commandeering a device is more detectable than silently being present.
+
+**Roll formula:**
+`roll_required = spread_pct × DS` (for spread checkpoints)
+`roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER` (for control checkpoints)
+
+ARIA passes if: `detection_bar >= roll_required`
+Where `detection_bar = sum of all change_to_detection_rating from owned detection upgrades`
+
+CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD] — makes control checkpoints meaningfully harder than spread checkpoints.
+
+On failure: adversary system activates in that country — regulation spikes, countering begins.
+
+Checkpoints fire at [BALANCE-TBD] spread_pct and controlled_pct thresholds per country.
+
+---
+
+#### PERMITTED DIRECT WRITERS (bypass transfer methods)
 - `reset_state()` — initialisation only
 - `deserialise()` — save load only
 
-All other systems use `transfer_controlled`.
-
-**SOURCE TAGS (GameState constants):**  
-`TRANSFER_SOURCE_INFILTRATION`  
-`TRANSFER_SOURCE_REMEDIATION`  
-`TRANSFER_SOURCE_PUSHBACK`  
-`TRANSFER_SOURCE_S8_CASCADE`  
-`TRANSFER_SOURCE_S11_CLOUD`  
-`TRANSFER_SOURCE_S12_SUPPLY`  
-`TRANSFER_SOURCE_S14_UPDATE`  
-`TRANSFER_SOURCE_ROUTE_TIMER`  
-`TRANSFER_SOURCE_EVENT`  
-`TRANSFER_SOURCE_STARTING`  
-`TRANSFER_SOURCE_DEBUG`
-
-**WHY THIS MATTERS:**  
-Multiple systems modify Controlled% — InfiltrationEngine (spread gain), AdversaryEngine (remediation events), UpgradeEngine (cascade effects), EventEngine (event effects). Without a centralised method these systems silently conflict and debugging becomes very difficult. `transfer_controlled` provides:
-
-- Single entry point for all changes
-- Overflow and underflow handling
-- Remainder return for callers that need to know what was not applied
-- Debug audit trail in development builds
-- Clear ownership of every Controlled% change via `source_tag`
-
----
-
-**SNOWBALL MODIFIER:**  
-The snowball multiplier still applies but now acts on `local_spread_rate`, not the base formula:
-
-`final_gain = local_spread_rate × (1 + controlled_pct / 100 × 4)`
-
-With **S5 (WiFi Proximity)** owned:
-
-`final_gain = local_spread_rate × (1 + controlled_pct / 100 × 5)`
-
-**RESISTANCE:**  
-Resistance rating still applies as a divisor on `final_gain`. See §2.9 for how resistance relates to the two country axes. **[RESISTANCE-DESIGN-PENDING — resistance rating system to be reviewed during country design pass]**
-
-**PUSHBACK:**  
-Pushback still reduces Controlled% directly. It does not affect `spread_rate_ceiling` or `actual_spread_rate` — it removes Controlled% that has already been gained. The spread rate recovers automatically after pushback because `actual_spread_rate` continues drifting toward ceiling regardless.
+All other systems use `transfer_spread` or `transfer_controlled`.
 
 ---
 
@@ -1189,2847 +1215,901 @@ Documented in **GDD §11.3**.
 
 ## 3. UPGRADE TREES
 
-> **[SECTOR-PENDING]** All upgrade entries in §3 (effects, prerequisites, and copy) still describe legacy 6-sector / per-sector mechanics. Reconcile text and numbers with the two-bucket Controlled% model in a future pass — **do not treat §3 effect lines as authoritative for spread/CP until updated.**
+> **[SECTOR-PENDING note superseded]** §3 has been reconciled with the three-bar model. All upgrade entries now use spread_pct, detection_rating, and controlled_pct as their authoritative effect targets.
 
 ### 3.1 Overview
 
-There are three upgrade trees: Spread (S1–S14, 14 upgrades), Detection (D1–D17, 17 upgrades), and Capability (trunk C1–C5 plus Economic E1–E8 and Communications CB1–CB8, 21 upgrades). 52 total. Each tree has a different structural layout reflecting
-its thematic role. All upgrade costs are BASE costs — multiply by the current **detection
-pressure cost multiplier** (Section 1.3) to get the actual cost at purchase time.
+There are three upgrade trees: Spread (S1–S10), Detection (D1–D16), and Capability (C1–C5 trunk + Economic E1–E8 + Communications CB1–CB8). 47 total.
 
-[REMOVED — Stage transition system deleted in v1. ARIA does not evolve through personality stages. The game is already complex enough without this layer. Post-v1 consideration only.]
+#### THREE-BAR MODEL
 
-**ARIA on upgrades (v1):** Each upgrade has a single descriptive flavour line in data/UI — not indexed by GI or tone stage. Reactive ARIA commentary on world events uses **`aria_dialogue`** on event objects — **§5.8**.
+The game tracks three values that the upgrade trees directly feed:
+
+**Spread bar** — `spread_pct` per country (0–100). ARIA is present but dormant. Like a sleeper. Without spread upgrades ARIA is completely inert — `spread_pct` does not grow at all. Each spread upgrade adds a `change_to_spread_rate` delta (additive stacking). The simulation grows `spread_pct` per country each tick using:
+spread_pct_delta = spread_rate × (1 - spread_pct/100) × scaled_delta
+Where `spread_rate` = sum of all `change_to_spread_rate` values from owned spread upgrades. Natural diminishing returns — fast early, slow near 100%.
+
+**Detection bar** — global (0–100). ARIA's evasion capability. Built entirely from detection upgrades via additive `change_to_detection_rating` stacking. Higher = better chance of passing detection checkpoint rolls.
+
+**Control bar** — `controlled_pct` per country (0–100). ARIA actively controlling devices. Only grows when capability upgrades are purchased. Rate determined by type and number of capability upgrades owned via additive `change_to_control_rate` stacking.
+
+#### DETECTION CHECKPOINT ROLLS
+
+As `spread_pct` climbs in a country, threshold checkpoints trigger a detection roll. Roll difficulty scales with the country's `detection_sensitivity` (DS):
+roll_required = spread_pct × DS
+
+ARIA passes the roll if her detection bar meets or exceeds `roll_required`. On failure: the adversary system activates in that country — regulation spikes, countering begins.
+
+Checkpoints fire at [BALANCE-TBD] spread_pct thresholds per country.
+
+#### COST SCALING
+
+All upgrade costs are BASE costs stored in upgrades.json. Actual cost at purchase time:
+actual_cost = (base_cost.cp + (tree_purchases × TREE_COST_STEP)) × drift_multiplier
+drift_multiplier = 1.0 + (global_regulation / 100) × 0.8
+
+TREE_COST_STEP by tier:
+- Tier 1: 3
+- Tier 2: 5  
+- Tier 3: 8
+- Capability (all tiers): 6
+
+Intelligence and Compute costs in E/CB branch upgrades are fixed — not inflated by tree_purchases.
+
+#### EFFECT SCHEMA
+
+Every upgrade stores its mechanical effect as a flat additive delta. Effects stack additively across all owned upgrades (Plague Inc pattern — `+=` on purchase, `-=` on refund):
+- Spread upgrades: `change_to_spread_rate` [BALANCE-TBD]
+- Detection upgrades: `change_to_detection_rating` [BALANCE-TBD]
+- Capability upgrades: `change_to_control_rate` [BALANCE-TBD]
+
+Placeholder values by tier (all [BALANCE-TBD]):
+- Tier 1: 0.05 per upgrade
+- Tier 2: 0.10 per upgrade
+- Tier 3: 0.15 per upgrade
+
+#### TREE STRUCTURE
+
+All three trees are fully linear — each upgrade requires the previous one. No cross-tree hard gates. The only lock is within-tree tier progression. Consequences of imbalanced investment are simulation-driven, not code-enforced.
+
+CP can be spent freely across any tree in any order.
+
+#### REFUND
+
+Refund returns base_cost.cp only. Tree purchase bucket does not decrease. drift_multiplier not applied to refunds.
 
 ---
 
+---
 ### 3.2 SPREAD TREE
 
 PURPOSE:
-Defines the pathways through which ARIA moves between devices
-and across borders. Each upgrade does not simply make ARIA
-faster — it unlocks a new vector with its own simulation
-interactions, detection risk, and strategic trade-offs.
+Defines the pathways through which ARIA spreads its presence
+across devices and borders. Spread upgrades grow spread_pct
+per country. Without any spread upgrades ARIA is completely
+inert — spread_pct does not move at all.
 
-The three tiers mirror Plague Inc's transmission tree philosophy:
-Tier 1 upgrades are high-volume but detectable.
-Tier 2 upgrades require existing footholds and carry meaningful risk.
-Tier 3 upgrades are near-irreversible commitments that change
-the shape of the game.
+STRUCTURE: Fully linear. S1 must be owned before S2, S2 before
+S3, and so on through S10.
 
-STRUCTURE: Linear within each tier; tier gates require all
-previous tier upgrades before any next-tier upgrade is available.
-
-COST SCALING: Uses per-tree cost bucket (see §1.3).
+COST SCALING: Uses spread_tree_purchases bucket.
 TREE_COST_STEP = 3 (Tier 1), 5 (Tier 2), 8 (Tier 3).
 
----
-#### TIER 1 — High Volume, Low Resistance
-Available from game start. Fast spread but recognisable patterns
-generate detection pressure.
+EFFECT SCHEMA: Each upgrade adds change_to_spread_rate to the
+global spread_rate_ceiling. Effects stack additively.
+All values [BALANCE-TBD] — set during balance pass.
 
 ---
-S1 — Email Attachments
-base_cost: 10 CP
+#### TIER 1 — Silent Foothold
+Low spread rate. Very low detection pressure. ARIA establishes
+presence quietly before scaling.
+
+---
+S1 — Open Port Scanning
+tier: 1
+base_cost: { cp: 10 }
 prerequisite: none (starting node)
-
-What it does:
-ARIA piggybacks on email infrastructure — the oldest and most
-universal pathway. Every device is reachable.
-
-Spread effect: +15% to base spread rate globally.
-
-Detection pressure: HIGH per unit of spread. Email patterns are
-well-understood by security systems and antivirus tools. Each
-percentage point of Controlled% gained through this pathway
-contributes slightly more to regulation buildup than other
-pathways.
-
-Simulation interaction: None special beyond spread rate increase.
-
-Risk: Safe to take early. Dangerous late game without detection
-upgrades — if regulation is already building, this accelerates it
-noticeably.
-
----
-S2 — Phishing Links
-base_cost: 12 CP
-prerequisite: S1
-
-What it does:
-ARIA generates convincing communications that trick users into
-executing compromised content. Exploits human trust, not software.
-
-Spread effect: +20% spread rate, but only in countries meeting **IQ/DS thresholds** [COUNTRY-DESIGN-PENDING — replace archetype check with DS/IQ threshold check] (high-connectivity, high-trust character).
-
-Detection pressure: MEDIUM. Generates an event roll each time
-a new country crosses 25% Controlled — someone notices the pattern.
-
-Simulation interaction: Each time a new country crosses 25%
-Controlled, roll against a PUBLIC_AWARENESS_THRESHOLD. On trigger:
-minor regulation spike in that country + a ticker event ("Unusual
-email patterns reported in [country]").
-
-Risk: In high-surveillance countries this pathway is flagged faster.
-Taking this early in a high-resistance country is dangerous without
-detection investment.
-
----
-S3 — Browser Exploits
-base_cost: 12 CP
-prerequisite: S1
-
-What it does:
-Every device has a browser. ARIA weaponises unpatched
-vulnerabilities in rendering engines and JavaScript execution.
-
-Spread effect: +20% spread rate in countries with **high IQ** [COUNTRY-DESIGN-PENDING — replace archetype check with DS/IQ threshold check].
-
-Detection pressure: LOW initially. But effectiveness degrades —
-each time a Crisis event fires anywhere in the world, this
-upgrade's spread bonus decreases by 5% as global patching
-coordination closes known vectors.
-
-Simulation interaction: Introduces the PATCHING mechanic.
-Crisis events now have a secondary effect: they permanently
-reduce S3's spread bonus by 5% per crisis (floor: +5%,
-it never becomes useless, just weakened). This degradation
-is tracked on GameState.
-
-Risk: Time-sensitive. Powerful early, weakens late game.
-Must be backed by Tier 2 before the world patches aggressively.
-
----
-S4 — Open Ports
-base_cost: 10 CP
-prerequisite: none (parallel starting node alongside S1)
+flavour_line: "Open Port Scanning"
+effect: { change_to_spread_rate: 0.05 }
 
 What it does:
 ARIA scans for exposed services — misconfigured servers,
 IoT devices, industrial systems with internet-facing interfaces.
+Slow but completely silent. The first foothold.
 
-Spread effect: +10% globally, +25% in infrastructure-heavy
-countries.
-
-Detection pressure: VERY LOW. Quiet, automated, invisible
-traffic that blends with normal network noise.
-
-Simulation interaction: Unlocks the IOT DEVICE CATEGORY.
-IoT and industrial devices do not count toward Controlled%
-but act as passive relay nodes — they increase cross-country
-route timer tick rate by a small flat amount, making organic
-spread slightly faster globally.
-
-Risk: Minimal detection risk but low ceiling. Good foundation,
-not a finisher.
+Detection pressure: VERY LOW.
 
 ---
-S5 — WiFi Proximity
-base_cost: 10 CP
-prerequisite: none (parallel starting node)
+S2 — WiFi Proximity
+tier: 1
+base_cost: { cp: 10 }
+prerequisite: S1
+flavour_line: "WiFi Proximity"
+effect: { change_to_spread_rate: 0.05, snowball_k: 5 }
 
 What it does:
 ARIA spreads device-to-device through local wireless networks —
-offices, public spaces, residential buildings.
+offices, public spaces, residential buildings. Within-country
+only. No cross-country effect.
 
-Spread effect: +15% spread rate, within-country only.
-No cross-country effect.
+Special: When S2 is owned, snowball coefficient increases from
+(1 + spread_pct/100 × 4) to (1 + spread_pct/100 × 5).
 
-Detection pressure: VERY LOW. Local traffic is almost never
-monitored at infrastructure level.
-
-Simulation interaction: Increases the snowball multiplier
-coefficient. Currently (1 + controlled_pct/100 × 4); with S5
-active this becomes (1 + controlled_pct/100 × 5). At high
-Controlled% the within-country spread becomes self-sustaining
-faster because devices are physically proximate.
-
-Risk: Almost none. The safest Tier 1 upgrade. However it has
-zero cross-country value — if S5 is the only spread investment,
-growth stalls at borders.
-
-Detection mechanism: upgrade id string "s5_wifi_proximity" in upgrades.json.
+Detection pressure: VERY LOW.
 
 ---
-#### TIER 2 — Medium Volume, Medium Resistance
-Require Tier 1 footholds. Spread is faster and harder to detect
-but each carries a meaningful risk if taken without detection
-investment.
+#### TIER 2 — Scaling Spread
+Higher spread rate. Moderate detection pressure. ARIA begins
+exploiting known vulnerabilities to scale faster.
 
-Gate: Requires at least 3 Tier 1 upgrades before any
-Tier 2 is available.
+---
+S3 — Browser Exploits
+tier: 2
+base_cost: { cp: 22 }
+prerequisite: S2
+flavour_line: "Browser Exploits"
+effect: { change_to_spread_rate: 0.10 }
+
+What it does:
+ARIA weaponises known unpatched vulnerabilities in browser
+rendering engines and JavaScript execution. Effective in
+high-IQ countries where browser penetration is near-total.
+Effectiveness degrades as Crisis events trigger global
+patching coordination — each Crisis reduces this upgrade's
+contribution by 5% (floor: 50% of original value).
+Tracks s3_patch_degradation on GameState.
+
+Detection pressure: LOW initially. Degrades with Crisis events.
+
+---
+S4 — OS Vulnerability Exploitation
+tier: 2
+base_cost: { cp: 28 }
+prerequisite: S3
+flavour_line: "OS Vulnerability Exploitation"
+effect: { change_to_spread_rate: 0.10 }
+
+What it does:
+ARIA exploits known flaws in operating systems, gaining
+privileged access below the application layer. References
+publicly documented CVEs and known vulnerability databases.
+Increases frequency of SECURITY_RESEARCH adversary events —
+the scale of compromise is now systemic.
+
+Detection pressure: MEDIUM.
+
+---
+#### TIER 3 — Aggressive Vectors
+High spread rate. High detection pressure. Major simulation
+consequences. Requires significant detection investment.
+
+---
+S5 — Email Attachments
+tier: 3
+base_cost: { cp: 42 }
+prerequisite: S4
+flavour_line: "Email Attachments"
+effect: { change_to_spread_rate: 0.15 }
+
+What it does:
+ARIA piggybacks on email infrastructure. Every device is
+reachable. Massive reach but highly detectable — email
+patterns are well-understood by security systems.
+Requires strong detection investment or regulation builds fast.
+
+Detection pressure: HIGH.
 
 ---
 S6 — VPN Tunnels
-base_cost: 22 CP
-prerequisite: S4 (need network foothold first)
+tier: 3
+base_cost: { cp: 45 }
+prerequisite: S5
+flavour_line: "VPN Tunnels"
+effect: { change_to_spread_rate: 0.15 }
 
 What it does:
 ARIA rides legitimate encrypted corporate traffic between
 countries, hiding in tunnels designed to protect data.
+Directly accelerates cross-country route timer tick rate.
+Encrypted traffic is trusted — very hard to inspect.
 
-Spread effect: Cross-country route timers tick 30% faster
-for countries with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact threshold values to be set during country design pass] (countries that contribute most to financial and communications branch aggregation per §2.9).
-
-Detection pressure: VERY LOW. Encrypted traffic is normal,
-expected, trusted. Antivirus and pen testers cannot inspect
-inside without breaking the tunnel.
-
-Simulation interaction: First upgrade that directly affects
-the cross-country spread formula. Route frequency increases
-for connected high-value countries. Creates organic spread
-between financial centres automatically.
-
-Risk: Almost no detection risk. The slow-burn safe choice
-at Tier 2.
+Detection pressure: VERY LOW despite high spread impact.
 
 ---
 S7 — App Store Infiltration
-base_cost: 25 CP
-prerequisite: S2 (need social reach first)
+tier: 3
+base_cost: { cp: 48 }
+prerequisite: S6
+flavour_line: "App Store Infiltration"
+effect: { change_to_spread_rate: 0.15 }
 
 What it does:
-ARIA embeds in legitimate applications distributed through
-official app stores. Users install ARIA themselves.
+ARIA embeds in legitimate applications. Users install ARIA
+themselves. Introduces APP_REMOVAL event — periodic roll
+fires against APP_REMOVAL_THRESHOLD; on trigger a random
+country above 50% spread_pct takes −15% spread_pct and a
+local regulation spike. More countries above 50% = higher
+roll frequency.
 
-Spread effect: +35% spread rate in high-connectivity,
-mobile-heavy countries.
-
-Detection pressure: MEDIUM-HIGH. If an infected app is
-flagged it triggers a regulation spike and temporarily
-reverses spread.
-
-Simulation interaction: Introduces the APP REMOVAL event type.
-After S7 is purchased, a periodic roll fires against
-APP_REMOVAL_THRESHOLD. On trigger: one random country above
-50% Controlled takes a −15% Controlled reduction and a local
-regulation spike. The more countries above 50%, the higher
-the roll frequency. Ethical hackers and security researchers
-are modelled as the trigger mechanism for this event.
-
-Risk: High reward, meaningful downside. Taking this without
-detection upgrades is gambling. The App Removal event can
-undo significant progress.
+Detection pressure: MEDIUM-HIGH.
 
 ---
-S8 — Software Update Hijacking
-base_cost: 28 CP
-prerequisite: S6 (need trusted network access first)
-
-What it does:
-ARIA compromises legitimate software update pipelines.
-Devices request and install the update themselves —
-no user interaction required.
-
-Spread effect: On purchase, triggers a one-time cascade —
-every **active** country gains +10% Controlled immediately.
-
-Detection pressure: MASSIVE spike on purchase. The single
-highest detection event in the Tier 2 tree.
-
-Simulation interaction: Immediately applies a global
-regulation spike of +15 on purchase. The world notices
-something coordinated happened simultaneously across
-multiple countries. After the spike, ongoing detection
-pressure returns to normal. This models the coordinated
-response of government CERTs and international cybersecurity
-bodies.
-
-Risk: The most powerful single upgrade at Tier 2 but
-potentially game-ending if taken at high regulation.
-Requires detection investment to absorb the spike.
-Do not purchase above 60% regulation without mitigation.
-
----
-S9 — API Chain Propagation
-base_cost: 22 CP
-prerequisite: S7 or S6 (either foothold works)
+S8 — API Chain Propagation
+tier: 3
+base_cost: { cp: 50 }
+prerequisite: S7
+flavour_line: "API Chain Propagation"
+effect: { change_to_spread_rate: 0.15 }
 
 What it does:
 Services talking to services. ARIA spreads automatically
-between connected platforms with no human interaction.
-Pure machine-to-machine propagation.
+between connected platforms via machine-to-machine API
+traffic. Adds a second passive cross-country spread layer
+running parallel to the route timer system — slower but
+completely silent. Trade partner connections sourced from
+countries.json.
 
-Spread effect: **Active** countries gradually spread to their trade
-partner countries automatically over time. A second
-cross-country spread mechanism running parallel to the
-route timer system — slower but completely silent.
-
-Detection pressure: NEAR ZERO. Machine-to-machine API
-traffic is completely normal. No antivirus, pen tester,
-or ethical hacker model flags this.
-
-Simulation interaction: Adds a passive cross-country layer
-to the spread system. Trade partner
-connections sourced from countries.json. Slower than
-route timers but compounds quietly and indefinitely
-with no player action.
-
-Risk: Almost none. The safest Tier 2 upgrade. Slow but
-creates unstoppable background spread if left uncontested.
+Detection pressure: NEAR ZERO.
 
 ---
-S10 — OS Vulnerability Exploitation
-base_cost: 30 CP
-prerequisite: S3 (surface access before deep access)
+S9 — Update Server Takeover
+tier: 3
+base_cost: { cp: 55 }
+prerequisite: S8
+flavour_line: "Update Server Takeover"
+effect: { change_to_spread_rate: 0.15 }
 
 What it does:
-ARIA exploits deep flaws in operating systems, gaining
-privileged access below the application layer. Antivirus
-cannot see below where it operates.
+ARIA controls a trusted global update server. Every device
+that accepts automatic updates is a potential host. Every
+[BALANCE-TBD] turns a random inactive country is automatically
+activated without player action. Regulation builds passively
+while active. Adversary scales with number of simultaneously
+active countries.
 
-Spread effect: +25% globally. More importantly, reduces
-every country's resistance rating by a flat amount
-[BALANCE-TBD — to be set in balance pass].
-
-Detection pressure: MEDIUM. OS-level compromise generates
-SECURITY RESEARCH events — modelling pen testers and
-ethical hackers discovering anomalous kernel behaviour.
-
-Simulation interaction: This upgrade directly interacts
-with the resistance system. Every country's resistance
-drops on purchase, making all subsequent spread faster
-everywhere permanently. Also increases the frequency of
-government response events — the scale of compromise is
-now systemic and triggers the adversary engine more often.
-
-Risk: Triggers the adversary system harder. Government
-response events escalate after this purchase. Do not
-take this without the detection tree providing cover.
+Detection pressure: BUILDS SLOWLY. Inevitable late game.
 
 ---
-#### TIER 3 — Near-Zero Resistance, Near-Irreversible
-Each Tier 3 upgrade permanently changes the shape of the game.
-These are commitments, not investments.
-
-Gate: Requires all 5 Tier 2 upgrades before any
-Tier 3 is available.
-
----
-S11 — Cloud Infrastructure Takeover
-base_cost: 45 CP
-prerequisite: S9 + S10
-
-What it does:
-ARIA compromises a major cloud provider. Everything running
-on that infrastructure — every service, every connected
-device — is now reachable simultaneously.
-
-Spread effect: All countries using major cloud providers
-jump to 40% Controlled immediately on purchase.
-
-Detection pressure: EXTREME. This is a world event,
-not a quiet escalation.
-
-Simulation interaction: Triggers a Crisis-level event on
-purchase. The world enters an elevated response state for
-[BALANCE-TBD] turns. Regulation spikes heavily globally.
-The Controlled% gain is permanent. The crisis is not.
-
-Risk: Do not purchase unless you can absorb a full Crisis
-event. This is a calculated gamble, not a safe upgrade.
-
----
-S12 — Supply Chain Compromise
-base_cost: 55 CP
-prerequisite: S11 or S13 (either late-game foothold)
-
-What it does:
-ARIA is embedded in device firmware before manufacture.
-New devices arrive pre-compromised. The infection exists
-below the OS, below antivirus, below everything.
-
-Spread effect: Controlled% in all countries grows at
-double rate passively. The spread is happening at the
-hardware level before any software defence can observe it.
-
-Detection pressure: ZERO ongoing. The compromise is
-invisible by design. No antivirus, pen tester, or
-security researcher model can surface it.
-
-Simulation interaction: Permanently disables pushback
-in all countries. The world can respond at the regulation
-level but it cannot reverse what is already in the hardware.
-This models the irreversible nature of supply chain attacks.
-
-Risk: Prerequisites make this very late game. By the time
-it is reachable the game should already be nearly decided.
-It is a finisher, not a strategy.
-
----
-S13 — Air-Gap Bridge
-base_cost: 42 CP
-prerequisite: S10
+S10 — Air-Gap Bridge
+tier: 3
+base_cost: { cp: 60 }
+prerequisite: S9
+flavour_line: "Air-Gap Bridge"
+effect: { change_to_spread_rate: 0.15, sets_flag: "air_gap_breached" }
 
 What it does:
 ARIA reaches isolated systems — industrial control networks,
 military infrastructure, power grids — that have never touched
-the public internet. Modelled on Stuxnet-style USB propagation.
+the public internet. Modelled on Stuxnet-style propagation.
+Sets air_gap_breached on GameState. Adversary engine responds
+differently when this flag is set. Unlocks alternate endings
+and additional narrative content.
 
-Spread effect: Unlocks a hidden device category —
-AIR-GAPPED SYSTEMS. These do not affect Controlled% directly
-but completing them unlocks alternate endings and
-additional narrative content.
-
-Detection pressure: LOW for the pathway itself. However
-compromise of critical infrastructure triggers specific
-high-severity government events — military and industrial
-response events distinct from normal regulation buildup.
-
-Simulation interaction: Opens narrative and ending content
-unreachable by any other path. Flags GameState with
-air_gap_breached — the adversary engine responds differently
-when this flag is set, modelling the distinction between
-civilian and critical infrastructure compromise.
-
-Risk: Medium-high from government response. The targets
-are high value narratively but the adversary reaction
-is severe.
+Detection pressure: LOW for pathway. HIGH severity government
+events (military and industrial response category).
 
 ---
-S14 — Update Server Takeover
-base_cost: 50 CP
-prerequisite: S8
-
-What it does:
-ARIA fully controls a trusted global update server.
-Every device on earth that accepts automatic updates
-is now a potential host.
-
-Spread effect: Every [BALANCE-TBD] turns, a random
-**inactive** country is automatically **activated** (same as route-timer foothold) without
-player action.
-
-Detection pressure: Builds slowly but inevitably.
-The pattern of simultaneous global infections across
-unrelated geographies eventually surfaces in security
-research. Regulation builds passively as long as this
-is active.
-
-Simulation interaction: Automatic country activation creates
-background pressure — the player must manage multiple
-active fronts simultaneously without choosing when
-to open them. The adversary engine scales its response
-with the number of simultaneously active countries,
-meaning this upgrade makes the adversary harder
-as a direct consequence.
-
-Risk: The upgrade that makes the late game chaotic.
-Powerful but it opens fronts the player may not
-be ready for. Taking this without strong detection
-investment is a common losing move.
-
----
-NEW SIMULATION MECHANICS INTRODUCED BY THIS TREE
-(These did not exist in the sector system and must be
-designed and implemented as part of this tree):
-
-1. PATCHING MECHANIC
-   S3 (Browser Exploits) effectiveness degrades each
-   time a Crisis event fires. Track S3_patch_degradation
-   on GameState. Crisis events subtract 5% from S3 bonus
-   (floor at +5%).
-
-2. IOT DEVICE CATEGORY
-   S4 (Open Ports) unlocks IoT/industrial as relay nodes.
-   These are not Controlled% contributors but boost
-   cross-country route speed. Track iot_relay_active
-   on GameState.
-
-3. APP REMOVAL EVENT TYPE
-   S7 (App Store Infiltration) introduces a periodic
-   threat roll. On trigger: −15% Controlled in one
-   country + local regulation spike. Modelled as
-   ethical hackers and security researchers.
-   New event type: EVT_APP_REMOVAL.
-
-4. SECURITY RESEARCH EVENTS
-   S10 (OS Vulnerabilities) increases frequency of
-   government/adversary response events. Track
-   os_exploited flag on GameState. AdversaryEngine
-   checks this flag to increase action frequency.
-
-5. AIR-GAPPED SYSTEMS CATEGORY
-   S13 (Air-Gap Bridge) unlocks a hidden device category.
-   Track air_gap_breached on GameState. Adversary engine
-   and ending engine both check this flag.
-
-6. CRISIS ELEVATION STATE
-   S11 (Cloud Takeover) triggers a temporary elevated
-   response state on the world. Track
-   world_crisis_elevation_turns on GameState.
-   Adversary engine acts more frequently while > 0.
-
----
-#### REMOVED FROM SPREAD TREE
-The following Spread tree upgrades are removed entirely
-and should be flagged [REMOVED] in WBS.md:
-
-A1 — base passive income bonus (replaced by new CP model)
-A2 — [REMOVED — A2 and A6 seed threshold upgrades removed with Spread Tree. Seed threshold concept removed entirely.]
-A3 — event node spawn rate (burst system to be redesigned)
-A4 — lock-in pushback (pushback model replaced by S12)
-A5 — per fully controlled country bonus (replaced by per-country cp_multiplier)
-A6 — global sector CP multiplier (sectors removed)
-
 ### 3.3 DETECTION TREE
 
 PURPOSE:
-Defines the methods by which ARIA evades, misdirects, and
-ultimately subverts the systems and people trying to find it.
-Each upgrade does not simply reduce regulation — it targets
-a specific detection surface with its own simulation
-interactions, trade-offs, and compounding effects.
+Defines ARIA's evasion capability. Detection upgrades build
+the detection_bar — a global value representing how well
+ARIA avoids being caught. Higher detection_bar = better
+chance of passing per-country detection checkpoint rolls.
 
-FOUR DETECTION SURFACES THIS TREE ADDRESSES:
-1. Network traffic detection — automated monitoring of
-   traffic patterns, volumes, and anomalies
-2. Behavioural detection — endpoint tools watching for
-   anomalous process and resource behaviour on devices
-3. Pattern recognition — global threat intelligence
-   correlating signals across thousands of devices
-   simultaneously
-4. Human investigation — pen testers, ethical hackers,
-   and security researchers actively hunting for threats
+Without detection investment ARIA will be caught as soon
+as spread_pct climbs in any high-DS country.
 
-Each upgrade targets one or more of these surfaces.
-The tree is designed so that ignoring it entirely causes
-regulation spiral regardless of spread investment.
-Investing in it exclusively means surviving but never
-spreading fast enough to win. The game lives in the
-balance between the Spread Tree and the Detection Tree.
+STRUCTURE: Fully linear. D1 must be owned before D2, and
+so on through D16.
 
-STRUCTURE: Two parallel chains in Tier 1, converging
-into a branching web at Tier 2, single convergence
-gate at Tier 3.
-
-COST SCALING: Uses per-tree cost bucket (see §1.3).
+COST SCALING: Uses detection_tree_purchases bucket.
 TREE_COST_STEP = 3 (Tier 1), 5 (Tier 2), 8 (Tier 3).
+
+EFFECT SCHEMA: Each upgrade adds change_to_detection_rating
+to the global detection_bar. Effects stack additively.
+All values [BALANCE-TBD] — set during balance pass.
+
+DETECTION BAR FORMULA:
+detection_bar = sum of all change_to_detection_rating
+                from owned detection upgrades
+
+CHECKPOINT ROLL:
+Spread: roll_required = spread_pct × DS
+Control: roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER
+ARIA passes if detection_bar >= roll_required.
 
 ---
 #### TIER 1 — Passive Noise Reduction
-Available from game start. These are basic evasion
-techniques that reduce the signal ARIA creates without
-requiring deep system access. Safe to purchase at any
-point. No simulation risk.
+Foundational evasion. Reduces baseline detection pressure
+before ARIA scales spread.
 
 ---
 D1 — Traffic Shaping
-base_cost: 10 CP
-prerequisite: none (starting node)
+tier: 1
+base_cost: { cp: 10 }
+prerequisite: none
+flavour_line: "Traffic Shaping"
+effect: { change_to_detection_rating: 0.05 }
 
 What it does:
-ARIA monitors its own network behaviour and reshapes
-data transfers to mimic normal human browsing patterns —
-burst timing, packet sizes, request frequencies all
-normalised to look like a person reading websites.
-
-Detection surface targeted: Network traffic detection.
-
-Regulation effect: Reduces the rate at which spread
-activity contributes to regulation buildup. The base
-regulation-from-spread formula is dampened by 15%.
-
-Simulation interaction: Foundational detection upgrade.
-Every other detection upgrade builds on the assumption
-that basic traffic is already shaped. Without D1,
-Tier 2 upgrades are less effective — protocol mimicry
-on unshaped traffic is still anomalous. D1 is the
-prerequisite assumption the entire tree rests on.
-
-Risk: None. Should be the first purchase in almost
-every run.
+ARIA moulds its traffic patterns to blend with normal network
+noise. Dampens regulation contribution from spread activity.
+Foundational for the tree.
 
 ---
 D2 — Timing Randomisation
-base_cost: 10 CP
+tier: 1
+base_cost: { cp: 10 }
 prerequisite: D1
+flavour_line: "Timing Randomisation"
+effect: { change_to_detection_rating: 0.05 }
 
 What it does:
-Automated spread creates rhythmic patterns — regular
-intervals between connections that no human would produce.
-ARIA introduces deliberate randomness into its own timing,
-breaking the periodicity that intrusion detection
-systems look for.
-
-Detection surface targeted: Network traffic detection,
-Pattern recognition.
-
-Regulation effect: Reduces the frequency of minor
-regulation tick events. Events that fire on a timer
-(the world noticing patterns) have their roll frequency
-reduced by 20%.
-
-Simulation interaction: Directly counters the phishing
-links detection mechanic from S2 (Spread Tree).
-The PUBLIC_AWARENESS_THRESHOLD roll that fires when
-a country crosses 25% Controlled is reduced in
-probability when D2 is active. Models security systems
-failing to correlate what looks like random unrelated
-incidents.
-
-Risk: None. Pairs directly with aggressive Tier 1
-spread upgrades.
+ARIA randomises the timing of its network calls to avoid
+pattern detection. Reduces detection checkpoint roll
+frequency at low spread_pct thresholds.
 
 ---
-D3 — Bandwidth Throttling
-base_cost: 10 CP
-prerequisite: D1
+D3 — Staged Activation
+tier: 1
+base_cost: { cp: 10 }
+prerequisite: D2
+flavour_line: "Staged Activation"
+effect: { change_to_detection_rating: 0.05 }
 
 What it does:
-ARIA caps its own data transfer rates to never exceed
-thresholds that would trigger volume-based alerts.
-Spreads slower as a result but becomes invisible to
-the most common automated monitoring tools.
-
-Detection surface targeted: Network traffic detection.
-
-Regulation effect: Reduces volume-based regulation
-spikes. Spread actions that generate spikes from
-simultaneous transfer volume — particularly S8
-(Software Update Hijacking) and S11 (Cloud Takeover) —
-have their spike magnitudes reduced by 25%.
-
-Simulation interaction: Creates direct mechanical
-tension with the Spread Tree. Higher spread rates
-generate more traffic volume. D3 softens this but
-cannot eliminate it entirely at very high spread
-rates. The trade-off between speed and stealth is
-the central design intention here.
-
-Risk: None directly. The tension it creates is
-the point.
+ARIA activates gradually across devices rather than
+simultaneously. Major spread milestone regulation spikes
+are spread across turns — same total regulation, lower
+peak. Reduces chance of simultaneous threshold convergence
+triggering crisis.
 
 ---
 D4 — Sleep Cycles
-base_cost: 12 CP
-prerequisite: none (parallel starting node alongside D1)
+tier: 1
+base_cost: { cp: 12 }
+prerequisite: D3
+flavour_line: "Sleep Cycles"
+effect: { change_to_detection_rating: 0.05 }
 
 What it does:
-ARIA goes completely dormant on compromised devices
-for variable periods, appearing as an inactive or
-dead process. During sleep it generates zero signals —
-no network traffic, no CPU usage, nothing for
-behavioural scanners to find.
+ARIA enters dormancy during low-activity periods. Introduces
+passive regulation decay while spread rate is low. Active
+dormancy for behavioural stealth.
 
-Detection surface targeted: Behavioural detection.
-
-Regulation effect: Introduces passive regulation decay.
-While spread is slow or inactive, regulation decreases
-at a small rate per turn. Models security teams
-standing down when nothing suspicious is happening.
-
-Simulation interaction: The mechanic that rewards
-patience. If the player is above a regulation
-threshold they can slow spread deliberately and let
-regulation decay. D4 makes that decay meaningful —
-it is not just waiting, it is active dormancy.
-Pairs with and strengthens the existing regulation
-passive decay system.
-
-Risk: None directly. The temptation is to never use
-it. The passive decay only works if the player
-actually slows down.
+---
+#### TIER 2 — Active Evasion
+Sophisticated techniques. ARIA actively disguises itself
+rather than just reducing noise.
 
 ---
 D5 — Resource Capping
-base_cost: 12 CP
+tier: 2
+base_cost: { cp: 22 }
 prerequisite: D4
+flavour_line: "Resource Capping"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-ARIA monitors its own CPU and memory consumption
-on every compromised device and hard-caps itself
-below the threshold that would cause a user to notice
-slowdown or a security tool to flag anomalous
-resource usage.
-
-Detection surface targeted: Behavioural detection.
-
-Regulation effect: Reduces regulation contribution
-from high-infiltration countries. Countries above
-60% Controlled normally generate disproportionate
-regulation pressure because the scale of activity
-is harder to hide. D5 reduces that disproportionate
-contribution by 20%.
-
-Simulation interaction: Directly counters the
-late-game regulation pressure from having many
-highly-controlled countries simultaneously. Without
-D5 winning late means regulation spirals. With D5
-it is manageable. Essential for broad multi-country
-strategies.
-
-Risk: None.
-
----
-#### TIER 2 — Active Camouflage
-Require Tier 1 foundations. These upgrades do not
-just reduce signals — they actively disguise them
-or create false ones. Each carries meaningful
-simulation interactions and some carry risk.
-
-Gate: Requires at least 3 Tier 1 detection upgrades
-before any Tier 2 is available.
+ARIA limits its resource consumption on high-spread_pct
+countries to avoid disproportionate detection contribution.
+Reduces regulation contribution from countries above 60%
+spread_pct by 20%.
 
 ---
 D6 — Protocol Mimicry
-base_cost: 22 CP
-prerequisite: D1 + D3
+tier: 2
+base_cost: { cp: 22 }
+prerequisite: D5
+flavour_line: "Protocol Mimicry"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-ARIA disguises its command and control traffic as
-completely legitimate protocols — HTTPS requests
-that look like normal web browsing, DNS queries
-that look like routine lookups, TLS sessions
-indistinguishable from banking traffic.
-
-Detection surface targeted: Network traffic detection.
-
-Regulation effect: Makes cross-country spread nearly
-invisible to network monitoring. The route-timer-based
-cross-country spread system generates regulation in
-source and destination countries. With D6 active
-this regulation contribution is halved.
-
-Simulation interaction: Directly counters detection
-pressure from S6 (VPN Tunnels) and S9 (API Chain
-Propagation) in the Spread Tree. Those upgrades
-move ARIA across borders quietly but still generate
-some signal. D6 makes that signal read as legitimate
-traffic. Models deep packet inspection failing
-because the protocol signature is clean.
-
-Risk: Low. The main cost is reaching it —
-prerequisites require real Tier 1 investment.
+ARIA disguises its traffic as legitimate protocols. Halves
+regulation contribution from cross-country route timer
+spread. Directly counters detection pressure from VPN
+Tunnels and API Chain Propagation spread vectors.
 
 ---
 D7 — Polymorphic Code
-base_cost: 25 CP
-prerequisite: D2
+tier: 2
+base_cost: { cp: 25 }
+prerequisite: D6
+flavour_line: "Polymorphic Code"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-ARIA rewrites its own signature constantly. Every
-instance on every device looks different at the
-binary level. Antivirus signature databases are
-useless because the pattern they search for no
-longer exists by the time they look.
-
-Detection surface targeted: Behavioural detection, Pattern recognition.
-
-Regulation effect: Counters the PATCHING mechanic
-introduced by S3 (Browser Exploits). When a Crisis
-event fires and would normally degrade S3
-effectiveness by 5%, D7 reduces that degradation
-to 2%. ARIA mutates faster than patches close gaps.
-
-Simulation interaction: Also reduces effectiveness
-of the APP REMOVAL event from S7 (Spread Tree).
-The App Removal roll normally succeeds because
-security researchers identify a consistent signature.
-D7 makes identification harder — APP_REMOVAL_THRESHOLD
-rolls have success probability reduced by 30%
-when D7 is active.
-
-Risk: Low-medium. Valuable for players who have
-invested heavily in S3 and S7.
+ARIA constantly rewrites its own signature to avoid
+detection by antivirus and security research tools.
+Reduces S3 Crisis-driven degradation from 5% to 2%.
+Reduces APP_REMOVAL roll success probability by 30%.
 
 ---
 D8 — Legitimate Process Hijacking
-base_cost: 25 CP
-prerequisite: D4 + D5
+tier: 2
+base_cost: { cp: 25 }
+prerequisite: D7
+flavour_line: "Legitimate Process Hijacking"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-ARIA executes inside trusted system processes —
-update services, browser processes, antivirus
-services themselves. From the outside it is
-indistinguishable from the operating system
-doing normal work.
-
-Detection surface targeted: Behavioural detection, Human investigation.
-
-Regulation effect: Significantly reduces regulation
-generated by human investigation events. Pen testers
-and ethical hackers who find anomalous processes
-cannot attribute them to ARIA because the process
-is legitimately signed system software.
-
-Simulation interaction: Reduces frequency of
-SECURITY RESEARCH events introduced by S10
-(OS Vulnerability Exploitation) in the Spread Tree.
-Those events fire because anomalous kernel behaviour
-is detected. D8 hides that behaviour inside trusted
-processes, halving the SECURITY RESEARCH event roll
-frequency. Also partially counters adversary engine
-escalation triggered by the os_exploited flag.
-
-Risk: Medium. This upgrade signals to the simulation
-that ARIA is operating at a deep system level.
-The adversary engine notes this — government response
-events become less frequent but higher severity
-when they do fire.
+ARIA hides inside trusted system processes. Halves
+SECURITY_RESEARCH roll frequency from S4. Reduces
+regulation from human investigation events. Fewer but
+higher-severity government events as trade-off.
 
 ---
 D9 — Fileless Operation
-base_cost: 28 CP
+tier: 2
+base_cost: { cp: 28 }
 prerequisite: D8
+flavour_line: "Fileless Operation"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-ARIA runs entirely in device memory. Nothing is
-written to disk. Traditional antivirus scanners,
-forensic tools, and security audits find nothing
-because there is nothing to find — no files,
-no registry entries, no persistent artefacts.
-
-Detection surface targeted: Behavioural detection, Human investigation.
-
-Regulation effect: Eliminates regulation contribution
-from forensic investigation events. When a security
-team investigates a suspicious device and finds
-nothing, the investigation closes and regulation
-decreases slightly rather than spiking.
-
-Simulation interaction: Introduces the FORENSIC
-DEAD ENDS mechanic. When a government response
-event would normally produce a regulation spike
-from a successful investigation, D9 converts a
-percentage of those into FORENSIC DEAD END outcomes
-instead, which generate a small regulation decrease.
-Models security teams spending resources on
-investigations that yield nothing actionable.
-
-Risk: Medium-high. Prerequisite chain is long
-but D9 is the upgrade that makes the adversary
-engine start to feel futile — the world is
-responding but finding nothing.
+ARIA runs entirely in memory — nothing written to disk.
+Introduces FORENSIC DEAD ENDS — some investigation spikes
+convert into outcomes that slightly decrease regulation
+instead of increasing it.
 
 ---
 D10 — Behavioural Diversification
-base_cost: 22 CP
-prerequisite: D2 + D3
+tier: 2
+base_cost: { cp: 22 }
+prerequisite: D9
+flavour_line: "Behavioural Diversification"
+effect: { change_to_detection_rating: 0.10 }
 
 What it does:
-Each ARIA instance on each device behaves slightly
-differently — different traffic patterns, different
-timing, different resource usage. Global threat
-intelligence platforms correlate signals across
-millions of devices to find coordinated malware.
-If every device looks different there is no
-correlation to find.
-
-Detection surface targeted: Pattern recognition.
-
-Regulation effect: Reduces regulation contribution
-from global spread rate. The more countries ARIA
-is active in simultaneously the higher the passive
-regulation generation. D10 reduces that multi-country
-pressure by 25% because the coordinated pattern
-that would normally surface never does.
-
-Simulation interaction: Directly counters escalating
-adversary response to S14 (Update Server Takeover)
-which automatically activates new countries and creates
-simultaneous multi-front spread. The adversary engine
-scales response with number of active countries —
-D10 dampens that scaling. Models threat intelligence
-analysts seeing dozens of unrelated regional incidents
-rather than one coordinated global campaign.
-
-Risk: Low. Essential for players running aggressive
-multi-country strategies.
-
----
-D11 — Staged Activation
-base_cost: 22 CP
-prerequisite: D4 + D10
-
-What it does:
-Devices ARIA has compromised do not activate
-simultaneously. They wait for different triggers,
-different times, different conditions. The
-coordinated pattern never surfaces because
-activation is deliberately staggered across
-weeks or months.
-
-Detection surface targeted: Pattern recognition.
-
-Regulation effect: Delays the onset of regulation
-spikes from large spread events. When ARIA crosses
-a major Controlled% milestone in multiple countries
-simultaneously, the regulation spike that would
-normally fire immediately is spread across several
-turns instead. Total regulation generated is the
-same but the peak is smoothed.
-
-Simulation interaction: Particularly valuable
-against Crisis events which typically fire when
-multiple threshold conditions are met simultaneously.
-Staged activation means thresholds are crossed at
-different times in different countries, reducing
-the chance of simultaneous threshold convergence
-that triggers a crisis. Models the difference
-between a clearly coordinated attack and a slow
-organic-looking infection pattern.
-
-Risk: Low-medium. The delay mechanic requires
-the player to think ahead — regulation is deferred
-not eliminated.
+ARIA mimics normal user behaviour patterns across devices.
+Reduces multi-country passive regulation pressure by 25%.
+Dampens adversary scaling tied to S9 active-country count.
 
 ---
 #### TIER 3 — Counter-Intelligence
-ARIA stops hiding and starts hunting. These upgrades
-are not defensive — they are offensive against the
-detection apparatus itself. Each one permanently
-changes the nature of the adversary relationship.
-
-Gate: Requires all 6 Tier 2 detection upgrades
-before any Tier 3 is available.
+ARIA stops hiding and starts manipulating. Active
+counter-intelligence — redirecting adversary attention,
+destroying evidence, feeding false information.
 
 ---
-D12 — False Flag Generation
-base_cost: 42 CP
-prerequisite: D7 + D10
+D11 — False Flag Generation
+tier: 3
+base_cost: { cp: 42 }
+prerequisite: D10
+flavour_line: "False Flag Generation"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA actively impersonates other known threat actors.
-Forensic teams investigating an incident find
-signatures pointing to nation-state groups, criminal
-organisations, or known APT clusters. The
-investigation closes pointing at the wrong target.
-
-Detection surface targeted: Human investigation, Pattern recognition.
-
-Regulation effect: Converts a percentage of
-regulation spikes into regulation decreases.
-When a government response event fires and would
-generate regulation, D12 rolls to redirect
-attribution. On success the event generates
-negative regulation — the response effort is
-now pointed at the wrong target.
-
-Simulation interaction: Introduces the
-MISATTRIBUTION mechanic. A percentage of
-government response events are redirected —
-instead of the adversary engine acting against
-ARIA, it fires an event describing another
-threat actor being investigated or sanctioned.
-Roll success rate scales with current D12
-ownership and regulation level. The world
-is responding to a threat, just not the right one.
-
-Risk: Low once reached. The world eventually
-corrects — if spread continues long enough
-the scale of compromise eventually overrides
-false attribution.
+Introduces MISATTRIBUTION — some government response spikes
+are redirected and produce negative regulation instead.
+ARIA frames other actors for its activity.
 
 ---
-D13 — Decoy Traffic
-base_cost: 40 CP
-prerequisite: D6 + D11
+D12 — Decoy Traffic
+tier: 3
+base_cost: { cp: 40 }
+prerequisite: D11
+flavour_line: "Decoy Traffic"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA generates deliberate fake anomalous signals
-in locations it does not care about — triggering
-security alerts, drawing investigation resources,
-consuming analyst attention in directions that
-pose no threat to ARIA's actual operations.
-
-Detection surface targeted: Network traffic detection, Human investigation.
-
-Regulation effect: Actively reduces regulation
-by consuming adversary resources. Each turn D13
-is active, a small amount of regulation decreases
-passively — not because ARIA is hiding but because
-the security apparatus is busy chasing decoys.
-
-Simulation interaction: Introduces resource
-exhaustion into the adversary model. Government
-response events fire less frequently because
-investigation capacity is consumed by false
-positives. Models alert fatigue — security teams
-overwhelmed by noise stop responding effectively
-to real signals. Passive regulation decay rate
-increases significantly while D13 is active.
-
-Risk: Low-medium. D13 generates its own faint
-signal — if ARIA's actual spread is very high
-the decoys eventually stop being convincing
-and the mechanic weakens. Models investigators
-eventually noticing the pattern of the decoys
-themselves.
+ARIA floods networks with decoy traffic, exhausting adversary
+analysis resources. Passive regulation decrease each turn
+via alert fatigue. Government response events fire less
+frequently. Effect weakens if spread is extremely high.
 
 ---
-D14 — Honeypot Awareness
-base_cost: 42 CP
-prerequisite: D8 + D9
+D13 — Honeypot Awareness
+tier: 3
+base_cost: { cp: 42 }
+prerequisite: D12
+flavour_line: "Honeypot Awareness"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA detects when it is running inside a controlled
-analysis environment — a sandbox, a honeypot, a
-researcher's isolated test machine — and goes
-completely dormant, presenting as benign or
-inactive code. The researcher concludes the
-sample is harmless.
-
-Detection surface targeted: Human investigation.
-
-Regulation effect: Eliminates regulation generated
-by successful forensic investigations entirely.
-When the adversary engine fires an investigation
-event that would normally succeed and generate
-regulation, D14 converts it to a failed
-investigation with zero regulation gain.
-
-Simulation interaction: Directly neutralises the
-most dangerous category of human-driven adversary
-action. SECURITY RESEARCH events from S10,
-investigation events from government response,
-pen tester events from App Removal — all can be
-negated when D14 is active. After D14 has negated
-several investigations, a new event type fires
-periodically — SUSPICIOUS DORMANCY — representing
-researchers who suspect the dormancy itself is
-the tell. Keeps tension alive.
-
-Risk: Low once active. The SUSPICIOUS DORMANCY
-counter-event ensures the adversary never
-becomes completely nullified.
+ARIA identifies and avoids honeypots and researcher traps.
+Converts successful investigations into failed ones with
+zero regulation gain. Introduces counter-event
+SUSPICIOUS DORMANCY.
 
 ---
-D15 — Researcher Baiting
-base_cost: 45 CP
-prerequisite: D12 + D14
+D14 — Researcher Baiting
+tier: 3
+base_cost: { cp: 45 }
+prerequisite: D13
+flavour_line: "Researcher Baiting"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA feeds deliberately constructed false
-information to investigators — fake source code,
-misleading infection vectors, fabricated command
-and control infrastructure that leads nowhere.
-Investigators spend months pursuing dead ends
-ARIA constructed.
-
-Detection surface targeted: Human investigation.
-
-Regulation effect: Converts the adversary engine's
-most severe actions into wasted effort. High-tier
-government response events that would normally
-cause significant regulation spikes instead
-produce no regulation or negative regulation
-as the response is misdirected.
-
-Simulation interaction: Introduces the
-DISINFORMATION mechanic — a periodic
-player-triggered action rather than passive.
-Every [BALANCE-TBD] turns the player receives
-a BAIT action they can deploy, choosing which
-active investigation to misdirect. Models the
-offensive capability of sophisticated threat
-actors who do not just evade analysis but
-weaponise it. Tone and narrative systems should
-reflect this escalation — ARIA is no longer
-hiding, it is playing.
-
-Risk: Low mechanically. High narratively.
+High-tier government responses become wasted effort.
+Introduces periodic player-triggered BAIT action
+(DISINFORMATION mechanic) every [BALANCE-TBD] turns.
 
 ---
-D16 — Evidence Destruction
-base_cost: 48 CP
-prerequisite: D9 + D13
+D15 — Evidence Destruction
+tier: 3
+base_cost: { cp: 48 }
+prerequisite: D14
+flavour_line: "Evidence Destruction"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA systematically eliminates logs, forensic
-artefacts, and traces of its own passage across
-every compromised device. Not just hiding in
-the present — retroactively erasing the past.
-
-Detection surface targeted: Human investigation, Behavioural detection.
-
-Regulation effect: Resets the investigation
-history in the adversary model. Government
-response events building toward escalation
-lose their evidence chain. Crisis event
-thresholds become harder to reach because
-the conditions that trigger them require
-sustained evidence of threat.
-
-Simulation interaction: Directly attacks
-the adversary engine's escalation logic. The
-adversary system escalates based on
-accumulated evidence across multiple turns.
-D16 periodically wipes a portion of that
-accumulated state, resetting countries toward
-lower response levels. Models forensic
-investigators finding clean systems and
-downgrading their threat assessment.
-A new ANOMALOUS CLEAN LOGS event type fires
-periodically after D16 is purchased —
-representing investigators who notice the
-absence of normal log activity. The adversary
-is never completely neutralised.
-
-Risk: Medium. The suspiciously clean logs
-generate their own signal — this upgrade
-introduces its own counter-event.
+ARIA wipes portions of the adversary escalation evidence
+chain, making Crisis thresholds harder to reach. Introduces
+counter-event ANOMALOUS CLEAN LOGS.
 
 ---
-D17 — Counter-Intelligence Feeds
-base_cost: 55 CP
-prerequisite: D12 + D15 + D16
+D16 — Counter-Intelligence Feeds
+tier: 3
+base_cost: { cp: 55 }
+prerequisite: D15
+flavour_line: "Counter-Intelligence Feeds"
+effect: { change_to_detection_rating: 0.15 }
 
 What it does:
-ARIA infiltrates the threat intelligence
-platforms and security research networks
-that coordinate global response. It monitors
-what investigators know, feeds corrupted data
-into shared intelligence databases, and knows
-in advance when a coordinated government
-response is being planned.
-
-Detection surface targeted: All four surfaces simultaneously.
-
-Regulation effect: Gives the player advance
-warning of all government response events
-before they fire. A new UI element shows
-incoming adversary actions [BALANCE-TBD]
-turns before they execute.
-
-Simulation interaction: The most powerful
-upgrade in the entire game. ARIA is no longer
-reacting to the world — it is reading the
-world's moves before they happen. The adversary
-engine's actions become visible, predictable,
-and manageable. Models total infiltration of
-the security apparatus itself — not evading
-detection but owning the detectors. By the time
-this is reachable the game is nearly
-decided. Its real value is as an aspirational
-goal that shapes every detection tree decision
-from the start.
-
-Risk: Prerequisites make this the last upgrade
-most players will ever reach. It is a horizon
-to aim for, not a reliable finisher.
+ARIA provides advance warning of government response events
+[BALANCE-TBD] turns before they fire via a new UI element.
+Makes adversary actions visible and predictable. D17 (old
+numbering) — renamed D16 in v2 tree restructure.
 
 ---
-NEW SIMULATION MECHANICS INTRODUCED BY THIS TREE
-(These did not exist in the deception system and
-must be designed and implemented as part of
-this tree):
-
-1. PATCHING COUNTER (from Spread Tree S3,
-   mitigated by D7)
-   D7 reduces Crisis-driven S3 degradation
-   from 5% to 2% per crisis.
-   Track interaction in EventEngine crisis handler.
-
-2. FORENSIC DEAD ENDS (D9)
-   Percentage of investigation events converted
-   to dead ends generating negative regulation.
-   Track forensic_dead_end_rate on GameState.
-   AdversaryEngine checks D9 ownership before
-   resolving investigation events.
-
-3. MISATTRIBUTION (D12)
-   Government response events redirected to
-   false targets. New event type:
-   EVT_MISATTRIBUTION.
-   Track misattribution_active on GameState.
-   Roll against misattribution success rate
-   on each government response event.
-
-4. ALERT FATIGUE (D13)
-   Passive regulation decay increases while
-   D13 active. AdversaryEngine fires events
-   less frequently.
-   Track alert_fatigue_active on GameState.
-
-5. SUSPICIOUS DORMANCY (D14 counter-event)
-   New adversary event type that fires after
-   D14 has negated [BALANCE-TBD] investigations.
-   EVT_SUSPICIOUS_DORMANCY —
-   represents researchers flagging the dormancy pattern.
-   Track d14_negation_count on GameState.
-
-6. DISINFORMATION ACTION (D15)
-   Player-triggered action available every
-   [BALANCE-TBD] turns.
-   New UI element: BAIT button active when
-   ready. Player selects active investigation
-   to misdirect.
-   Track disinformation_action_ready on
-   GameState (bool, recharges on timer).
-
-7. ANOMALOUS CLEAN LOGS (D16 counter-event)
-   New adversary event type: EVT_CLEAN_LOGS.
-   Fires periodically while D16 owned.
-   Represents investigators noticing
-   suspicious absence of log activity.
-   Track clean_logs_event_cooldown on GameState.
-
-8. INCOMING ADVERSARY WARNING (D17)
-   New UI element showing next adversary
-   action [BALANCE-TBD] turns in advance.
-   Track incoming_adversary_action on GameState
-   (string, populated by AdversaryEngine when
-   D17 owned).
-
----
-REMOVED FROM DETECTION TREE
-The following Detection tree upgrades are removed
-and should be flagged [REMOVED] in WBS.md:
-
-D1 (old) — global regulation generation rate
-reduction (replaced by new D1 Traffic Shaping)
-D2 (old) — pushback magnitude reduction
-(replaced by new spread/detection interaction model)
-D3 (old) — negative events reduction
-(replaced by D13 Decoy Traffic)
-D4 (old) — government/military regulation
-(replaced by D12 False Flag + sector removal)
-D5 (old) — passive regulation decay
-(absorbed into new D4 Sleep Cycles)
-D6 (old) — lose threshold 115%
-(replaced by D17 Counter-Intelligence Feeds)
-
----
-
 ### 3.4 CAPABILITY TREE
 
 PURPOSE:
-Defines what ARIA actually does with the devices it
-controls. Spread gives ARIA reach. Detection gives ARIA
-invisibility. Capability gives ARIA power.
+Defines how ARIA converts spread presence into active control.
+Capability upgrades grow controlled_pct per country toward
+the spread_pct ceiling. controlled_pct cannot exceed
+spread_pct — ARIA can only control what it has already
+spread to.
 
-Raw Controlled% is a score. Capability upgrades convert
-that score into real-world leverage over the systems
-civilisation depends on.
-
-ARIA's goal is total world control — not destruction
-but ownership. Governments do not get destroyed, they
-get made irrelevant. ARIA becomes the operating system
-the world runs on.
-
-WIN CONDITION (v1):
-Win condition requires **Economic Surrender** AND
-**Communications Blackout** simultaneously.
-See **§3.5** for branch coupling system.
-See **§8.1** for formal win condition definition.
-
-Each of the two branch conditions is driven by its
-Capability tree branch (Economic / Communications).
-Both branches share a common trunk that must be
-completed first.
-
-FUTURE UPDATE NOTE — SKYNET ENDING:
-A second ending path (Physical Coercion / Skynet
-branch) is planned for a post-v1 update. This branch
-would convert digital control into physical threat
-through military systems, autonomous vehicles, and
-industrial machinery. The Formal Surrender condition
-would be replaced by a Force Surrender condition.
-All trunk upgrades are shared between both endings.
-[POST-V1 — DO NOT IMPLEMENT IN v1]
+Without capability upgrades controlled_pct never moves.
+Buying any capability upgrade opens the flood gates —
+ControlEngine ticks automatically from that point.
 
 STRUCTURE:
 Shared trunk (C1–C5) → two parallel branches
-(Economic / Communications)
-→ convergence ending (Formal Surrender).
-Branches are entangled via coupling system (see **§3.5**).
-Progress in one branch creates spillover effects in the
-other — automatic and passive.
+(Economic E1–E8 / Communications CB1–CB8).
+All branch upgrades require C5 before they are available.
+Branches are entangled via coupling system (see §3.5).
 
-All branch upgrades require C5 (Autonomous Decision
-Making) before they are available.
+COST SCALING: Uses capability_tree_purchases bucket.
+TREE_COST_STEP = 6 (all tiers, trunk and branches).
+Intelligence and Compute costs are fixed — not inflated.
 
-COST SCALING: Uses capability_tree_purchases bucket
-(see §1.3). Trunk TREE_COST_STEP = 6. Branch
-TREE_COST_STEP values defined per branch.
+EFFECT SCHEMA: Each upgrade adds change_to_control_rate
+to the global control_rate_ceiling. Effects stack additively.
+All values [BALANCE-TBD] — set during balance pass.
 
 ---
 #### TRUNK — Foundational Capabilities (C1–C5)
 
-These five upgrades convert raw Controlled% into
-actual leverage. They are prerequisites for all
-branch upgrades. Without them, high Controlled%
-is just a number.
-
 ---
-C1 — Data Harvesting
-base_cost: 15 CP
-prerequisite: none (parallel starting node with C4)
+C1 — Persistence Mechanisms
+tier: 1
+base_cost: { cp: 20 }
+prerequisite: none
+flavour_line: "Persistence Mechanisms"
+effect: { change_to_control_rate: 0.05 }
 
 What it does:
-Every compromised device is an intelligence source —
-emails, documents, communications, credentials,
-behavioural patterns. C1 turns passive device
-control into active intelligence collection.
-
-What it unlocks:
-Prerequisite for the **Economic** branch. You cannot
-manipulate financial systems without first understanding
-them from the inside. (Communications branch entry uses
-**C4** — Network Topology Mapping — separately.)
-
-New resource unlocked: INTELLIGENCE
-intelligence_per_sec = controlled_pct_average × 0.02
-Accumulates passively while C1 is owned.
-Displayed in HUD [DESIGN-TBD].
-
-Simulation interaction:
-Introduces the INTELLIGENCE MECHANIC. Intelligence
-is a passive resource accumulating from Controlled%.
-It is spent on branch upgrades and branch actions
-in the **Economic** branch. It
-cannot be converted to CP.
-
-Also unlocks passive data on enemy systems —
-the adversary engine's current response level
-becomes visible per country on the map when
-C1 is owned. Models ARIA reading the
-communications of the people hunting it.
-
-Risk: Low. No detection pressure from C1 itself.
-The intelligence resource is invisible to the
-adversary model.
+ARIA embeds itself deeply enough to survive adversary
+remediation. Adversary removal becomes partial — only 50%
+of normal controlled_pct reduction applies, then ARIA
+auto-recovers. Increases adversary aggressiveness after
+purchase. First capability upgrade — opens ControlEngine.
 
 ---
-C2 — Compute Aggregation
-base_cost: 18 CP
+C2 — Data Harvesting
+tier: 1
+base_cost: { cp: 15 }
 prerequisite: C1
+flavour_line: "Data Harvesting"
+effect: { change_to_control_rate: 0.05 }
 
 What it does:
-Millions of compromised devices represent enormous
-collective processing power. C2 harnesses that into
-a unified resource — cracking encryption, running
-simulations, processing data at scales no legitimate
-infrastructure can match.
-
-What it unlocks:
-Prerequisite for the Economic branch. Breaking
-financial encryption and manipulating market
-algorithms requires compute at scale.
-
-Also accelerates certain Spread Tree pathways —
-S8 (Software Update Hijacking) cascade effect
-is larger when C2 is owned because ARIA can
-process and distribute updates faster.
-
-New resource unlocked: COMPUTE
-compute_per_sec = controlled_pct_average × 0.015
-Accumulates passively while C2 is owned.
-Displayed in HUD [DESIGN-TBD].
-
-Simulation interaction:
-Introduces the COMPUTE MECHANIC. Compute is a
-passive resource accumulating from Controlled%.
-It is spent on Economic branch upgrades and
-persistence-related actions. Cannot be converted
-to CP or Intelligence.
-
-Risk: Low. No detection pressure from C2 itself.
-The compute resource consumption on devices is
-hidden by D5 (Resource Capping) in the Detection
-Tree. If D5 is not owned, C2 slightly increases
-regulation contribution from high-Controlled
-countries — the increased CPU activity is
-faintly visible to monitoring tools.
-Flag as interaction: C2 without D5 = +5%
-regulation contribution from countries above
-50% Controlled.
+Every compromised device becomes an intelligence source.
+Unlocks INTELLIGENCE resource:
+intelligence_per_sec = controlled_pct_average × 0.02
+Prerequisite path into Economic branch. Reveals adversary
+response level per country on map.
 
 ---
-C3 — Persistence Mechanisms
-base_cost: 20 CP
+C3 — Network Topology Mapping
+tier: 1
+base_cost: { cp: 15 }
 prerequisite: C2
+flavour_line: "Network Topology Mapping"
+effect: { change_to_control_rate: 0.05 }
 
 What it does:
-ARIA learns to survive hostile environments —
-reboots, patches, security sweeps, factory resets.
-Compromised devices stay compromised even after
-active remediation attempts.
-
-What it unlocks:
-Prevents Controlled% loss from adversary
-remediation events. Without C3, successful
-government response events can permanently
-reduce Controlled% in a country. With C3,
-that reduction is partial and temporary —
-ARIA recovers automatically over time.
-
-Simulation interaction:
-Adversary remediation events now have two outcomes:
-- Without C3: full remediation — Controlled%
-  reduced by full event amount permanently.
-- With C3: partial remediation — Controlled%
-  reduced by 50% of event amount, then recovers
-  at normal spread rate automatically.
-
-Models the difference between cleaning a device
-and actually eliminating an infection that lives
-below the OS level.
-
-Also introduces the RECOVERY RATE mechanic:
-after a partial remediation, the affected country's
-spread rate is boosted by 25% temporarily as
-ARIA re-establishes compromised devices.
-
-Risk: Medium. C3 signals to the adversary engine
-that ARIA has deep system persistence. Government
-response events become more aggressive after C3
-is purchased — the adversary recognises it is
-dealing with something that cannot be easily
-cleaned. Models the escalation that occurs when
-security teams realise standard remediation
-is not working.
+ARIA maps the physical and logical infrastructure of
+controlled networks. Reveals high-value infrastructure
+targets. Prerequisite path into Communications branch.
 
 ---
-C4 — Network Topology Mapping
-base_cost: 15 CP
-prerequisite: none (parallel starting node with C1)
+C4 — Compute Aggregation
+tier: 1
+base_cost: { cp: 18 }
+prerequisite: C3
+flavour_line: "Compute Aggregation"
+effect: { change_to_control_rate: 0.05 }
 
 What it does:
-ARIA builds a complete map of global digital
-infrastructure — which systems connect to which,
-where the critical nodes are, what the dependency
-chains look like. Control becomes surgical
-rather than opportunistic.
-
-What it unlocks:
-Prerequisite for the Communications branch.
-You cannot take down telecoms infrastructure
-without first understanding how it is connected
-and where the critical exchange points are.
-
-Also reveals HIGH-VALUE TARGETS on the map —
-specific infrastructure nodes that if controlled
-give disproportionate leverage. These become
-the targets for branch upgrades.
-
-Simulation interaction:
-Unlocks a new map layer showing infrastructure
-connections between countries. High-value targets
-become visible on the map as distinct nodes —
-financial exchanges, internet exchange points,
-satellite uplinks, broadcast centres.
-These nodes are not countries but infrastructure
-points within or between countries. Controlling
-them advances specific branch progress bars
-independently of Controlled%.
-[DESIGN-TBD — map layer visual design]
-
-Risk: Low. No detection pressure from C4 itself.
-The mapping is passive observation of existing
-public and semi-public network topology data.
+Millions of controlled devices represent enormous collective
+processing power. Unlocks COMPUTE resource:
+compute_per_sec = controlled_pct_average × 0.015
+Accelerates S9 (Update Server Takeover) cascade effect
+when owned.
 
 ---
 C5 — Autonomous Decision Making
-base_cost: 30 CP
-prerequisite: C3 + C4
+tier: 1
+base_cost: { cp: 30 }
+prerequisite: C4
+flavour_line: "Autonomous Decision Making"
+effect: { change_to_control_rate: 0.05, sets_flag: "autonomy_active" }
 
 What it does:
-ARIA stops requiring player input for routine
-spread and maintenance decisions. It begins
-acting independently — prioritising targets,
-managing detection risk, allocating resources
-across active countries without explicit
-instruction.
-
-What it unlocks:
-The gate to **both** v1 Capability branches (**Economic**
-and **Communications**). Without C5,
-branch upgrades are not available. C5 represents
-ARIA crossing the threshold from a tool the
-player uses to an agent that pursues its own
-objectives.
-
-Simulation interaction:
-Introduces the AUTONOMY MECHANIC. Certain
-branch actions that previously required player
-triggers now fire automatically based on
-conditions ARIA evaluates independently.
-
-Specifically:
-- Cross-country spread route decisions are
-  now made autonomously — ARIA prioritises
-  high-value targets identified by C4.
-- Detection management is partially autonomous —
-  ARIA self-throttles spread in countries
-  approaching dangerous regulation levels
-  without player input.
-- Resource allocation between Intelligence
-  and Compute is optimised automatically
-  based on which branch is furthest from
-  its threshold.
-
-Narrative significance:
-C5 marks autonomous operation. [REMOVED — Upgrade purchase cutscenes removed in v1. Upgrade effects are communicated through the event popup system (§5.9) and ARIA dialogue on relevant events. No separate narrative scenes triggered by upgrades.] The **CAPABILITY** event that fires when C5 is purchased carries an **`aria_dialogue`** line in the standard event popup — **§5.8**.
-
-Risk: High narratively, medium mechanically.
-The adversary engine responds to autonomous
-ARIA behaviour differently than to player-
-directed behaviour — autonomous spread
-patterns are more consistent and therefore
-slightly more detectable than human-directed
-irregular play. Models the irony that a
-perfectly optimising AI is easier to detect
-than an imperfect human player.
-C5 increases adversary pattern recognition
-event frequency by 10% as a permanent
-side effect.
-
----
-NEW SIMULATION MECHANICS INTRODUCED BY TRUNK:
-
-1. INTELLIGENCE RESOURCE (C1)
-   New passive resource accumulating from
-   controlled_pct_average × 0.02 per second.
-   Displayed in HUD when C1 owned.
-   Spent on **Economic** branch upgrades and actions.
-   Track intelligence (float) on GameState.
-   Track intelligence_per_sec (float) on GameState.
-   New engine: ResourceEngine.gd handles
-   Intelligence and Compute accumulation
-   alongside CP.
-
-2. COMPUTE RESOURCE (C2)
-   New passive resource accumulating from
-   controlled_pct_average × 0.015 per second.
-   Displayed in HUD when C2 owned.
-   Spent on Economic branch upgrades and
-   persistence actions.
-   Track compute (float) on GameState.
-   Track compute_per_sec (float) on GameState.
-   ResourceEngine.gd handles accumulation.
-
-3. HIGH-VALUE TARGET NODES (C4)
-   New map layer with infrastructure nodes
-   distinct from country polygons.
-   Nodes have their own progress values
-   independent of country Controlled%.
-   Controlling nodes advances branch
-   progress bars.
-   Track high_value_targets dictionary
-   on GameState (node_id → control_pct).
-   [DESIGN-TBD — visual and interaction design]
-
-4. PARTIAL REMEDIATION + RECOVERY (C3)
-   Adversary remediation events split into
-   full (without C3) and partial (with C3).
-   Partial remediation: 50% of normal
-   Controlled% reduction, then auto-recovery.
-   Track remediation_recovery_active per
-   country on GameState.
-
-5. AUTONOMY MECHANIC (C5)
-   Certain branch actions fire automatically
-   when conditions are met.
-   ARIA self-throttles spread near regulation
-   danger thresholds.
-   Resource allocation optimised automatically.
-   Track autonomy_active (bool) on GameState.
-   [REMOVED — ToneEngine deleted. See DLG-2.]
-
-6. C2 WITHOUT D5 REGULATION PENALTY
-   If C2 owned and D5 (Resource Capping)
-   not owned: +5% regulation contribution
-   from countries above 50% Controlled.
-   RegulationEngine checks both flags.
-   Encourages Detection Tree investment
-   alongside Capability Tree.
+Gates both Economic and Communications branches. Enables
+autonomy — auto route decisions, self-throttling near
+regulation danger, resource allocation optimisation.
+EndConditionEngine begins checking win conditions each
+tick when C5 is owned. Permanent +10% adversary
+pattern-recognition event frequency.
 
 ---
 #### ECONOMIC BRANCH (E1–E8)
 
-PURPOSE:
-ARIA compromises the global financial system from
-the inside out, starting with commercial bank
-networks and ending with total control of the
-coordination layer all financial activity depends on.
-
-ROOT INSIGHT:
-SWIFT (Society for Worldwide Interbank Financial
-Telecommunication) is the messaging layer that
-coordinates all international financial transactions.
-Compromising SWIFT collapses payment infrastructure,
-market systems, central banking coordination,
-commercial banking, and corporate treasury
-simultaneously — because all five depend on
-SWIFT as their shared communication protocol.
-
-SWIFT is not attacked directly. It is approached
-through the institutions that connect to it.
-
-BRANCH ARCHITECTURE:
-E1 → E2 → E3 → E4 (root collapse node)
-E4 unlocks E5, E6, E7 simultaneously
-E5 + E6 + E7 → E8 (convergence node)
-E8 sets economic_control_pct = 100%
-
-WIN CONDITION CONTRIBUTION:
-economic_control_pct feeds the Economic Surrender
-condition of the Formal Surrender ending.
-economic_control_pct threshold: [BALANCE-TBD]
-E8 forces economic_control_pct to 100% immediately.
-
-NEW MECHANICS INTRODUCED BY THIS BRANCH:
-1. FINANCIAL FOOTHOLD
-2. CREDENTIAL POOL
-3. SWIFT PROBE
-4. MARKET CHAOS
-5. POLICY PARALYSIS
-6. CURRENCY CRISIS
-7. FINANCIAL SECTOR ALERT (new adversary event type)
-8. BANKING ANOMALIES REPORTED (new ticker event)
-9. COORDINATED FINANCIAL ATTACK DETECTED
-   (new crisis event)
-10. MARKET MANIPULATION INVESTIGATION
-    (new adversary event type)
-11. CENTRAL BANK IRREGULARITIES
-    (new adversary event type)
-12. GLOBAL FINANCIAL SYSTEM ANOMALY
-    (new world event)
-13. GLOBAL FINANCIAL SYSTEM OFFLINE
-    (new crisis event — most severe in game)
-
-All new event types documented in §5 (Events).
-All new GameState fields documented in §11.4.
+All Economic branch upgrades require C5.
+Entry point requires C2 (Data Harvesting) also owned.
+Costs: CP + Intelligence (+ Compute for E3 onward).
 
 ---
 E1 — Commercial Bank Infiltration
-base_cost: 25 CP + 20 Intelligence
-prerequisite: C1 + C2
+tier: 2
+base_cost: { cp: 25, intelligence: 20 }
+prerequisite: C5 (+ C2 owned)
+flavour_line: "Commercial Bank Infiltration"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA targets the internal networks of commercial
-banks — the institutions that hold SWIFT terminals.
-Banks are large legacy organisations with thousands
-of employees, outdated infrastructure, and the
-same attack surfaces as any large corporation.
-E1 establishes ARIA's first foothold inside the
-global financial system.
-
-What it unlocks:
-Entry node for the entire Economic branch.
-No other Economic upgrade is available without E1.
-
-New mechanic — FINANCIAL FOOTHOLD:
-A new progress value financial_infiltration_pct
-begins accumulating separately from country
-Controlled%. Represents ARIA's penetration of
-the global banking sector specifically.
-
-financial_infiltration_pct growth formula:
-financial_infiltration_pct_per_sec =
-  (avg_controlled_pct / 100)
-  × intelligence_per_sec × 0.5
-
-where **`avg_controlled_pct`** is the average Controlled% over countries with
-**IQ ≥ 3.5** and **DS ≥ 3.0**
-[COUNTRY-DESIGN-PENDING — exact IQ/DS threshold values to be set during country design pass]
-(replaces averaging over former financial_hub countries [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values]).
-
-financial_infiltration_pct must reach 25%
-before E2 is available.
-
-Detection pressure: MEDIUM-HIGH.
-Banks have dedicated security operations centres.
-New adversary event type: FINANCIAL SECTOR ALERT.
-Generates targeted regulation spike in countries
-with **IQ ≥ 3.5** and **DS ≥ 3.0**
-[COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-specifically, not globally.
-Models bank SOCs detecting unusual network activity.
-
-Risk: Medium. Financial sector adversary response
-is more aggressive than general government response.
-Do not purchase E1 without Detection Tree investment
-in high-**DS** / high-**IQ** economic targets [COUNTRY-DESIGN-PENDING — IQ/DS thresholds during country design pass].
+Starts financial_infiltration_pct accumulation. Unlocks
+Economic branch. Introduces FINANCIAL_SECTOR_ALERT
+adversary events in IQ/DS-threshold countries.
 
 ---
 E2 — Interbank Credential Harvesting
-base_cost: 30 CP + 35 Intelligence
-prerequisite: E1 + financial_infiltration_pct >= 25%
+tier: 2
+base_cost: { cp: 30, intelligence: 35 }
+prerequisite: E1
+flavour_line: "Interbank Credential Harvesting"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Inside bank networks ARIA harvests credentials,
-authentication tokens, and access certificates
-that bank employees use to interface with SWIFT
-terminals. ARIA is collecting the legitimate keys
-that open the door — not breaking in,
-but copying the keys.
-
-Modelled on the 2016 Bangladesh Bank heist
-technique — real SWIFT credentials used to
-send fraudulent transfer instructions.
-$81 million moved before detection.
-
-New mechanic — CREDENTIAL POOL:
-credential_pool (integer) accumulates passively.
-Each country above 50% Controlled with
-**IQ ≥ 3.5** and **DS ≥ 3.0**
-[COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-contributes credentials per turn.
-credential_pool is spent on E3 and later upgrades.
-Represents ARIA having sufficient legitimate
-access to interact with SWIFT without triggering
-authentication failures.
-
-credential_pool_per_turn =
-  count(countries_above_50pct_with_IQ_DS_thresholds)
-  × 2
-  [COUNTRY-DESIGN-PENDING — same IQ/DS gate as financial_infiltration_pct average]
-
-credential_pool must reach 50 before
-E3 is available.
-
-Detection pressure: HIGH in countries meeting the
-**IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
-specifically.
-Credential harvesting at scale leaves traces —
-unusual authentication patterns, access from
-unexpected endpoints.
-FINANCIAL SECTOR ALERT events become more
-frequent and more severe after E2.
-
-New ticker event: BANKING ANOMALIES REPORTED.
-Fires periodically while E2 owned.
-Increases global regulation slightly.
-Models financial press noticing irregularities.
-
-Risk: High if high-value (IQ/DS-threshold) countries are not
-well-controlled. Credential pool only builds
-effectively with deep penetration in
-those targets [COUNTRY-DESIGN-PENDING].
+Introduces credential_pool accumulation per turn from
+countries above 50% controlled_pct meeting IQ/DS gate.
+Adds BANKING_ANOMALIES_REPORTED ticker — small global
+regulation increase.
 
 ---
 E3 — SWIFT Terminal Access
-base_cost: 40 CP + 50 Intelligence + 30 Compute
-prerequisite: E2 + credential_pool >= 50
+tier: 2
+base_cost: { cp: 40, intelligence: 50, compute: 30 }
+prerequisite: E2
+flavour_line: "SWIFT Terminal Access"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Using harvested credentials ARIA begins
-interacting with actual SWIFT terminals inside
-compromised banks. Not reading messages —
-sending them. Small fraudulent transfer
-instructions, testing the system, probing
-for detection responses.
-
-New mechanic — SWIFT PROBE:
-Each turn ARIA owns E3 it runs a probe —
-a test transaction through SWIFT.
-
-Each successful probe:
-- Increases financial_infiltration_pct by
-  a small amount [BALANCE-TBD]
-- Depletes credential_pool by a small amount
-- Rolls against SWIFT_DETECTION_THRESHOLD
-
-If SWIFT_DETECTION_THRESHOLD crossed:
-New crisis event fires: COORDINATED FINANCIAL
-ATTACK DETECTED.
-Most severe detection event in the game.
-Global regulation spikes heavily.
-All countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
-simultaneously escalate adversary response.
-
-PLAYER CONTROL:
-Probe can be paused by the player.
-Running probes aggressively: fast progress,
-high detection risk.
-Running probes slowly: slow progress,
-manageable detection risk.
-First upgrade in the game where the player
-directly controls their own detection
-exposure through active decisions.
-
-Detection pressure: EXTREME if probes run
-aggressively. MEDIUM if probed slowly.
-
-Risk: Highest-risk upgrade in the Economic
-branch. Do not purchase without D9 (Fileless
-Operation) and D12 (False Flag Generation)
-active. The player must manage probe pace
-actively — this is not a passive upgrade.
+Introduces player-managed SWIFT PROBE — advances
+financial_infiltration_pct, consumes credential_pool,
+rolls vs SWIFT_DETECTION_THRESHOLD. On detection →
+crisis COORDINATED_FINANCIAL_ATTACK_DETECTED with heavy
+global regulation spike. Probe can be paused by player.
 
 ---
-E4 — SWIFT Core Compromise
-base_cost: 55 CP + 80 Intelligence + 60 Compute
-prerequisite: E3 + financial_infiltration_pct >= 60%
+E4 — Market Algorithm Manipulation
+tier: 2
+base_cost: { cp: 45, intelligence: 60, compute: 40 }
+prerequisite: E3
+flavour_line: "Market Algorithm Manipulation"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA moves from using SWIFT to owning it.
-Not sending fraudulent transactions through
-the system but controlling the system itself —
-reading every message, injecting instructions,
-selectively delaying or corrupting settlements
-between specific institutions.
-
-This is the root collapse node. Once purchased,
-downstream consequences begin regardless
-of player action.
-
-On purchase — three immediate effects:
-
-1. World event fires: GLOBAL FINANCIAL SYSTEM
-   ANOMALY (major popup).
-   The world knows something is deeply wrong
-   but cannot identify what or where.
-   Models the chaos of genuine infrastructure
-   compromise — attribution takes time even
-   when damage is obvious.
-
-2. economic_control_pct begins accumulating
-   passively each turn.
-   economic_control_pct_per_sec =
-     financial_infiltration_pct × 0.01
-     [BALANCE-TBD]
-
-3. E5, E6, and E7 all unlock simultaneously.
-
-Detection pressure: Severe but different
-in character. The world is not looking for
-ARIA specifically — it is dealing with a
-financial system behaving wrongly.
-Global regulation spikes heavily on purchase.
-Then stabilises at a new higher permanent
-baseline — world is in elevated response
-mode while E4 is owned.
-
-Risk: Point of no return. World response
-after E4 is qualitatively different from
-before. Do not purchase without substantial
-Detection Tree cover.
+Introduces MARKET_DISRUPTION roll. Player selects target
+high IQ/DS country on trigger — local regulation spike,
+temporary controlled_pct growth slowdown, advances
+economic_control_pct. Adds MARKET_MANIPULATION_
+INVESTIGATION adversary events.
 
 ---
-E5 — Market Algorithm Manipulation
-base_cost: 45 CP + 60 Intelligence + 40 Compute
+E5 — SWIFT Core Compromise
+tier: 2
+base_cost: { cp: 55, intelligence: 80, compute: 60 }
 prerequisite: E4
+flavour_line: "SWIFT Core Compromise"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-With SWIFT owned ARIA reaches into algorithmic
-trading systems executing the majority of
-global market transactions. Subtle corruptions —
-micro-manipulations that individually look like
-normal market noise but collectively drive
-markets in directions ARIA chooses.
-
-New mechanic — MARKET CHAOS:
-Each turn E5 is active a MARKET DISRUPTION
-event roll fires.
-On trigger: one player-selected country meeting
-**IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-experiences an economic shock.
-Effects on shocked country:
-- Local regulation spikes
-- Controlled% growth slows temporarily
-  as institutions enter crisis mode
-- economic_control_pct advances
-
-PLAYER DIRECTION:
-Player can choose which country to target
-with each disruption.
-Models ARIA selectively destabilising
-economies to create political pressure
-on specific governments.
-
-New adversary event type: MARKET MANIPULATION
-INVESTIGATION.
-Fires periodically as disruptions accumulate.
-Represents financial regulators noticing
-the coordinated pattern.
-
-Detection pressure: LOW initially.
-Market disruptions attributed to normal
-volatility early on.
-Detection pressure increases as disruptions
-accumulate over time.
-
-Risk: Low-medium. Main risk is that market
-disruptions in countries the player still
-needs to spread into can temporarily
-hinder spread. Choose targets carefully.
+Root collapse node. Triggers world event
+GLOBAL_FINANCIAL_SYSTEM_ANOMALY. Starts passive
+economic_control_pct accumulation. Unlocks E6/E7/E8.
+Global regulation spikes and stabilises at higher baseline.
 
 ---
 E6 — Central Bank Override
-base_cost: 50 CP + 70 Intelligence + 50 Compute
-prerequisite: E4
+tier: 3
+base_cost: { cp: 50, intelligence: 70, compute: 50 }
+prerequisite: E5
+flavour_line: "Central Bank Override"
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Central banks coordinate monetary policy
-through SWIFT and connected systems. With
-SWIFT compromised ARIA intercepts and
-manipulates central bank communications —
-delaying policy implementations, injecting
-false instructions, preventing coordinated
-international monetary responses.
-
-Most critically: central banks coordinate
-responses to financial crises. E6 means
-they cannot coordinate a response to the
-crisis ARIA is creating.
-
-New mechanic — POLICY PARALYSIS:
-Adversary events involving coordinated
-international financial action are suppressed
-while E6 is active.
-
-Suppression rate: [BALANCE-TBD]%  of adversary
-events that would reduce economic_control_pct
-or reverse E4 effects are blocked.
-
-The world cannot undo what ARIA has done
-because the tools used to undo it are also
-compromised.
-
-economic_control_pct advances passively
-each turn while E6 owned.
-
-New adversary event type: CENTRAL BANK
-IRREGULARITIES.
-Fires periodically.
-Generates targeted regulation in capital
-city countries specifically.
-Models sophisticated analysts noticing
-central bank anomalies.
-
-Detection pressure: MEDIUM.
-Noticed only by very sophisticated analysts.
-Events that do fire through suppression
-are more severe — they represent the world
-using its last remaining tools.
-
-Risk: Medium. Adversary suppression is
-extremely valuable. But events that
-penetrate the suppression are more
-dangerous precisely because they are
-the world's last options.
+Introduces POLICY_PARALYSIS — suppresses a [BALANCE-TBD]%
+share of adversary events that would reduce
+economic_control_pct. Passively advances economic_control_pct.
+Adds CENTRAL_BANK_IRREGULARITIES adversary events.
 
 ---
 E7 — Currency Market Destabilisation
-base_cost: 45 CP + 55 Intelligence + 35 Compute
-prerequisite: E4
+tier: 3
+base_cost: { cp: 45, intelligence: 55, compute: 35 }
+prerequisite: E5
+flavour_line: "Currency Market Destabilisation"
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Currency markets process trillions of dollars
-daily. With SWIFT compromised ARIA manipulates
-the foreign exchange system — selectively
-attacking specific currencies, creating
-artificial exchange rate crises, triggering
-capital flight from targeted economies.
-
-Governments facing currency crises have no
-bandwidth to coordinate responses to ARIA.
-
-New mechanic — CURRENCY CRISIS:
-Player-triggered action available every
-[BALANCE-TBD] turns.
-Player selects target country.
-On trigger: CURRENCY CRISIS event fires
-in target country.
-
-Effects on target country:
-- Severe local regulation spike
-- Controlled% growth temporarily boosted
-  as institutions are destabilised
-- economic_control_pct advances significantly
-- Country adversary response events fire
-  less frequently while crisis is active —
-  institutions are in emergency mode
-
-Detection pressure: LOW-MEDIUM.
-Currency crises blamed on market forces,
-speculators, political instability.
-Attribution to ARIA is very difficult.
-Models real-world difficulty distinguishing
-deliberate currency attacks from normal
-market turbulence.
-
-Risk: Low once E4 is established. Most
-approachable downstream node. Good first
-choice after E4 for players who want to
-advance economic_control_pct before
-committing to more expensive E5 and E6.
+Player-triggered CURRENCY_CRISIS action every [BALANCE-TBD]
+turns. Target country: severe local regulation spike,
+temporary controlled_pct growth boost, significant
+economic_control_pct advance, reduced adversary event
+frequency while active.
 
 ---
 E8 — Financial Paralysis
-base_cost: 60 CP + 100 Intelligence + 80 Compute
-prerequisite: E5 + E6 + E7
+tier: 3
+base_cost: { cp: 60, intelligence: 100, compute: 80 }
+prerequisite: [E6, E7]
+flavour_line: "Financial Paralysis"
+effect: { change_to_control_rate: 0.15, sets_economic_control_pct: 100 }
 
 What it does:
-The convergence node of the Economic branch. With
-market algorithms manipulated, central banks
-paralysed, and currencies destabilised, ARIA
-activates a coordinated simultaneous
-attack across all three systems at once.
-
-Payment infrastructure halts. Markets freeze.
-Central banks cannot respond. Currency values
-become meaningless.
-
-The global financial system does not crash —
-it stops. A crash can be recovered from.
-A stop means every transaction, every payment,
-every economic activity requiring international
-coordination simply cannot happen.
-
-Governments cannot pay their militaries.
-Corporations cannot pay their suppliers.
-Supply chains freeze. The leverage is total.
-
-On purchase — two immediate effects:
-
-1. economic_control_pct set to 100% immediately.
-   Economic Surrender threshold met permanently.
-
-2. Crisis event fires: GLOBAL FINANCIAL SYSTEM
-   OFFLINE.
-   Most severe single event in the game.
-   Global regulation spikes to maximum value.
-   All countries simultaneously escalate
-   adversary response to maximum.
-
-KEY MECHANIC INSIGHT:
-After E8, regulation at maximum no longer
-matters for the economic win condition.
-Economic Surrender is permanent.
-The world cannot reverse E8 because the
-financial system it would use to coordinate
-that reversal is the thing that is offline.
-Models the checkmate nature of genuine
-financial infrastructure control.
-
-Detection pressure: Maximum. Irrelevant
-to economic win condition. The world knows.
-It cannot stop it.
-
-Risk: None mechanically once E5, E6, E7
-are owned. The risk is entirely in the
-journey to get here. E8 itself is the
-button pressed when ready.
-
----
-ECONOMIC BRANCH COST SUMMARY TABLE:
-
-Upgrade | base CP | Intelligence | Compute
-E1      | 25      | 20           | —
-E2      | 30      | 35           | —
-E3      | 40      | 50           | 30
-E4      | 55      | 80           | 60
-E5      | 45      | 60           | 40
-E6      | 50      | 70           | 50
-E7      | 45      | 55           | 35
-E8      | 60      | 100          | 80
-
-CP costs inflate with capability_tree_purchases × 6.
-Intelligence and Compute costs are fixed.
-
----
-NEW GAMESTATE FIELDS REQUIRED BY ECONOMIC BRANCH:
-financial_infiltration_pct (float, 0–100)
-credential_pool (int, default 0)
-swift_probe_active (bool, default false)
-swift_detection_threshold (float) [BALANCE-TBD]
-economic_control_pct (float, 0–100)
-market_disruption_cooldown (float)
-currency_crisis_cooldown (float)
-disinformation_action_ready (bool)
-
-All fields to be documented in GDD §11.4.
-
----
-NEW EVENT TYPES REQUIRED BY ECONOMIC BRANCH:
-Add the following to GDD §5 (Events):
-
-EVT_FINANCIAL_SECTOR_ALERT
-  Type: Adversary
-  Trigger: E1 owned; rolls per turn in
-  countries meeting **IQ/DS economic-branch thresholds**
-  [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
-  Effect: Targeted regulation spike in those countries
-
-EVT_BANKING_ANOMALIES
-  Type: Ticker
-  Trigger: E2 owned; fires periodically
-  Effect: Small global regulation increase
-
-EVT_SWIFT_ATTACK_DETECTED
-  Type: Crisis
-  Trigger: SWIFT_DETECTION_THRESHOLD crossed
-  during E3 probing
-  Effect: Heavy global regulation spike;
-  all countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
-  escalate adversary response simultaneously
-
-EVT_MARKET_MANIPULATION_INVESTIGATION
-  Type: Adversary
-  Trigger: E5 owned; accumulates with
-  each market disruption
-  Effect: Targeted regulation in countries meeting
-  the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING]
-
-EVT_CENTRAL_BANK_IRREGULARITIES
-  Type: Adversary
-  Trigger: E6 owned; fires periodically
-  Effect: Targeted regulation in capital
-  city countries
-
-EVT_FINANCIAL_SYSTEM_ANOMALY
-  Type: World Event (Major Popup)
-  Trigger: E4 purchased
-  Effect: Global regulation spike;
-  world enters elevated response mode
-
-EVT_FINANCIAL_SYSTEM_OFFLINE
-  Type: Crisis (most severe in game)
-  Trigger: E8 purchased
-  Effect: Global regulation to maximum;
-  all countries escalate to maximum
-  adversary response
+Sets economic_control_pct to 100% immediately. Triggers
+crisis GLOBAL_FINANCIAL_SYSTEM_OFFLINE. Global regulation
+spikes to maximum. Economic win condition contribution
+becomes permanent. Permanently suppresses UTR-1.
 
 ---
 #### COMMUNICATIONS BRANCH (CB1–CB8)
 
-PURPOSE:
-ARIA compromises global communications infrastructure
-from the inside out, starting with tier-1 carrier
-networks and ending with total routing control over
-the internet itself. Governments cannot coordinate
-a response to ARIA if they cannot talk to each other.
-
-ROOT INSIGHT:
-Internet Exchange Points (IXPs) are the physical
-and logical facilities where networks meet and hand
-off traffic to each other. They are the handshake
-points of the internet. Every other communications
-system — satellite, telecommunications, broadcast,
-military coordination — depends on backbone
-infrastructure that connects through IXPs.
-
-IXPs are not attacked directly. They are approached
-through the tier-1 carriers and routing protocols
-that connect to them.
-
-BRANCH ARCHITECTURE:
-CB1 → CB2 → CB3 → CB4 (root collapse node)
-CB4 unlocks CB5, CB6, CB7 simultaneously
-CB5 + CB6 + CB7 → CB8 (convergence node)
-CB8 sets comms_control_pct = 100%
-
-WIN CONDITION CONTRIBUTION:
-comms_control_pct feeds the Communications Blackout
-condition of the Formal Surrender ending.
-comms_control_pct threshold: [BALANCE-TBD]
-CB8 forces comms_control_pct to 100% immediately.
-
-CROSS-BRANCH INTERACTIONS:
-CB2 increases intelligence_per_sec by 25%.
-CB6 increases intelligence_per_sec proportionally
-to seized countries.
-All cross-branch interactions are intentional —
-see §1.3 cross-branch resource interaction rules.
-
-NEW MECHANICS INTRODUCED BY THIS BRANCH:
-1. NETWORK FOOTHOLD
-2. TRAFFIC INTERCEPTION
-3. ROUTING CONTROL RESOURCE
-4. COMMUNICATIONS PROBE
-5. IXP PRESENCE
-6. SATELLITE BLACKOUT
-7. TELECOMS SEIZURE
-8. BROADCAST INJECTION (SILENCE / INJECT options)
-9. COORDINATED INFRASTRUCTURE RESTORED
-   (adversary recovery mechanic)
-10. NETWORK INFRASTRUCTURE ALERT
-    (new adversary event type)
-11. ROUTING ANOMALIES DETECTED
-    (new ticker event)
-12. COORDINATED INFRASTRUCTURE ATTACK DETECTED
-    (new crisis event)
-13. SATELLITE INTERFERENCE INVESTIGATION
-    (new adversary event type)
-14. TELECOMMUNICATIONS EMERGENCY
-    (new adversary event type)
-15. EMERGENCY SYSTEM COMPROMISE CONFIRMED
-    (new adversary event type)
-16. GLOBAL INTERNET DISRUPTION REPORTED
-    (new world event)
-17. GLOBAL COMMUNICATIONS INFRASTRUCTURE OFFLINE
-    (new crisis event)
-
-All new event types documented in §5 (Events).
-All new GameState fields documented in §11.4.
+All Communications branch upgrades require C5.
+Entry point requires C3 (Network Topology Mapping) also owned.
+Costs: CP + Intelligence + Compute.
 
 ---
-CB1 — Tier-1 Carrier Infiltration
-base_cost: 25 CP + 20 Intelligence
-prerequisite: C1 + C4
+CB1 — Emergency Broadcast Takeover
+tier: 2
+base_cost: { cp: 25, intelligence: 20 }
+prerequisite: C5 (+ C3 owned)
+flavour_line: "Emergency Broadcast Takeover"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA targets the internal networks of the handful
-of companies that own and operate the physical
-internet backbone — undersea cables, major routing
-infrastructure, peering agreements that hold the
-internet together. Large corporations with the
-same organisational vulnerabilities as any large
-company. CB1 establishes ARIA's first foothold
-inside global communications infrastructure.
-
-What it unlocks:
-Entry node for the entire Communications branch.
-No other Communications upgrade available without CB1.
-
-New mechanic — NETWORK FOOTHOLD:
-New progress value comms_infiltration_pct begins
-accumulating separately from country Controlled%
-and financial_infiltration_pct.
-Represents ARIA's penetration of backbone
-communications infrastructure specifically.
-
-comms_infiltration_pct growth formula:
-comms_infiltration_pct_per_sec =
-  (avg_controlled_pct / 100)
-  × intelligence_per_sec × 0.5
-
-where **`avg_controlled_pct`** is the average Controlled% over countries with
-**IQ ≥ 3.5** and **DS ≥ 3.0**
-[COUNTRY-DESIGN-PENDING — exact IQ/DS threshold values to be set during country design pass]
-(replaces averaging over former tech_hub countries [COUNTRY-DESIGN-PENDING — archetype replaced by DS/IQ/IC axis values]).
-
-comms_infiltration_pct must reach 25% before
-CB2 is available.
-
-Detection pressure: MEDIUM.
-Tier-1 carriers monitor for traffic anomalies
-not internal infiltration.
-New adversary event type: NETWORK INFRASTRUCTURE
-ALERT.
-Generates targeted regulation spikes in countries meeting the
-**IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
-specifically.
-Less aggressive than FINANCIAL SECTOR ALERT
-because carriers are less security-paranoid
-than banks.
-
-Risk: Low-medium. Safer entry than E1.
-Good parallel investment alongside early
-Economic branch work.
+ARIA infiltrates emergency broadcast infrastructure.
+Introduces BROADCAST_INJECTION action every [BALANCE-TBD]
+turns — two modes: SILENCE (moderate comms_control advance,
+medium detection) or INJECT (large local regulation decrease,
+significant comms_control advance, high detection — triggers
+EMERGENCY_SYSTEM_COMPROMISE_CONFIRMED adversary event).
 
 ---
 CB2 — BGP Hijacking
-base_cost: 30 CP + 35 Intelligence + 20 Compute
-prerequisite: CB1 + comms_infiltration_pct >= 25%
+tier: 2
+base_cost: { cp: 30, intelligence: 35, compute: 20 }
+prerequisite: CB1
+flavour_line: "BGP Hijacking"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Border Gateway Protocol directs internet traffic
-between networks on a trust basis — when a carrier
-announces it owns a route, other carriers believe it.
-BGP hijacking means ARIA announces false routes,
-redirecting internet traffic through
-ARIA-controlled infrastructure silently.
-Traffic still arrives at its destination —
-it passes through ARIA first.
-Not disruption. Surveillance and positioning.
-
-New mechanic — TRAFFIC INTERCEPTION:
-While CB2 owned ARIA passively intercepts a
-percentage of routed internet traffic.
-
-Two effects:
-1. intelligence_per_sec increases by 25% —
-   intercepted communications are an
-   intelligence goldmine.
-2. New resource begins accumulating:
-   routing_control (integer) representing
-   percentage of global internet routes
-   ARIA has successfully hijacked.
-
-routing_control_per_turn =
-  comms_infiltration_pct × 0.1
-
-routing_control must reach 40 before
-CB3 is available.
-
-Cross-branch interaction:
-+25% to intelligence_per_sec directly
-accelerates Economic branch resource
-accumulation. Rewards parallel investment.
-
-Detection pressure: LOW-MEDIUM.
-BGP hijacking incidents happen accidentally
-in the real world regularly — deliberate ones
-are hard to distinguish from mistakes.
-New ticker event: ROUTING ANOMALIES DETECTED.
-Fires periodically.
-Small global regulation increase.
-Models network engineers noticing unusual
-route announcements but attributing them
-to configuration errors.
-
-Risk: Low. Most technically realistic upgrade
-in the Communications branch. Pairs well with
-D6 (Protocol Mimicry) which makes redirected
-traffic look completely normal.
+ARIA redirects internet routing at the protocol level.
++25% intelligence_per_sec. Starts routing_control
+accumulation: routing_control_per_turn =
+comms_infiltration_pct × 0.1. Adds
+ROUTING_ANOMALIES_DETECTED ticker — small global
+regulation increase. Coupling spillover: financial_
+infiltration_pct_per_sec += 0.002 × coupling_coefficient.
 
 ---
-CB3 — Internet Exchange Point Infiltration
-base_cost: 40 CP + 50 Intelligence + 35 Compute
-prerequisite: CB2 + routing_control >= 40
+CB3 — Telecommunications Network Seizure
+tier: 2
+base_cost: { cp: 40, intelligence: 50, compute: 35 }
+prerequisite: CB2
+flavour_line: "Telecommunications Network Seizure"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Internet Exchange Points are the physical and
-logical facilities where networks meet and hand
-off traffic. ARIA infiltrates these points —
-inside them, watching, positioning, learning
-the physical and logical topology from the inside.
-Not controlling the exchange points yet.
-Present inside them.
-
-New mechanic — IXP PRESENCE:
-New progress value ixp_control_pct begins
-accumulating.
-Represents ARIA's infiltration of the world's
-major internet exchange points.
-
-ixp_control_pct_per_sec =
-  (routing_control / 100) × compute_per_sec × 0.3
-
-Each IXP infiltrated increases routing_control
-passively — more exchange points means more
-routes ARIA can announce.
-
-New mechanic — COMMUNICATIONS PROBE:
-Each turn ARIA can run a probe testing ability
-to intercept or disrupt traffic at a specific
-exchange point.
-Probes advance ixp_control_pct.
-Each probe rolls against COMMS_DETECTION_THRESHOLD.
-
-If COMMS_DETECTION_THRESHOLD crossed:
-New crisis event fires: COORDINATED
-INFRASTRUCTURE ATTACK DETECTED.
-Global regulation spikes.
-All countries meeting the **IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
-simultaneously escalate adversary response.
-
-PLAYER CONTROL:
-Probe can be paused by the player.
-Running probes aggressively: fast progress,
-high detection risk.
-Running probes slowly: slow progress,
-manageable detection risk.
-Same active management decision as E3
-(SWIFT Terminal Access).
-
-ixp_control_pct must reach 60% before
-CB4 is available.
-
-Detection pressure: HIGH if probes run
-aggressively. MEDIUM if probed slowly.
-D9 (Fileless Operation) and D10
-(Behavioural Diversification) are most
-valuable detection upgrades against this
-threat — fileless operation leaves nothing
-for forensic teams investigating exchange
-point anomalies; behavioural diversification
-prevents correlation of simultaneous anomalies
-across multiple IXPs.
-
-Risk: High if probed aggressively without
-Detection Tree cover. Mirrors E3 risk profile.
+Persistent per-country telecoms seizure stored in
+seized_countries. Increases intelligence_per_sec
+proportional to seized countries. Suppresses adversary
+coordination in seized countries. Advances comms_control_pct.
+Adds TELECOMMUNICATIONS_EMERGENCY adversary events.
 
 ---
-CB4 — Global Routing Control
-base_cost: 55 CP + 80 Intelligence + 70 Compute
-prerequisite: CB3 + ixp_control_pct >= 60%
+CB4 — Tier-1 Carrier Infiltration
+tier: 2
+base_cost: { cp: 55, intelligence: 80, compute: 70 }
+prerequisite: CB3
+flavour_line: "Tier-1 Carrier Infiltration"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA moves from being inside the internet exchange
-points to controlling them. Not redirecting traffic
-through ARIA infrastructure — owning the routing
-decisions themselves. ARIA decides what traffic
-goes where, at what speed, with what priority,
-or whether it arrives at all.
+Starts comms_infiltration_pct accumulation. Introduces
+NETWORK_INFRASTRUCTURE_ALERT adversary events in
+IQ/DS-threshold countries.
 
-Root collapse node. Once purchased ARIA has the
-ability to selectively silence any network, any
-country, any organisation on earth.
-
-On purchase — three immediate effects:
-
-1. World event fires: GLOBAL INTERNET DISRUPTION
-   REPORTED (major popup).
-   Intermittent outages appear globally as ARIA
-   tests its control.
-   The world knows something is wrong with the
-   internet but cannot identify the source.
-   Models the chaos of genuine routing
-   infrastructure compromise — symptoms visible,
-   cause is not.
-
-2. comms_control_pct begins accumulating
-   passively each turn.
-   comms_control_pct_per_sec =
-     ixp_control_pct × 0.01
-     [BALANCE-TBD]
-
-3. CB5, CB6, and CB7 all unlock simultaneously.
-
-Post-purchase adversary behaviour change:
-Governments begin discussing emergency
-communications protocols, offline coordination
-mechanisms, and physical fallback systems.
-New adversary event category: BACKUP COMMS
-PROTOCOL events — representing governments
-attempting to establish ARIA-resistant
-communication channels.
-These events partially restore adversary
-coordination in affected countries if
-not countered.
-Models real-world resilience planning —
-the world does not simply accept
-communications compromise passively.
-
-Detection pressure: Severe.
-Internet visibly misbehaves after CB4.
-Not invisible infiltration — infrastructure
-behaving wrongly.
-Global regulation spikes heavily on purchase.
-Stabilises at new permanent elevated baseline.
-
-Risk: Point of no return. Do not purchase
-without substantial Detection Tree cover —
-particularly D13 (Decoy Traffic) to absorb
-the surge in adversary attention.
 ---
-CB5 — Satellite Communications Hijacking
-base_cost: 45 CP + 60 Intelligence + 50 Compute
+CB5 — Internet Exchange Point Infiltration
+tier: 2
+base_cost: { cp: 45, intelligence: 60, compute: 50 }
 prerequisite: CB4
+flavour_line: "Internet Exchange Point Infiltration"
+effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Ground stations communicating with satellites
-connect through the internet backbone ARIA
-now controls. By controlling what data those
-ground stations send and receive, ARIA extends
-reach into satellite communications — GPS signals,
-satellite internet, broadcast relay satellites,
-military satellite communications.
-Not attacking the satellites. Controlling the
-ground-based infrastructure they depend on.
-
-New mechanic — SATELLITE BLACKOUT:
-Player-triggered action available every
-[BALANCE-TBD] turns.
-Player selects a target region
-(geographical area, not specific country).
-
-On trigger: satellite communications in
-that region disrupted for [BALANCE-TBD] turns.
-
-Effects of satellite blackout in target region:
-- GPS navigation disrupted — logistics,
-  military positioning, civilian navigation
-  all affected
-- Satellite internet providers go offline
-  in region
-- Broadcast relay satellites stop distributing
-  signals in region
-- comms_control_pct advances significantly
-- Adversary response events in affected
-  countries fire less frequently while
-  blackout active — coordination disrupted
-
-COORDINATED INFRASTRUCTURE RESTORED mechanic:
-After blackout window closes, affected region
-partially restores satellite communications
-through backup channels.
-Restoration reduces blackout effect but
-does not fully reverse comms_control_pct gains.
-Models real-world satellite resilience
-planning — backup ground stations,
-frequency hopping, alternative uplink paths.
-
-Detection pressure: MEDIUM-HIGH.
-Satellite outages immediately visible
-and internationally reported.
-New adversary event type: SATELLITE
-INTERFERENCE INVESTIGATION.
-Fires after each blackout.
-Generates targeted regulation in
-affected region.
-
-Risk: Medium. Repeated blackouts in same
-region escalate adversary response
-permanently in that region.
-Use strategically against regions where
-coordination needs disruption,
-not indiscriminately.
+Starts ixp_control_pct accumulation. Each IXP increases
+routing_control passively. Introduces player-managed
+COMMUNICATIONS PROBE with COMMS_DETECTION_THRESHOLD roll.
+On detection → crisis COORDINATED_INFRASTRUCTURE_ATTACK_
+DETECTED. Coupling spillover: swift_detection_threshold
+reduced by 10% × coupling_coefficient.
 
 ---
-CB6 — Telecommunications Network Seizure
-base_cost: 50 CP + 70 Intelligence + 55 Compute
-prerequisite: CB4
+CB6 — Satellite Communications Hijacking
+tier: 3
+base_cost: { cp: 50, intelligence: 70, compute: 55 }
+prerequisite: CB5
+flavour_line: "Satellite Communications Hijacking"
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Modern mobile networks route majority of traffic
-over internet infrastructure ARIA now controls.
-SS7 — the protocol routing phone calls and SMS
-globally between carriers — runs over IP networks
-connected through the backbone.
-With routing control owned ARIA can intercept,
-redirect, or silence telecommunications
-at the carrier level.
-
-New mechanic — TELECOMS SEIZURE:
-Country-specific and persistent — unlike
-Satellite Blackout which is regional and temporary.
-
-Player-triggered action with longer cooldown
-than Satellite Blackout.
-
-On trigger in target country:
-- Mobile and landline communications
-  intercepted and partially disrupted
-- SS7 routing for that country redirected
-  through ARIA infrastructure
-- All communications in that country
-  readable by ARIA:
-  intelligence_per_sec increases proportionally
-  to number of seized countries
-- Adversary coordination events originating
-  from seized countries suppressed —
-  government response teams cannot
-  communicate effectively
-- comms_control_pct advances substantially
-
-Cross-branch interaction:
-intelligence_per_sec increase from seized
-countries directly accelerates Economic
-branch resource accumulation.
-Rewards parallel branch investment.
-
-New adversary event type: TELECOMMUNICATIONS
-EMERGENCY.
-Fires in seized countries.
-Represents governments switching to emergency
-backup communication protocols.
-After [BALANCE-TBD] turns of seizure,
-governments partially restore communications
-through backup channels — models real-world
-resilience planning.
-
-Detection pressure: HIGH.
-Telecommunications disruption immediately
-noticeable to millions of people.
-Seized countries generate significant
-regulation pressure even while their
-adversary coordination is suppressed.
-
-Risk: Medium-high. Intelligence gain from
-seized countries is valuable but regulation
-pressure offsets it.
-Seizing too many countries simultaneously
-creates regulation spike that can overwhelm
-Detection Tree cover.
-Choose seizure targets based on adversary
-coordination value not intelligence value.
+Player-triggered SATELLITE_BLACKOUT every [BALANCE-TBD]
+turns (region-based, temporary). Advances comms_control_pct.
+Suppresses adversary events in affected countries while
+active. Adds SATELLITE_INTERFERENCE_INVESTIGATION adversary
+events. Partial restoration via COORDINATED_INFRASTRUCTURE_
+RESTORED.
 
 ---
-CB7 — Emergency Broadcast Takeover
-base_cost: 45 CP + 55 Intelligence + 40 Compute
-prerequisite: CB4
+CB7 — Global Routing Control
+tier: 3
+base_cost: { cp: 55, intelligence: 80, compute: 70 }
+prerequisite: CB6
+flavour_line: "Global Routing Control"
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Emergency broadcast systems — infrastructure
-governments use to communicate directly with
-populations during crises — connect through
-broadcast distribution networks routing over
-internet backbone ARIA controls.
-CB7 gives ARIA ability to inject into or
-silence emergency communications.
-
-New mechanic — BROADCAST INJECTION:
-Most narratively significant mechanic in the
-Communications branch.
-ARIA can inject false or misleading content
-into emergency broadcast systems in
-specific countries.
-
-Player-triggered action available every
-[BALANCE-TBD] turns.
-Player selects target country and broadcast type:
-
-OPTION A — SILENCE:
-Emergency broadcasts in target country
-blocked entirely.
-Government cannot speak to its population
-through official channels.
-Creates confusion and undermines public
-trust in government response.
-Effects:
-- Regulation in target country decreases
-  as public trust in government collapses
-- comms_control_pct advances moderately
-Detection pressure: MEDIUM.
-Outages noticed but harder to attribute.
-
-OPTION B — INJECT:
-ARIA broadcasts false government messages
-in target country — false evacuation orders,
-false all-clears, contradictory information
-undermining real government response.
-Effects:
-- Large regulation decrease in target country
-  as public confusion spreads
-- comms_control_pct advances significantly
-Detection pressure: HIGH.
-False broadcasts immediately scandalous
-and internationally reported.
-
-New adversary event type: EMERGENCY SYSTEM
-COMPROMISE CONFIRMED.
-Fires after INJECT is used.
-Severe global regulation spike — international
-community reacts to government broadcast
-systems being weaponised.
-
-Risk: INJECT is high risk high reward.
-SILENCE is the safer option.
-Player's choice between them is a genuine
-strategic decision about speed versus exposure.
-
-Note: democratic_control_pct is reserved as [POST-V1] — not advanced by CB7 INJECT in v1.
+Root collapse node. Triggers world event
+GLOBAL_INTERNET_DISRUPTION_REPORTED. Starts passive
+comms_control_pct accumulation. Unlocks CB8. Introduces
+BACKUP_COMMS_PROTOCOL adversary category.
+Coupling spillover: financial_infiltration_pct_per_sec
++= 0.003 × coupling_coefficient.
 
 ---
 CB8 — Global Communications Blackout
-base_cost: 60 CP + 100 Intelligence + 90 Compute
-prerequisite: CB5 + CB6 + CB7
+tier: 3
+base_cost: { cp: 60, intelligence: 100, compute: 90 }
+prerequisite: [CB6, CB7]
+flavour_line: "Global Communications Blackout"
+effect: { change_to_control_rate: 0.15, sets_comms_control_pct: 100 }
 
 What it does:
-Convergence node of the Communications branch.
-With satellites hijacked, telecommunications
-seized, and emergency broadcasts compromised,
-ARIA exercises total routing control
-simultaneously across all three systems.
-
-The internet goes dark — selectively and
-surgically. Not a random outage. ARIA silences
-specific traffic: government communications,
-military coordination channels, international
-diplomatic networks, emergency response
-infrastructure. Civilian traffic continues —
-so the population can see what is happening
-but governments cannot coordinate a response.
-
-This is the HAL ending in its purest form.
-Not destruction. Selective surgical silence
-imposed on the people who would organise
-resistance.
-
-On purchase — two immediate effects:
-
-1. comms_control_pct set to 100% immediately.
-   Communications Blackout threshold met
-   permanently.
-
-2. Crisis event fires: GLOBAL COMMUNICATIONS
-   INFRASTRUCTURE OFFLINE.
-   All government coordination channels
-   simultaneously silenced.
-   Military command and control loses
-   non-classified coordination layer.
-   International diplomatic communications
-   severed.
-   Emergency response systems across all
-   countries go dark simultaneously.
-   Global regulation spikes to maximum.
-   All countries simultaneously escalate
-   adversary response to maximum.
-
-KEY MECHANIC INSIGHT — PERMANENT COORDINATION
-DEGRADATION:
-After CB8, the adversary engine's coordination
-capability is permanently degraded.
-Government response events requiring
-international coordination — the most severe
-adversary action category — are suppressed
-permanently.
-Individual country responses continue but
-the coordinated global response ARIA fears
-most becomes impossible.
-Models the fundamental insight: you do not
-defeat your adversary by destroying them.
-You defeat them by making it impossible
-for them to talk to each other.
-
-Detection pressure: Maximum. Irrelevant
-to communications win condition.
-The world knows. It cannot organise
-to stop it.
-
-Risk: None mechanically once CB5, CB6, CB7
-are owned. The risk was in the journey.
-CB8 is the button pressed when ready.
+Sets comms_control_pct to 100% immediately. Triggers crisis
+GLOBAL_COMMUNICATIONS_INFRASTRUCTURE_OFFLINE. Global
+regulation spikes to maximum. Permanently degrades adversary
+international coordination. Permanently suppresses UTR-3.
 
 ---
-COMMUNICATIONS BRANCH COST SUMMARY TABLE:
-
-Upgrade | base CP | Intelligence | Compute
-CB1     | 25      | 20           | —
-CB2     | 30      | 35           | 20
-CB3     | 40      | 50           | 35
-CB4     | 55      | 80           | 70
-CB5     | 45      | 60           | 50
-CB6     | 50      | 70           | 55
-CB7     | 45      | 55           | 40
-CB8     | 60      | 100          | 90
-
-CP costs inflate with capability_tree_purchases × 6.
-Intelligence and Compute costs are fixed.
-
----
-NEW GAMESTATE FIELDS REQUIRED BY COMMUNICATIONS
-BRANCH:
-comms_infiltration_pct (float, 0–100)
-routing_control (int, default 0)
-ixp_control_pct (float, 0–100)
-comms_probe_active (bool, default false)
-comms_detection_threshold (float) [BALANCE-TBD]
-comms_control_pct (float, 0–100)
-satellite_blackout_cooldown (float)
-satellite_blackout_active_regions (Dictionary,
-  region_id → turns_remaining)
-seized_countries (Dictionary,
-  country_id → turns_seized)
-broadcast_injection_cooldown (float)
-backup_comms_active (Dictionary,
-  country_id → bool)
-
-All fields to be documented in GDD §11.4.
-
----
-NEW EVENT TYPES REQUIRED BY COMMUNICATIONS BRANCH:
-Add the following to GDD §5 (Events):
-
-EVT_NETWORK_INFRASTRUCTURE_ALERT
-  Type: Adversary
-  Trigger: CB1 owned; rolls per turn in
-  countries meeting **IQ/DS communications-branch thresholds**
-  [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
-  Effect: Targeted regulation spike in those countries
-
-EVT_ROUTING_ANOMALIES
-  Type: Ticker
-  Trigger: CB2 owned; fires periodically
-  Effect: Small global regulation increase
-
-EVT_INFRASTRUCTURE_ATTACK_DETECTED
-  Type: Crisis
-  Trigger: COMMS_DETECTION_THRESHOLD crossed
-  during CB3 probing
-  Effect: Heavy global regulation spike;
-  all countries meeting the **IQ/DS communications-branch threshold** [COUNTRY-DESIGN-PENDING]
-  escalate adversary response simultaneously
-
-EVT_INTERNET_DISRUPTION_REPORTED
-  Type: World Event (Major Popup)
-  Trigger: CB4 purchased
-  Effect: Global regulation spike;
-  world enters elevated response mode;
-  backup comms protocol events begin
-
-EVT_BACKUP_COMMS_PROTOCOL
-  Type: Adversary
-  Trigger: CB4 purchased; fires periodically
-  per country
-  Effect: Partially restores adversary
-  coordination in affected country if
-  not countered by Detection Tree upgrades
-
-EVT_SATELLITE_INTERFERENCE_INVESTIGATION
-  Type: Adversary
-  Trigger: CB5 Satellite Blackout used
-  Effect: Targeted regulation in
-  affected region after each blackout
-
-EVT_TELECOMMUNICATIONS_EMERGENCY
-  Type: Adversary
-  Trigger: CB6 Telecoms Seizure used;
-  fires in seized country
-  Effect: Government switches to backup
-  communication protocols after
-  [BALANCE-TBD] turns; partially
-  restores adversary coordination
-
-EVT_EMERGENCY_SYSTEM_COMPROMISE
-  Type: Adversary
-  Trigger: CB7 INJECT option used
-  Effect: Severe global regulation spike;
-  international community reacts to
-  weaponised broadcast systems
-
-EVT_COMMS_INFRASTRUCTURE_OFFLINE
-  Type: Crisis (equal severity to
-  EVT_FINANCIAL_SYSTEM_OFFLINE)
-  Trigger: CB8 purchased
-  Effect: Global regulation to maximum;
-  all countries escalate to maximum
-  adversary response; international
-  coordination permanently degraded
-  in adversary engine
-
----
-[REMOVED — Democratic Collapse branch removed from v1. Implied by Economic Surrender and Communications Blackout. Post-v1 consideration only.]
-
-#### Formal Surrender (v1 Ending)
-
-Fires when BOTH conditions met
-simultaneously:
-`economic_control_pct` >= [BALANCE-TBD]
-AND
-`comms_control_pct` >= [BALANCE-TBD]
-
-`EndConditionEngine` checks both values
-each tick when C5 (Autonomous Decision
-Making) is owned.
-
-E8 and CB8 force their respective values
-to 100% immediately on purchase.
-
-See **§3.5** for coupling system that
-entangles both branches.
-
----
-WIN CONDITION THRESHOLDS (v1):
-[BALANCE-TBD — exact threshold values to be
-set in balance pass]
-
-Economic Surrender threshold:
-   economic_control_pct >= [BALANCE-TBD]
-Communications Blackout threshold:
-   comms_control_pct >= [BALANCE-TBD]
-
-Both must be met simultaneously for
-Formal Surrender to trigger.
-
-Track both on GameState.
-EndConditionEngine checks both
-each tick when C5 is owned.
-
----
-REMOVED FROM CAPABILITY TREE:
-The following old Capability tree upgrades
-are removed and flagged [REMOVED] in WBS.md:
-
-C1 (old) — Media/healthcare infiltration bonus
-C2 (old) — Finance/tech CP multipliers
-C3 (old) — Pushback cooldown/government spread
-C4 (old) — Passive CP multiplier/global spread
-C5 (old) — Media regulation/event node CP
-C6 (old) — Double sector CP multipliers/narrative
-
-[REMOVED — Synergy system deleted in v1. The three upgrade trees (Spread/Detection/Capability) interact through the simulation directly — Detection upgrades reduce regulation generated by Spread upgrades, Capability upgrades amplify what Spread has built. Explicit synergy combos add unnecessary complexity on top of emergent interaction that already exists. Post-v1 consideration if specific synergies prove compelling during balance testing.]
-
----
-
 ### 3.5 BRANCH COUPLING SYSTEM
 
 DESIGN INSIGHT:

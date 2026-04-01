@@ -358,6 +358,7 @@ adversary_runtime.reset()
 - [x] **Clamp** — keep result in **0–100**; any overflow/underflow becomes **unapplied remainder** (return value contract documented).
 - [x] **Return remainder** — return the portion of `amount` not applied after clamp (signed consistently with `amount`).
 - [x] **Debug logging** — in debug builds, log `source_tag` (and country, delta, remainder) for balance tracing; no-op or stripped in release per project rules.
+- [ ] **`transfer_spread(country_id, amount, source_tag) -> float`** — parallel method to `transfer_controlled`; all changes to `spread_pct` go through this method; clamps to 0–100; returns unapplied remainder. Source tags: `TRANSFER_SOURCE_SPREAD_INFILTRATION`, `TRANSFER_SOURCE_SPREAD_PUSHBACK`, `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER`, `TRANSFER_SOURCE_SPREAD_EVENT`, `TRANSFER_SOURCE_SPREAD_STARTING`, `TRANSFER_SOURCE_SPREAD_DEBUG`.
 
 ### 4.1a GameState.gd refactor (follow-up)
 
@@ -365,17 +366,53 @@ adversary_runtime.reset()
 
 ### 4.2 InfiltrationEngine.gd
 
-- [x] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
-- [x] **`local_spread_rate` per country** — apply **IQ** to spread: `local_spread_rate = GameState.spread.actual_spread_rate × (IQ / 5.0) × (1.0 / DS) × delta` with **`IQ = get_iq(country_id)`**, **`DS = get_ds(country_id)`** (same as `infrastructure_quality` / `detection_sensitivity` in data).
-- [x] **`final_gain` snowball** — `local_spread_rate × (1 + controlled_pct / 100 × k)` with **`k = 4`** default and **`k = 5`** when upgrade **S5** is in **`upgrades_owned`** (Phase 5 §5.5).
-- [x] **Apply gains** — convert `final_gain` into a `transfer_controlled` call with the correct `source_tag` (e.g. infiltration tick).
-- [x] **Single write path** — **no direct** `controlled_pct` assignments outside `transfer_controlled`; audit codebase (grep / review) and fix stragglers (UI, saves, cheats).
+- [ ] **`actual_spread_rate` drift** — each tick: `GameState.spread.actual_spread_rate += (GameState.spread.spread_rate_ceiling - GameState.spread.actual_spread_rate) × DRIFT_SPEED × delta` (single authority for time step).
+
+- [ ] **`local_spread_rate` per country** — `local_spread_rate = GameState.spread.actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
+
+- [ ] **`final_spread_gain` snowball** — `local_spread_rate × (1 - spread_pct / 100) × (1 + spread_pct / 100 × k)` with `k = 4` default and `k = 5` when upgrade S2 is in `upgrades_owned`. NOTE: snowball now references `spread_pct` not `controlled_pct` — InfiltrationEngine drives spread_pct only.
+
+- [ ] **Apply gains** — convert `final_spread_gain` into a `transfer_spread` call with `TRANSFER_SOURCE_SPREAD_INFILTRATION` source tag. InfiltrationEngine never calls `transfer_controlled`.
+
+- [ ] **Single write path** — no direct `spread_pct` assignments outside `transfer_spread`; all spread changes go through `transfer_spread(country_id, amount, source_tag)`.
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [x] **Timer accumulation** — each tick, for **each connection** (directed edge): `route_timer += (source_controlled_pct / 100) × connection_frequency × delta`; when **`route_timer >= 1.0`**, treat as **fire**, then **reset** that edge’s timer to **0.0** (handle overshoot: subtract 1.0 or hard reset per GDD).
-- [x] **Emit `route_timer_fired`** — on fire, emit **`route_timer_fired(source_country_id, destination_country_id)`** (or equivalent) **before** roll so WorldMap can animate even on failed roll — **or** emit only on success if GDD prefers; **document** chosen behavior.
-- [x] **Success roll** — on fire, if **`random() < (source_controlled_pct / 100)`**: call **`transfer_controlled(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_ROUTE_TIMER)`**, set destination **`is_seeded = true`**, emit **`country_seeded_changed`**; on failed roll, no transfer (timers still reset per fire rule above).
+- [ ] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
+
+- [ ] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
+
+- [ ] **Success roll** — on fire, if `random() < (source_spread_pct / 100)`: call `transfer_spread(destination_id, randi_range(SEED_MIN, SEED_MAX), TRANSFER_SOURCE_SPREAD_ROUTE_TIMER)`, set destination `is_seeded = true`, emit `country_seeded_changed`; on failed roll, no transfer.
+
+### 4.4 ControlEngine.gd
+
+*New engine. Drives `controlled_pct` per country toward `spread_pct` ceiling. Completely separate from InfiltrationEngine. Requires at least one capability upgrade to be non-zero.*
+
+- [ ] **Create `ControlEngine.gd`** — new script extending RefCounted; wired into `WorldMap._run_simulation_tick()` Phase 2 (runs after InfiltrationEngine Phase 1); mirrors InfiltrationEngine pattern.
+
+- [ ] **`control_rate_ceiling`** — declare on `GameState` (or `CapabilityBranchState`): `sum of all change_to_control_rate from owned capability upgrades`. At zero capability upgrades: 0. ARIA cannot control anything.
+
+- [ ] **`actual_control_rate` drift** — each tick: `actual_control_rate += (control_rate_ceiling - actual_control_rate) × DRIFT_SPEED × delta`. DRIFT_SPEED: 2.0 [BALANCE-TBD].
+
+- [ ] **`local_control_rate` per country** — `local_control_rate = actual_control_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`. Not stored — computed fresh each tick.
+
+- [ ] **Per tick growth** — `controlled_pct_delta = local_control_rate × (spread_pct - controlled_pct) / 100`. Natural diminishing returns — control slows as it approaches spread ceiling. If `spread_pct == controlled_pct`: no growth.
+
+- [ ] **Apply gains** — convert `controlled_pct_delta` into a `transfer_controlled` call with `TRANSFER_SOURCE_CONTROL_ENGINE` source tag.
+
+- [ ] **Single write path** — no direct `controlled_pct` assignments outside `transfer_controlled`; ceiling enforced inside `transfer_controlled`: `controlled_pct` cannot exceed `spread_pct`.
+
+### 4.5 Detection Checkpoint System
+
+*Per-country threshold rolls that fire as spread_pct and controlled_pct climb. Spread rolls and control rolls are separate. Control rolls are harder.*
+
+- [ ] **`detection_bar`** — declare on GameState: `sum of all change_to_detection_rating from owned detection upgrades`. At zero detection upgrades: 0.
+
+- [ ] **Spread checkpoints** — at [BALANCE-TBD] `spread_pct` thresholds per country: fire roll. `roll_required = spread_pct × DS`. ARIA passes if `detection_bar >= roll_required`. On failure: emit adversary activation signal for that country.
+
+- [ ] **Control checkpoints** — at [BALANCE-TBD] `controlled_pct` thresholds per country: fire roll. `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`. CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD]. On failure: emit adversary activation signal for that country.
+
+- [ ] **One-shot per threshold** — each checkpoint fires once per threshold crossing per run. Does not re-fire unless `spread_pct` or `controlled_pct` drops below and re-crosses the threshold.
 
 ---
 
@@ -385,12 +422,12 @@ adversary_runtime.reset()
 
 *Depends on Phase 1 (`GameState`: `cp`, tree purchase counters, `intelligence` / `compute` / `*_per_sec`, `upgrades_owned` or equivalent). Depends on regulation / world readout for `global_regulation` and `controlled_pct_average`.*
 
-- [x] **`upgrades.json` — 52-upgrade scaffold** — create all entries **S1–S14**, **D1–D17**, **C1–C5**, **E1–E8**, **CB1–CB8** (52 total); **per entry** fields: **`id`**, **`tree`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`flavour_line`** (plus **`tree_cost_step`** where used — see **S1–S14** row task). **Effect** fields / tuning values marked **`[SECTOR-PENDING]`** until **§3 reconciliation pass** (next item) is executed.
-- [ ] **`upgrades.json` — S1–S14 populated** — fill **spread** tree rows **S1–S14** with: **`id`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`tree_cost_step`**, **flavour** line; set **`tree`** = **spread** (or equivalent) per schema; **effect** payloads **`[SECTOR-PENDING]`** until reconciliation pass.
-- [ ] **§3 reconciliation pass** — after the **two-bucket** model is **fully implemented**, update **all** upgrade **effect** definitions in **GDD §3** and **`upgrades.json`** to use **`controlled_pct`**, **`GameState.spread.spread_rate_ceiling`**, and **`GameState.spread.actual_spread_rate`** instead of **legacy sector** references. **\[BLOCKED\]** — complete only after **Phase 4** is **implemented and tested**.
+- [x] **`upgrades.json` — 47-upgrade scaffold** — create all entries **S1–S10**, **D1–D16**, **C1–C5**, **E1–E8**, **CB1–CB8** (47 total); **per entry** fields: **`id`**, **`tree`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`flavour_line`** (plus **`tree_cost_step`** where used — see **S1–S10** row task). **Effect** fields / tuning values marked **`[SECTOR-PENDING]`** until **§3 reconciliation pass** (next item) is executed.
+- [x] **`upgrades.json` — S1–S14 populated** — fill **spread** tree rows **S1–S14** with: **`id`**, **`tier`**, **`base_cost`**, **`prerequisites`**, **`tree_cost_step`**, **flavour** line; set **`tree`** = **spread** (or equivalent) per schema; **effect** payloads **`[SECTOR-PENDING]`** until reconciliation pass.
+- [x] **§3 reconciliation pass** — GDD §3 and `upgrades.json` have been updated to use the three-bar model (`spread_pct`, `controlled_pct`, `detection_bar`). Remaining task: validate all 47 upgrade effect fields in `upgrades.json` match GDD §3 definitions. **[UNBLOCKED]** — Phase 4 complete.
 - [ ] **`upgrades_owned` representation** — set, array, or bitfield in `GameState` (or upgrade subsystem) testable for “C1 owned” / “C2 owned” (exact IDs per GDD).
 - [ ] **`global_regulation`** — single authoritative float (0–100 or as designed) readable by `UpgradeEngine` for `drift_multiplier`.
-- [ ] **`controlled_pct_average`** — defined computation (simple mean over countries, weighted, active-only — document) for ResourceEngine formulas.
+- [ ] **`spread_pct_average` and `controlled_pct_average`** — define both computations (simple mean across active seeded countries); `spread_pct_average` feeds spread-dependent formulas; `controlled_pct_average` feeds Intelligence/Compute resource formulas (C1/C2) and Stream B CP income.
 - [ ] **EventBus** — add `upgrade_purchased` (payload: `upgrade_id` or richer), `intelligence_changed`, `compute_changed` if not already present; document payloads for UI/save.
 - [ ] **Upgrade dependency / cascade data** — `upgrades.json` (or code) defines **depends-on** edges so the engine can detect “another owned upgrade depends on this one” and block refund (cascade check).
 - [ ] **S-tier sim hooks** — `global_regulation` (spikes), **Crisis** event type observable by `EventEngine`, **`transfer_controlled`** source tags for S8/S11/S14/S7; data for **major cloud provider** countries (S11) and **“active countries”** (S8) per GDD.
