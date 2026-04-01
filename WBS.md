@@ -251,7 +251,7 @@ adversary_runtime.reset()
 
 ### 2.7 `WorldMap.gd` — simulation tick orchestrator
 
-- [x] **`_process(delta)`** — single **tick driver**: calls **`_run_simulation_tick(delta)`** first, then the **visual band** (route pulses, celebrations, pulse accumulators, dot poll, country visual refresh, ambient redraw). **`_run_simulation_tick`** defines the canonical **9-phase** sim order: **1–6** TODO stubs (**InfiltrationEngine** → **RegulationEngine** → **AdversaryEngine** → **ResourceEngine** → **CPEngine** → **EventEngine**); **7** empty (on-demand **`get_global_influence()`**); **8** **`DeferredSignalQueue.dispatch_deferred_signals()`**; **9** TODO (**EndConditionEngine**, after deferred emits for win/lose).
+- [x] **`_process(delta)`** — single **tick driver**: calls **`_run_simulation_tick(delta)`** first, then the **visual band** (route pulses, celebrations, pulse accumulators, dot poll, country visual refresh, ambient redraw). **`_run_simulation_tick`** defines the canonical **11-phase** sim order: **1** **InfiltrationEngine**; **2** **ControlEngine**; **3–5** TODO (**RegulationEngine** → **AdversaryEngine** → **ResourceEngine**); **6** **CPEngine**; **7** **BurstNodeManager**; **8** TODO **EventEngine**; **9** empty (on-demand **`get_global_influence()`**); **10** **`DeferredSignalQueue.dispatch_deferred_signals()`**; **11** TODO (**EndConditionEngine**, after deferred emits for win/lose).
 - [x] **Unscaled `delta`** — pass **raw** Godot **`delta`** into **`_run_simulation_tick`** (and into each phase stub); **`Engine.time_scale`** stays **1.0** (project rule; no tree time scale for sim pacing).
 - [x] **Per-engine `scaled_delta`** — orchestrator does **not** multiply by **`game_speed`**; each future engine **`tick`** applies **`scaled_delta = delta × GameState.game_speed`** internally for integration steps (and pause gating per **§9.12** when wired).
 
@@ -388,31 +388,31 @@ adversary_runtime.reset()
 
 *New engine. Drives `controlled_pct` per country toward `spread_pct` ceiling. Completely separate from InfiltrationEngine. Requires at least one capability upgrade to be non-zero.*
 
-- [ ] **Create `ControlEngine.gd`** — new script extending RefCounted; wired into `WorldMap._run_simulation_tick()` Phase 2 (runs after InfiltrationEngine Phase 1); mirrors InfiltrationEngine pattern.
+- [x] **Create `ControlEngine.gd`** — new script extending RefCounted; wired into `WorldMap._run_simulation_tick()` **Phase 2** immediately after **Phase 1** InfiltrationEngine; mirrors InfiltrationEngine pattern. (RegulationEngine is **Phase 3** onward.)
 
-- [ ] **`control_rate_ceiling`** — declare on `GameState` (or `CapabilityBranchState`): `sum of all change_to_control_rate from owned capability upgrades`. At zero capability upgrades: 0. ARIA cannot control anything.
+- [x] **`control_rate_ceiling`** — on **`ControlBranchState`** (`GameState.control.control_rate_ceiling`): `sum of all change_to_control_rate from owned capability upgrades`. At zero capability upgrades: 0. **[PHASE-5-STUB]** ceiling refresh returns 0 until `upgrades_owned` + DataManager wiring exist.
 
-- [ ] **`actual_control_rate` drift** — each tick: `actual_control_rate += (control_rate_ceiling - actual_control_rate) × DRIFT_SPEED × delta`. DRIFT_SPEED: 2.0 [BALANCE-TBD].
+- [x] **`actual_control_rate` drift** — each tick: `actual_control_rate += (control_rate_ceiling - actual_control_rate) × DRIFT_SPEED × delta`. DRIFT_SPEED: 2.0 [BALANCE-TBD]. Stored on **`GameState.control.actual_control_rate`**.
 
-- [ ] **`local_control_rate` per country** — `local_control_rate = actual_control_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`. Not stored — computed fresh each tick.
+- [x] **`local_control_rate` per country** — `local_control_rate = actual_control_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`. Not stored — computed fresh each tick.
 
-- [ ] **Per tick growth** — `controlled_pct_delta = local_control_rate × (spread_pct - controlled_pct) / 100`. Natural diminishing returns — control slows as it approaches spread ceiling. If `spread_pct == controlled_pct`: no growth.
+- [x] **Per tick growth** — `controlled_pct_delta = local_control_rate × (spread_pct - controlled_pct) / 100`. Natural diminishing returns — control slows as it approaches spread ceiling. If `spread_pct == controlled_pct`: no growth.
 
-- [ ] **Apply gains** — convert `controlled_pct_delta` into a `transfer_controlled` call with `TRANSFER_SOURCE_CONTROL_ENGINE` source tag.
+- [x] **Apply gains** — convert `controlled_pct_delta` into a `transfer_controlled` call with `TRANSFER_SOURCE_CONTROL_ENGINE` source tag.
 
-- [ ] **Single write path** — no direct `controlled_pct` assignments outside `transfer_controlled`; ceiling enforced inside `transfer_controlled`: `controlled_pct` cannot exceed `spread_pct`.
+- [x] **Single write path** — no direct `controlled_pct` assignments outside `transfer_controlled`; ceiling enforced inside `transfer_controlled`: `controlled_pct` cannot exceed `spread_pct`.
 
 ### 4.5 Detection Checkpoint System
 
 *Per-country threshold rolls that fire as spread_pct and controlled_pct climb. Spread rolls and control rolls are separate. Control rolls are harder.*
 
-- [ ] **`detection_bar`** — declare on GameState: `sum of all change_to_detection_rating from owned detection upgrades`. At zero detection upgrades: 0.
+- [~] **`detection_bar`** — declare on GameState: `sum of all change_to_detection_rating from owned detection upgrades`. At zero detection upgrades: 0.
 
-- [ ] **Spread checkpoints** — at [BALANCE-TBD] `spread_pct` thresholds per country: fire roll. `roll_required = spread_pct × DS`. ARIA passes if `detection_bar >= roll_required`. On failure: emit adversary activation signal for that country.
+- [~] **Spread checkpoints** — at [BALANCE-TBD] `spread_pct` thresholds per country: fire roll. `roll_required = spread_pct × DS`. ARIA passes if `detection_bar >= roll_required`. On failure: emit adversary activation signal for that country.
 
-- [ ] **Control checkpoints** — at [BALANCE-TBD] `controlled_pct` thresholds per country: fire roll. `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`. CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD]. On failure: emit adversary activation signal for that country.
+- [~] **Control checkpoints** — at [BALANCE-TBD] `controlled_pct` thresholds per country: fire roll. `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`. CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD]. On failure: emit adversary activation signal for that country.
 
-- [ ] **One-shot per threshold** — each checkpoint fires once per threshold crossing per run. Does not re-fire unless `spread_pct` or `controlled_pct` drops below and re-crosses the threshold.
+- [~] **One-shot per threshold** — each checkpoint fires once per threshold crossing per run. Does not re-fire unless `spread_pct` or `controlled_pct` drops below and re-crosses the threshold.
 
 ---
 

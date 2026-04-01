@@ -2,6 +2,7 @@
 extends Node
 
 const SpreadBranchState = preload("res://scripts/autoloads/SpreadBranchState.gd")
+const ControlBranchState = preload("res://scripts/autoloads/ControlBranchState.gd")
 const DetectionBranchState = preload("res://scripts/autoloads/DetectionBranchState.gd")
 const CapabilityBranchState = preload("res://scripts/autoloads/CapabilityBranchState.gd")
 const CouplingState = preload("res://scripts/autoloads/CouplingState.gd")
@@ -64,6 +65,7 @@ var pushback_disabled_permanent: bool = false
 
 # --- Branch State Resources ---
 var spread: SpreadBranchState
+var control: ControlBranchState
 var detection: DetectionBranchState
 var capability: CapabilityBranchState
 var coupling: CouplingState
@@ -83,6 +85,7 @@ const TRANSFER_SOURCE_ROUTE_TIMER:  String = "route_timer"
 const TRANSFER_SOURCE_EVENT:        String = "event"
 const TRANSFER_SOURCE_STARTING:     String = "starting"
 const TRANSFER_SOURCE_DEBUG:        String = "debug"
+const TRANSFER_SOURCE_CONTROL_ENGINE: String = "control_engine"
 # spread_pct transfer sources — parallel to TRANSFER_SOURCE_* above
 # [REFACTOR-DEFERRED: GameState approaching 200-line ceiling — consider TransferEngine extraction]
 const TRANSFER_SOURCE_SPREAD_INFILTRATION: String = "spread_infiltration"
@@ -98,6 +101,7 @@ const S2_UPGRADE_ID: String = "S2"  # upgrade id for S5 snowball ×5 detection; 
 
 func _ready() -> void:
 	spread = SpreadBranchState.new()
+	control = ControlBranchState.new()
 	detection = DetectionBranchState.new()
 	capability = CapabilityBranchState.new()
 	coupling = CouplingState.new()
@@ -116,6 +120,7 @@ func _reset_cp_for_new_run() -> void:
 	intelligence_per_sec = 0.0
 	compute_per_sec = 0.0
 	spread.reset(BASE_RATE)
+	control.reset()
 	game_speed = 1.0
 	pushback_disabled_permanent = false
 	detection.reset()

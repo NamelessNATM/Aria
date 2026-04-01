@@ -11,6 +11,7 @@ const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebratio
 const _InfiltrationPoll := preload("res://scenes/world_map/WorldMapInfiltrationPoll.gd")
 const _CPEngine := preload("res://scripts/systems/CPEngine.gd")
 const _InfiltrationEngine := preload("res://scripts/systems/InfiltrationEngine.gd")
+const _ControlEngine := preload("res://scripts/systems/ControlEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKDROP := Color(0.0392157, 0.054902, 0.0784314, 1.0)
@@ -27,6 +28,7 @@ var _celebration_pushback: _CelebrationPushback = _CelebrationPushback.new()
 var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
 var _cp_engine: _CPEngine = _CPEngine.new()
 var _infiltration_engine: _InfiltrationEngine = _InfiltrationEngine.new()
+var _control_engine: _ControlEngine = _ControlEngine.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
@@ -56,6 +58,7 @@ func _ready() -> void:
 			_border_pulse_acc_sec[cid] = 0.0
 	_refresh_country_visuals_from_game_state()
 	_infiltration_engine.initialise()
+	_control_engine.initialise()
 	set_process(true)
 
 
@@ -138,33 +141,36 @@ func _compute_map_rect() -> Rect2:
 
 
 func _run_simulation_tick(delta: float) -> void:
-	# Phase 1 — InfiltrationEngine (spread, route timers, transfer_controlled)
+	# Phase 1 — InfiltrationEngine (spread drift, route timers, transfer_spread)
 	_infiltration_engine.tick(delta)
 
-	# Phase 2 — RegulationEngine (local/global regulation accumulation)
+	# Phase 2 — ControlEngine (controlled_pct toward spread_pct via transfer_controlled)
+	_control_engine.tick(delta)
+
+	# Phase 3 — RegulationEngine (local/global regulation accumulation)
 	# TODO: RegulationEngine.tick(delta)
 
-	# Phase 3 — AdversaryEngine (ic_current, adversary state)
+	# Phase 4 — AdversaryEngine (ic_current, adversary state)
 	# TODO: AdversaryEngine.tick(delta)
 
-	# Phase 4 — ResourceEngine (intelligence/compute rates, coupling, spread rates)
+	# Phase 5 — ResourceEngine (intelligence/compute rates, coupling, spread rates)
 	# TODO: ResourceEngine.tick(delta)
 
-	# Phase 5 — CPEngine (CP income, accumulator)
+	# Phase 6 — CPEngine (CP income, accumulator)
 	_cp_engine.tick(delta)
 
-	# Phase 6 — BurstNodeManager (GDD §1.2 — heartbeat, lifetimes, CP boost catch-up)
+	# Phase 7 — BurstNodeManager (GDD §1.2 — heartbeat, lifetimes, CP boost catch-up)
 	_burst_node_manager.tick(delta)
 
-	# Phase 7 — EventEngine (event evaluation)
+	# Phase 8 — EventEngine (event evaluation)
 	# TODO: EventEngine.tick(delta)
 
-	# Phase 8 — intentionally empty (get_global_influence() is on-demand, not tick-written)
+	# Phase 9 — intentionally empty (get_global_influence() is on-demand, not tick-written)
 
-	# Phase 9 — flush all deferred gameplay signals in _PHASE_8_ORDER
+	# Phase 10 — flush all deferred gameplay signals in _PHASE_8_ORDER
 	DeferredSignalQueue.dispatch_deferred_signals()
 
-	# Phase 10 — EndConditionEngine (checks lose/win after deferred signals are emitted)
+	# Phase 11 — EndConditionEngine (checks lose/win after deferred signals are emitted)
 	# TODO: EndConditionEngine.tick(delta)
 
 

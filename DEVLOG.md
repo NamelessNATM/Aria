@@ -1,5 +1,13 @@
 ---
 
+### [v0.42.0] — 2026-04-01 — ControlEngine §4.4 implementation
+**WBS ref:** Phase 4 · Task 4.4
+**What was built:** ControlEngine.gd created (RefCounted, ~95–120 lines); drives controlled_pct toward spread_pct ceiling each tick via five single-concern helpers (_refresh_control_rate_ceiling_from_upgrades stub, _tick_drift_actual_control_rate, _compute_local_control_rate, _controlled_pct_delta_for_country, _apply_control_gains). ControlBranchState.gd added (control_rate_ceiling, actual_control_rate, reset()); wired into GameState alongside SpreadBranchState. TRANSFER_SOURCE_CONTROL_ENGINE constant added to GameState. ControlEngine inserted as Phase 2 in _run_simulation_tick(); all phase comments renumbered 1–11; Phase 1 stale "transfer_controlled" comment corrected to "transfer_spread". WBS §2.7 tick order updated to 11-phase list.
+**Test result:** Headless boot --quit-after 1 exit 0; no script errors; ObjectDB leak on exit treated as pre-existing engine noise.
+**Notes:** _refresh_control_rate_ceiling_from_upgrades() is a Phase 5 stub returning 0.0 — control_rate_ceiling will remain 0 until UpgradeEngine wires change_to_control_rate values; control growth is intentionally inert until then. Per-tick ceiling refresh pattern chosen so Phase 5 replaces only the stub body with no wiring changes.
+**Next:** Phase 4 §4.5 — Detection Checkpoint System.
+---
+
 ### [v0.41.0] — 2026-04-01 — InfiltrationEngine §4.3 route timer & seeding rework
 **WBS ref:** Phase 4 · Task 4.3
 **What was built:** `_tick_route_timers` reworked to use `source_spread_pct` as the accumulation and roll driver (replacing `source_controlled_pct`); `transfer_spread` / `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER` replace stale `transfer_controlled` / `TRANSFER_SOURCE_ROUTE_TIMER`; `route_timer_fired` moved before the roll so WorldMap can animate on failed rolls. GDD §2.3 updated to match (three lines corrected: formula, roll condition, success transfer). Stale `TRANSFER_SOURCE_ROUTE_TIMER` reference remains elsewhere in GDD pseudocode appendix — flagged for cleanup.
