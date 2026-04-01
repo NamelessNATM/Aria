@@ -1,5 +1,13 @@
 ---
 
+### [v0.46.0] — 2026-04-01 — Upgrade dependency graph (DataManager)
+**WBS ref:** Phase 5 · §5.0
+**What was built:** Added `_upgrade_dependents: Dictionary` to `DataManager.gd`, built by inverting the `prerequisites` graph in a second pass at the end of `_assign_upgrades()`. Added `get_upgrade_dependents(id: String) -> Array` public accessor. No changes to `upgrades.json` — reverse edges are derived at load time from the existing `prerequisites` arrays.
+**Test result:** Headless boot `--quit-after 1`; exit 0, no ERR/ERROR/SCRIPT ERROR lines. ObjectDB leak pre-existing.
+**Notes:** `_assign_upgrades` has no reset guard on `_upgrade_dependents` — acceptable because the method is only ever called once from `_ready` via `_load_all_files`. If that ever changes, add a `_upgrade_dependents.clear()` at the start of the second pass.
+**Next:** Phase 5 §5.0 — S-tier sim hooks (`global_regulation` spikes, Crisis event type, `transfer_controlled` source tags for S7/S8/S11/S14, major cloud provider country data, active countries definition).
+---
+
 ### [v0.45.0] — 2026-04-01 — EventBus §5.0 signals
 **WBS ref:** Phase 5 · §5.0 Prerequisites & integration
 **What was built:** Added `intelligence_changed(new_value: float)` and `compute_changed(new_value: float)` signals to `EventBus.gd`, inserted after `upgrade_purchased`. Both carry float payloads for resource bar updates and E/CB unlock gate listeners.

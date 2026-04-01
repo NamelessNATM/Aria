@@ -429,7 +429,7 @@ adversary_runtime.reset()
 - [x] **`global_regulation`** — single authoritative float (0–100 or as designed) readable by `UpgradeEngine` for `drift_multiplier`.
 - [x] **`spread_pct_average` and `controlled_pct_average`** — define both computations (simple mean across active seeded countries); `spread_pct_average` feeds spread-dependent formulas; `controlled_pct_average` feeds Intelligence/Compute resource formulas (C1/C2) and Stream B CP income.
 - [x] **EventBus** — add `upgrade_purchased` (payload: `upgrade_id` or richer), `intelligence_changed`, `compute_changed` if not already present; document payloads for UI/save.
-- [ ] **Upgrade dependency / cascade data** — `upgrades.json` (or code) defines **depends-on** edges so the engine can detect “another owned upgrade depends on this one” and block refund (cascade check).
+- [x] **Upgrade dependency / cascade data** — `upgrades.json` (or code) defines **depends-on** edges so the engine can detect “another owned upgrade depends on this one” and block refund (cascade check).
 - [ ] **S-tier sim hooks** — `global_regulation` (spikes), **Crisis** event type observable by `EventEngine`, **`transfer_controlled`** source tags for S8/S11/S14/S7; data for **major cloud provider** countries (S11) and **“active countries”** (S8) per GDD.
 - [ ] **`upgrades.json` — C1–C5 (capability trunk)** — populate **C1–C5** with **`base_cost`**, **`prerequisites`**, **resource unlocks** (flags / unlock ids per GDD), **`flavour_line`** (and **`tree`** = capability); align **`tier`** with evolve cost if used.
 - [ ] **`upgrades.json` — E1–E8 (Economic branch)** — populate with **base CP**, **Intelligence**, and **Compute** cost columns (or nested cost object), **`prerequisites`**, **unlock gates**; flavour text per GDD.

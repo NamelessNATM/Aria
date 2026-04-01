@@ -3,6 +3,7 @@ extends Node
 var _countries: Dictionary = {}
 var _polygons: Dictionary = {}
 var _upgrades: Dictionary = {}
+var _upgrade_dependents: Dictionary = {}
 var _events_by_id: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
@@ -224,6 +225,21 @@ func _assign_upgrades(root: Variant) -> void:
 			push_warning("DataManager: upgrade entry missing id")
 			continue
 		_upgrades[str(ed["id"])] = ed
+	for upgrade_variant in _upgrades.values():
+		if typeof(upgrade_variant) != TYPE_DICTIONARY:
+			continue
+		var upgrade_d: Dictionary = upgrade_variant
+		var upgrade_id: String = str(upgrade_d.get("id", ""))
+		var prereqs_v: Variant = upgrade_d.get("prerequisites", null)
+		if typeof(prereqs_v) != TYPE_ARRAY:
+			continue
+		var prereqs_arr: Array = prereqs_v
+		for prereq_variant in prereqs_arr:
+			var prereq_id: String = str(prereq_variant)
+			if not _upgrade_dependents.has(prereq_id):
+				_upgrade_dependents[prereq_id] = []
+			var dep_list: Array = _upgrade_dependents[prereq_id]
+			dep_list.append(upgrade_id)
 
 
 func _assign_events(root: Variant, source_type: String) -> void:
@@ -323,6 +339,10 @@ func get_country_anchor(country_id: String) -> Array:
 
 func get_upgrade(id: String) -> Dictionary:
 	return _upgrades.get(id, {})
+
+
+func get_upgrade_dependents(id: String) -> Array:
+	return _upgrade_dependents.get(id, [])
 
 
 func get_event(id: String) -> Dictionary:
