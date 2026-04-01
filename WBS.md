@@ -406,13 +406,13 @@ adversary_runtime.reset()
 
 *Per-country threshold rolls that fire as spread_pct and controlled_pct climb. Spread rolls and control rolls are separate. Control rolls are harder.*
 
-- [~] **`detection_bar`** — declare on GameState: `sum of all change_to_detection_rating from owned detection upgrades`. At zero detection upgrades: 0.
+- [x] **`detection_bar` on GameState** — `float` field (default 0.0) on `GameState`; intended to become the sum of `change_to_detection_rating` from owned detection upgrades once **UpgradeEngine** (Phase 5) maintains it. Reads in **DetectionCheckpointEngine** are tagged **`[PHASE-5-STUB]`** until then — bar stays 0 and checkpoint rolls fail by design.
 
-- [~] **Spread checkpoints** — at [BALANCE-TBD] `spread_pct` thresholds per country: fire roll. `roll_required = spread_pct × DS`. ARIA passes if `detection_bar >= roll_required`. On failure: emit adversary activation signal for that country.
+- [x] **Spread checkpoints** — **DetectionCheckpointEngine** (Phase 3 tick): thresholds **`[25, 50, 75, 100]`** per **seeded** country; roll only on **upward crossing** vs prior tick (`_prev_spread_pct`). `roll_required = spread_pct × DS` (per-country **DS** from **DataManager**). Pass if `detection_bar >= roll_required`; on failure, queue **`adversary_action_fired`** via **DeferredSignalQueue**.
 
-- [~] **Control checkpoints** — at [BALANCE-TBD] `controlled_pct` thresholds per country: fire roll. `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`. CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD]. On failure: emit adversary activation signal for that country.
+- [x] **Control checkpoints** — same threshold ladder on **`controlled_pct`** with prior-tick crossing (`_prev_controlled_pct`). `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER` (**`2.0`**, **[BALANCE-TBD]** in GDD). Same pass/fail and deferred adversary queue as spread.
 
-- [~] **One-shot per threshold** — each checkpoint fires once per threshold crossing per run. Does not re-fire unless `spread_pct` or `controlled_pct` drops below and re-crosses the threshold.
+- [x] **One-shot per threshold** — **`detection_fired`** on `GameState`: nested **`spread`** / **`control`** float arrays per `country_id`; **prune** when the relevant percentage drops **below** a threshold so a later re-cross can fire again. **`detection_fired.clear()`** in **`_reset_cp_for_new_run()`** on new run.
 
 ---
 

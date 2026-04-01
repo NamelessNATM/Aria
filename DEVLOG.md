@@ -1,5 +1,13 @@
 ---
 
+### [v0.43.0] — 2026-04-01 — DetectionCheckpointEngine §4.5
+**WBS ref:** Phase 4 · Task 4.5
+**What was built:** DetectionCheckpointEngine.gd (122 lines, extends RefCounted) created and wired into WorldMap.gd as Phase 3 in the tick pipeline. GameState.gd received detection_bar (float, default 0.0) and detection_fired (Dictionary, default {}) fields; detection_fired.clear() added to _reset_cp_for_new_run(). GDD §11.5 PHASE ORDER updated to 12-phase ladder with ControlEngine as Phase 2 and DetectionCheckpointEngine as Phase 3; all deferred signal dispatch references updated to Phase 11. Engine runs spread and control checkpoint rolls at [25, 50, 75, 100] thresholds per seeded country using roll_required = spread_pct × DS (spread) and controlled_pct × DS × 2.0 (control); queues adversary_action_fired via DeferredSignalQueue on failure. One-shot tracking via nested detection_fired[country_id].spread|control arrays with prune-on-drop-below. Prior-tick crossing detection via engine-held _prev_spread_pct/_prev_controlled_pct dictionaries. Two [PHASE-5-STUB] markers on detection_bar reads pending UpgradeEngine.
+**Test result:** Headless boot --quit-after 1; exit code 0; no parse or script errors; ObjectDB leak warning pre-existing and non-blocking.
+**Notes:** detection_bar remains 0.0 until UpgradeEngine (Phase 5) populates it — all detection rolls will fail until then by design. scaled_delta computed each tick for engine contract consistency but not used in crossing-based roll math. CONTROL_DETECTION_MULTIPLIER 2.0 tagged [BALANCE-TBD] in GDD.
+**Next:** Phase 4 §4.5 remaining sub-tasks — detection_bar wiring stub and one-shot threshold tracking verification; then Phase 5 §5.0 prerequisites.
+---
+
 ### [v0.42.0] — 2026-04-01 — ControlEngine §4.4 implementation
 **WBS ref:** Phase 4 · Task 4.4
 **What was built:** ControlEngine.gd created (RefCounted, ~95–120 lines); drives controlled_pct toward spread_pct ceiling each tick via five single-concern helpers (_refresh_control_rate_ceiling_from_upgrades stub, _tick_drift_actual_control_rate, _compute_local_control_rate, _controlled_pct_delta_for_country, _apply_control_gains). ControlBranchState.gd added (control_rate_ceiling, actual_control_rate, reset()); wired into GameState alongside SpreadBranchState. TRANSFER_SOURCE_CONTROL_ENGINE constant added to GameState. ControlEngine inserted as Phase 2 in _run_simulation_tick(); all phase comments renumbered 1–11; Phase 1 stale "transfer_controlled" comment corrected to "transfer_spread". WBS §2.7 tick order updated to 11-phase list.

@@ -717,11 +717,20 @@ Both spread and control growth trigger detection rolls at threshold crossings. C
 ARIA passes if: `detection_bar >= roll_required`
 Where `detection_bar = sum of all change_to_detection_rating from owned detection upgrades`
 
-CONTROL_DETECTION_MULTIPLIER: [BALANCE-TBD] — makes control checkpoints meaningfully harder than spread checkpoints.
+CONTROL_DETECTION_MULTIPLIER: **2.0** — makes control checkpoints meaningfully harder than spread checkpoints.
 
 On failure: adversary system activates in that country — regulation spikes, countering begins.
 
-Checkpoints fire at [BALANCE-TBD] spread_pct and controlled_pct thresholds per country.
+**Spread checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]  
+**Control checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]
+
+Checkpoints fire at those spread_pct and controlled_pct threshold crossings per country.
+
+**One-shot tracking:** `GameState.detection_fired` — Dictionary keyed by country_id, value is an Array[float] of threshold values that have already fired this run. A threshold re-fires only if spread_pct or controlled_pct drops below it and re-crosses it. Cleared on state_reset.
+
+**action_id values for adversary_action_fired on detection failure:**
+- Spread checkpoint failure: action_id = "detection_checkpoint_spread"
+- Control checkpoint failure: action_id = "detection_checkpoint_control"
 
 ---
 
@@ -1240,12 +1249,17 @@ Where `spread_rate` = sum of all `change_to_spread_rate` values from owned sprea
 
 #### DETECTION CHECKPOINT ROLLS
 
-As `spread_pct` climbs in a country, threshold checkpoints trigger a detection roll. Roll difficulty scales with the country's `detection_sensitivity` (DS):
-roll_required = spread_pct × DS
+As `spread_pct` and `controlled_pct` climb in a country, threshold checkpoints trigger detection rolls. Roll difficulty scales with the country's `detection_sensitivity` (DS):
+
+**Spread checkpoints:** `roll_required = spread_pct × DS`  
+**Control checkpoints:** `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`
+
+**CONTROL_DETECTION_MULTIPLIER:** **2.0**
 
 ARIA passes the roll if her detection bar meets or exceeds `roll_required`. On failure: the adversary system activates in that country — regulation spikes, countering begins.
 
-Checkpoints fire at [BALANCE-TBD] spread_pct thresholds per country.
+**Spread checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]  
+**Control checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]
 
 #### COST SCALING
 
@@ -3086,7 +3100,7 @@ Reads controlled_pct from Phase 1.
 Reads global_regulation from Phase 2.
 Writes ic_current to GameState.
 Defers adversary action events 
-  to Phase 8 signal dispatch.
+  to Phase 11 signal dispatch.
 See §11.5 for full tick order.
 
 ---
@@ -3153,7 +3167,7 @@ adversary_action_fired(
   country_id: String,
   action_id: String)
   Emitted when action fires.
-  Deferred to Phase 8.
+  Deferred to Phase 11.
   Consumed by WorldMap (visual),
   HUD (ticker).
 
@@ -4449,7 +4463,7 @@ Priority 2-3 depending on significance.
 Items accumulate in a world-level
 queue during each simulation tick.
 Queue delivered to HUD in a batch
-at end of each tick (Phase 8
+at end of each tick (Phase 11
 signal dispatch).
 
 STALENESS FILTER:
@@ -4530,7 +4544,7 @@ ticker_queue: Array of ticker item
   Cleared of stale items each tick.
 
 current_tick: int — simulation tick
-  counter, increments each Phase 8.
+  counter, increments each Phase 11.
   Used for staleness filter.
   Not persisted in save/load
   (resets on load — stale items
@@ -5243,7 +5257,7 @@ GameState.gd — the single source of runtime truth
     - last_fire_tick: Dictionary      ← event_id → int tick when event last fired; `tick_cooldown` gating; serialised; see §5.2
     - temporary_modifiers: Dictionary  ← §5.2 effect system; key `"modifier_type:country_id"` or `"modifier_type:global"`; value `{ amount: float, turns_remaining: int }`; duration-based effects (`spread_rate_multiplier`, `ic_modifier`, `ds_modifier`); decremented each tick in Phase 6; entry removed when `turns_remaining` <= 0; serialise per save-game policy when implemented
     - ticker_queue: Array  ← news ticker item dicts (`text`, `priority`, `source`, `turn`, `country_id`); populated by EventEngine, AdversaryEngine, milestone checks; consumed by HUD each tick; stale items cleared per **NEWS TICKER SYSTEM** (§9); **not** serialised (reset on load — stale pre-save items dropped)
-    - current_tick: int  ← simulation tick counter; increments at end of each tick in Phase 8 after deferred signal dispatch; used for ticker staleness filter; **not** serialised (resets on load)
+    - current_tick: int  ← simulation tick counter; increments at end of each tick in Phase 11 after deferred signal dispatch; used for ticker staleness filter; **not** serialised (resets on load)
 
 DataManager.gd — serves JSON data to everything
     Cached values:
@@ -5313,14 +5327,14 @@ local_regulation_changed(country_id: String, new_value: float)
 upgrade_purchased(upgrade_id: String)
   — emitted by UpgradeEngine when a purchase is confirmed; consumers update derived state.
 country_seeded_changed(country_id: String)
-  — deferred Phase 8; first activation of a country — see §1.2 milestone.
+  — deferred Phase 11; first activation of a country — see §1.2 milestone.
 route_timer_fired(source_country_id: String, destination_country_id: String)
   — emitted by InfiltrationEngine when a route timer successfully seeds a new country;
   consumed by WorldMap for visual pulse; immediate (UI only).
 adversary_action_fired(country_id: String, action_id: String)
-  — deferred Phase 8; §4.3.
+  — deferred Phase 11; §4.3.
 adversary_country_collapsed(country_id: String)
-  — deferred Phase 8; §4.3.
+  — deferred Phase 11; §4.3.
 threat_node_countered(country_id: String, action_id: String)
   — emitted by BurstNodeManager when the player clicks a THREAT burst node;
   consumed by AdversaryEngine to halve the pending regulation spike for that action;
@@ -5331,7 +5345,7 @@ coupling_changed(old_value: float, new_value: float)
   — emitted by ResourceEngine when coupling_coefficient crosses 0.4, 0.6, or 0.8;
   payload carries old and new value for UI and UTR hooks; §3.5.
 regulation_threshold_crossed(threshold_pct: int)
-  — deferred Phase 8; fired by RegulationEngine when global regulation crosses a
+  — deferred Phase 11; fired by RegulationEngine when global regulation crosses a
   discrete boundary; threshold_pct ∈ {20, 40, 60, 80, 100};
   display / legacy only (threshold gameplay in AdversaryEngine).
 event_activated(event_id: String, tier: int, popup_data: Dictionary)
@@ -5398,7 +5412,7 @@ Signals that trigger gameplay reactions
 must NOT fire during the tick phase
 that generates them.
 They must be queued and dispatched in
-Phase 8 (Signal Dispatch) after all
+Phase 11 (Signal Dispatch) after all
 engines have completed calculations
 for that tick.
 
@@ -5428,7 +5442,7 @@ event fires, adversary actions) must
 be deferred to prevent nested execution
 paths that bypass the defined phase order.
 
-AdversaryEngine signals (**adversary_action_fired**, **adversary_country_collapsed**) are deferred to Phase 8 (§4.3).
+AdversaryEngine signals (**adversary_action_fired**, **adversary_country_collapsed**) are deferred to Phase 11 (§4.3).
 
 ---
 ### REGULATION ENGINE (simplified)
@@ -5740,8 +5754,25 @@ Writes: controlled_pct (via
 Runtime structure: flat Dictionary on GameState named route_timer_map, keyed "source_id:dest_id" (e.g. "usa:uk"), value float initialised 0.0. Built at game start from countries.json connections.
 Defers: country_seeded_changed
 
-PHASE 2 — RegulationEngine
-Reads: controlled_pct (Phase 1),
+PHASE 2 — ControlEngine
+Reads: spread_pct per country (Phase 1),
+  controlled_pct (previous tick),
+  upgrade multipliers
+Writes: controlled_pct (via transfer_controlled)
+See §4.4 for full spec.
+
+PHASE 3 — DetectionCheckpointEngine
+Reads: spread_pct per country (Phase 1),
+  controlled_pct (Phase 2),
+  detection_bar (GameState),
+  DS per country (DataManager)
+Writes: detection_fired (GameState) — records thresholds crossed this run
+Defers: adversary_action_fired(country_id, action_id)
+  where action_id is "detection_checkpoint_spread" or "detection_checkpoint_control"
+See §2.2 / §3.1 for roll formulas.
+
+PHASE 4 — RegulationEngine
+Reads: controlled_pct (Phase 2),
   country DS values, upgrade ownership,
   local_regulation
   (previous tick), global regulation
@@ -5751,9 +5782,9 @@ Writes: local_regulation per country,
 Defers: regulation_threshold_crossed(threshold_pct: int)
 See **REGULATION ENGINE (simplified)** above for accumulation, decay, and lose routing (EndConditionEngine + D17).
 
-PHASE 3 — AdversaryEngine
-Reads: controlled_pct (Phase 1),
-  global regulation (Phase 2),
+PHASE 5 — AdversaryEngine
+Reads: controlled_pct (Phase 2),
+  global regulation (Phase 4),
   ic_base per country, ic_current
   (previous tick), coupling_coefficient
   (previous tick)
@@ -5763,8 +5794,8 @@ Defers: adversary_action_fired,
   adversary_country_collapsed
 (See §4.3.)
 
-PHASE 4 — ResourceEngine
-Reads: controlled_pct (Phase 1),
+PHASE 6 — ResourceEngine
+Reads: controlled_pct (Phase 2),
   upgrade ownership, branch progress
   values, coupling_coefficient
   (previous tick)
@@ -5778,8 +5809,8 @@ Writes: intelligence, compute,
 Emits immediately (display only):
   intelligence_changed, compute_changed
 
-PHASE 5 — CPEngine
-Reads: controlled_pct (Phase 1),
+PHASE 7 — CPEngine
+Reads: controlled_pct (Phase 2),
   country cp_multiplier values,
   adoption_passive_bonus,
   upgrade ownership
@@ -5788,16 +5819,22 @@ Writes: cp_per_sec, cp accumulator,
 Emits immediately (display only):
   cp_changed
 
-PHASE 6 — EventEngine
-Reads: global regulation (Phase 2),
-  controlled_pct (Phase 1),
+PHASE 8 — BurstNodeManager
+Reads: GameState / map timing inputs per §1.2
+Writes: burst node lifetimes, heartbeat timing,
+  CP boost catch-up state (pooled display nodes)
+See §1.2 — CONTROL node heartbeat and CP boost catch-up.
+
+PHASE 9 — EventEngine
+Reads: global regulation (Phase 4),
+  controlled_pct (Phase 2),
   upgrade ownership,
   internal cooldown timers
 Writes: internal event state
 Defers: event_fired, event_expired,
   event_resolved
 
-PHASE 7 — [REMOVED]
+PHASE 10 — [REMOVED]
 ToneEngine and InfluenceEngine deleted.
 global_influence is not a tick output.
 It is a computed property on GameState:
@@ -5809,7 +5846,7 @@ Display consumers (World Data Panel)
 call get_global_influence() directly.
 No engine owns this value.
 
-PHASE 8 — Signal Dispatch
+PHASE 11 — Signal Dispatch
 All deferred signals fire here in
 this order:
 1. country_seeded_changed
@@ -5820,7 +5857,8 @@ this order:
    gameplay moved to AdversaryEngine)
    threshold_pct ∈ {20, 40, 60, 80, 100}
 3. adversary_action_fired
-   (from AdversaryEngine this tick)
+   (from AdversaryEngine and
+   DetectionCheckpointEngine this tick)
 4. adversary_country_collapsed
    (from AdversaryEngine this tick)
 5. event_fired / event_resolved
@@ -5830,8 +5868,15 @@ Signal dispatch is handled by a
 DeferredSignalQueue (see §11.4) —
 a simple queue that collects
 (signal_name, args) tuples during
-phases 1-7 and fires them all
-in Phase 8.
+phases 1-10 and fires them all
+in Phase 11.
+
+PHASE 12 — EndConditionEngine
+Reads: GameState fields per §8 (regulation caps,
+  formal surrender trackers, upgrade ownership, etc.)
+Writes: win/lose routing only (`game_over`, win resolution)
+Runs after deferred signals so consumers observe
+adversary and event emissions from Phase 11.
 
 ---
 KNOWN BUGS IN CURRENT IMPLEMENTATION
@@ -5881,7 +5926,7 @@ calls RegulationEngine.apply_spike,
 modifies regulation, which EventEngine
 then reads in the same frame via a
 path that bypassed Phase ordering.
-Fix: Deferred signal queue in Phase 8.
+Fix: Deferred signal queue in Phase 11.
 Resolved by: TICK-3
 
 ---
@@ -5904,7 +5949,7 @@ func dispatch_deferred_signals() -> void:
   _deferred_signals.clear()
 
 dispatch_deferred_signals() called
-by WorldMap at end of Phase 8.
+by WorldMap at end of Phase 11.
 All engines that currently emit
 deferred signals call
 WorldMap.queue_signal() or

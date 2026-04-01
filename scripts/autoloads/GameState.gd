@@ -23,6 +23,8 @@ var cp_per_sec: float = 0.0
 # --- Upgrade Tree Purchase Counters ---
 var spread_tree_purchases: int = 0
 var detection_tree_purchases: int = 0
+var detection_bar: float = 0.0
+var detection_fired: Dictionary = {}
 var capability_tree_purchases: int = 0
 
 # --- Resource Stocks ---
@@ -128,6 +130,7 @@ func _reset_cp_for_new_run() -> void:
 	coupling.reset()
 	adversary_runtime.reset()
 	fired_events.clear()
+	detection_fired.clear()
 	route_timer_map.clear()
 	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
