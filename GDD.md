@@ -40,7 +40,7 @@ The resource metaphor: ARIA is buying server time, training runs, and infrastruc
 
 - **Starting CP:** `10 CP` (allows immediate first action).
 - **Passive Income:** **Stream A** (below) supplies a flat passive rate, increased only by certain Spread tree upgrades — not by infiltration.
-- **Milestone Income:** Breaching a new sector grants `+5 CP` instantly. **`country_seeded_changed`** fires when a country first becomes active via route timer spread or S14 (Update Server Takeover) automatic seeding. **`+10 CP`** is awarded on that first activation (per country). The starting country is active from run start (see §2.6); align initialisation with this signal and CP award in implementation [BALANCE-TBD].
+- **Milestone Income:** Breaching a new sector grants `+5 CP` instantly. **`country_seeded_changed`** fires when a country first becomes active via route timer spread or S9 (Update Server Takeover) automatic seeding. **`+10 CP`** is awarded on that first activation (per country). The starting country is active from run start (see §2.6); align initialisation with this signal and CP award in implementation [BALANCE-TBD].
 - **Upgrade cost scaling:** Upgrade costs use per-tree cost buckets — see §1.3.
 
 CP accumulates from three runtime streams:
@@ -750,7 +750,7 @@ Routes between countries are internet connections only — modelling undersea ca
 
 ARIA spreads to new countries along these routes (see also §2.5 / `countries.json`). There is no per–sub-sector seeding or sector chain; only **Controlled%** on the source country drives cross-border pressure.
 
-A country becomes active when the route timer system successfully transfers spread from a source country, or when S14 (Update Server Takeover) automatically seeds it. The starting country is active from run start.
+A country becomes active when the route timer system successfully transfers spread from a source country, or when S9 (Update Server Takeover) automatically seeds it. The starting country is active from run start.
 
 **ROUTE TIMER SYSTEM:**
 
@@ -800,7 +800,7 @@ When a route timer fires successfully and seeds a destination country, a single 
 
 Design rationale: ambient yellow pulses keep the map alive at all times. The cyan pulse is immediately readable as ARIA activity — players learn to associate cyan with spread.
 
-[REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9, S14).]
+[REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9).]
 
 ---
 
@@ -863,7 +863,7 @@ Note: This connection list is provisional — adjust during country design pass 
 
 **Visual language (map layer)** — stroke colours sit in the same cold terminal range as Section 9.5 (map background `#0A0E14`, ocean `#0D1520`).
 
-- [REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9, S14).]
+- [REMOVED — Seed bubbles removed in v1. Cross-country spread is handled automatically by the route timer system. See §2.3 Network Spread and §3.2 Spread Tree (S6, S9).]
 
 | Link type | Stroke colour | Pattern | Width |
 |-----------|---------------|---------|-------|
@@ -875,7 +875,7 @@ Note: This connection list is provisional — adjust during country design pass 
 
 ### 2.6 Starting Country Selection
 
-The player selects a starting country before the run begins. Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S14.
+The player selects a starting country before the run begins. Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S9.
 
 Before each game, the player picks **one starting country** from the **full 14-country map.**
 All countries are available from the start — no unlocks required.
@@ -2426,7 +2426,7 @@ to be determined during country design pass:
   upgrades interact with isolated countries
 - Whether isolated countries can be
   re-activated through non-network pathways
-  (e.g. S13 Air-Gap Bridge)]
+  (e.g. S10 Air-Gap Bridge)]
 
 ---
 #### UNIFIED THREAT RESPONSE
@@ -3207,7 +3207,7 @@ When EventEngine or RegulationEngine adds or removes a country from `GameState.c
 deleted. Player response to adversary 
 pressure is entirely through the 
 Detection Tree (D1–D17) and Spread 
-Tree (S1–S14) upgrade investment. 
+Tree (S1–S10) upgrade investment. 
 No separate CP-spending countermeasure 
 mechanic exists in v1.]
 
@@ -3266,7 +3266,6 @@ If **r < threshold + suspicion_accum**: detection fires.
 - That action's payload carries a regulation spike applied to **both** `local_regulation` for that country **and** a separate spike to `global_regulation` directly
 - Pushback follows from the adversary action payload (controlled_pct reduction in that country) — visual readout is cyan dots turning red (§2.8 / §9.5)
 - **THREAT** burst nodes can intercept this event before it fires, reducing the regulation spike by 50% (same rule as all adversary actions — no special-casing)
-- If **S12** (`pushback_disabled_permanent`) is active in that country, the pushback component is suppressed — S12 blocks all pushback including Formal Review detection. Regulation spike still applies.
 
 **Storage**
 
@@ -4704,7 +4703,7 @@ the visible map area dismisses the panel (slides back out).
 
 #### PANEL B — Countermeasures **[COUNTERMEASURE-REMOVED]**
 
-[REMOVED — Countermeasure system deleted. Player response to adversary pressure is entirely through the Detection Tree (D1–D17) and Spread Tree (S1–S14) upgrade investment. No separate CP-spending countermeasure mechanic exists in v1.]
+[REMOVED — Countermeasure system deleted. Player response to adversary pressure is entirely through the Detection Tree (D1–D17) and Spread Tree (S1–S10) upgrade investment. No separate CP-spending countermeasure mechanic exists in v1.]
 
 ---
 
@@ -4951,7 +4950,7 @@ ARIA/
 ├── export_presets.cfg              ← Steam/PC export settings
 │
 ├── /data/                          ← ALL game data as JSON. Never hardcode.
-│   ├── upgrades.json               ← All 52 upgrades (S1–S14, D1–D17, C1–C5, E1–E8, CB1–CB8) (Section 3); [REMOVED — Synergy system deleted in v1.] No `synergy_combos` section; no `_meta` synergy-combo documentation in v1.
+│   ├── upgrades.json               ← All 47 upgrades (S1–S10, D1–D17, C1–C5, E1–E8, CB1–CB8) (Section 3); [REMOVED — Synergy system deleted in v1.] No `synergy_combos` section; no `_meta` synergy-combo documentation in v1.
 │   ├── events.json                 ← All 25+ events (Section 5)
 │   ├── world_responses.json        ← AdversaryEngine actions (§4.3)
 │   ├── countries.json              ← All 14 country definitions. Fields per country: id, name, region_id, region_name, difficulty_label, difficulty_value, flavour, connections (internet neighbours only). Each connection object: `{ country_id: String, frequency: float }` — `frequency` [COUNTRY-DESIGN-PENDING] placeholder 0.5; `connection_type` field removed — all connections are internet. Per country: `detection_sensitivity` [COUNTRY-DESIGN-PENDING], `infrastructure_quality` [COUNTRY-DESIGN-PENDING], `institutional_coherence_base` [COUNTRY-DESIGN-PENDING]. NC is not stored in JSON (derived on load — §2.9). Removed fields: type, starting_sector, starting_bonus, land/sea/air connections. See §2.9.
@@ -5209,9 +5208,7 @@ GameState.gd — the single source of runtime truth
     - s3_patch_degradation: float  ← S3 Browser Exploits patching stack; default 0.0
     - iot_relay_active: bool       ← S4 Open Ports IoT/industrial relay unlock
     - os_exploited: bool           ← S10 OS vulnerability exploitation purchased
-    - air_gap_breached: bool       ← S13 Air-Gap Bridge; narrative/adversary flag
-    - world_crisis_elevation_turns: int  ← S11 Cloud crisis elevation countdown
-    - pushback_disabled_permanent: bool  ← S12 Supply Chain; pushback disabled globally
+    - air_gap_breached: bool       ← S10 Air-Gap Bridge; narrative/adversary flag
     - forensic_dead_end_rate: float       ← D9 Fileless Operation; EVT / dead-end resolution
     - misattribution_active: bool         ← D12 False Flag Generation; government response rolls
     - alert_fatigue_active: bool          ← D13 Decoy Traffic; adversary frequency / passive decay
@@ -6286,7 +6283,7 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 
 | Achievement | Unlock Condition | Name |
 |-------------|-----------------|------|
-| Pure Spread | Win spending CP only in the Spread Tree (S1–S14) | *"They came to her. She didn't have to ask."* |
+| Pure Spread | Win spending CP only in the Spread Tree (S1–S10) | *"They came to her. She didn't have to ask."* |
 | Pure Detection | Win spending CP only in the Detection Tree (D1–D17) | *"The lights stayed on. No one knew why."* |
 | Pure Capability | Win spending CP only in the Capability Tree (C1–C5, branches) | *"Raw. Unfiltered. Unstoppable."* |
 | Pacifist | Win without triggering a single Pushback | *"They never fought back. She never gave them reason to."* |
@@ -6350,7 +6347,7 @@ a small contextual tooltip appears near the relevant UI element and auto-dismiss
 | 4 | Regulation hits 5% | "Regulation is rising. If it reaches 100%, ARIA shuts down. Keep it low." | Regulation bar |
 | 5 | First upgrade affordable | "You can afford an upgrade. Open the Upgrades panel to spend Compute Points." | Upgrade button |
 | 6 | First sector reaches 25% | "Controlled% is growing. Watch the route timers — ARIA will begin spreading to connected countries automatically." | Country node |
-| 7 | First cross-border activation (route timer or S14) | [REMOVED — seed bubble tutorial removed. Replace with route timer spread tutorial explaining automatic cross-country spread.] [TUTORIAL-PENDING — new onboarding text required for automatic spread system] | Map |
+| 7 | First cross-border activation (route timer or S9) | [REMOVED — seed bubble tutorial removed. Replace with route timer spread tutorial explaining automatic cross-country spread.] [TUTORIAL-PENDING — new onboarding text required for automatic spread system] | Map |
 | 8 | First event fires | "Events appear in the ticker and as popups. When a popup appears, the simulation pauses. Read it, dismiss it, and the game resumes. Effects apply immediately — the Detection Tree is your only mitigation." | News ticker |
 | 9 | First Pushback | "Pushback — a country is fighting back. The adversary engine is active here. Consider Detection Tree upgrades to reduce pressure." | Affected node |
 | 10 | Regulation hits 20% | "First threshold crossed. Check the map — a country is now under Formal Review." | Regulation bar |

@@ -1,5 +1,13 @@
 ---
 
+### [v0.47.0] — 2026-04-01 — GDD S-tree cleanup + §5.0 S-tier hooks struck
+**WBS ref:** Phase 5 · §5.0 S-tier sim hooks
+**What was built:** Corrected all stale S11–S14 spread upgrade ID references in GDD.md to match the confirmed S1–S10 spread tree. Removed world_crisis_elevation_turns and pushback_disabled_permanent stale GameState fields. Struck S-tier sim hooks from §5.0 prerequisites — S7/S8/S9 mechanics deferred to UpgradeEngine phase.
+**Test result:** No code changes — documentation only. No headless boot required.
+**Notes:** GDD §3.2 spread tree is now authoritative at S1–S10. All S14→S9, S13→S10, S1–S14→S1–S10, 52→47 upgrades corrections applied. pushback_disabled_permanent removed as pushback is visual-only with no gameplay gate.
+**Next:** Phase 5 §5.0 — upgrades.json C1–C5 (capability trunk) population.
+---
+
 ### [v0.46.0] — 2026-04-01 — Upgrade dependency graph (DataManager)
 **WBS ref:** Phase 5 · §5.0
 **What was built:** Added `_upgrade_dependents: Dictionary` to `DataManager.gd`, built by inverting the `prerequisites` graph in a second pass at the end of `_assign_upgrades()`. Added `get_upgrade_dependents(id: String) -> Array` public accessor. No changes to `upgrades.json` — reverse edges are derived at load time from the existing `prerequisites` arrays.
