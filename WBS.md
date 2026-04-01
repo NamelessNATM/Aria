@@ -431,10 +431,10 @@ adversary_runtime.reset()
 - [x] **EventBus** — add `upgrade_purchased` (payload: `upgrade_id` or richer), `intelligence_changed`, `compute_changed` if not already present; document payloads for UI/save.
 - [x] **Upgrade dependency / cascade data** — `upgrades.json` (or code) defines **depends-on** edges so the engine can detect “another owned upgrade depends on this one” and block refund (cascade check).
 - [x] **S-tier sim hooks** — ~~struck from §5.0~~. S7 (APP_REMOVAL), S8 (API parallel spread), and S9 (Update Server periodic activation) are UpgradeEngine-phase mechanics, not prerequisites. No §5.0 blocking work identified after GDD cleanup (v0.47.0).
-- [ ] **`upgrades.json` — C1–C5 (capability trunk)** — populate **C1–C5** with **`base_cost`**, **`prerequisites`**, **resource unlocks** (flags / unlock ids per GDD), **`flavour_line`** (and **`tree`** = capability); align **`tier`** with evolve cost if used.
-- [ ] **`upgrades.json` — E1–E8 (Economic branch)** — populate with **base CP**, **Intelligence**, and **Compute** cost columns (or nested cost object), **`prerequisites`**, **unlock gates**; flavour text per GDD.
-- [ ] **`upgrades.json` — CB1–CB8 (Communications branch)** — same multi-resource cost pattern as **E**; **`prerequisites`**, **unlock gates**; flavour per GDD.
-- [ ] **IQ / DS threshold helpers** — data or queries for “countries meeting IQ/DS threshold” used by **E1–E3** / **CB** formulas (cross-ref `DataManager`).
+- [x] **`upgrades.json` — C1–C5 (capability trunk)** — populate **C1–C5** with **`base_cost`**, **`prerequisites`**, **resource unlocks** (flags / unlock ids per GDD), **`flavour_line`** (and **`tree`** = capability); align **`tier`** with evolve cost if used.
+- [x] **`upgrades.json` — E1–E8 (Economic branch)** — populate with **base CP**, **Intelligence**, and **Compute** cost columns (or nested cost object), **`prerequisites`**, **unlock gates**; flavour text per GDD.
+- [x] **`upgrades.json` — CB1–CB8 (Communications branch)** — same multi-resource cost pattern as **E**; **`prerequisites`**, **unlock gates**; flavour per GDD.
+- [~] **IQ / DS threshold helpers** — data or queries for “countries meeting IQ/DS threshold” used by **E1–E3** / **CB** formulas (cross-ref `DataManager`).
 
 ### 5.1 UpgradeEngine.gd
 

@@ -1,5 +1,13 @@
 ---
 
+### [v0.47.1] — 2026-04-01 — C5 removal + GDD/JSON sync
+**WBS ref:** Phase 5 · §5.0 Prerequisites
+**What was built:** Removed C5 (Autonomous Decision Making) from upgrades.json; C4 (Compute Aggregation) inherits autonomy_active flag and gates both E and CB branches; E1 and CB1 prerequisites updated to C4; GDD §3.4 and 11 stale C5/47-upgrade references corrected across GDD.md to reflect 46-upgrade trunk C1–C4.
+**Test result:** Headless boot --quit-after 1 — exit 0, no errors; upgrades.json validated with python3 -m json.tool — valid JSON.
+**Notes:** GDD cost table at lines 285–297 was also stale (C-number/name ordering mismatched JSON); corrected to match upgrades.json as authoritative. Secondary entry gates (E1 required C2, CB1 required C3) dropped as redundant — trunk is linear so C4 ownership implies C2 and C3.
+**Next:** Phase 5 §5.0 — IQ/DS threshold helpers
+---
+
 ### [v0.47.0] — 2026-04-01 — GDD S-tree cleanup + §5.0 S-tier hooks struck
 **WBS ref:** Phase 5 · §5.0 S-tier sim hooks
 **What was built:** Corrected all stale S11–S14 spread upgrade ID references in GDD.md to match the confirmed S1–S10 spread tree. Removed world_crisis_elevation_turns and pushback_disabled_permanent stale GameState fields. Struck S-tier sim hooks from §5.0 prerequisites — S7/S8/S9 mechanics deferred to UpgradeEngine phase.

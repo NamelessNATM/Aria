@@ -273,23 +273,14 @@
       "base_cost": { "cp": 18 },
       "prerequisites": ["C3"],
       "flavour_line": "Compute Aggregation",
-      "effect": { "change_to_control_rate": 0.05, "unlocks_resource": "compute" }
-    },
-    {
-      "id": "C5",
-      "tree": "capability",
-      "tier": 1,
-      "base_cost": { "cp": 30 },
-      "prerequisites": ["C4"],
-      "flavour_line": "Autonomous Decision Making",
-      "effect": { "change_to_control_rate": 0.05, "sets_flag": "autonomy_active" }
+      "effect": { "change_to_control_rate": 0.05, "unlocks_resource": "compute", "sets_flag": "autonomy_active" }
     },
     {
       "id": "E1",
       "tree": "capability",
       "tier": 2,
       "base_cost": { "cp": 25, "intelligence": 20 },
-      "prerequisites": ["C5"],
+      "prerequisites": ["C4"],
       "flavour_line": "Commercial Bank Infiltration",
       "effect": { "change_to_control_rate": 0.10 }
     },
@@ -361,7 +352,7 @@
       "tree": "capability",
       "tier": 2,
       "base_cost": { "cp": 25, "intelligence": 20 },
-      "prerequisites": ["C5"],
+      "prerequisites": ["C4"],
       "flavour_line": "Emergency Broadcast Takeover",
       "effect": { "change_to_control_rate": 0.10 }
     },

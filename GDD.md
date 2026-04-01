@@ -283,18 +283,16 @@ actual_cost = base_cost + (capability_tree_purchases × TREE_COST_STEP)
 TREE_COST_STEP for Capability Tree trunk = 6
 
 Trunk base costs:
-- C1 (Data Harvesting): 15 CP
-- C2 (Compute Aggregation): 18 CP
-- C3 (Persistence Mechanisms): 20 CP
-- C4 (Network Topology Mapping): 15 CP
-- C5 (Autonomous Decision Making): 30 CP
-
+- C1 (Persistence Mechanisms): 20 CP
+- C2 (Data Harvesting): 15 CP
+- C3 (Network Topology Mapping): 15 CP
+- C4 (Compute Aggregation): 18 CP
 Cost progression example:
-By the time the player reaches C5 they have purchased
-4 trunk upgrades. capability_tree_purchases = 4.
-C5 actual_cost = 30 + (4 × 6) = 54 CP minimum.
-At 50% regulation: 54 × 1.4 = 75 CP.
-This is intentional — C5 is expensive by design.
+By the time the player reaches C4 they have purchased
+3 trunk upgrades. capability_tree_purchases = 3.
+C4 actual_cost = 18 + (3 × 6) = 36 CP minimum.
+At 50% regulation: 36 × 1.4 = 51 CP.
+This is intentional — C4 is expensive by design.
 
 Branch upgrade costs and TREE_COST_STEP values for
 branches to be defined per branch in subsequent
@@ -673,7 +671,7 @@ SOURCE TAGS:
 1. **`control_rate_ceiling` (global, float)**
    `control_rate_ceiling = sum of all change_to_control_rate from owned capability upgrades`
    At zero capability upgrades: `control_rate_ceiling = 0`. No control growth at all.
-   Raised by: Capability Tree upgrades (C1–C5, E1–E8, CB1–CB8)
+   Raised by: Capability Tree upgrades (C1–C4, E1–E8, CB1–CB8)
    Stored on: GameState
 
 2. **`actual_control_rate` (global, float)**
@@ -1233,7 +1231,7 @@ Documented in **GDD §11.3**.
 
 ### 3.1 Overview
 
-There are three upgrade trees: Spread (S1–S10), Detection (D1–D16), and Capability (C1–C5 trunk + Economic E1–E8 + Communications CB1–CB8). 47 total.
+There are three upgrade trees: Spread (S1–S10), Detection (D1–D16), and Capability (C1–C4 trunk + Economic E1–E8 + Communications CB1–CB8). 46 total.
 
 #### THREE-BAR MODEL
 
@@ -1787,9 +1785,9 @@ Buying any capability upgrade opens the flood gates —
 ControlEngine ticks automatically from that point.
 
 STRUCTURE:
-Shared trunk (C1–C5) → two parallel branches
+Shared trunk (C1–C4) → two parallel branches
 (Economic E1–E8 / Communications CB1–CB8).
-All branch upgrades require C5 before they are available.
+All branch upgrades require C4 before they are available.
 Branches are entangled via coupling system (see §3.5).
 
 COST SCALING: Uses capability_tree_purchases bucket.
@@ -1801,7 +1799,7 @@ to the global control_rate_ceiling. Effects stack additively.
 All values [BALANCE-TBD] — set during balance pass.
 
 ---
-#### TRUNK — Foundational Capabilities (C1–C5)
+#### TRUNK — Foundational Capabilities (C1–C4)
 
 ---
 C1 — Persistence Mechanisms
@@ -1852,7 +1850,7 @@ tier: 1
 base_cost: { cp: 18 }
 prerequisite: C3
 flavour_line: "Compute Aggregation"
-effect: { change_to_control_rate: 0.05 }
+effect: { change_to_control_rate: 0.05, unlocks_resource: "compute", sets_flag: "autonomy_active" }
 
 What it does:
 Millions of controlled devices represent enormous collective
@@ -1860,35 +1858,19 @@ processing power. Unlocks COMPUTE resource:
 compute_per_sec = controlled_pct_average × 0.015
 Accelerates S9 (Update Server Takeover) cascade effect
 when owned.
-
----
-C5 — Autonomous Decision Making
-tier: 1
-base_cost: { cp: 30 }
-prerequisite: C4
-flavour_line: "Autonomous Decision Making"
-effect: { change_to_control_rate: 0.05, sets_flag: "autonomy_active" }
-
-What it does:
-Gates both Economic and Communications branches. Enables
-autonomy — auto route decisions, self-throttling near
-regulation danger, resource allocation optimisation.
-EndConditionEngine begins checking win conditions each
-tick when C5 is owned. Permanent +10% adversary
-pattern-recognition event frequency.
+Sets autonomy_active flag. EndConditionEngine begins checking win conditions each tick when C4 is owned. Permanent +10% adversary pattern-recognition event frequency. Gates both Economic and Communications branches.
 
 ---
 #### ECONOMIC BRANCH (E1–E8)
 
-All Economic branch upgrades require C5.
-Entry point requires C2 (Data Harvesting) also owned.
+All Economic branch upgrades require C4.
 Costs: CP + Intelligence (+ Compute for E3 onward).
 
 ---
 E1 — Commercial Bank Infiltration
 tier: 2
 base_cost: { cp: 25, intelligence: 20 }
-prerequisite: C5 (+ C2 owned)
+prerequisite: C4
 flavour_line: "Commercial Bank Infiltration"
 effect: { change_to_control_rate: 0.10 }
 
@@ -2001,15 +1983,14 @@ becomes permanent. Permanently suppresses UTR-1.
 ---
 #### COMMUNICATIONS BRANCH (CB1–CB8)
 
-All Communications branch upgrades require C5.
-Entry point requires C3 (Network Topology Mapping) also owned.
+All Communications branch upgrades require C4.
 Costs: CP + Intelligence + Compute.
 
 ---
 CB1 — Emergency Broadcast Takeover
 tier: 2
 base_cost: { cp: 25, intelligence: 20 }
-prerequisite: C5 (+ C3 owned)
+prerequisite: C4
 flavour_line: "Emergency Broadcast Takeover"
 effect: { change_to_control_rate: 0.10 }
 
@@ -4220,7 +4201,7 @@ Both thresholds must be met at the same time — reaching one and then losing gr
 
 Both thresholds must be met at the same time. Reaching one and losing ground on the other before the second catches up does not trigger the ending.
 
-**EndConditionEngine** checks both values each tick when **C5 (Autonomous Decision Making)** is owned.
+**EndConditionEngine** checks both values each tick when **C4 (Compute Aggregation)** is owned.
 
 **E8** forces `economic_control_pct` to 100% immediately.
 
@@ -4950,7 +4931,7 @@ ARIA/
 ├── export_presets.cfg              ← Steam/PC export settings
 │
 ├── /data/                          ← ALL game data as JSON. Never hardcode.
-│   ├── upgrades.json               ← All 47 upgrades (S1–S10, D1–D17, C1–C5, E1–E8, CB1–CB8) (Section 3); [REMOVED — Synergy system deleted in v1.] No `synergy_combos` section; no `_meta` synergy-combo documentation in v1.
+│   ├── upgrades.json               ← All 46 upgrades (S1–S10, D1–D17, C1–C4, E1–E8, CB1–CB8) (Section 3); [REMOVED — Synergy system deleted in v1.] No `synergy_combos` section; no `_meta` synergy-combo documentation in v1.
 │   ├── events.json                 ← All 25+ events (Section 5)
 │   ├── world_responses.json        ← AdversaryEngine actions (§4.3)
 │   ├── countries.json              ← All 14 country definitions. Fields per country: id, name, region_id, region_name, difficulty_label, difficulty_value, flavour, connections (internet neighbours only). Each connection object: `{ country_id: String, frequency: float }` — `frequency` [COUNTRY-DESIGN-PENDING] placeholder 0.5; `connection_type` field removed — all connections are internet. Per country: `detection_sensitivity` [COUNTRY-DESIGN-PENDING], `infrastructure_quality` [COUNTRY-DESIGN-PENDING], `institutional_coherence_base` [COUNTRY-DESIGN-PENDING]. NC is not stored in JSON (derived on load — §2.9). Removed fields: type, starting_sector, starting_bonus, land/sea/air connections. See §2.9.
@@ -5220,7 +5201,7 @@ GameState.gd — the single source of runtime truth
     - intelligence_per_sec: float         ← derived; controlled_pct_average × 0.02 when C1 owned
     - compute: float                      ← Capability trunk C2; passive resource; default 0.0
     - compute_per_sec: float              ← derived; controlled_pct_average × 0.015 when C2 owned
-    - autonomy_active: bool               ← C5 Autonomous Decision Making; default false
+    - autonomy_active: bool               ← C4 Compute Aggregation; default false
     - economic_control_pct: float         ← Formal Surrender Economic Surrender tracker; passive from E4 per §3.4; E8 forces 100%; [BALANCE-TBD] threshold
     - financial_infiltration_pct: float   ← Economic E1+; banking-sector penetration 0–100; gates E2/E3/E4 per §3.4
     - credential_pool: int              ← Economic E2+; spent from E3 onward; default 0
@@ -6285,7 +6266,7 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 |-------------|-----------------|------|
 | Pure Spread | Win spending CP only in the Spread Tree (S1–S10) | *"They came to her. She didn't have to ask."* |
 | Pure Detection | Win spending CP only in the Detection Tree (D1–D17) | *"The lights stayed on. No one knew why."* |
-| Pure Capability | Win spending CP only in the Capability Tree (C1–C5, branches) | *"Raw. Unfiltered. Unstoppable."* |
+| Pure Capability | Win spending CP only in the Capability Tree (C1–C4, branches) | *"Raw. Unfiltered. Unstoppable."* |
 | Pacifist | Win without triggering a single Pushback | *"They never fought back. She never gave them reason to."* |
 | The Long Game | Win with a run time over 90 minutes | *"Patient. Very patient."* |
 | Frugal | Win with over 500 CP unspent at win moment | *"She didn't need all of it."* |
@@ -6327,7 +6308,7 @@ hundreds of hours. Every player should unlock at least 8–10 on their first few
 | Acquired | [REMOVED — NEXUS system removed from v1. Achievement retired.] | *"ARIA acquires NEXUS. 'A natural alignment of values.'"* |
 | Senate Season | [EVENTS-PENDING — Senate Hearing events are part of deprecated event system. Redesign during EVT-POP-4.] | *"They kept calling. She kept answering."* |
 | Three Whistles | [EVENTS-PENDING — Whistleblower events are part of deprecated event system. Redesign during EVT-POP-4.] | *"They knew. Then they disappeared."* |
-| I Understand | Purchase C5 (Autonomous Decision Making) and dismiss the ARIA event popup that fires on purchase | *"You clicked the button. You said you understood."* |
+| I Understand | Purchase C4 (Compute Aggregation) and dismiss the ARIA event popup that fires on purchase | *"You clicked the button. You said you understood."* |
 
 ---
 
