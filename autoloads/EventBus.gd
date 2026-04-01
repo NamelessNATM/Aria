@@ -18,6 +18,10 @@ signal regulation_changed(new_value: float)
 signal local_regulation_changed(country_id: String, new_value: float)
 # GDD §11.5 Phase 8 (12) — upgrade purchase; §3; §11.4 EventBus.
 signal upgrade_purchased(upgrade_id: String)
+# Intelligence resource updated (resource bar, E/CB unlock gates)
+signal intelligence_changed(new_value: float)
+# Compute resource updated (resource bar, E/CB unlock gates)
+signal compute_changed(new_value: float)
 # GDD §11.5 Phase 8 (4) — deferred from AdversaryEngine; §11.4 / §4.3.
 signal adversary_action_fired(country_id: String, action_id: String)
 # GDD §11.5 Phase 8 (13) — threat node click; §1.2 THREAT; §11.4 EventBus.

@@ -1,5 +1,13 @@
 ---
 
+### [v0.45.0] — 2026-04-01 — EventBus §5.0 signals
+**WBS ref:** Phase 5 · §5.0 Prerequisites & integration
+**What was built:** Added `intelligence_changed(new_value: float)` and `compute_changed(new_value: float)` signals to `EventBus.gd`, inserted after `upgrade_purchased`. Both carry float payloads for resource bar updates and E/CB unlock gate listeners.
+**Test result:** Headless boot `--quit-after 1` — exit 0, no parse or script errors. ObjectDB leak pre-existing.
+**Notes:** `upgrade_purchased` was already present from the initial signal set. Only the two resource signals were missing.
+**Next:** Phase 5 §5.0 — upgrade dependency/cascade data (`upgrades.json` depends-on edges for refund cascade check).
+---
+
 ### [v0.44.0] — 2026-04-01 — GameState §5.0 prerequisite fields
 **WBS ref:** Phase 5 · §5.0 Prerequisites
 **What was built:** Added `upgrades_owned` (Dictionary, set-pattern) and `global_regulation` (float 0–100) var declarations to GameState.gd. Added `get_spread_pct_average()` and `get_controlled_pct_average()` methods; the latter is a named alias for `get_global_influence()` with no duplicated logic.
