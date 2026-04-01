@@ -321,9 +321,9 @@ or Compute or both. The player must manage three
 resources simultaneously from E1 onward:
 - CP: still earned from infiltration
 - Intelligence: earned from controlled_pct_average × 0.02
-  (requires C1)
-- Compute: earned from controlled_pct_average × 0.015
   (requires C2)
+- Compute: earned from controlled_pct_average × 0.015
+  (requires C4)
 
 Players who rush the Economic branch without building
 sufficient Controlled% will starve on Intelligence
@@ -369,17 +369,17 @@ Detection pressure multiplier NOT applied to refunds.
 TWO NEW RESOURCES INTRODUCED BY CAPABILITY TRUNK:
 
 1. INTELLIGENCE
-   Source: Accumulates passively when C1 is owned.
+   Source: Accumulates passively when C2 is owned.
    Formula: intelligence_per_sec =
             controlled_pct_average × 0.02
    Where controlled_pct_average = average Controlled%
    across all **active** countries (see §2.3).
    Spent on: Economic branch upgrades and actions.
    Cannot be converted to CP.
-   Cannot be spent before C1 is purchased.
+   Cannot be spent before C2 is purchased.
 
 2. COMPUTE
-   Source: Accumulates passively when C2 is owned.
+   Source: Accumulates passively when C4 is owned.
    Formula: compute_per_sec =
             controlled_pct_average × 0.015
    Where controlled_pct_average = average Controlled%
@@ -387,7 +387,7 @@ TWO NEW RESOURCES INTRODUCED BY CAPABILITY TRUNK:
    Spent on: Economic branch upgrades, branch actions,
    and persistence-related actions.
    Cannot be converted to CP.
-   Cannot be spent before C2 is purchased.
+   Cannot be spent before C4 is purchased.
 
 Both resources scale with average Controlled%.
 They are separate from CP and from each other.

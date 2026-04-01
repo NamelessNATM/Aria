@@ -114,6 +114,8 @@ func _ready() -> void:
 	adversary_runtime = AdversaryRuntimeState.new()
 
 func _reset_cp_for_new_run() -> void:
+	upgrades_owned.clear()
+	global_regulation = 0.0
 	cp = 10
 	cp_accumulator = 0.0
 	stream_a_rate = 0.0
@@ -182,7 +184,15 @@ func get_controlled_pct_average() -> float:
 # Phase 5 will replace this with a real lookup against upgrades_owned.
 # Used by BurstNodeManager for CONTROL reward scaling (GDD §1.2).
 func get_highest_upgrade_tier() -> int:
-	return 0
+	var highest: int = 0
+	for id in upgrades_owned.keys():
+		var def: Dictionary = DataManager.get_upgrade(str(id))
+		if def.is_empty():
+			continue
+		var t: int = int(def.get("tier", 0))
+		if t > highest:
+			highest = t
+	return highest
 
 
 # --- Transfer API (GDD §2.2) ---

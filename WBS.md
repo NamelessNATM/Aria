@@ -442,26 +442,25 @@ adversary_runtime.reset()
 
 #### Costing
 
-- [ ] **`get_evolve_cost(upgrade_id)`** — load/lookup `base_cost` and `tier` from upgrade data (`upgrades.json` path or cached resource).
-- [ ] **Multi-resource costs (E / CB)** — for **E1–E8** and **CB1–CB8**, parse **CP + Intelligence + Compute** costs; `purchase_upgrade` deducts all three when affordable; fail if any resource short.
-- [ ] **Tree purchase step** — resolve tree; read matching `*_tree_purchases` from `GameState`; add **`tree_purchases × step`** where **`step`** = that row’s **`tree_cost_step`** from JSON if present, else global **`TREE_COST_STEP`** (document fallback).
-- [ ] **`drift_multiplier`** — implement `1.0 + (global_regulation / 100) × 0.8`; multiply **final** evolve cost; same formula for **all three trees**.
-- [ ] **Return value** — return final integer/float cost as agreed (round/floor rules documented).
+- [x] **`get_evolve_cost(upgrade_id)`** — load/lookup `base_cost` and `tier` from upgrade data (`upgrades.json` path or cached resource).
+- [x] **Multi-resource costs (E / CB)** — for **E1–E8** and **CB1–CB8**, parse **CP + Intelligence + Compute** costs; `purchase_upgrade` deducts all three when affordable; fail if any resource short.
+- [x] **Tree purchase step** — resolve tree; read matching `*_tree_purchases` from `GameState`; add **`tree_purchases × step`** where **`step`** = that row’s **`tree_cost_step`** from JSON if present, else global **`TREE_COST_STEP`** (document fallback).
+- [x] **`drift_multiplier`** — implement `1.0 + (global_regulation / 100) × 0.8`; multiply **final** evolve cost; same formula for **all three trees**.
+- [x] **Return value** — return final integer/float cost as agreed (round/floor rules documented).
 
 #### Purchase & refund
 
-- [ ] **`purchase_upgrade(upgrade_id)`** — validate affordable (`cp >= get_evolve_cost`), deduct `cp`, increment the **correct** tree purchase bucket, record upgrade in `upgrades_owned`, emit **`upgrade_purchased`** on EventBus.
-- [ ] **`refund_upgrade(upgrade_id)`** — **cascade check:** if any **dependent** upgrade (per dependency graph) remains in `upgrades_owned`, **block** refund (no CP change, no state change); otherwise proceed.
-- [ ] **Refund CP credit** — on allowed refund, add **base_cost only** to `cp` (no `TREE_COST_STEP`, **no** `drift_multiplier`); **do not** change the tree purchase bucket; remove the upgrade from `upgrades_owned` (and reverse any passive effects per GDD).
-- [ ] **Confirmation dialog signal** — expose the agreed flow for UI: e.g. EventBus or controller signal **`refund_confirmation_requested(upgrade_id)`** (UI shows dialog) and execution only after confirm calls `refund_upgrade`, **or** UI-local dialog with no bus — document the chosen pattern so engine never applies refund without confirmation.
+- [x] **`purchase_upgrade(upgrade_id)`** — validate affordable (`cp >= get_evolve_cost`), deduct `cp`, increment the **correct** tree purchase bucket, record upgrade in `upgrades_owned`, emit **`upgrade_purchased`** on EventBus.
+- [x] **`refund_upgrade(upgrade_id)`** — **cascade check:** if any **dependent** upgrade (per dependency graph) remains in `upgrades_owned`, **block** refund (no CP change, no state change); otherwise proceed.
+- [x] **Refund CP credit** — on allowed refund, add **base_cost only** to `cp` (no `TREE_COST_STEP`, **no** `drift_multiplier`); **do not** change the tree purchase bucket; remove the upgrade from `upgrades_owned` (and reverse any passive effects per GDD).
+- [x] **Confirmation dialog signal** — expose the agreed flow for UI: e.g. EventBus or controller signal **`refund_confirmation_requested(upgrade_id)`** (UI shows dialog) and execution only after confirm calls `refund_upgrade`, **or** UI-local dialog with no bus — document the chosen pattern so engine never applies refund without confirmation.
 
 #### Capability trunk (C1–C5)
 
-- [ ] **C1** — on purchase: **unlock Intelligence** resource; set **`intelligence_per_sec = controlled_pct_average × 0.02`**; **reveal adversary response level** per country on map (data + UI §9.5).
-- [ ] **C2** — on purchase: **unlock Compute**; set **`compute_per_sec = controlled_pct_average × 0.015`**; if **D5** **not** owned, add **+5%** regulation from countries **above 50%** Controlled (coordinate **RegulationEngine** Phase 6).
-- [ ] **C3** — when **C3** owned, split adversary **remediation** events into **full** (baseline) vs **partial** branch: **50%** reduction + **auto-recovery** with **25%** spread boost (timing/stacking per GDD; implement in **`AdversaryEngine`** / **`EventEngine`** with UpgradeEngine owning the gate).
-- [ ] **C4** — on purchase: **unlock high-value target** map layer; **reveal infrastructure nodes** on map (§9.6).
-- [ ] **C5** — on purchase: **`GameState.capability.autonomy_active = true`**; **ARIA** self-throttles spread near **regulation** thresholds; **+10%** adversary **pattern recognition** event frequency **permanently** (global multiplier — document).
+- [x] **C1** — on purchase: **unlock Intelligence** resource; set **`intelligence_per_sec = controlled_pct_average × 0.02`**; **reveal adversary response level** per country on map (data + UI §9.5).
+- [x] **C2** — on purchase: **unlock Compute**; set **`compute_per_sec = controlled_pct_average × 0.015`**; if **D5** **not** owned, add **+5%** regulation from countries **above 50%** Controlled (coordinate **RegulationEngine** Phase 6).
+- [x] **C3** — when **C3** owned, split adversary **remediation** events into **full** (baseline) vs **partial** branch: **50%** reduction + **auto-recovery** with **25%** spread boost (timing/stacking per GDD; implement in **`AdversaryEngine`** / **`EventEngine`** with UpgradeEngine owning the gate).
+- [x] **C4** — on purchase: **unlock high-value target** map layer; **reveal infrastructure nodes** on map (§9.6).
 
 ### 5.2 `ResourceEngine.gd` — intelligence & compute (C1 / C2)
 

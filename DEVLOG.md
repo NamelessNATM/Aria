@@ -1,5 +1,13 @@
 ---
 
+### [v0.49.0] — 2026-04-02 — UpgradeEngine + UpgradeCostModel (Phase 5 §5.1 core)
+**WBS ref:** Phase 5 · Task 5.1
+**What was built:** Created UpgradeCostModel.gd (51 lines, pure cost math: TREE_COST_STEP constants, drift_multiplier, get_evolve_cost) and UpgradeEngine.gd (150 lines: purchase_upgrade, refund_upgrade, effect delta application, C1–C4 capability hooks). Added upgrade_refunded signal to EventBus. Fixed _reset_cp_for_new_run() to clear upgrades_owned and global_regulation. Implemented get_highest_upgrade_tier() stub in GameState. Wired both engines into WorldMap following CPEngine/InfiltrationEngine pattern. GDD stale sections corrected: Intelligence unlocked by C2, Compute unlocked by C4.
+**Test result:** Headless boot --quit-after 1 returned exit code 0, no script errors or parse errors. Pre-existing ObjectDB leak warning unchanged.
+**Notes:** C2 regulation side-effect (D5 gate, +5% regulation above 50% Controlled) deferred with [PHASE-6-TODO] comment in UpgradeEngine. InfiltrationEngine _snowball_k stub and ControlEngine ceiling stub remain deferred — separate WBS items. Refund confirmation is UI-local (no EventBus signal). Tree bucket is never decremented on refund per GDD §1.4.
+**Next:** Phase 5 §5.1 — ResourceEngine tick integration (intelligence_per_sec / compute_per_sec accumulation per tick).
+---
+
 ### [v0.48.0] — 2026-04-01 — IQ/DS threshold helpers (DataManager)
 **WBS ref:** Phase 5 · §5.0 IQ/DS threshold helpers
 **What was built:** Added `get_countries_meeting_thresholds(iq_min, ds_min) -> Array` and `get_country_count_meeting_thresholds(iq_min, ds_min) -> int` to DataManager.gd. Both helpers are fully parameterised — no threshold values hardcoded — so UpgradeEngine can supply the correct constants once CMD-9 locks country design. DataManager.gd is now 458 lines.

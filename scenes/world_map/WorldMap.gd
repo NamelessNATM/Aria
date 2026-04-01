@@ -12,6 +12,7 @@ const _InfiltrationPoll := preload("res://scenes/world_map/WorldMapInfiltrationP
 const _CPEngine := preload("res://scripts/systems/CPEngine.gd")
 const _InfiltrationEngine := preload("res://scripts/systems/InfiltrationEngine.gd")
 const _ControlEngine := preload("res://scripts/systems/ControlEngine.gd")
+const _UpgradeEngine := preload("res://scripts/systems/UpgradeEngine.gd")
 const _DetectionCheckpointEngine := preload("res://scripts/systems/DetectionCheckpointEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
@@ -30,6 +31,7 @@ var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
 var _cp_engine: _CPEngine = _CPEngine.new()
 var _infiltration_engine: _InfiltrationEngine = _InfiltrationEngine.new()
 var _control_engine: _ControlEngine = _ControlEngine.new()
+var _upgrade_engine: _UpgradeEngine = _UpgradeEngine.new()
 var _detection_checkpoint_engine: _DetectionCheckpointEngine = _DetectionCheckpointEngine.new()
 
 var _dot_pools: Dictionary = {}

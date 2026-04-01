@@ -18,6 +18,7 @@ signal regulation_changed(new_value: float)
 signal local_regulation_changed(country_id: String, new_value: float)
 # GDD §11.5 Phase 8 (12) — upgrade purchase; §3; §11.4 EventBus.
 signal upgrade_purchased(upgrade_id: String)
+signal upgrade_refunded(upgrade_id: String)
 # Intelligence resource updated (resource bar, E/CB unlock gates)
 signal intelligence_changed(new_value: float)
 # Compute resource updated (resource bar, E/CB unlock gates)
