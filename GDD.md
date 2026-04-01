@@ -5197,10 +5197,10 @@ GameState.gd — the single source of runtime truth
     - disinformation_action_ready: bool  ← D15 Researcher Baiting; BAIT action recharge (also referenced by Economic branch UI / actions per §3.4)
     - clean_logs_event_cooldown: float    ← D16 Evidence Destruction; EVT_CLEAN_LOGS timing
     - incoming_adversary_action: String   ← D17 Counter-Intelligence Feeds; UI warning text
-    - intelligence: float                 ← Capability trunk C1; passive resource; default 0.0
-    - intelligence_per_sec: float         ← derived; controlled_pct_average × 0.02 when C1 owned
-    - compute: float                      ← Capability trunk C2; passive resource; default 0.0
-    - compute_per_sec: float              ← derived; controlled_pct_average × 0.015 when C2 owned
+    - intelligence: float                 ← Capability trunk C2; passive resource; default 0.0
+    - intelligence_per_sec: float         ← derived; controlled_pct_average × 0.02 when C2 owned
+    - compute: float                      ← Capability trunk C4; passive resource; default 0.0
+    - compute_per_sec: float              ← derived; controlled_pct_average × 0.015 when C4 owned
     - autonomy_active: bool               ← C4 Compute Aggregation; default false
     - economic_control_pct: float         ← Formal Surrender Economic Surrender tracker; passive from E4 per §3.4; E8 forces 100%; [BALANCE-TBD] threshold
     - financial_infiltration_pct: float   ← Economic E1+; banking-sector penetration 0–100; gates E2/E3/E4 per §3.4

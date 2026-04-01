@@ -462,13 +462,13 @@ adversary_runtime.reset()
 - [x] **C3** — when **C3** owned, split adversary **remediation** events into **full** (baseline) vs **partial** branch: **50%** reduction + **auto-recovery** with **25%** spread boost (timing/stacking per GDD; implement in **`AdversaryEngine`** / **`EventEngine`** with UpgradeEngine owning the gate).
 - [x] **C4** — on purchase: **unlock high-value target** map layer; **reveal infrastructure nodes** on map (§9.6).
 
-### 5.2 `ResourceEngine.gd` — intelligence & compute (C1 / C2)
+### 5.2 `ResourceEngine.gd` — intelligence & compute (C2 / C4)
 
 *Purchase hooks in **§5.1**; this section is **tick accumulation** only.*
 
-- [ ] **Accumulate each tick** — while **C1** owned: apply **`intelligence_per_sec`** (scaled with **`controlled_pct_average`**) to **`intelligence`**; emit **`intelligence_changed`** per bus contract.
-- [ ] **Accumulate each tick** — while **C2** owned: apply **`compute_per_sec`** similarly; emit **`compute_changed`**.
-- [ ] **Gating** — when C1/C2 not owned, **`*_per_sec`** = **0** and no stock growth from these paths.
+- [x] **Accumulate each tick** — while **C2** owned: apply **`intelligence_per_sec`** (scaled with **`controlled_pct_average`**) to **`intelligence`**; emit **`intelligence_changed`** per bus contract.
+- [x] **Accumulate each tick** — while **C4** owned: apply **`compute_per_sec`** similarly; emit **`compute_changed`**.
+- [x] **Gating** — when C2/C4 not owned, **`*_per_sec`** = **0** and no stock growth from these paths.
 
 ### 5.3 Upgrade Panel UI
 

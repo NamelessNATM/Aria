@@ -14,6 +14,7 @@ const _InfiltrationEngine := preload("res://scripts/systems/InfiltrationEngine.g
 const _ControlEngine := preload("res://scripts/systems/ControlEngine.gd")
 const _UpgradeEngine := preload("res://scripts/systems/UpgradeEngine.gd")
 const _DetectionCheckpointEngine := preload("res://scripts/systems/DetectionCheckpointEngine.gd")
+const _ResourceEngine := preload("res://scripts/systems/ResourceEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKDROP := Color(0.0392157, 0.054902, 0.0784314, 1.0)
@@ -33,6 +34,7 @@ var _infiltration_engine: _InfiltrationEngine = _InfiltrationEngine.new()
 var _control_engine: _ControlEngine = _ControlEngine.new()
 var _upgrade_engine: _UpgradeEngine = _UpgradeEngine.new()
 var _detection_checkpoint_engine: _DetectionCheckpointEngine = _DetectionCheckpointEngine.new()
+var _resource_engine: _ResourceEngine = _ResourceEngine.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
@@ -162,7 +164,7 @@ func _run_simulation_tick(delta: float) -> void:
 	# TODO: AdversaryEngine.tick(delta)
 
 	# Phase 6 — ResourceEngine (intelligence/compute rates, coupling, spread rates)
-	# TODO: ResourceEngine.tick(delta)
+	_resource_engine.tick(delta)
 
 	# Phase 7 — CPEngine (CP income, accumulator)
 	_cp_engine.tick(delta)

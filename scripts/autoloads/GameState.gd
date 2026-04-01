@@ -12,6 +12,8 @@ const PassiveCpPipeline = preload("res://scripts/autoloads/PassiveCpPipeline.gd"
 # BASE_RATE — starting value for both spread_rate_ceiling and actual_spread_rate.
 # [BALANCE-TBD] — resolve during Phase 14 balance pass (GDD §2.2).
 const BASE_RATE: float = 0.01
+# GDD §2.6 / §530 — default run entry until CountrySelect writes a chosen id.
+const DEFAULT_RUN_ENTRY_COUNTRY_ID: String = "usa"
 
 var cp: int = 10
 var cp_accumulator: float = 0.0
@@ -36,8 +38,8 @@ var intelligence: float = 0.0
 var compute: float = 0.0
 
 # --- Derived Resource Rates ---
-# intelligence_per_sec: set to controlled_pct_average × 0.02 on C1 purchase (ResourceEngine)
-# compute_per_sec:      set to controlled_pct_average × 0.015 on C2 purchase (ResourceEngine)
+# intelligence_per_sec: set to controlled_pct_average × 0.02 when C2 is owned (ResourceEngine; GDD §3.4)
+# compute_per_sec:      set to controlled_pct_average × 0.015 when C4 is owned (ResourceEngine; GDD §3.4)
 # Both are 0.0 until the corresponding capability upgrade is owned.
 var intelligence_per_sec: float = 0.0
 var compute_per_sec: float = 0.0
@@ -138,6 +140,17 @@ func _reset_cp_for_new_run() -> void:
 	fired_events.clear()
 	detection_fired.clear()
 	route_timer_map.clear()
+	infiltration_map.clear()
+	for country_id_variant in DataManager.get_all_country_ids():
+		var cid: String = str(country_id_variant)
+		infiltration_map[cid] = {
+			"controlled_pct": 0.0,
+			"spread_pct": 0.0,
+			"is_seeded": false,
+			"local_regulation": 0.0,
+		}
+	if infiltration_map.has(DEFAULT_RUN_ENTRY_COUNTRY_ID):
+		infiltration_map[DEFAULT_RUN_ENTRY_COUNTRY_ID]["is_seeded"] = true
 	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
 
@@ -175,7 +188,7 @@ func get_spread_pct_average() -> float:
 
 # Named alias for get_global_influence().
 # controlled_pct_average = mean controlled_pct across seeded countries.
-# Used by ResourceEngine (C1/C2 formulas) and Stream B CP income.
+# Used by ResourceEngine (C2/C4 formulas) and Stream B CP income.
 func get_controlled_pct_average() -> float:
 	return get_global_influence()
 

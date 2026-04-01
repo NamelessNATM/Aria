@@ -1,5 +1,13 @@
 ---
 
+### [v0.50.0] — 2026-04-02 — ResourceEngine.gd (Phase 5 §5.2)
+**WBS ref:** Phase 5 · Task 5.2
+**What was built:** ResourceEngine.gd created (RefCounted, no class_name, ~76 lines); accumulates intelligence (C2) and compute (C4) each tick using controlled_pct_average × GDD §3.4 rates; coupling_coefficient recalculated every tick with coupling_changed emitted on 0.4/0.6/0.8 threshold crossings (stub returns 0.0 until E/CB ships, tagged [PHASE-E-STUB]); wired into WorldMap Phase 6 slot. GameState.gd: is_seeded = true set on DEFAULT_RUN_ENTRY_COUNTRY_ID ("usa") during _reset_cp_for_new_run(); stale C1/C2 comments corrected to C2/C4. Dead preload consts (_GameStateScript, _EventBusScript) exist in ResourceEngine.gd — not used, flagged for cleanup. UpgradeEngine purchase-time write to *_per_sec fields is now redundant (ResourceEngine is authoritative tick writer); removal deferred.
+**Test result:** Headless --quit-after 2 → exit 0; no script or parse errors.
+**Notes:** _reset_cp_for_new_run() is not yet called from gameplay code — pre-existing gap, not introduced here. Coupling stub produces coupling_coefficient = 0.0 every tick; no threshold crossings will fire until E/CB engines ship.
+**Next:** Remove redundant *_per_sec purchase-time writes from UpgradeEngine.gd; then Phase 5 §5.3 or next unblocked WBS task.
+---
+
 ### [v0.49.0] — 2026-04-02 — UpgradeEngine + UpgradeCostModel (Phase 5 §5.1 core)
 **WBS ref:** Phase 5 · Task 5.1
 **What was built:** Created UpgradeCostModel.gd (51 lines, pure cost math: TREE_COST_STEP constants, drift_multiplier, get_evolve_cost) and UpgradeEngine.gd (150 lines: purchase_upgrade, refund_upgrade, effect delta application, C1–C4 capability hooks). Added upgrade_refunded signal to EventBus. Fixed _reset_cp_for_new_run() to clear upgrades_owned and global_regulation. Implemented get_highest_upgrade_tier() stub in GameState. Wired both engines into WorldMap following CPEngine/InfiltrationEngine pattern. GDD stale sections corrected: Intelligence unlocked by C2, Compute unlocked by C4.
