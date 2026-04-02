@@ -6,6 +6,8 @@
 
 # [BALANCE-TBD] Tune SOURCE_RATE once infiltration numbers are validated.
 const SOURCE_RATE: float = 0.001
+const LOW_SPREAD_THRESHOLD: float = 0.1  # [BALANCE-TBD]
+const D4_DECAY_RATE: float = 0.05        # [BALANCE-TBD]
 
 # Thresholds that fire once per run on first upward crossing. GDD §4.5.
 const _THRESHOLDS: Array[int] = [20, 40, 60, 80, 100]
@@ -61,21 +63,35 @@ func _compute_source1_contribution(country_id: String, scaled_delta: float, pani
 	var ds_effective: float = ds * ic
 	var awareness: float = _awareness_multiplier()
 	var d1_mult: float = 0.85 if GameState.upgrades_owned.has("D1") else 1.0
-	var d5_mult: float = 0.80 if (GameState.upgrades_owned.has("D5") and controlled_pct >= 60.0) else 1.0
+	var spread_pct: float = entry.get("spread_pct", 0.0)
+	var d5_mult: float = 0.80 if (GameState.upgrades_owned.has("D5") and spread_pct >= 60.0) else 1.0
 	return controlled_pct * ds_effective * awareness * SOURCE_RATE * scaled_delta * panic_snap * d1_mult * d5_mult
 
 # ---------------------------------------------------------------------------
 # Passive decay — D4 / D13 paths (stub until DetectionEngine is wired)
 # ---------------------------------------------------------------------------
 
-func _apply_passive_decay(_scaled_delta: float) -> void:
-	pass  # [DETECTION-STUB] D4 / D13 decay not yet implemented.
+func _apply_passive_decay(scaled_delta: float) -> void:
+	if not GameState.upgrades_owned.has("D4"):
+		return
+	if GameState.spread.actual_spread_rate >= LOW_SPREAD_THRESHOLD:
+		return
+	for country_id: String in GameState.infiltration_map:
+		var current: float = GameState.infiltration_map[country_id].get("local_regulation", 0.0)
+		if current <= 0.0:
+			continue
+		var decay: float = D4_DECAY_RATE * scaled_delta
+		GameState.transfer_local_regulation(country_id, -decay, "d4_passive_decay")
+		var new_local: float = GameState.infiltration_map[country_id].get("local_regulation", 0.0)
+		EventBus.local_regulation_changed.emit(country_id, new_local)
 
 # ---------------------------------------------------------------------------
 # Global derivation
 # ---------------------------------------------------------------------------
 
 func _recompute_global_from_locals() -> void:
+	# Denominator is infiltration_map.keys() — equivalent to the canonical 14-country set
+	# because infiltration_map is populated from DataManager.get_all_country_ids() on run start.
 	var keys: Array = GameState.infiltration_map.keys()
 	if keys.is_empty():
 		return

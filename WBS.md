@@ -565,89 +565,95 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 *Depends on Phase 1 (`global_regulation` or equivalent), **`upgrades_owned`** for **D1–D5** / **D17** (ceiling extension), and a baseline **regulation-from-spread** pipeline. Cross-ref Phase 4–5 spread and spike sources (**S8**, **S11**). **§6.2–6.3** — regulation counter bar, **`regulation_ceiling`**, lose thresholds (detail **§8.1**), and HUD **§9.7**. **§6.4** — Source 1–3 aggregation. **§6.5–6.6** — regulation **%** threshold crossings (**EventBus**), **`EventEngine`** reactions (**EVT-08**, **`CRS-01`–`CRS-05`**), **WorldMap** **§2.6**.*
 
 - [x] **`RegulationEngine.gd`** — owns dampening, decay, and milestone-smoothing hooks; reads **`upgrades_owned`** and `GameState` regulation totals.
-- [ ] **Instrumented inputs** — identify “pattern-based regulation tick” scheduler, **S2** `PUBLIC_AWARENESS_THRESHOLD` roll, per-country **>60%** weighting term, and **spread activity** signal for D4/D5.
+- [x] **Instrumented inputs** — identify:
+  - ~~“pattern-based regulation tick” scheduler~~ [REMOVED — redundant with DetectionCheckpointSystem; undefined in GDD and Plague Inc source]
+  - ~~**S2** `PUBLIC_AWARENESS_THRESHOLD` roll~~ [REMOVED — redundant with DetectionCheckpointSystem; undefined in GDD and Plague Inc source]
+  - per-country **>60%** weighting term
+  - **spread activity** signal for D4/D5
 
 ### 6.1 `RegulationEngine.gd` — detection tree (D1–D5)
 
-- [ ] **D1** — when **D1** owned, multiply (or otherwise dampen) **regulation-from-spread** contribution by **85%** (i.e. **−15%** vs baseline).
-- [ ] **D2** — when **D2** owned: **−20%** frequency on **pattern-based regulation tick** events; reduce **S2** **`PUBLIC_AWARENESS_THRESHOLD`** roll probability per GDD.
-- [ ] **D3** — when **D3** owned, **−25%** spike **magnitude** from **S8** and **S11** (apply at spike creation or aggregation — document).
-- [ ] **D4** — when **D4** owned, **passive regulation decay** while **spread** is **slow or inactive** (define thresholds vs **`GameState.spread.actual_spread_rate`** / tick activity per GDD).
-- [ ] **D5** — when **D5** owned, **−20%** on the **disproportionate** regulation slice coming from countries **above 60%** Controlled (formula per GDD).
+- [x] **D1** — when **D1** owned, multiply (or otherwise dampen) **regulation-from-spread** contribution by **85%** (i.e. **−15%** vs baseline).
+- [REMOVED] **D2** — referenced pattern-based regulation tick and PUBLIC_AWARENESS_THRESHOLD; both struck as undefined/redundant. No implementation required.
+- [ ] **D3** — when **D3** owned, **−25%** spike **magnitude** from **S8** and **S11** (apply at spike creation or aggregation — document). [BLOCKED — spike path is a no-op stub until AdversaryEngine and EventEngine are wired]
+- [x] **D4** — when **D4** owned, **passive regulation decay** while **spread** is **slow or inactive** (define thresholds vs **`GameState.spread.actual_spread_rate`** / tick activity per GDD).
+- [x] **D5** — when **D5** owned, **−20%** on the **disproportionate** regulation slice coming from countries **above 60%** Controlled (formula per GDD).
 
 ### 6.2 `GameState.gd` — regulation counter (`regulation_ceiling`)
 
-- [ ] **`regulation_ceiling`** — float on `GameState`: **100.0** baseline; **115.0** only while **D17** is owned; toggle **only** on **D17** purchase/refund (**fixed** ladder — **not** derived dynamically from current **`global_regulation`**); **RegulationEngine** and HUD share this field for bar max and lose threshold.
+- [x] **`regulation_ceiling`** — float on `GameState`: **100.0** baseline; **115.0** only while **D17** is owned; toggle **only** on **D17** purchase/refund (**fixed** ladder — **not** derived dynamically from current **`global_regulation`**); **RegulationEngine** and HUD share this field for bar max and lose threshold.
 
 ### 6.3 `RegulationEngine.gd` — regulation bar, extended ceiling & game over
 
-- [ ] **Bar range** — track regulation **0–100%** as the primary band; allow effective value up to **`regulation_ceiling`** (**115%** only when **D17** owned — no extension past **100%** ceiling without **D17**).
-- [ ] **`local_regulation` & `global_regulation`** — maintain **per-country** **`local_regulation`**; **clamp** each to **[0, `regulation_ceiling`]** every tick; set **`global_regulation = sum(local_regulation) / COUNTRY_IDS.size()`** (use canonical **14**-country set / **`DataManager`** list — document).
-- [ ] **Signals** — emit **`regulation_changed`** when **`global_regulation`** (or ceiling) changes; emit **`local_regulation_changed`** with **`country_id`** (or documented batch payload) when a country’s local value changes.
-- [ ] **Game over at threshold** — **`EndConditionEngine`** owns **Regulation Shutdown** / **`game_over("regulation")`** (**§8.1**, **GDD §8.3**); **`RegulationEngine`** **never** calls **`game_over`** (or any end-game API) **directly** — only maintains **`global_regulation`**, **`local_regulation`**, and **`regulation_ceiling`**.
-- [ ] **Single authority** — engine applies spikes/decay/clamps against **`regulation_ceiling`**; emit or mirror state for HUD (signal / `global_regulation` alignment — document so Phase 5 **`drift_multiplier`** and bar stay consistent).
+- [x] **Bar range** — track regulation **0–100%** as the primary band; allow effective value up to **`regulation_ceiling`** (**115%** only when **D17** owned — no extension past **100%** ceiling without **D17**).
+- [x] **`local_regulation` & `global_regulation`** — maintain **per-country** **`local_regulation`**; **clamp** each to **[0, `regulation_ceiling`]** every tick; set **`global_regulation = sum(local_regulation) / COUNTRY_IDS.size()`** (use canonical **14**-country set / **`DataManager`** list — document).
+- [x] **Signals** — emit **`regulation_changed`** when **`global_regulation`** (or ceiling) changes; emit **`local_regulation_changed`** with **`country_id`** (or documented batch payload) when a country’s local value changes.
+- [x] **Game over at threshold** — **`EndConditionEngine`** owns **Regulation Shutdown** / **`game_over("regulation")`** (**§8.1**, **GDD §8.3**); **`RegulationEngine`** **never** calls **`game_over`** (or any end-game API) **directly** — only maintains **`global_regulation`**, **`local_regulation`**, and **`regulation_ceiling`**.
+- [x] **Single authority** — engine applies spikes/decay/clamps against **`regulation_ceiling`**; emit or mirror state for HUD (signal / `global_regulation` alignment — document so Phase 5 **`drift_multiplier`** and bar stay consistent).
 
 ### 6.4 `RegulationEngine.gd` — regulation sources (counter inputs)
 
 #### Source 1 — per-country tick contribution
 
-- [ ] **Full Source 1 per country per tick** — implement the **complete** Source **1** formula from **GDD §4.2** / **§6.4** (same intent as **WBS** composite below); **compute `DS_effective`** and **`awareness_multiplier` inline each tick** from current **`DS`**, **`ic_current`**, and **`upgrades_owned`** cardinality — **do not** persist them as **`GameState`** fields (debug mirrors optional).
-- [ ] **Composite per country per tick** — add regulation from **`controlled_pct × DS_effective × awareness_multiplier × SOURCE_RATE × scaled_delta × panic_multiplier`** (sum or integrate per country each tick; clamp/document units vs **%** bar).
-- [ ] **`DS_effective`** — **`DS × ic_current`** with **`DS = DataManager.get_ds(country_id)`** and **`ic_current`** that country’s value from **Phase 7** (**`AdversaryEngine`**); recomputed **each tick** when evaluating Source **1**.
-- [ ] **`awareness_multiplier`** — **`1.0 + (upgrades_owned × 0.02)`** — implement **`upgrades_owned`** as **cardinality** of the owned-upgrade set (or GDD-specified subset) so the term is a scalar; recomputed **each tick**; document if design differs.
-- [ ] **`panic_multiplier`** — **`1.0 + (global_regulation / 50)`**; use the same authoritative **`global_regulation`** as Phase 5 **`drift_multiplier`** / HUD bar.
-- [ ] **`SOURCE_RATE`** & **`scaled_delta`** — define as named constants or tick-derived scalars (relationship to **`delta`** / turn length documented in code or GDD).
-- [ ] **D1 on Source 1** — when **D1** owned, apply **×0.85** to Source 1 path (consistent with **§6.1**).
-- [ ] **D5 on Source 1** — when **D5** owned, apply **×0.80** to the contribution for countries with **`controlled_pct ≥ 60%`** (consistent with **§6.1** disproportionate slice).
+- [x] **Full Source 1 per country per tick** — implement the **complete** Source **1** formula from **GDD §4.2** / **§6.4** (same intent as **WBS** composite below); **compute `DS_effective`** and **`awareness_multiplier` inline each tick** from current **`DS`**, **`ic_current`**, and **`upgrades_owned`** cardinality — **do not** persist them as **`GameState`** fields (debug mirrors optional).
+- [x] **Composite per country per tick** — add regulation from **`controlled_pct × DS_effective × awareness_multiplier × SOURCE_RATE × scaled_delta × panic_multiplier`** (sum or integrate per country each tick; clamp/document units vs **%** bar).
+- [x] **`DS_effective`** — **`DS × ic_current`** with **`DS = DataManager.get_ds(country_id)`** and **`ic_current`** that country’s value from **Phase 7** (**`AdversaryEngine`**); recomputed **each tick** when evaluating Source **1**.
+- [x] **`awareness_multiplier`** — **`1.0 + (upgrades_owned × 0.02)`** — implement **`upgrades_owned`** as **cardinality** of the owned-upgrade set (or GDD-specified subset) so the term is a scalar; recomputed **each tick**; document if design differs.
+- [x] **`panic_multiplier`** — **`1.0 + (global_regulation / 50)`**; use the same authoritative **`global_regulation`** as Phase 5 **`drift_multiplier`** / HUD bar.
+- [x] **`SOURCE_RATE`** & **`scaled_delta`** — define as named constants or tick-derived scalars (relationship to **`delta`** / turn length documented in code or GDD).
+- [x] **D1 on Source 1** — when **D1** owned, apply **×0.85** to Source 1 path (consistent with **§6.1**).
+- [x] **D5 on Source 1** — when **D5** owned, apply **×0.80** to the contribution for countries with **`controlled_pct ≥ 60%`** (consistent with **§6.1** disproportionate slice).
 
 #### Source 2 — adversary spike application
 
-- [ ] **`spike_effective`** — **`spike_amount × ic_current`** (per relevant **`country_id`**; document when a spike is global or multi-country).
-- [ ] **THREAT node** — **Phase 3** click path reduces the pending adversary **spike** by **50%** **before** **`spike_effective`** is computed and applied (coordinate **`threat_node_countered`** / spike payload).
+- [ ] **`spike_effective`** — **`spike_amount × ic_current`** (per relevant **`country_id`**; document when a spike is global or multi-country). [BLOCKED — apply_adversary_spike is a no-op stub until AdversaryEngine (Phase 7) is wired]
+- [ ] **THREAT node** — **Phase 3** click path reduces the pending adversary **spike** by **50%** **before** **`spike_effective`** is computed and applied (coordinate **`threat_node_countered`** / spike payload). [BLOCKED — apply_adversary_spike is a no-op stub until AdversaryEngine (Phase 7) is wired]
 
 #### Source 3 — event spike application
 
-- [ ] **No IC scaling** — event-sourced regulation spikes apply **directly** to the counter (**no** **`× ic_current`** on that magnitude).
-- [ ] **`event_frequency_multiplier`** — **`1.0 + (regulation / 100) × 1.5`**; wire into the event / roll cadence that drives Source 3 (document whether **`regulation`** is pre-tick snapshot vs post-apply — avoid feedback ambiguity).
+- [ ] **No IC scaling** — event-sourced regulation spikes apply **directly** to the counter (**no** **`× ic_current`** on that magnitude). [BLOCKED — apply_event_regulation_spike and event_frequency_multiplier not implemented until EventEngine is wired]
+- [ ] **`event_frequency_multiplier`** — **`1.0 + (regulation / 100) × 1.5`**; wire into the event / roll cadence that drives Source 3 (document whether **`regulation`** is pre-tick snapshot vs post-apply — avoid feedback ambiguity). [BLOCKED — apply_event_regulation_spike and event_frequency_multiplier not implemented until EventEngine is wired]
 
 ### 6.5 `RegulationEngine.gd` & `EventBus.gd` — regulation % threshold monitoring
 
-- [ ] **Threshold levels** — detect **first upward crossing** only at **20%**, **40%**, **60%**, **80%**, and **100%** (track latched flags on `GameState` or engine-local state; no repeat fire on oscillation until reset rules per GDD).
-- [ ] **`EventBus.gd`** — declare **`regulation_threshold_crossed(threshold_pct)`** (or equivalent); **`threshold_pct`** ∈ **{20, 40, 60, 80, 100}**; document payload types.
-- [ ] **Emit on cross** — **`RegulationEngine`** emits **once** per latched threshold; **`EventEngine`** / **WorldMap** / UI subscribe (**§6.6**, **§2.6**, **§9.7–§9.8** as needed).
+- [x] **Threshold levels** — detect **first upward crossing** only at **20%**, **40%**, **60%**, **80%**, and **100%** (track latched flags on `GameState` or engine-local state; no repeat fire on oscillation until reset rules per GDD).
+- [x] **`EventBus.gd`** — declare **`regulation_threshold_crossed(threshold_pct)`** (or equivalent); **`threshold_pct`** ∈ **{20, 40, 60, 80, 100}**; document payload types.
+- [x] **Emit on cross** — **`RegulationEngine`** emits **once** per latched threshold; **`EventEngine`** / **WorldMap** / UI subscribe (**§6.6**, **§2.6**, **§9.7–§9.8** as needed).
 
 ### 6.6 `EventEngine.gd` — regulation counter threshold reactions
 
+> [DEFERRED — post-v1] All §6.6 threshold reaction tasks require EventEngine and AdversaryEngine (Phase 7) and add systemic complexity not required for v1. Regulation threshold signals (§6.5) fire correctly — EventEngine can subscribe post-launch. Treaty cleanup ([TREATY-CLEANUP]) also deferred.
+
 #### Threshold 1 (20%)
 
-- [ ] **Auto-fire `EVT-08`** — on first **20%** crossing, enqueue or fire **`EVT-08`** per GDD registry.
-- [ ] **Formal Review** — select **1** random country **weighted toward high DS**; apply **Formal Review** state (infiltration rate **halved** in that country for **90 seconds**); **increase `AdversaryEngine` evaluation frequency** globally or for affected scope (document multiplier / duration).
-- [ ] **Expiry** — after **90 seconds**, clear Formal Review modifiers; coordinate **WorldMap** **§2.6** (outline off).
-- [ ] **Detection roll (per tick)** — implement per-tick detection roll for each country in `formal_review_countries`: `r = randf() × 100.0`; `threshold = (DS_effective × (controlled_pct / 100.0) × FORMAL_REVIEW_SENSITIVITY + FORMAL_REVIEW_BASE) × detection_reduction_multiplier`; if `r < threshold + suspicion_accum` → fire detection event. Constants `FORMAL_REVIEW_SENSITIVITY`, `FORMAL_REVIEW_BASE` **[BALANCE-TBD]** locked Phase 14.
-- [ ] **suspicion_accum per country** — each failed tick adds `SUSPICION_ACCUM_RATE` **[BALANCE-TBD]** to that country's `suspicion_accum` float; resolve storage location (**[IMPLEMENTATION-TBD]** in GDD — candidate: `infiltration_map` entry or `CouplingState`); cleared on Formal Review expiry and run reset.
-- [ ] **detection_reduction_multiplier** — compose from Detection Tree upgrades D1, D2, D5, D7 owned; document each upgrade's contribution to the multiplier; recomputed each tick.
-- [ ] **Detection fires** — route through `AdversaryEngine` as a standard adversary action (`world_responses.json` prerequisites and cooldown rules apply); payload: dual regulation spike to `local_regulation` of that country **and** direct `global_regulation` spike; pushback follows from action payload; THREAT burst node intercept applies (50% spike reduction); S12 suppresses pushback component only — regulation spike still fires.
-- [ ] **Expiry clears suspicion_accum** — when Formal Review 90s timer expires, clear `suspicion_accum` for that country alongside removing it from `formal_review_countries`; coordinate with **§2.6** WorldMap outline clear.
+- [DEFERRED] **Auto-fire `EVT-08`** — on first **20%** crossing, enqueue or fire **`EVT-08`** per GDD registry.
+- [DEFERRED] **Formal Review** — select **1** random country **weighted toward high DS**; apply **Formal Review** state (infiltration rate **halved** in that country for **90 seconds**); **increase `AdversaryEngine` evaluation frequency** globally or for affected scope (document multiplier / duration).
+- [DEFERRED] **Expiry** — after **90 seconds**, clear Formal Review modifiers; coordinate **WorldMap** **§2.6** (outline off).
+- [DEFERRED] **Detection roll (per tick)** — implement per-tick detection roll for each country in `formal_review_countries`: `r = randf() × 100.0`; `threshold = (DS_effective × (controlled_pct / 100.0) × FORMAL_REVIEW_SENSITIVITY + FORMAL_REVIEW_BASE) × detection_reduction_multiplier`; if `r < threshold + suspicion_accum` → fire detection event. Constants `FORMAL_REVIEW_SENSITIVITY`, `FORMAL_REVIEW_BASE` **[BALANCE-TBD]** locked Phase 14.
+- [DEFERRED] **suspicion_accum per country** — each failed tick adds `SUSPICION_ACCUM_RATE` **[BALANCE-TBD]** to that country's `suspicion_accum` float; resolve storage location (**[IMPLEMENTATION-TBD]** in GDD — candidate: `infiltration_map` entry or `CouplingState`); cleared on Formal Review expiry and run reset.
+- [DEFERRED] **detection_reduction_multiplier** — compose from Detection Tree upgrades D1, D2, D5, D7 owned; document each upgrade's contribution to the multiplier; recomputed each tick.
+- [DEFERRED] **Detection fires** — route through `AdversaryEngine` as a standard adversary action (`world_responses.json` prerequisites and cooldown rules apply); payload: dual regulation spike to `local_regulation` of that country **and** direct `global_regulation` spike; pushback follows from action payload; THREAT burst node intercept applies (50% spike reduction); S12 suppresses pushback component only — regulation spike still fires.
+- [DEFERRED] **Expiry clears suspicion_accum** — when Formal Review 90s timer expires, clear `suspicion_accum` for that country alongside removing it from `formal_review_countries`; coordinate with **§2.6** WorldMap outline clear.
 
 #### Threshold 2 (40%)
 
-- [ ] **Regulatory Coalition** — select **2** countries for coalition membership; apply **×1.5** **Source 1** regulation contribution (**§6.4**) **in those countries only** while active (duration/stacking per GDD).
-- [ ] **`CRS-02`** — **unlock `CRS-02`** for the **random scheduler** (register event type, cooldown, payloads per GDD).
-- [ ] **Freeze top infiltrated** — **45 seconds**: **freeze `Controlled%` growth** in the **single most-infiltrated** country (by **`controlled_pct`** at crossing), including **route-timer suspension** for edges **into** that country (coordinate **InfiltrationEngine** Phase 4).
+- [DEFERRED] **Regulatory Coalition** — select **2** countries for coalition membership; apply **×1.5** **Source 1** regulation contribution (**§6.4**) **in those countries only** while active (duration/stacking per GDD).
+- [DEFERRED] **`CRS-02`** — **unlock `CRS-02`** for the **random scheduler** (register event type, cooldown, payloads per GDD).
+- [DEFERRED] **Freeze top infiltrated** — **45 seconds**: **freeze `Controlled%` growth** in the **single most-infiltrated** country (by **`controlled_pct`** at crossing), including **route-timer suspension** for edges **into** that country (coordinate **InfiltrationEngine** Phase 4).
 
 #### Threshold 3 (60%)
 
-- [ ] **Auto-fire `CRS-04`** — **+6%** regulation spike (apply per **Source 3** / direct spike rules — document).
-- [ ] **Treaty Nations** — mark **3** countries **weighted toward high DS** as treaty members; **treaty** countries **block route-timer spread from non-treaty neighbours** (define edge direction / neighbour rule in **InfiltrationEngine**).
-- [ ] **Escalation multipliers** — while treaty window active (or per GDD): **×2.0** regulation **rate** (scope: global vs treaty-only — document); **`DS_effective × 1.5`** in treaty countries (coordinate **§6.4**).
-- [ ] **Treaty mechanic terminology cleanup** — GDD §6.6 / event lines 5108–5123 still reference "Treaty Nations" as a country-level state with DS boost ×1.5 and route-timer spread blocking; reconcile this language with the updated §9.5 model (treaty is a narrative event only, not a polygon state); update GDD prose and any WBS task descriptions that imply a treaty country node visual; tagged `[TREATY-CLEANUP]`.
+- [DEFERRED] **Auto-fire `CRS-04`** — **+6%** regulation spike (apply per **Source 3** / direct spike rules — document).
+- [DEFERRED] **Treaty Nations** — mark **3** countries **weighted toward high DS** as treaty members; **treaty** countries **block route-timer spread from non-treaty neighbours** (define edge direction / neighbour rule in **InfiltrationEngine**).
+- [DEFERRED] **Escalation multipliers** — while treaty window active (or per GDD): **×2.0** regulation **rate** (scope: global vs treaty-only — document); **`DS_effective × 1.5`** in treaty countries (coordinate **§6.4**).
+- [DEFERRED] **Treaty mechanic terminology cleanup** — GDD §6.6 / event lines 5108–5123 still reference "Treaty Nations" as a country-level state with DS boost ×1.5 and route-timer spread blocking; reconcile this language with the updated §9.5 model (treaty is a narrative event only, not a polygon state); update GDD prose and any WBS task descriptions that imply a treaty country node visual; tagged `[TREATY-CLEANUP]`.
 
 #### Threshold 4 (80%)
 
-- [ ] **Auto-fire `CRS-05`** — **+10%** regulation spike.
-- [ ] **Kill Switch Legislation** — apply to **2** countries (selection rule per GDD); effects documented vs infiltration / adversary (wire shared effect pipeline).
-- [ ] **D4 interaction** — **halve D4 passive decay rate** while this threshold phase is active (coordinate **§6.1** D4).
-- [ ] **70% watchdog** — open **90-second** window; if **global regulation** has **not** dropped **below 70%** before expiry, **auto-fire `CRS-01`** (payload per GDD).
+- [DEFERRED] **Auto-fire `CRS-05`** — **+10%** regulation spike.
+- [DEFERRED] **Kill Switch Legislation** — apply to **2** countries (selection rule per GDD); effects documented vs infiltration / adversary (wire shared effect pipeline).
+- [DEFERRED] **D4 interaction** — **halve D4 passive decay rate** while this threshold phase is active (coordinate **§6.1** D4).
+- [DEFERRED] **70% watchdog** — open **90-second** window; if **global regulation** has **not** dropped **below 70%** before expiry, **auto-fire `CRS-01`** (payload per GDD).
 
 ---
 

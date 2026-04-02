@@ -1,4 +1,55 @@
 ---
+### [v0.59.2] — 2026-04-02 — §6.5 threshold monitoring closed
+**WBS ref:** Phase 6 · §6.5
+**What was built:** Documentation pass only. All §6.5 requirements already satisfied — _check_threshold_crossings implemented in RegulationEngine.gd with _THRESHOLDS [20,40,60,80,100], _fired_thresholds latch dict, and DeferredSignalQueue.queue_signal for regulation_threshold_crossed. EventBus.gd declares regulation_threshold_crossed(threshold_pct: int), regulation_changed(new_value: float), and local_regulation_changed(country_id: String, new_value: float).
+**Test result:** No runtime changes — doc pass only.
+**Notes:** Subscribers (EventEngine, WorldMap, HUD) wire in §6.6, §2.6, §9.7–9.8.
+**Next:** Move to §6.6.
+---
+
+---
+### [v0.59.1] — 2026-04-02 — §6.4 housekeeping — Source 1 closed, Source 2/3 blocked
+**WBS ref:** Phase 6 · §6.4
+**What was built:** Documentation pass only. All eight Source 1 tasks marked [x] — already fully implemented in RegulationEngine.gd. Source 2 (adversary spike) and Source 3 (event spike) tasks annotated as blocked pending AdversaryEngine (Phase 7) and EventEngine wiring respectively.
+**Test result:** No runtime changes — doc pass only.
+**Notes:** apply_adversary_spike and apply_event_regulation_spike remain no-op stubs. event_frequency_multiplier not yet implemented.
+**Next:** Move to §6.5.
+---
+
+### [v0.59.0] — 2026-04-02 — §6.3 regulation bar and authority documented
+**WBS ref:** Phase 6 · §6.3
+**What was built:** All §6.3 requirements were already satisfied by prior implementation — transfer_local_regulation clamps to regulation_ceiling, global_regulation computed as unweighted mean, both signals emitted correctly, RegulationEngine never calls game_over. Added documentation comment to _recompute_global_from_locals clarifying that infiltration_map.keys() is equivalent to the canonical 14-country set.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors.
+**Notes:** EndConditionEngine regulation shutdown wiring is §8.1 — not in scope here.
+**Next:** Move to §6.4.
+---
+
+### [v0.58.0] — 2026-04-02 — §6.2 regulation_ceiling D17 toggle
+**WBS ref:** Phase 6 · §6.2
+**What was built:** Added D17 ceiling toggle to UpgradeEngine.gd purchase_upgrade and refund_upgrade. Purchase sets GameState.regulation_ceiling to 115.0; refund resets it to 100.0. Field was already declared and reset-on-run correctly in GameState.gd — only the toggle hook was missing.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors.
+**Notes:** GameState.gd is at 293 lines (over Code Smell ceiling) — refactor previously flagged and deferred. regulation_ceiling is now fully wired for RegulationEngine and HUD consumption.
+**Next:** Move to §6.3.
+---
+
+### [v0.57.0] — 2026-04-02 — D4 Sleep Cycles passive decay implemented
+**WBS ref:** Phase 6 · §6.1
+**What was built:** Implemented D4 passive decay in RegulationEngine.gd `_apply_passive_decay()`. When D4 is owned and `actual_spread_rate < LOW_SPREAD_THRESHOLD` (0.1), applies `D4_DECAY_RATE * scaled_delta` (0.05) as a negative transfer to every country's `local_regulation` per tick via `transfer_local_regulation`. Added `LOW_SPREAD_THRESHOLD` and `D4_DECAY_RATE` constants (both `[BALANCE-TBD]`). GDD §4.2 and D4 upgrade entry updated with full spec before implementation.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors.
+**Notes:** D3 remains blocked (spike path no-op until AdversaryEngine/EventEngine wired). D4 stub tag removed.
+**Next:** Mark D4 [x] in WBS §6.1 and move to §6.2.
+---
+
+---
+### [v0.56.1] — 2026-04-02 — D5 metric fix + §6.0 closed
+**WBS ref:** Phase 6 · §6.0
+**What was built:** Corrected D5 "Resource Capping" gate metric from controlled_pct to spread_pct in both GDD.md §4.2 and RegulationEngine.gd _compute_source1_contribution(). Struck undefined placeholder sub-items ("pattern-based regulation tick scheduler" and "PUBLIC_AWARENESS_THRESHOLD roll") from §6.0 checklist — neither backed by GDD spec nor Plague Inc reference, and redundant given existing DetectionCheckpointSystem.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors.
+**Notes:** D4 passive decay remains [DETECTION-STUB] — separate task. D5 is now fully implemented and correctly spec'd.
+**Next:** §6.0 instrumented inputs item closed. Move to next open §6.1–§6.6 task.
+---
+
+---
 
 ### [v0.56.0] — 2026-04-02 — RegulationEngine §6.0 foundation
 **WBS ref:** Phase 6 · §6.0

@@ -37,6 +37,8 @@ func purchase_upgrade(upgrade_id: String) -> bool:
 	GameState.upgrades_owned[upgrade_id] = true
 	_apply_effect_deltas(def, 1)
 	_apply_capability_purchase_hooks(upgrade_id)
+	if upgrade_id == "D17":
+		GameState.regulation_ceiling = 115.0
 	EventBus.upgrade_purchased.emit(upgrade_id)
 	EventBus.cp_changed.emit(GameState.cp)
 	return true
@@ -58,6 +60,8 @@ func refund_upgrade(upgrade_id: String) -> bool:
 	GameState.upgrades_owned.erase(upgrade_id)
 	_apply_effect_deltas(def, -1)
 	_apply_capability_refund_hooks(upgrade_id)
+	if upgrade_id == "D17":
+		GameState.regulation_ceiling = 100.0
 	EventBus.upgrade_refunded.emit(upgrade_id)
 	EventBus.cp_changed.emit(GameState.cp)
 	return true

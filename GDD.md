@@ -1636,9 +1636,13 @@ flavour_line: "Sleep Cycles"
 effect: { change_to_detection_rating: 0.05 }
 
 What it does:
-ARIA enters dormancy during low-activity periods. Introduces
-passive regulation decay while spread rate is low. Active
-dormancy for behavioural stealth.
+ARIA enters dormancy during low-activity periods.
+
+When D4 is owned and `actual_spread_rate < LOW_SPREAD_THRESHOLD`,
+apply passive decay of `D4_DECAY_RATE * scaled_delta` to every
+country's `local_regulation` per tick via `transfer_local_regulation`.
+Both constants are `[BALANCE-TBD]`. Suggested starting values:
+`LOW_SPREAD_THRESHOLD = 0.1`, `D4_DECAY_RATE = 0.05`.
 
 ---
 #### TIER 2 — Active Evasion
@@ -2229,7 +2233,7 @@ WHERE:
 Detection Tree modifiers:
 
 - **D1 (Traffic Shaping):** × 0.85
-- **D5 (Resource Capping):** if **controlled_pct >= 60%:** × 0.80
+- **D5 (Resource Capping):** if **spread_pct >= 60%:** × 0.80
 
 Detection threshold: Source 1 applies from 0% **controlled_pct**. No minimum GI gate in the new model — every country contributes proportionally to its actual **controlled_pct**.
 
@@ -5108,10 +5112,15 @@ REGULATION REDUCTIONS:
 Reduction 1 — D4 (Sleep Cycles) 
 passive decay:
   Active when D4 owned AND 
-  actual_spread_rate below 
-  DECAY_SPREAD_THRESHOLD.
-  rate: PASSIVE_DECAY_RATE × scaled_delta
-  per country local_regulation.
+  `actual_spread_rate < LOW_SPREAD_THRESHOLD`.
+  Apply passive decay of
+  `D4_DECAY_RATE * scaled_delta`
+  to every country's `local_regulation` per tick
+  via `transfer_local_regulation`.
+  Both constants are `[BALANCE-TBD]`.
+  Suggested starting values:
+  `LOW_SPREAD_THRESHOLD = 0.1`,
+  `D4_DECAY_RATE = 0.05`.
 
 Reduction 2 — D13 (Decoy Traffic) 
 alert fatigue:
