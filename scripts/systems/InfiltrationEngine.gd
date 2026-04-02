@@ -5,6 +5,8 @@ extends RefCounted
 # Constants: DRIFT_SPEED — use GameState.DRIFT_SPEED (GDD §2.2). SEED_MIN, SEED_MAX, S2_UPGRADE_ID live on GameState.
 
 const S6_ROUTE_TIMER_MULT: float = 1.5    # [BALANCE-TBD] GDD §2.3
+const S3_SPREAD_RATE_MULT: float = 1.5    # [BALANCE-TBD] GDD §2.3
+const S7_SPREAD_RATE_MULT: float = 1.5    # [BALANCE-TBD] GDD §2.3
 const S8_SILENT_RATE_SCALAR: float = 0.3  # [BALANCE-TBD] GDD §2.3
 const S9_ACTIVATION_INTERVAL: int = 30    # [BALANCE-TBD] GDD §2.3
 const S9_SEED_AMOUNT: float = 5.0         # [BALANCE-TBD] GDD §2.3
@@ -80,6 +82,20 @@ func _s6_mult() -> float:
 	return 1.0
 
 
+func _s3_mult() -> float:
+	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
+	if "S3" in owned:
+		return S3_SPREAD_RATE_MULT
+	return 1.0
+
+
+func _s7_mult() -> float:
+	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
+	if "S7" in owned:
+		return S7_SPREAD_RATE_MULT
+	return 1.0
+
+
 # GDD §2.2 — passive Controlled% gain from infiltration (seeded countries only).
 func _apply_infiltration_gains(scaled_delta: float) -> void:
 	for country_id_variant in GameState.infiltration_map:
@@ -109,7 +125,7 @@ func _tick_route_timers(scaled_delta: float) -> void:
 		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
 		var t: float = float(GameState.route_timer_map[key])
-		t += (source_spread / 100.0) * freq * _s6_mult() * scaled_delta
+		t += (source_spread / 100.0) * freq * _s6_mult() * _s3_mult() * _s7_mult() * scaled_delta
 		if t < 1.0:
 			GameState.route_timer_map[key] = t
 			continue

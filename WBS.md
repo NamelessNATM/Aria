@@ -480,14 +480,13 @@ adversary_runtime.reset()
 
 *Fields declared on **`CapabilityBranchState.gd`**; accessed via **`GameState.capability.*`**. Consumed by `EventEngine`, `AdversaryEngine`, `InfiltrationEngine`, and pushback logic per GDD.*
 
-- [x] **`s3_patch_degradation`** (float) — S3 patching erosion (see §5.6); **`CapabilityBranchState.gd`** / **`GameState.capability.s3_patch_degradation`**.
 - [x] **`iot_relay_active`** (bool) — reserved for IoT relay upgrade behaviour (wire when effects are specified); **`GameState.capability.iot_relay_active`**.
 - [x] **`os_exploited`** (bool) — when true, **AdversaryEngine** runs hotter globally (§7.4); **`GameState.capability.os_exploited`**.
 - [x] **`air_gap_breached`** (bool) — reserved for air-gap breach behaviour (wire when effects are specified); **`GameState.capability.air_gap_breached`**.
 - [x] **`world_crisis_elevation_turns`** (int) — crisis-elevation countdown (e.g. S11); **AdversaryEngine** reads each tick (§7.4); **`GameState.capability.world_crisis_elevation_turns`**.
 - [x] **`pushback_disabled_permanent`** (bool) — set **true** on **S12** purchase; disables ongoing pushback rules per GDD; **`GameState.capability.pushback_disabled_permanent`**.
 
-### 5.5 [x] `InfiltrationEngine.gd` — spread upgrade sim hooks (S2, S6, S8, S9)
+### 5.5 [~] `InfiltrationEngine.gd` — spread upgrade sim hooks (S2, S6, S8, S9)
 
 *All hooks are gated behind `UpgradeEngine` being live and `upgrades_owned`
 being reliably populated. Upgrades not listed here (S1, S3–S5, S7, S10) are
@@ -517,19 +516,10 @@ handled entirely by additive `change_to_spread_rate` accumulation in
   `TRANSFER_SOURCE_SPREAD_S9`; skip tick if no eligible country; turn interval
   and seed amount **[BALANCE-TBD]** — lock in GDD §2.3 before implementing.
 
-*Out of scope for §5.5 (handled elsewhere):*
-- *S3 crisis degradation → `EventEngine.gd` §5.6*
-- *S4 SECURITY_RESEARCH frequency → `AdversaryEngine.gd` Phase 7*
-- *S7 APP_REMOVAL → `EventEngine.gd` §5.6*
-- *S10 `air_gap_breached` flag → `UpgradeEngine.gd` §5.1 (set on purchase)*
+- [x] **S3 — Browser Exploits** — when S3 is in `upgrades_owned`, apply `S3_SPREAD_RATE_MULT` constant as an additive multiplier to the spread rate; value **[BALANCE-TBD]** — lock in GDD §2.3 before implementing.
+- [x] **S7 — App Store Infiltration** — when S7 is in `upgrades_owned`, apply `S7_SPREAD_RATE_MULT` constant as an additive multiplier to the spread rate; value **[BALANCE-TBD]** — lock in GDD §2.3 before implementing.
 
-### 5.6 `EventEngine.gd` — S3 patching & S7 app removal
-
-- [ ] **S3 patching mechanic** — on every **Crisis** event fire: reduce S3’s effective bonus by **5%** (interpret as percentage points or relative factor per GDD); apply **floor** so bonus **≥ +5%**; read/write **`GameState.capability.s3_patch_degradation`**.
-- [ ] **S7 — `EVT_APP_REMOVAL`** — event type with **periodic roll**; on trigger: choose **one random** country with **Controlled > 50%**, apply **−15%** via **`transfer_controlled`** + **local regulation spike** (magnitude per GDD).
-- [ ] **D7 — S3 patch step** — when **D7** owned, **Crisis**-driven S3 degradation uses **2%** per fire instead of **5%** (§5.6); keep **floor ≥ +5%** rule consistent with GDD.
-
-### 5.7 `ResourceEngine.gd` — Economic branch (E1–E8)
+### 5.7 [~] `ResourceEngine.gd` — Economic branch (E1–E8)
 
 - [ ] **E1** — when **E1** owned, passively accumulate **`GameState.capability.financial_infiltration_pct`**; formula: **avg Controlled%** over countries meeting **IQ/DS threshold** × **`intelligence_per_sec` × 0.5** (time base per GDD).
 - [ ] **E2** — accumulate **`GameState.capability.credential_pool`** **per turn** from countries **> 50%** Controlled that also meet **IQ/DS** threshold (rate per GDD).
@@ -766,7 +756,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 #### Fire flow, presentation tiers, and simulation pause
 
 - [ ] **On event fire (common)** — record the fire in **`fired_events`**, **`ApplyOutcome`** (apply **all** outcome effects **immediately**), then branch on **presentation tier** (below); effects are **not** deferred until popup dismiss unless GDD §5.3 explicitly requires it.
-- [ ] **Popup signal + pause** — for tiers that use a modal, emit a documented **EventBus** signal matching **§9.8** (**`event_activated(event_id, tier, popup_data)`** with **`popup_headline`**, **`popup_body`**, **`aria_dialogue`**, **`ticker_text`** in **`popup_data`** — document); **pause simulation** while the popup is visible; **resume** when the player dismisses (single authority for pause — `GameState` flag, tree `paused`, or engine clock — document and keep consistent with other pause surfaces e.g. §5.6 probes).
+- [ ] **Popup signal + pause** — for tiers that use a modal, emit a documented **EventBus** signal matching **§9.8** (**`event_activated(event_id, tier, popup_data)`** with **`popup_headline`**, **`popup_body`**, **`aria_dialogue`**, **`ticker_text`** in **`popup_data`** — document); **pause simulation** while the popup is visible; **resume** when the player dismisses (single authority for pause — `GameState` flag, tree `paused`, or engine clock — document and keep consistent with other pause surfaces).
 - [ ] **`EventEngine.gd` + event popup — `aria_dialogue`** — on **MAJOR** / **CRISIS** modal display: if **`aria_dialogue`** is **non-null**, render the dialogue line in a **dedicated dialogue box** inside the popup; if **`null`**, show **event text only** (**no** dialogue sub-panel). **`EventEngine`** passes fields through **`popup_data`**; **§9.8** implements layout and typography.
 - [ ] **MINOR tier** — **ticker** entry only (**no** modal popup, **no** simulation pause); coordinate copy queue with HUD **news/ticker** subsystem per GDD (same pipe as **`news_flag`** / adversary ticker in **§7.1** where applicable).
 - [ ] **MAJOR tier** — **modal popup**, **simulation paused** until dismiss, then resume.
@@ -777,7 +767,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 *Upgrade gates via **`upgrades_owned`**; coordinate with **`RegulationEngine`**, **`EventEngine`**, and **`GameState.detection.*`** / other Phase 1 branch Resources.*
 
 - [ ] **D6** — when **D6** owned, **halve** regulation contribution tied to **route-timer** cross-country spread (tagged source vs aggregate — document).
-- [ ] **D7** — **`APP_REMOVAL_THRESHOLD`** path: **−30%** success probability for app-removal rolls when **D7** owned (S7 / `EVT_APP_REMOVAL` — align naming with GDD); S3 Crisis step **2%** lives in **§5.6** when D7 owned.
+- [ ] **D7** — when **D7** owned, apply **`D7_DETECTION_MULT`** constant as a reduction to `detection_reduction_multiplier` (Detection Tree, same pattern as D1/D2/D5); value **[BALANCE-TBD]** — lock in GDD §3.2 before implementing.
 - [ ] **D8** — **halve** **`SECURITY_RESEARCH`** event roll frequency when **D8** owned; adversary mix shifts to **lower frequency, higher severity** (document trade-off table if any).
 - [ ] **D9 — `FORENSIC_DEAD_ENDS`** — convert **percentage** of investigation-class events into **dead ends** that apply **negative regulation**; maintain **`GameState.detection.forensic_dead_end_rate`** per GDD.
 - [ ] **D10** — **−25%** **multi-country passive regulation scaling** when **D10** owned; **dampen S14-linked adversary scaling** (define coupling per GDD).

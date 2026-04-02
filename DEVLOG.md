@@ -1,5 +1,13 @@
 ---
 
+### [v0.53.0] — 2026-04-02 — InfiltrationEngine §5.5 S3 & S7
+**WBS ref:** Phase 5 · Task 5.5
+**What was built:** S3 (Browser Exploits) and S7 (App Store Infiltration) wired into InfiltrationEngine.gd as spread rate multipliers following the S6 pattern. Two constants added (S3_SPREAD_RATE_MULT, S7_SPREAD_RATE_MULT, both [BALANCE-TBD]). Two helper functions (_s3_mult, _s7_mult) added. Route timer accumulation line updated to multiply all three upgrade multipliers. GDD §2.3 updated with both constants. WBS §5.6 deleted (S3/S7 moved to §5.5, EventEngine S3 degradation and APP_REMOVAL mechanics removed as design simplification). All stale §5.6 references cleaned from WBS and GDD.
+**Test result:** Headless boot --quit-after 1; exit 0; no ERR/ERROR/SCRIPT ERROR; known ObjectDB leak only.
+**Notes:** S3 degradation via Crisis events removed entirely — mechanic was underdefined and added complexity without clear design value. APP_REMOVAL event removed — S7 is a spread upgrade not an adversary event. D7 APP_REMOVAL and S3 interactions removed from GDD and WBS accordingly. InfiltrationEngine.gd now 184 lines.
+**Next:** §5.5 complete. Next unchecked task is §5.7 ResourceEngine.gd — Economic branch (E1–E8).
+---
+
 ### [v0.52.0] — 2026-04-02 — InfiltrationEngine §5.5 S6/S8/S9 sim hooks
 **WBS ref:** Phase 5 · §5.5 — S6, S8, S9 spread upgrade sim hooks
 **What was built:** Added S6 route timer acceleration (_s6_mult() helper, S6_ROUTE_TIMER_MULT = 1.5 [BALANCE-TBD]), S8 silent cross-country spread layer (_tick_silent_spread_layer(), S8_SILENT_RATE_SCALAR = 0.3 [BALANCE-TBD], _silent_timer_map local var tagged [SAVE-PENDING]), and S9 periodic auto-activation (_tick_s9_auto_activation(), S9_ACTIVATION_INTERVAL = 30 [BALANCE-TBD], S9_SEED_AMOUNT = 5.0 [BALANCE-TBD], _s9_turn_counter). Added TRANSFER_SOURCE_SPREAD_S9 = "spread_s9" to GameState.gd. tick() extended with owned-gated calls for S8 and S9 after _tick_route_timers(). InfiltrationEngine.gd is 167 lines.

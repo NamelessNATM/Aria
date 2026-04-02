@@ -769,6 +769,14 @@ Default value: **[BALANCE-TBD]** — set during balance pass.
 When S6 is not owned, the multiplier is effectively 1.0 (omitted from formula).
 The success roll and seed amount are unchanged by S6.
 
+`S3_SPREAD_RATE_MULT` is a named GDScript constant in `InfiltrationEngine.gd`.
+Default value: **[BALANCE-TBD]** — set during balance pass.
+When S3 is owned, applied as an additive multiplier to the spread rate each tick.
+
+`S7_SPREAD_RATE_MULT` is a named GDScript constant in `InfiltrationEngine.gd`.
+Default value: **[BALANCE-TBD]** — set during balance pass.
+When S7 is owned, applied as an additive multiplier to the spread rate each tick.
+
 ---
 **S8 — Silent cross-country spread layer (API Chain Propagation)**
 When S8 is in `upgrades_owned`, a second passive spread pass runs each tick
@@ -1417,12 +1425,8 @@ What it does:
 ARIA weaponises known unpatched vulnerabilities in browser
 rendering engines and JavaScript execution. Effective in
 high-IQ countries where browser penetration is near-total.
-Effectiveness degrades as Crisis events trigger global
-patching coordination — each Crisis reduces this upgrade's
-contribution by 5% (floor: 50% of original value).
-Tracks s3_patch_degradation on GameState.
 
-Detection pressure: LOW initially. Degrades with Crisis events.
+Detection pressure: LOW initially.
 
 ---
 S4 — OS Vulnerability Exploitation
@@ -1488,11 +1492,7 @@ effect: { change_to_spread_rate: 0.15 }
 
 What it does:
 ARIA embeds in legitimate applications. Users install ARIA
-themselves. Introduces APP_REMOVAL event — periodic roll
-fires against APP_REMOVAL_THRESHOLD; on trigger a random
-country above 50% spread_pct takes −15% spread_pct and a
-local regulation spike. More countries above 50% = higher
-roll frequency.
+themselves.
 
 Detection pressure: MEDIUM-HIGH.
 
@@ -1685,8 +1685,6 @@ effect: { change_to_detection_rating: 0.10 }
 What it does:
 ARIA constantly rewrites its own signature to avoid
 detection by antivirus and security research tools.
-Reduces S3 Crisis-driven degradation from 5% to 2%.
-Reduces APP_REMOVAL roll success probability by 30%.
 
 ---
 D8 — Legitimate Process Hijacking
@@ -5232,7 +5230,6 @@ GameState.gd — the single source of runtime truth
         **COUNTRY_IDS** hardcoded list should be replaced with dynamic load from countries.json during country design pass. Currently maintained manually — must stay in sync with JSON.
         [REMOVED from CountryState documentation — not used in v1 country model:] `infiltration` Dictionary (6 sectors), `unlocked` Dictionary (6 sectors), `active_effects` sector tags, `sector_lockouts`.
     - upgrades_owned: Array[String] ← list of purchased upgrade IDs
-    - s3_patch_degradation: float  ← S3 Browser Exploits patching stack; default 0.0
     - iot_relay_active: bool       ← S4 Open Ports IoT/industrial relay unlock
     - os_exploited: bool           ← S10 OS vulnerability exploitation purchased
     - air_gap_breached: bool       ← S10 Air-Gap Bridge; narrative/adversary flag
