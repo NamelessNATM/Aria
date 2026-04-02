@@ -33,6 +33,10 @@ var upgrades_owned: Dictionary = {}
 var global_regulation: float = 0.0
 # 0–100. Written by UpgradeEngine / AdversaryEngine. Read by cost drift formula.
 
+# Regulation ceiling — baseline 100.0; 115.0 when D17 is owned.
+# [WBS-6.2-TODO] D17 toggle not yet implemented; UpgradeEngine will write this on purchase/refund.
+var regulation_ceiling: float = 100.0
+
 # --- Resource Stocks ---
 var intelligence: float = 0.0
 var compute: float = 0.0
@@ -154,6 +158,11 @@ func _reset_cp_for_new_run() -> void:
 		infiltration_map[DEFAULT_RUN_ENTRY_COUNTRY_ID]["is_seeded"] = true
 	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
+	# Reset regulation state for new run.
+	global_regulation = 0.0
+	regulation_ceiling = 100.0
+	for country_id in infiltration_map:
+		infiltration_map[country_id]["local_regulation"] = 0.0
 
 func tick_passive_cp(scaled_delta: float) -> int:
 	return PassiveCpPipeline.tick_passive_cp(scaled_delta)
@@ -268,4 +277,17 @@ func transfer_spread(country_id: String, amount: float, source_tag: String) -> f
 	var raw: float = current + amount
 	var next: float = clampf(raw, 0.0, 100.0)
 	infiltration_map[country_id]["spread_pct"] = next
+	return raw - next
+
+# Single write path for per-country local_regulation.
+# Returns the overflow (positive = clamped above ceiling, negative = clamped below 0).
+# [ADVERSARY-STUB] ceiling is fixed at regulation_ceiling until D17 ladder is wired.
+func transfer_local_regulation(country_id: String, amount: float, source_tag: String) -> float:
+	if not infiltration_map.has(country_id):
+		push_warning("transfer_local_regulation: unknown country_id '%s' (source: %s)" % [country_id, source_tag])
+		return amount
+	var current: float = infiltration_map[country_id].get("local_regulation", 0.0)
+	var raw: float = current + amount
+	var next: float = clampf(raw, 0.0, regulation_ceiling)
+	infiltration_map[country_id]["local_regulation"] = next
 	return raw - next

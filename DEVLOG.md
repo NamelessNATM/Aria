@@ -1,5 +1,13 @@
 ---
 
+### [v0.56.0] — 2026-04-02 — RegulationEngine §6.0 foundation
+**WBS ref:** Phase 6 · §6.0
+**What was built:** Created `RegulationEngine.gd` in `scripts/systems/` — Source 1 continuous accumulation (per-country `controlled_pct × DS_effective × awareness × SOURCE_RATE × scaled_delta × panic`), `_recompute_global_from_locals()` mean derivation, five-threshold latch with `DeferredSignalQueue`, `regulation_changed` / `local_regulation_changed` EventBus signals. Added `GameState.regulation_ceiling` (100.0), `GameState.transfer_local_regulation()` single write path, and regulation resets in `_reset_cp_for_new_run()`. Wired `_regulation_engine.tick(delta)` at Phase 4 in `WorldMap._run_simulation_tick()`.
+**Test result:** Headless `--quit-after 1` exit clean; known ObjectDB leak only; no parse errors or warnings.
+**Notes:** `ic_current` stubbed to `get_ic_base()` — tagged `[ADVERSARY-STUB]`. Source 2 (adversary spikes) and Source 3 (event spikes) are public no-op stubs — tagged `[ADVERSARY-STUB]` / `[EVENT-ENGINE-STUB]`. `SOURCE_RATE` is `[BALANCE-TBD]`. `_apply_passive_decay` is a no-op stub — tagged `[DETECTION-STUB]`. `regulation_ceiling` D17 toggle tagged `[WBS-6.2-TODO]`. `global_regulation = 0.0` is set twice in `_reset_cp_for_new_run()` (lines 125 and 162) — redundant but harmless; deferred. `GameState.gd` is at 293 lines — Code Smell flag standing, refactor deferred.
+**Next:** Close stale §5.5 `[~]` heading; then §6.0 remaining checklist items — `RegulationEngine.gd` instrumented inputs and pattern-based regulation tick scheduler.
+---
+
 ### [v0.55.0] — 2026-04-02 — CPEngine §5.10 — Stream B corrected to spread_pct
 **WBS ref:** Phase 5 · §5.10 CPEngine.gd — Compute Points tick
 **What was built:** Corrected Stream B CP income formula from controlled_pct to spread_pct throughout. GDD §1.2 Stream B description, §1.5 HUD rate line, and §1.6 endgame note all updated to reflect that CP income is earned from spread reach, not control depth. PassiveCpPipeline._calculate_stream_b_rate() updated: local variable and dictionary key read changed from "controlled_pct" to "spread_pct". stream_a_rate confirmed permanently 0.0 — Stream A is inert; Stream B (spread_pct × country_cp_multiplier summed across seeded countries) is the sole CP income path. §5.10 WBS tasks confirmed already implemented by prior CPEngine/PassiveCpPipeline work.

@@ -486,7 +486,7 @@ adversary_runtime.reset()
 - [x] **`world_crisis_elevation_turns`** (int) — crisis-elevation countdown (e.g. S11); **AdversaryEngine** reads each tick (§7.4); **`GameState.capability.world_crisis_elevation_turns`**.
 - [x] **`pushback_disabled_permanent`** (bool) — set **true** on **S12** purchase; disables ongoing pushback rules per GDD; **`GameState.capability.pushback_disabled_permanent`**.
 
-### 5.5 [~] `InfiltrationEngine.gd` — spread upgrade sim hooks (S2, S6, S8, S9)
+### 5.5 [x] `InfiltrationEngine.gd` — spread upgrade sim hooks (S2, S6, S8, S9)
 
 *All hooks are gated behind `UpgradeEngine` being live and `upgrades_owned`
 being reliably populated. Upgrades not listed here (S1, S3–S5, S7, S10) are
@@ -564,7 +564,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Depends on Phase 1 (`global_regulation` or equivalent), **`upgrades_owned`** for **D1–D5** / **D17** (ceiling extension), and a baseline **regulation-from-spread** pipeline. Cross-ref Phase 4–5 spread and spike sources (**S8**, **S11**). **§6.2–6.3** — regulation counter bar, **`regulation_ceiling`**, lose thresholds (detail **§8.1**), and HUD **§9.7**. **§6.4** — Source 1–3 aggregation. **§6.5–6.6** — regulation **%** threshold crossings (**EventBus**), **`EventEngine`** reactions (**EVT-08**, **`CRS-01`–`CRS-05`**), **WorldMap** **§2.6**.*
 
-- [ ] **`RegulationEngine.gd`** — owns dampening, decay, and milestone-smoothing hooks; reads **`upgrades_owned`** and `GameState` regulation totals.
+- [x] **`RegulationEngine.gd`** — owns dampening, decay, and milestone-smoothing hooks; reads **`upgrades_owned`** and `GameState` regulation totals.
 - [ ] **Instrumented inputs** — identify “pattern-based regulation tick” scheduler, **S2** `PUBLIC_AWARENESS_THRESHOLD` roll, per-country **>60%** weighting term, and **spread activity** signal for D4/D5.
 
 ### 6.1 `RegulationEngine.gd` — detection tree (D1–D5)

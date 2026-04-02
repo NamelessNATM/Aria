@@ -14,6 +14,7 @@ const _InfiltrationEngine := preload("res://scripts/systems/InfiltrationEngine.g
 const _ControlEngine := preload("res://scripts/systems/ControlEngine.gd")
 const _UpgradeEngine := preload("res://scripts/systems/UpgradeEngine.gd")
 const _DetectionCheckpointEngine := preload("res://scripts/systems/DetectionCheckpointEngine.gd")
+const _RegulationEngine := preload("res://scripts/systems/RegulationEngine.gd")
 const _ResourceEngine := preload("res://scripts/systems/ResourceEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
@@ -34,6 +35,7 @@ var _infiltration_engine: _InfiltrationEngine = _InfiltrationEngine.new()
 var _control_engine: _ControlEngine = _ControlEngine.new()
 var _upgrade_engine: _UpgradeEngine = _UpgradeEngine.new()
 var _detection_checkpoint_engine: _DetectionCheckpointEngine = _DetectionCheckpointEngine.new()
+var _regulation_engine: _RegulationEngine = _RegulationEngine.new()
 var _resource_engine: _ResourceEngine = _ResourceEngine.new()
 
 var _dot_pools: Dictionary = {}
@@ -66,6 +68,7 @@ func _ready() -> void:
 	_infiltration_engine.initialise()
 	_control_engine.initialise()
 	_detection_checkpoint_engine.initialise()
+	_regulation_engine.initialise()
 	set_process(true)
 
 
@@ -158,7 +161,7 @@ func _run_simulation_tick(delta: float) -> void:
 	_detection_checkpoint_engine.tick(delta)
 
 	# Phase 4 — RegulationEngine (local/global regulation accumulation)
-	# TODO: RegulationEngine.tick(delta)
+	_regulation_engine.tick(delta)
 
 	# Phase 5 — AdversaryEngine (ic_current, adversary state)
 	# TODO: AdversaryEngine.tick(delta)
