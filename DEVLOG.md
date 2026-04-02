@@ -1,5 +1,37 @@
 ---
 
+### [v0.55.0] — 2026-04-02 — CPEngine §5.10 — Stream B corrected to spread_pct
+**WBS ref:** Phase 5 · §5.10 CPEngine.gd — Compute Points tick
+**What was built:** Corrected Stream B CP income formula from controlled_pct to spread_pct throughout. GDD §1.2 Stream B description, §1.5 HUD rate line, and §1.6 endgame note all updated to reflect that CP income is earned from spread reach, not control depth. PassiveCpPipeline._calculate_stream_b_rate() updated: local variable and dictionary key read changed from "controlled_pct" to "spread_pct". stream_a_rate confirmed permanently 0.0 — Stream A is inert; Stream B (spread_pct × country_cp_multiplier summed across seeded countries) is the sole CP income path. §5.10 WBS tasks confirmed already implemented by prior CPEngine/PassiveCpPipeline work.
+**Test result:** Headless --quit-after 1, exit 0, no script errors. Known ObjectDB leak only.
+**Notes:** §5.5 heading is stale ([~] but all children [x]) — close in next housekeeping pass. infiltration_map comment in GameState.gd (lines 56–58) does not list spread_pct — minor doc debt, flag for CMD-9 pass.
+**Next:** §5.5 heading housekeeping close, then identify next open implementation task.
+---
+
+### [v0.54.2] — 2026-04-02 — WBS housekeeping — §5.1 UpgradeEngine umbrella close
+**WBS ref:** Phase 5 · §5.1 UpgradeEngine.gd
+**What was built:** No code changed. §5.1 heading marked [x] — all child tasks were already [x]; heading status was stale.
+**Test result:** Documentation pass only. No headless boot required.
+**Notes:** None.
+**Next:** §5.10 — next open WBS task.
+---
+
+### [v0.54.1] — 2026-04-02 — WBS audit pass — dead field cleanup
+**WBS ref:** Phase 5 · §5.8, §5.9 · Phase 7 · §7.7, §7.8, §7.9 · Phase 8 · §8.1, §8.2 · Phase 9 · §9.0, §9.5
+**What was built:** WBS audit following GDD simplification pass (v0.54.0). Closed §5.8 (CB1–CB8 ResourceEngine Communications), §5.9 (coupling coefficient, spillovers, cascades), §7.8 (UTR-1/2/3, self-isolation), §7.9 (coupling and UTR event types), and five dead HUD tasks (E3/CB3 probes, E5 market disruption, E7 currency crisis, CB5 satellite blackout, CB7 broadcast injection) — all removed from v1. Updated descriptions for §7.7 economic/comms event tasks (narrative on purchase only), §8.1/§8.2 Formal Surrender check (get_global_influence() >= 100), and §9.0 capability HUD (intelligence and compute only).
+**Test result:** Documentation pass only — no code changed. No headless boot required.
+**Notes:** No GameState fields or engine code were touched. All closures are no-ops — the simplified design means UpgradeEngine and ControlEngine already handle everything E/CB branches require. WBS is now consistent with GDD v0.54.0.
+**Next:** Identify next open WBS task — likely §5.1 UpgradeEngine umbrella close or §7.7 EventEngine economic/comms narrative events.
+---
+
+### [v0.54.0] — 2026-04-02 — GDD simplification pass — Economic/Comms branch redesign
+**WBS ref:** Phase 5 · §5.7 ResourceEngine — Economic branch (E1–E8)
+**What was built:** E1–E8 and CB1–CB8 redesigned as pure additive change_to_control_rate upgrades — no simulation-layer mechanics. All dead GameState fields (financial_infiltration_pct, credential_pool, economic_control_pct, comms_infiltration_pct, comms_control_pct, routing_control, ixp_control_pct, all probe/cooldown fields) removed from GDD. Win condition simplified to get_global_influence() >= 100. Lose condition is global regulation reaching 100. Coupling system reduced to narrative-only (events/popups may unlock upgrades in the other branch). §3.5 coupling formulas, spillovers, cascades, and UTR events removed from v1. §11.3 and §11.4 cleaned of all stale references.
+**Test result:** GDD correction pass only — no code changed. No headless boot required.
+**Notes:** §5.7 closes as a no-op at the implementation level — UpgradeEngine and ControlEngine already handle change_to_control_rate stacking correctly. ResourceEngine.gd requires no changes for E/CB branches. upgrades.json E1–E8 and CB1–CB8 entries retain correct change_to_control_rate values and cost fields — no data changes needed.
+**Next:** WBS audit — identify any remaining tasks that referenced dead fields (economic_control_pct, comms_control_pct, coupling_coefficient) and mark them for correction or closure.
+---
+
 ### [v0.53.0] — 2026-04-02 — InfiltrationEngine §5.5 S3 & S7
 **WBS ref:** Phase 5 · Task 5.5
 **What was built:** S3 (Browser Exploits) and S7 (App Store Infiltration) wired into InfiltrationEngine.gd as spread rate multipliers following the S6 pattern. Two constants added (S3_SPREAD_RATE_MULT, S7_SPREAD_RATE_MULT, both [BALANCE-TBD]). Two helper functions (_s3_mult, _s7_mult) added. Route timer accumulation line updated to multiply all three upgrade multipliers. GDD §2.3 updated with both constants. WBS §5.6 deleted (S3/S7 moved to §5.5, EventEngine S3 degradation and APP_REMOVAL mechanics removed as design simplification). All stale §5.6 references cleaned from WBS and GDD.

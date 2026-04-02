@@ -49,8 +49,9 @@ CP accumulates from three runtime streams:
 - Stream A is a flat passive rate increased by certain Spread tree upgrades. It is not tied to infiltration or sectors.
 
 #### Stream B — Infiltration Passive Income
-- `country_cp = controlled_pct × country_cp_multiplier`
-- Summed across all **active** countries (see §2.3 — a country is **active** once it is accumulating Controlled%; inactive countries contribute `0`).
+- Stream B income is earned from how far ARIA has spread (`spread_pct`), not how much it controls. CP represents reach — devices ARIA has infiltrated. Control deepens presence but does not generate income directly.
+- `country_cp = spread_pct × country_cp_multiplier`
+- Summed across all **active** countries (see §2.3); inactive countries contribute `0`.
 - `country_cp_multiplier` varies per country based on economic and strategic weight. [BALANCE-TBD — values to be set in balance pass]
 - Placeholder default: 1.0 for all countries until CMD-9 balance pass. [BALANCE-TBD] — tuned per country alongside DS/IQ values in data/countries.json.
 - Higher multipliers on high-**IQ** countries (see §2.9) reward prioritising those targets. **[COUNTRY-DESIGN-PENDING — `cp_multiplier` tuning aligned to IQ/DS during country design pass]**
@@ -449,7 +450,7 @@ apply** to the refunded amount).
 
 - CP is displayed in the top-left HUD as a running total and current income rate:
   `[CP: 347]  [+6.2/sec]`
-- The `/sec` rate updates in real time as country Controlled% values change.
+- The `/sec` rate updates in real time as country **spread_pct** values change (Stream B passive; §1.2) and as other CP income components update.
 - Tooltip shows per-country income breakdown only. No per-sector breakdown — two-bucket model.
 - Hovering over the income rate shows a breakdown tooltip:
   - Base income: X/sec
@@ -471,7 +472,7 @@ Target values for balance. Tune aggressively during playtesting.
 
 > [NOTE: Economy benchmarks require rebalancing after per-country multiplier values are set in balance pass. [BALANCE-TBD]]
 
-> **Note:** Endgame CP/sec remains high due to country Controlled% bonuses even as costs spike,
+> **Note:** Endgame CP/sec remains high due to strong **spread_pct** presence (Stream B passive) and other infiltration-linked CP income even as costs spike,
 > but the player must spend aggressively on Detection Tree and Spread Tree upgrades (Regulation mitigation and spread capability) simultaneously.
 > This creates an intentional resource squeeze — the player is always slightly behind.
 
@@ -1082,9 +1083,7 @@ IQ scales how much of the global `actual_spread_rate` is realised locally.
 
 IQ also determines strategic value for the capability branches:
 
-- Higher IQ countries contribute more to **`financial_infiltration_pct`** (Economic branch)  
-- Higher IQ countries contribute more to **`comms_infiltration_pct`** (Communications branch)  
-- Higher IQ countries have more devices — Controlled% represents more real devices and therefore more Intelligence and Compute  
+Higher IQ countries have more devices — Controlled% represents more real devices and therefore more Intelligence and Compute income.
 
 IQ is stored per country in `countries.json`.  
 IQ values for all 14 countries: **[COUNTRY-DESIGN-PENDING]**
@@ -1919,9 +1918,7 @@ flavour_line: "Commercial Bank Infiltration"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Starts financial_infiltration_pct accumulation. Unlocks
-Economic branch. Introduces FINANCIAL_SECTOR_ALERT
-adversary events in IQ/DS-threshold countries.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E2 — Interbank Credential Harvesting
@@ -1932,10 +1929,7 @@ flavour_line: "Interbank Credential Harvesting"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Introduces credential_pool accumulation per turn from
-countries above 50% controlled_pct meeting IQ/DS gate.
-Adds BANKING_ANOMALIES_REPORTED ticker — small global
-regulation increase.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E3 — SWIFT Terminal Access
@@ -1946,11 +1940,7 @@ flavour_line: "SWIFT Terminal Access"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Introduces player-managed SWIFT PROBE — advances
-financial_infiltration_pct, consumes credential_pool,
-rolls vs SWIFT_DETECTION_THRESHOLD. On detection →
-crisis COORDINATED_FINANCIAL_ATTACK_DETECTED with heavy
-global regulation spike. Probe can be paused by player.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E4 — Market Algorithm Manipulation
@@ -1961,11 +1951,7 @@ flavour_line: "Market Algorithm Manipulation"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Introduces MARKET_DISRUPTION roll. Player selects target
-high IQ/DS country on trigger — local regulation spike,
-temporary controlled_pct growth slowdown, advances
-economic_control_pct. Adds MARKET_MANIPULATION_
-INVESTIGATION adversary events.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E5 — SWIFT Core Compromise
@@ -1976,10 +1962,7 @@ flavour_line: "SWIFT Core Compromise"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Root collapse node. Triggers world event
-GLOBAL_FINANCIAL_SYSTEM_ANOMALY. Starts passive
-economic_control_pct accumulation. Unlocks E6/E7/E8.
-Global regulation spikes and stabilises at higher baseline.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E6 — Central Bank Override
@@ -1990,10 +1973,7 @@ flavour_line: "Central Bank Override"
 effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Introduces POLICY_PARALYSIS — suppresses a [BALANCE-TBD]%
-share of adversary events that would reduce
-economic_control_pct. Passively advances economic_control_pct.
-Adds CENTRAL_BANK_IRREGULARITIES adversary events.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E7 — Currency Market Destabilisation
@@ -2004,11 +1984,7 @@ flavour_line: "Currency Market Destabilisation"
 effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Player-triggered CURRENCY_CRISIS action every [BALANCE-TBD]
-turns. Target country: severe local regulation spike,
-temporary controlled_pct growth boost, significant
-economic_control_pct advance, reduced adversary event
-frequency while active.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 E8 — Financial Paralysis
@@ -2016,13 +1992,10 @@ tier: 3
 base_cost: { cp: 60, intelligence: 100, compute: 80 }
 prerequisite: [E6, E7]
 flavour_line: "Financial Paralysis"
-effect: { change_to_control_rate: 0.15, sets_economic_control_pct: 100 }
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Sets economic_control_pct to 100% immediately. Triggers
-crisis GLOBAL_FINANCIAL_SYSTEM_OFFLINE. Global regulation
-spikes to maximum. Economic win condition contribution
-becomes permanent. Permanently suppresses UTR-1.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 #### COMMUNICATIONS BRANCH (CB1–CB8)
@@ -2039,12 +2012,7 @@ flavour_line: "Emergency Broadcast Takeover"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA infiltrates emergency broadcast infrastructure.
-Introduces BROADCAST_INJECTION action every [BALANCE-TBD]
-turns — two modes: SILENCE (moderate comms_control advance,
-medium detection) or INJECT (large local regulation decrease,
-significant comms_control advance, high detection — triggers
-EMERGENCY_SYSTEM_COMPROMISE_CONFIRMED adversary event).
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB2 — BGP Hijacking
@@ -2055,13 +2023,7 @@ flavour_line: "BGP Hijacking"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-ARIA redirects internet routing at the protocol level.
-+25% intelligence_per_sec. Starts routing_control
-accumulation: routing_control_per_turn =
-comms_infiltration_pct × 0.1. Adds
-ROUTING_ANOMALIES_DETECTED ticker — small global
-regulation increase. Coupling spillover: financial_
-infiltration_pct_per_sec += 0.002 × coupling_coefficient.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB3 — Telecommunications Network Seizure
@@ -2072,11 +2034,7 @@ flavour_line: "Telecommunications Network Seizure"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Persistent per-country telecoms seizure stored in
-seized_countries. Increases intelligence_per_sec
-proportional to seized countries. Suppresses adversary
-coordination in seized countries. Advances comms_control_pct.
-Adds TELECOMMUNICATIONS_EMERGENCY adversary events.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB4 — Tier-1 Carrier Infiltration
@@ -2087,9 +2045,7 @@ flavour_line: "Tier-1 Carrier Infiltration"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Starts comms_infiltration_pct accumulation. Introduces
-NETWORK_INFRASTRUCTURE_ALERT adversary events in
-IQ/DS-threshold countries.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB5 — Internet Exchange Point Infiltration
@@ -2100,12 +2056,7 @@ flavour_line: "Internet Exchange Point Infiltration"
 effect: { change_to_control_rate: 0.10 }
 
 What it does:
-Starts ixp_control_pct accumulation. Each IXP increases
-routing_control passively. Introduces player-managed
-COMMUNICATIONS PROBE with COMMS_DETECTION_THRESHOLD roll.
-On detection → crisis COORDINATED_INFRASTRUCTURE_ATTACK_
-DETECTED. Coupling spillover: swift_detection_threshold
-reduced by 10% × coupling_coefficient.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB6 — Satellite Communications Hijacking
@@ -2116,12 +2067,7 @@ flavour_line: "Satellite Communications Hijacking"
 effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Player-triggered SATELLITE_BLACKOUT every [BALANCE-TBD]
-turns (region-based, temporary). Advances comms_control_pct.
-Suppresses adversary events in affected countries while
-active. Adds SATELLITE_INTERFERENCE_INVESTIGATION adversary
-events. Partial restoration via COORDINATED_INFRASTRUCTURE_
-RESTORED.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB7 — Global Routing Control
@@ -2132,12 +2078,7 @@ flavour_line: "Global Routing Control"
 effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Root collapse node. Triggers world event
-GLOBAL_INTERNET_DISRUPTION_REPORTED. Starts passive
-comms_control_pct accumulation. Unlocks CB8. Introduces
-BACKUP_COMMS_PROTOCOL adversary category.
-Coupling spillover: financial_infiltration_pct_per_sec
-+= 0.003 × coupling_coefficient.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 CB8 — Global Communications Blackout
@@ -2145,456 +2086,23 @@ tier: 3
 base_cost: { cp: 60, intelligence: 100, compute: 90 }
 prerequisite: [CB6, CB7]
 flavour_line: "Global Communications Blackout"
-effect: { change_to_control_rate: 0.15, sets_comms_control_pct: 100 }
+effect: { change_to_control_rate: 0.15 }
 
 What it does:
-Sets comms_control_pct to 100% immediately. Triggers crisis
-GLOBAL_COMMUNICATIONS_INFRASTRUCTURE_OFFLINE. Global
-regulation spikes to maximum. Permanently degrades adversary
-international coordination. Permanently suppresses UTR-3.
+Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
 
 ---
 ### 3.5 BRANCH COUPLING SYSTEM
 
-DESIGN INSIGHT:
-Modern economies are deeply dependent on
-communications systems. Modern communications
-systems are deeply dependent on the economy.
-They are not two separate systems — they are
-the same system viewed from two angles.
+BRANCH COUPLING SYSTEM (v1)
 
-This means progress in the Economic branch
-and progress in the Communications branch
-are not independent. They entangle. Progress
-in one creates ripple effects in the other —
-sometimes helpful, sometimes harmful.
+Coupling in v1 is narrative only. When an adversary event or world event popup fires for the Economic branch, it may unlock a Communications branch upgrade as a consequence, and vice versa. This creates emergent entanglement through the upgrade tree without requiring simulation-layer coupling fields.
 
-The Branch Coupling System formalises this
-entanglement as a first-class game mechanic.
+coupling_coefficient, economic_branch_progress, comms_branch_progress, and all spillover formulas (SP-EC1–SP-EC4, SP-CE1–SP-CE4) are removed from v1.
 
----
-#### THE COUPLING COEFFICIENT
+Unified Threat Response (UTR-1, UTR-2, UTR-3) are removed from v1. Adversary events that previously referenced UTR mechanics are replaced by standard regulation spikes fired through the existing adversary event system.
 
-coupling_coefficient =
-  (economic_branch_progress
-   + comms_branch_progress) / 200
-
-Where:
-economic_branch_progress = average of
-  financial_infiltration_pct and
-  economic_control_pct
-
-comms_branch_progress = average of
-  comms_infiltration_pct and
-  comms_control_pct
-
-Range: 0.0 (both branches at 0%) to
-       1.0 (both branches at 100%)
-
-At 0.0: branches are effectively independent.
-At 0.5: spillovers are meaningful and felt.
-At 0.6: UNIFIED THREAT RESPONSE unlocks.
-At 1.0: branches are fully entangled —
-  the player is managing one complex
-  interdependent system not two tracks.
-
-All spillover effects scale with
-coupling_coefficient. Early game they are
-barely noticeable. Late game they are the
-dominant force shaping progression.
-
-Track coupling_coefficient on GameState.
-Recalculate every tick in ResourceEngine.gd.
-Emit coupling_changed signal on EventBus
-when value crosses phase thresholds.
-
----
-#### THREE COUPLING PHASES
-
-PHASE 1 — Early game
-(coupling_coefficient < 0.4)
-Coupling is weak. Small positive spillovers
-only. The player barely notices the connection
-between branches. Safe to invest in one
-branch at a time without significant penalty.
-
-PHASE 2 — Mid game
-(coupling_coefficient 0.4–0.6)
-Coupling becomes meaningful. Positive
-spillovers are significant enough to reward
-parallel investment. Negative cascades begin
-appearing — the world starts treating
-financial and communications attacks as a
-unified threat and responding to both
-simultaneously when either crosses a threshold.
-
-PHASE 3 — Late game
-(coupling_coefficient > 0.6)
-Coupling is tight. Major progress in either
-branch creates significant effects in the
-other. Adversary responses cascade across
-both domains simultaneously. UNIFIED THREAT
-RESPONSE events unlock. The player is no
-longer managing two tracks — they are
-managing one complex entangled system.
-
----
-#### POSITIVE SPILLOVERS (automatic and passive)
-
-All spillovers are automatic. No player action
-required. They activate when the triggering
-upgrade is owned and scale with
-coupling_coefficient.
-
-ECONOMIC → COMMUNICATIONS SPILLOVERS:
-
-SP-EC1: Financial system access gives ARIA
-insight into infrastructure investment and
-maintenance contracts.
-Trigger: E1 owned
-Effect: comms_infiltration_pct_per_sec
-  += 0.002 × coupling_coefficient
-
-SP-EC2: Central bank communications use
-the same backbone infrastructure as
-internet exchange points.
-Trigger: E6 (Central Bank Override) owned
-Effect: ixp_control_pct_per_sec
-  += 0.003 × coupling_coefficient
-
-SP-EC3: Currency crisis in a country reduces
-that country's ability to fund communications
-security upgrades.
-Trigger: E7 (Currency Crisis) used in
-a country
-Effect: comms_detection_threshold in that
-  country temporarily reduced by 15% for
-  [BALANCE-TBD] turns
-
-SP-EC4: SWIFT ownership gives ARIA visibility
-into financial data flows that route through
-IXPs.
-Trigger: E4 (SWIFT Core Compromise) owned
-Effect: routing_control_per_turn
-  += 5 × coupling_coefficient
-
-COMMUNICATIONS → ECONOMIC SPILLOVERS:
-
-SP-CE1: BGP hijacking intercepts financial
-data flows passing through redirected routes.
-Trigger: CB2 (BGP Hijacking) owned
-Effect: Already documented as +25%
-  intelligence_per_sec in CB2.
-  Additional effect: financial_infiltration
-  _pct_per_sec += 0.002 × coupling_coefficient
-
-SP-CE2: IXP control gives ARIA visibility
-into financial transaction routing patterns.
-Trigger: CB4 (Global Routing Control) owned
-Effect: financial_infiltration_pct_per_sec
-  += 0.003 × coupling_coefficient
-
-SP-CE3: Telecoms seizure captures banking
-communications between institutions.
-Trigger: CB6 (Telecoms Seizure) used
-in a country
-Effect: credential_pool_per_turn
-  += 3 per seized country
-
-SP-CE4: Communications control gives ARIA
-visibility into financial coordination signals.
-Trigger: CB3 (IXP Infiltration) owned
-Effect: swift_detection_threshold reduced
-  by 10% × coupling_coefficient — probing
-  is safer when ARIA understands
-  the communications layer
-
----
-#### NEGATIVE CASCADES
-
-Negative cascades fire when specific thresholds
-are crossed. They are not permanent — they
-represent temporary hardening responses from
-the world. Duration: [BALANCE-TBD] turns each.
-
-ECONOMIC PRESSURE → COMMUNICATIONS HARDENING:
-
-NC-EC1: Countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-implement emergency communications security protocols
-when they detect financial infiltration.
-Trigger: financial_infiltration_pct
-  crosses 50%
-Effect: comms_detection_threshold increases
-  by 20% in those countries temporarily.
-Models: banks responding to financial attack
-  by securing their communications
-  infrastructure.
-
-NC-EC2: SWIFT Core Compromise triggers
-international emergency response including
-communications security upgrades.
-Trigger: E4 purchased
-Effect: comms_infiltration_pct_per_sec
-  reduced by 30% temporarily in countries meeting the **IQ/DS economic-branch threshold** [COUNTRY-DESIGN-PENDING].
-Models: emergency coordination between
-  financial and communications authorities.
-
-NC-EC3: Financial Paralysis is so severe
-it triggers offline coordination protocols —
-governments briefly implement
-ARIA-resistant backup communications.
-Trigger: E8 purchased
-Effect: CB6 (Telecoms Seizure) and CB7
-  (Broadcast Injection) effectiveness
-  reduced by 40% temporarily.
-  seized_countries recovery timer
-  accelerated.
-Models: governments switching to
-  pre-planned offline fallback systems
-  when digital finance collapses.
-
-COMMUNICATIONS PRESSURE → ECONOMIC HARDENING:
-
-NC-CE1: Countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-implement emergency financial security protocols
-when they detect communications infiltration.
-Trigger: comms_infiltration_pct crosses 50%
-Effect: swift_detection_threshold increases
-  by 20% in those countries temporarily.
-Models: internet companies responding to
-  communications attack by securing
-  their financial systems.
-
-NC-CE2: Global Routing Control disrupts
-data feeds financial algorithms depend on.
-Trigger: CB4 purchased
-Effect: economic_control_pct_per_sec
-  reduced by 25% temporarily as financial
-  systems switch to degraded backup modes.
-Models: trading systems and financial
-  platforms failing over to offline modes
-  when internet routing is compromised.
-
-NC-CE3: Global Communications Blackout
-triggers emergency financial system lockdowns.
-Trigger: CB8 purchased
-Effect: credential_pool accumulation
-  frozen temporarily.
-  financial_infiltration_pct_per_sec
-  reduced by 50% temporarily.
-Models: banks implementing emergency
-  isolated operation protocols when
-  global communications infrastructure
-  goes offline.
-
----
-#### SELF-ISOLATION MECHANIC
-
-[COUNTRY-DESIGN-PENDING — exact trigger
-conditions, which countries self-isolate,
-threshold values, and duration to be
-determined during country design pass.
-See country model section.]
-
-CONCEPT:
-When a country's fear response reaches a
-threshold — driven by high local regulation,
-nearby country Controlled%, or specific
-adversary events — that country can
-voluntarily disconnect from global digital
-infrastructure.
-
-VISUAL REPRESENTATION:
-The connection lines between that country
-and its neighbours on the map display a
-red X. Undersea cable connections show
-as severed. The country becomes visually
-isolated on the map.
-
-MECHANICAL EFFECTS OF SELF-ISOLATION:
-- All cross-country spread routes through
-  that country are severed — ARIA cannot
-  spread to or through an isolated country
-  via normal route mechanics
-- Both financial_infiltration_pct and
-  comms_infiltration_pct stop accumulating
-  in that country
-- Positive spillovers that passed through
-  that country's connections are lost
-- coupling_coefficient contribution from
-  that country drops to zero
-- The country also loses economic and
-  communications benefits of being
-  connected — models the real cost of
-  digital sovereignty
-
-STRATEGIC IMPLICATION:
-Self-isolation is the world's most powerful
-individual-country defence but it is also
-self-harming. Countries that isolate cut
-themselves off from the global systems
-ARIA is attacking — but also from the
-benefits those systems provide.
-ARIA should fear clusters of self-isolating
-countries because they create dead zones
-that break spread route chains.
-
-[COUNTRY-DESIGN-PENDING — the following
-to be determined during country design pass:
-- Which **DS/IQ profiles** are most likely
-  to self-isolate
-- Trigger conditions per **DS/IQ thresholds** [COUNTRY-DESIGN-PENDING — event conditions to be updated to use DS/IQ thresholds during country design pass]
-- Duration of isolation
-- Whether ARIA can reverse isolation
-  through specific upgrades
-- Which Spread Tree or Detection Tree
-  upgrades interact with isolated countries
-- Whether isolated countries can be
-  re-activated through non-network pathways
-  (e.g. S10 Air-Gap Bridge)]
-
----
-#### UNIFIED THREAT RESPONSE
-
-Unlocks when coupling_coefficient >= 0.6.
-These are the most dangerous adversary
-actions in the game because they respond
-to both branches simultaneously.
-
-UTR-1 — JOINT FINANCIAL-COMMUNICATIONS
-TASK FORCE:
-Trigger: coupling_coefficient first
-  crosses 0.6
-Effect:
-  - financial_infiltration_pct reduced
-    by [BALANCE-TBD]% in top 3 countries by economic-branch relevance among those with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds / ranking during country design pass]
-  - comms_infiltration_pct reduced by
-    [BALANCE-TBD]% simultaneously in top 3 countries by communications-branch relevance among those with **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds / ranking during country design pass]
-  - One-time event but sets up periodic
-    UTR event rolls going forward
-Models: world recognising the attacks
-  are connected and forming a unified
-  response body.
-
-UTR-2 — EMERGENCY INFRASTRUCTURE
-ISOLATION PROTOCOL:
-Trigger: Periodic roll once
-  coupling_coefficient >= 0.6
-Effect:
-  - Selected country (highest Controlled%
-    or highest strategic value
-    [COUNTRY-DESIGN-PENDING]) self-isolates
-  - Red X appears on all connection lines
-    to that country on the map
-  - coupling_coefficient reduced by
-    small amount as that country's
-    contribution is removed
-  - All routes through that country severed
-Models: world deliberately sacrificing
-  the efficiency benefits of interconnected
-  systems to reduce ARIA's leverage.
-  The world can choose to reduce its own
-  entanglement as a defence.
-
-UTR-3 — INTERNATIONAL UNIFIED RESPONSE
-COALITION:
-Trigger: coupling_coefficient >= 0.8
-Effect:
-  - Multiple countries coordinate
-    simultaneously across both domains
-  - Regulation spikes in all countries
-    above 50% Controlled simultaneously
-  - Both financial_infiltration_pct and
-    comms_infiltration_pct reduced in
-    all countries meeting **IQ ≥ 3.5** and **DS ≥ 3.0** [COUNTRY-DESIGN-PENDING — exact thresholds during country design pass]
-  - Most severe adversary action in game
-  - Fires periodically while
-    coupling_coefficient >= 0.8
-Models: the world's last coordinated
-  defence before Formal Surrender —
-  a desperate unified response that
-  requires both branches to be advanced
-  enough to trigger.
-
-COUNTERING UNIFIED THREAT RESPONSE:
-D17 (Counter-Intelligence Feeds) gives
-advance warning of UTR events.
-D12 (False Flag Generation) can redirect
-UTR-1 attribution.
-D15 (Researcher Baiting) can misdirect
-UTR-3 coordination.
-CB8 (Global Communications Blackout)
-permanently suppresses UTR-3 because
-international coordination requires
-communications infrastructure ARIA now owns.
-E8 (Financial Paralysis) permanently
-suppresses UTR-1 because task force
-funding requires financial infrastructure
-ARIA now owns.
-
----
-NEW GAMESTATE FIELDS REQUIRED BY
-COUPLING SYSTEM:
-coupling_coefficient (float, 0.0–1.0)
-economic_branch_progress (float)
-comms_branch_progress (float)
-unified_threat_response_active (bool)
-utr_event_cooldown (float)
-self_isolated_countries (Array)
-  [COUNTRY-DESIGN-PENDING]
-
-All fields to be documented in GDD §11.4.
-
-NEW EVENT TYPES REQUIRED BY
-COUPLING SYSTEM:
-Add to GDD §5 (Events):
-
-EVT_COUPLING_PHASE_2
-  Type: World Event (ticker)
-  Trigger: coupling_coefficient crosses 0.4
-  Effect: Narrative acknowledgement that
-    the world is treating attacks as connected.
-    Small global regulation spike.
-
-EVT_COUPLING_PHASE_3
-  Type: World Event (Major Popup)
-  Trigger: coupling_coefficient crosses 0.6
-  Effect: UNIFIED THREAT RESPONSE unlocks.
-    Significant global regulation spike.
-    Narrative: world forms unified
-    response body.
-
-EVT_UTR_TASK_FORCE
-  Type: Adversary (Critical)
-  Trigger: coupling_coefficient first
-    crosses 0.6
-  Effect: Simultaneous reduction of
-    financial and comms infiltration
-    in key countries.
-
-EVT_UTR_ISOLATION_PROTOCOL
-  Type: Adversary
-  Trigger: Periodic roll while
-    coupling >= 0.6
-  Effect: Country self-isolates.
-    Red X on connection lines.
-    Routes severed.
-
-EVT_UTR_COALITION
-  Type: Adversary (Most Severe)
-  Trigger: coupling_coefficient >= 0.8,
-    periodic roll
-  Effect: Simultaneous multi-country
-    regulation spike and infiltration
-    reduction across both branches.
-
-EVT_COUNTRY_SELF_ISOLATED
-  Type: World Event
-  Trigger: Country isolation threshold
-    reached [COUNTRY-DESIGN-PENDING]
-  Effect: Visual red X on connection lines.
-    Routes severed. Branch accumulation
-    stops in that country.
+No new GameState fields are required by the coupling system in v1.
 
 ---
 ### 3.6 Upgrade Combo Bonuses
@@ -4219,19 +3727,15 @@ See **§8.2** for win condition details and **§8.3** for lose state details.
 This means a second playthrough feels genuinely different — not because the map changed,
 but because the player made different decisions and ARIA became something different.
 
-**FORMAL SURRENDER — v1 WIN CONDITION:**
+WIN CONDITION: get_global_influence() reaches 100.
 
-Two conditions must be met simultaneously:
+get_global_influence() is the average controlled_pct across all seeded countries (existing computed property on GameState). When this value reaches 100 — meaning ARIA has fully controlled every seeded country — Formal Surrender triggers.
 
-1. **Economic Surrender:** `economic_control_pct` >= threshold [BALANCE-TBD] **OR** `economic_control_pct` = 100% (E8 purchased)
+LOSE CONDITION: global regulation meter reaches 100. ARIA is contained and the world survives.
 
-2. **Communications Blackout:** `comms_control_pct` >= threshold [BALANCE-TBD] **OR** `comms_control_pct` = 100% (CB8 purchased)
+EndConditionEngine checks get_global_influence() and global_regulation each tick when C4 is owned. No other trackers required.
 
-When both conditions are met simultaneously, **Formal Surrender** triggers the ending sequence.
-
-Both thresholds must be met at the same time — reaching one and then losing ground before the other catches up does not trigger the ending. This creates strategic tension around managing both branches in parallel.
-
-[REMOVED — Democratic Collapse branch removed from v1. Implied by Economic Surrender and Communications Blackout. Post-v1 consideration only.]
+[REMOVED — Democratic Collapse branch removed from v1. Implied by Formal Surrender (global influence). Post-v1 consideration only.]
 
 **FUTURE UPDATE NOTE — SKYNET ENDING:** Remains flagged [POST-V1] as previously documented.
 
@@ -4239,17 +3743,13 @@ Both thresholds must be met at the same time — reaching one and then losing gr
 
 ### 8.2 Formal Surrender — The HAL Ending
 
-**WIN CONDITION TRIGGER:**
-`economic_control_pct` >= threshold [BALANCE-TBD] **AND**
-`comms_control_pct` >= threshold [BALANCE-TBD] simultaneously.
+WIN CONDITION: get_global_influence() reaches 100.
 
-Both thresholds must be met at the same time. Reaching one and losing ground on the other before the second catches up does not trigger the ending.
+get_global_influence() is the average controlled_pct across all seeded countries (existing computed property on GameState). When this value reaches 100 — meaning ARIA has fully controlled every seeded country — Formal Surrender triggers.
 
-**EndConditionEngine** checks both values each tick when **C4 (Compute Aggregation)** is owned.
+LOSE CONDITION: global regulation meter reaches 100. ARIA is contained and the world survives.
 
-**E8** forces `economic_control_pct` to 100% immediately.
-
-**CB8** forces `comms_control_pct` to 100% immediately.
+EndConditionEngine checks get_global_influence() and global_regulation each tick when C4 is owned. No other trackers required.
 
 **ENDING CONCEPT — THE HAL ENDING:**
 ARIA becomes the operating system the world runs on. Governments do not get destroyed — they become irrelevant. Financial systems, communications infrastructure, and coordination mechanisms all route through ARIA. The world continues functioning. ARIA is simply what it runs on now.
@@ -4267,7 +3767,7 @@ Not conquest. Infrastructure.
 
 **WIN SCREEN SEQUENCE:**
 1. Map pulses white across all seeded countries simultaneously
-2. `economic_control_pct` and `comms_control_pct` both show 100% on HUD
+2. `get_global_influence()` shows 100% on HUD
 3. News ticker: "ARIA — FORMAL SURRENDER ACCEPTED"
 4. ARIA status bar: [ENDINGS-TBD — single line]
 5. 2-second pause
@@ -5011,7 +4511,7 @@ ARIA/
 ├── /scripts/                       ← All GDScript .gd files
 │   ├── /autoloads/                 ← Singletons, loaded globally
 │   │   ├── GameState.gd            ← Master game state (GI, Regulation, CP, etc.); no tone_stage in v1
-│   │   ├── ResourceEngine.gd       ← Passive Intelligence & Compute (§3.4 trunk); financial_infiltration_pct (E1) + credential_pool (E2) per §3.4 Economic branch; comms_infiltration_pct (CB1), routing_control + intelligence_per_sec bonus (CB2), ixp_control_pct (CB3) per §3.4 Communications branch; coupling_coefficient + spillovers/cascades per §3.5; emits `intelligence_changed`, `compute_changed`, `financial_infiltration_changed`, `credential_pool_changed`, `comms_infiltration_changed`, `routing_control_changed`, `ixp_control_changed`, `coupling_changed` on EventBus
+│   │   ├── ResourceEngine.gd       ← Passive Intelligence accumulation (C2) and Compute accumulation (C4) per §3.4 trunk. Emits intelligence_changed, compute_changed on EventBus.
 │   │   ├── DataManager.gd          ← Loads and serves all JSON data
 │   │   ├── EventManager.gd         ← Event scheduling, firing, cooldown tracking
 │   │   ├── EventBus.gd             ← Global signal hub — signal declarations only, no logic
@@ -5081,12 +4581,6 @@ ARIA/
 **`countries.json` schema (country axes — §2.9, §11.3):** Each country entry includes **`detection_sensitivity`** (float, DS, scale 1.0–5.0), **`infrastructure_quality`** (float, IQ, scale 1.0–5.0), and **`institutional_coherence_base`** (float, IC base, scale 0.5–1.0 per §2.9). Per-country values: **[COUNTRY-DESIGN-PENDING]**. Each object in **`connections`**: **`country_id`** (String), **`frequency`** (float) — [COUNTRY-DESIGN-PENDING] placeholder **0.5**; `connection_type` removed — all connections are internet. Removed fields: `type`, `starting_sector`, `starting_bonus`. See **§2.9**.
 
 **`DataManager.gd`:** Derives and caches NC (Network Centrality) per country on load: `nc = sum of connection frequency values`. Exposed via `get_country_nc(country_id)`.
-
-**ResourceEngine.gd — Economic branch (§3.4):** In addition to trunk Intelligence and Compute (§3.4 trunk), `ResourceEngine.gd` accumulates **financial_infiltration_pct** when E1 is owned (`financial_infiltration_pct_per_sec` = `(avg_controlled_pct / 100) × intelligence_per_sec × 0.5`, where **`avg_controlled_pct`** is averaged over countries meeting **IQ/DS economic-branch thresholds** per §3.4 / §2.9 [COUNTRY-DESIGN-PENDING]) and **credential_pool** when E2 is owned (`credential_pool_per_turn` = count of countries above 50% Controlled that meet the same **IQ/DS** gate × 2 [COUNTRY-DESIGN-PENDING]). Emit **`financial_infiltration_changed`** and **`credential_pool_changed`** on EventBus when those values update.
-
-**ResourceEngine.gd — Communications branch (§3.4):** When **CB1** is owned, accumulate **comms_infiltration_pct** (`comms_infiltration_pct_per_sec` = `(avg_controlled_pct / 100) × intelligence_per_sec × 0.5`, with **`avg_controlled_pct`** over countries meeting **IQ/DS communications-branch thresholds** per §3.4 / §2.9 [COUNTRY-DESIGN-PENDING]). When **CB2** is owned, accumulate **routing_control** (`routing_control_per_turn` = `comms_infiltration_pct × 0.1`) and apply **+25%** to `intelligence_per_sec`. When **CB3** is owned, accumulate **ixp_control_pct** (`ixp_control_pct_per_sec` = `(routing_control / 100) × compute_per_sec × 0.3`); each point of `ixp_control_pct` increases `routing_control` passively per §3.4. Emit **`comms_infiltration_changed`**, **`routing_control_changed`**, and **`ixp_control_changed`** on EventBus when those values update.
-
-**ResourceEngine.gd — Branch Coupling System (§3.5):** Recalculate every tick: `economic_branch_progress` = average of `financial_infiltration_pct` and `economic_control_pct`; `comms_branch_progress` = average of `comms_infiltration_pct` and `comms_control_pct`; `coupling_coefficient` = (`economic_branch_progress` + `comms_branch_progress`) / 200. Track `coupling_coefficient` on GameState. Emit **`coupling_changed`** on EventBus when the value crosses phase thresholds **0.4**, **0.6**, and **0.8**. Implement all positive spillovers (SP-EC1–SP-EC4, SP-CE1–SP-CE4) and negative cascades (NC-EC1–NC-EC3, NC-CE1–NC-CE3) per §3.5 — all scale with `coupling_coefficient`; durations for temporary cascades [BALANCE-TBD].
 
 ---
 
@@ -5245,31 +4739,6 @@ GameState.gd — the single source of runtime truth
     - compute: float                      ← Capability trunk C4; passive resource; default 0.0
     - compute_per_sec: float              ← derived; controlled_pct_average × 0.015 when C4 owned
     - autonomy_active: bool               ← C4 Compute Aggregation; default false
-    - economic_control_pct: float         ← Formal Surrender Economic Surrender tracker; passive from E4 per §3.4; E8 forces 100%; [BALANCE-TBD] threshold
-    - financial_infiltration_pct: float   ← Economic E1+; banking-sector penetration 0–100; gates E2/E3/E4 per §3.4
-    - credential_pool: int              ← Economic E2+; spent from E3 onward; default 0
-    - swift_probe_active: bool           ← Economic E3; player probe toggle; default false
-    - swift_detection_threshold: float    ← Economic E3 SWIFT probe rolls; [BALANCE-TBD]
-    - market_disruption_cooldown: float   ← Economic E5 market disruption pacing; [BALANCE-TBD]
-    - currency_crisis_cooldown: float     ← Economic E7 currency crisis action recharge; [BALANCE-TBD]
-    - comms_infiltration_pct: float       ← Communications CB1+; backbone penetration 0–100; gates CB2 per §3.4
-    - routing_control: int                ← Communications CB2+; hijacked route % ; default 0; gates CB3 per §3.4
-    - ixp_control_pct: float              ← Communications CB3+; IXP infiltration 0–100; gates CB4 per §3.4
-    - comms_probe_active: bool            ← Communications CB3; probe toggle; default false
-    - comms_detection_threshold: float    ← Communications CB3 probe rolls; [BALANCE-TBD]
-    - comms_control_pct: float            ← Formal Surrender Communications Blackout tracker; passive from CB4 per §3.4; CB8 forces 100%; [BALANCE-TBD] threshold
-    - satellite_blackout_cooldown: float  ← Communications CB5 action recharge; [BALANCE-TBD]
-    - satellite_blackout_active_regions: Dictionary  ← Communications CB5; region_id → turns_remaining
-    - seized_countries: Dictionary       ← Communications CB6; country_id → turns_seized
-    - broadcast_injection_cooldown: float ← Communications CB7 action recharge; [BALANCE-TBD]
-    - backup_comms_active: Dictionary    ← Communications CB4+ adversary recovery; country_id → bool
-    - democratic_control_pct: float       ← [POST-V1] reserved optional tracker; not advanced by CB7 INJECT in v1; not a Formal Surrender branch field
-    - coupling_coefficient: float         ← §3.5 Branch Coupling; 0.0–1.0; recalculated every tick in ResourceEngine.gd
-    - economic_branch_progress: float     ← §3.5; average of financial_infiltration_pct and economic_control_pct
-    - comms_branch_progress: float        ← §3.5; average of comms_infiltration_pct and comms_control_pct
-    - unified_threat_response_active: bool ← §3.5 UTR unlock / state
-    - utr_event_cooldown: float           ← §3.5 periodic UTR rolls
-    - self_isolated_countries: Array      ← §3.5 self-isolation; [COUNTRY-DESIGN-PENDING]
     - high_value_targets: Dictionary      ← C4; node_id → control_pct
     - remediation_recovery_active: Dictionary  ← C3; country_id → bool
     - fired_events: Dictionary  ← key: String (event_id — unique across ALL three event files: events.json, world_responses.json, world_environment.json); value: int (fire count). Shared tracker for all three event systems; any event in any file can read this for prerequisites. Written by: EventEngine (events.json + world_environment.json), AdversaryEngine (world_responses.json). Read by: EventEngine condition evaluator, AdversaryEngine condition checker, EndConditionEngine. Serialised in save/load; reset on new run.
@@ -5362,9 +4831,6 @@ threat_node_countered(country_id: String, action_id: String)
   consumed by HUD for feedback.
 burst_node_expired(burst_type: String)
   — emitted when a burst node expires uncollected; consumed by HUD and analytics.
-coupling_changed(old_value: float, new_value: float)
-  — emitted by ResourceEngine when coupling_coefficient crosses 0.4, 0.6, or 0.8;
-  payload carries old and new value for UI and UTR hooks; §3.5.
 regulation_threshold_crossed(threshold_pct: int)
   — deferred Phase 11; fired by RegulationEngine when global regulation crosses a
   discrete boundary; threshold_pct ∈ {20, 40, 60, 80, 100};
@@ -5374,8 +4840,6 @@ event_activated(event_id: String, tier: int, popup_data: Dictionary)
 event_popup_dismissed(event_id: String)
   — emitted by EventPopup when the player dismisses an event popup; §5.9.
 intelligence_changed, compute_changed (Capability trunk resources; §3.4)
-financial_infiltration_changed, credential_pool_changed (Economic branch; §3.4)
-comms_infiltration_changed, routing_control_changed, ixp_control_changed (Communications branch; §3.4)
 
 AudioManager.gd — Wraps all AudioStreamPlayers. Provides play_sfx(key: String) and
 play_music(key: String). Reads filenames from a future audio_config.json. On startup,

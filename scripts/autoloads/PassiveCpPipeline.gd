@@ -7,11 +7,11 @@ static func _calculate_stream_b_rate() -> float:
 		var state: Dictionary = GameState.infiltration_map.get(country_id, {})
 		if not state.get("is_seeded", false):
 			continue
-		var controlled_pct: float = state.get("controlled_pct", 0.0)
+		var spread_pct: float = state.get("spread_pct", 0.0)
 		var country_cp_multiplier: float = float(
 			DataManager.get_country(String(country_id)).get("country_cp_multiplier", 1.0)
 		)
-		total += (controlled_pct / 100.0) * country_cp_multiplier
+		total += (spread_pct / 100.0) * country_cp_multiplier
 	return total
 
 
