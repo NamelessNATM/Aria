@@ -9,6 +9,8 @@ const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 const COLOUR_BACKBONE := Color(0.0, 0.667, 0.533, 1.0)
 const COLOUR_BACKBONE_SELF_ISOLATED := Color("#4A5568")
 const COLOUR_PULSE := Color(0.0, 1.0, 0.8, 1.0)
+const COLOUR_AMBIENT := Color(0.961, 0.773, 0.259, 0.4)
+const AMBIENT_PULSE_RADIUS := 3.0
 ## Fallback if parent has no §2.3 getters.
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
 const COLOUR_DOT_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 0.72)
@@ -55,6 +57,8 @@ func _draw() -> void:
 	_draw_infiltration_dots()
 	_draw_backbone()
 	var p: Node = get_parent()
+	if p != null and p.has_method(&"get_ambient_pulses"):
+		_draw_ambient_pulses(p.call(&"get_ambient_pulses") as Array)
 	if p != null and p.has_method(&"get_route_pulses"):
 		_draw_route_pulses(p.call(&"get_route_pulses") as Array)
 	_WorldMapMapCanvasCountries.draw_celebration_particles(
@@ -100,18 +104,15 @@ func _draw_backbone() -> void:
 		var b := str(edge.get("b", ""))
 		if a.is_empty() or b.is_empty():
 			continue
+		if not (isolated.has(a) or isolated.has(b)):
+			continue
 		var pa := DataManager.get_country_anchor(a)
 		var pb := DataManager.get_country_anchor(b)
 		if pa.size() < 2 or pb.size() < 2:
 			continue
 		var from := _data_point_to_local(Vector2(float(pa[0]), float(pa[1])))
 		var to := _data_point_to_local(Vector2(float(pb[0]), float(pb[1])))
-		var line_colour := (
-			COLOUR_BACKBONE_SELF_ISOLATED
-			if isolated.has(a) or isolated.has(b)
-			else COLOUR_BACKBONE
-		)
-		_draw_dashed_line(from, to, BACKBONE_DASH, BACKBONE_GAP, line_colour, BACKBONE_WIDTH)
+		_draw_dashed_line(from, to, BACKBONE_DASH, BACKBONE_GAP, COLOUR_BACKBONE_SELF_ISOLATED, BACKBONE_WIDTH)
 
 
 func _draw_dashed_line(
@@ -160,6 +161,23 @@ func _draw_route_pulses(pulses: Array) -> void:
 		var c := COLOUR_PULSE
 		c.a = alpha
 		draw_circle(pos, PULSE_RADIUS, c)
+
+
+func _draw_ambient_pulses(pulses: Array) -> void:
+	for p_variant in pulses:
+		if typeof(p_variant) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = p_variant
+		var fd: Variant = p.get("from_data", Vector2.ZERO)
+		var td: Variant = p.get("to_data", Vector2.ZERO)
+		if typeof(fd) != TYPE_VECTOR2 or typeof(td) != TYPE_VECTOR2:
+			continue
+		var from := _data_point_to_local(fd as Vector2)
+		var to := _data_point_to_local(td as Vector2)
+		var travel: float = float(p.get("travel_t", 0.0))
+		travel = clampf(travel, 0.0, 1.0)
+		var pos := from.lerp(to, travel)
+		draw_circle(pos, AMBIENT_PULSE_RADIUS, COLOUR_AMBIENT)
 
 
 func _draw_infiltration_dots() -> void:

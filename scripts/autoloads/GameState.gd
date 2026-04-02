@@ -152,6 +152,8 @@ func _reset_cp_for_new_run() -> void:
 			"controlled_pct": 0.0,
 			"spread_pct": 0.0,
 			"is_seeded": false,
+			"ic_current": 1.0,
+			"is_stronghold": false,
 			"local_regulation": 0.0,
 		}
 	if infiltration_map.has(DEFAULT_RUN_ENTRY_COUNTRY_ID):

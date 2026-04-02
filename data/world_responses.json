@@ -1,8 +1,310 @@
 {
   "_meta": {
     "schema_version": "1.0",
-    "description": "World response events — fired by EventEngine based on global_regulation thresholds and adversary escalation. Population deferred to Phase 7 §7.10–7.11.",
-    "status": "scaffold"
+    "description": "Adversary world response actions. Evaluated per country per tick by AdversaryEngine.",
+    "status": "active"
   },
-  "events": []
+  "events": [
+    {
+      "id": "increased_monitoring",
+      "action_name": "Increased Monitoring",
+      "category": "DETECTION",
+      "trigger_local_controlled": 10.0,
+      "trigger_global_regulation": 0.0,
+      "condition_random": 0.002,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "regulation_spike", "value": 2.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s intelligence agencies report unusual network activity"
+    },
+    {
+      "id": "traffic_analysis_deployed",
+      "action_name": "Traffic Analysis Deployed",
+      "category": "DETECTION",
+      "trigger_local_controlled": 20.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "increased_monitoring",
+      "condition_random": 0.0015,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "ds_boost", "params": { "amount": 5.0, "duration": 30.0 } },
+        { "type": "regulation_spike", "value": 3.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s deploys deep packet inspection across national networks"
+    },
+    {
+      "id": "forensic_audit_initiated",
+      "action_name": "Forensic Audit Initiated",
+      "category": "DETECTION",
+      "trigger_local_controlled": 35.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "traffic_analysis_deployed",
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "ds_boost", "params": { "amount": 8.0, "duration": 60.0 } },
+        { "type": "regulation_spike", "value": 5.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s launches full forensic audit of critical infrastructure"
+    },
+    {
+      "id": "public_awareness_campaign",
+      "action_name": "Public Awareness Campaign",
+      "category": "DETECTION",
+      "trigger_local_controlled": 0.0,
+      "trigger_global_regulation": 30.0,
+      "condition_random": 0.0015,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.85, "duration": 45.0 } },
+        { "type": "regulation_spike", "value": 2.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s launches public cybersecurity awareness campaign"
+    },
+    {
+      "id": "cyber_threat_bulletin_issued",
+      "action_name": "Cyber Threat Bulletin Issued",
+      "category": "DETECTION",
+      "trigger_local_controlled": 0.0,
+      "trigger_global_regulation": 40.0,
+      "condition_action_taken": "public_awareness_campaign",
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "regulation_spike", "value": 4.0 },
+        { "type": "ds_boost", "params": { "amount": 3.0, "duration": 30.0 } }
+      ],
+      "news_flag": true,
+      "news_content": "%s issues national cyber threat bulletin"
+    },
+    {
+      "id": "network_hardening_deployed",
+      "action_name": "Network Hardening Deployed",
+      "category": "INFRASTRUCTURE",
+      "trigger_local_controlled": 15.0,
+      "trigger_global_regulation": 0.0,
+      "condition_random": 0.0015,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.80, "duration": 60.0 } },
+        { "type": "regulation_spike", "value": 3.0 }
+      ],
+      "news_flag": false,
+      "news_content": ""
+    },
+    {
+      "id": "critical_systems_air_gapped",
+      "action_name": "Critical Systems Air-Gapped",
+      "category": "INFRASTRUCTURE",
+      "trigger_local_controlled": 30.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "network_hardening_deployed",
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "sever_route", "params": { "duration_turns": 60 } },
+        { "type": "regulation_spike", "value": 4.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s air-gaps critical national infrastructure systems"
+    },
+    {
+      "id": "emergency_protocols_activated",
+      "action_name": "Emergency Protocols Activated",
+      "category": "INFRASTRUCTURE",
+      "trigger_local_controlled": 45.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "critical_systems_air_gapped",
+      "condition_random": 0.0008,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.70, "duration": 90.0 } },
+        { "type": "ds_boost", "params": { "amount": 10.0, "duration": 60.0 } }
+      ],
+      "news_flag": true,
+      "news_content": "%s activates emergency cyber defence protocols"
+    },
+    {
+      "id": "infrastructure_lockdown",
+      "action_name": "Infrastructure Lockdown",
+      "category": "INFRASTRUCTURE",
+      "trigger_local_controlled": 60.0,
+      "trigger_global_regulation": 50.0,
+      "condition_action_taken": "emergency_protocols_activated",
+      "condition_random": 0.0005,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.60, "duration": 120.0 } },
+        { "type": "regulation_spike", "value": 6.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s orders full national infrastructure lockdown"
+    },
+    {
+      "id": "internet_routing_restricted",
+      "action_name": "Internet Routing Restricted",
+      "category": "ISOLATION",
+      "trigger_local_controlled": 40.0,
+      "trigger_global_regulation": 0.0,
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "sever_route", "params": { "duration_turns": 45 } }
+      ],
+      "news_flag": true,
+      "news_content": "%s restricts international internet routing"
+    },
+    {
+      "id": "national_cyber_firewall",
+      "action_name": "National Cyber Firewall",
+      "category": "ISOLATION",
+      "trigger_local_controlled": 55.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "internet_routing_restricted",
+      "condition_random": 0.0008,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "sever_route", "params": { "duration_turns": 90 } },
+        { "type": "regulation_spike", "value": 5.0 },
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.75, "duration": 60.0 } }
+      ],
+      "news_flag": true,
+      "news_content": "%s erects national cyber firewall"
+    },
+    {
+      "id": "country_isolation_protocol",
+      "action_name": "Country Isolation Protocol",
+      "category": "ISOLATION",
+      "trigger_local_controlled": 70.0,
+      "trigger_global_regulation": 70.0,
+      "condition_action_taken": "national_cyber_emergency",
+      "condition_random": 0.0005,
+      "random_increase_flag": false,
+      "effects": [
+        { "type": "self_isolate" },
+        { "type": "regulation_spike", "value": 8.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s severs all international internet connections"
+    },
+    {
+      "id": "national_cyber_emergency",
+      "action_name": "National Cyber Emergency",
+      "category": "ESCALATION",
+      "trigger_local_controlled": 50.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "traffic_analysis_deployed",
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "regulation_spike", "value": 8.0 },
+        { "type": "escalate_adversary", "params": { "multiplier": 1.5, "duration": 120.0 } }
+      ],
+      "news_flag": true,
+      "news_content": "%s declares national cyber emergency"
+    },
+    {
+      "id": "international_task_force",
+      "action_name": "International Task Force",
+      "category": "ESCALATION",
+      "trigger_local_controlled": 0.0,
+      "trigger_global_regulation": 50.0,
+      "condition_action_taken": "national_cyber_emergency",
+      "condition_random": 0.0008,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "ds_boost", "params": { "amount": 15.0, "duration": 90.0 } },
+        { "type": "regulation_spike", "value": 6.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s joins international cyber defence task force"
+    },
+    {
+      "id": "emergency_ai_legislation",
+      "action_name": "Emergency AI Legislation",
+      "category": "ESCALATION",
+      "trigger_local_controlled": 0.0,
+      "trigger_global_regulation": 60.0,
+      "condition_upgrade_not_owned": "S3",
+      "condition_random": 0.0008,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "regulation_spike", "value": 10.0 },
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.65, "duration": 120.0 } }
+      ],
+      "news_flag": true,
+      "news_content": "Emergency AI control legislation passes global vote"
+    },
+    {
+      "id": "five_eyes_coordination",
+      "action_name": "Five Eyes Coordination",
+      "category": "ESCALATION",
+      "trigger_local_controlled": 0.0,
+      "trigger_global_regulation": 65.0,
+      "condition_action_taken": "international_task_force",
+      "condition_random": 0.0005,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "escalate_adversary", "params": { "multiplier": 2.0, "duration": 180.0 } },
+        { "type": "regulation_spike", "value": 8.0 }
+      ],
+      "news_flag": true,
+      "news_content": "Intelligence agencies coordinate global response to AI threat"
+    },
+    {
+      "id": "coordinated_infrastructure_strike",
+      "action_name": "Coordinated Infrastructure Strike",
+      "category": "ESCALATION",
+      "trigger_local_controlled": 65.0,
+      "trigger_global_regulation": 70.0,
+      "condition_action_taken": "five_eyes_coordination",
+      "condition_random": 0.0003,
+      "random_increase_flag": false,
+      "effects": [
+        { "type": "spread_rate_multiplier", "params": { "multiplier": 0.50, "duration": 180.0 } },
+        { "type": "ds_boost", "params": { "amount": 20.0, "duration": 120.0 } },
+        { "type": "regulation_spike", "value": 10.0 }
+      ],
+      "news_flag": true,
+      "news_content": "Allied nations launch coordinated strike against ARIA infrastructure"
+    },
+    {
+      "id": "institutional_crisis",
+      "action_name": "Institutional Crisis",
+      "category": "COLLAPSE",
+      "trigger_local_controlled": 75.0,
+      "trigger_global_regulation": 0.0,
+      "condition_ic_below": 0.3,
+      "condition_random": 0.001,
+      "random_increase_flag": true,
+      "effects": [
+        { "type": "ic_accelerated_decay", "value": 0.05 },
+        { "type": "regulation_spike", "value": 5.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s government enters institutional crisis"
+    },
+    {
+      "id": "government_collapse_imminent",
+      "action_name": "Government Collapse Imminent",
+      "category": "COLLAPSE",
+      "trigger_local_controlled": 85.0,
+      "trigger_global_regulation": 0.0,
+      "condition_action_taken": "institutional_crisis",
+      "condition_ic_below": 0.2,
+      "condition_random": 0.0005,
+      "random_increase_flag": false,
+      "effects": [
+        { "type": "ic_accelerated_decay", "value": 0.10 },
+        { "type": "regulation_spike", "value": 8.0 }
+      ],
+      "news_flag": true,
+      "news_content": "%s government on the verge of collapse"
+    }
+  ]
 }

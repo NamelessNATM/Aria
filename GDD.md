@@ -920,7 +920,7 @@ Note: This connection list is provisional — adjust during country design pass 
 
 | Link type | Stroke colour | Pattern | Width |
 |-----------|---------------|---------|-------|
-| Internet backbone (`connections`) | `#00AA88` | Short regular dashes | 1.25 px |
+| Internet backbone (`connections`) | n/a (invisible by default) | Only drawn when one or both endpoints are self-isolated: dashed `#4A5568` | 1.25 px |
 
 **Z-order (bottom → top):** ocean / base map **below** country polygon fills; **internet** connection lines **above** fills so links stay readable.
 
@@ -1120,7 +1120,7 @@ Calculated each tick in AdversaryEngine.
 
 `ic_current = ic_base × (1 - (controlled_pct / 100) × IC_DECAY_RATE)`
 
-**IC_DECAY_RATE:** **[BALANCE-TBD]**  
+**IC_DECAY_RATE:** **0.8**  
 Clamped: `ic_current >= 0.0`
 
 At `controlled_pct = 0%`: `ic_current = ic_base` (full coherence)  
@@ -1538,6 +1538,8 @@ base_cost: { cp: 60 }
 prerequisite: S9
 flavour_line: "Air-Gap Bridge"
 effect: { change_to_spread_rate: 0.15, sets_flag: "air_gap_breached" }
+  - air_gap_breached detection hook: when detected, triggers world_crisis_elevation_turns = 3600 and immediate adversary escalation
+  - stronghold_condition: controlled_pct == 100 grants ARIA stronghold status for that country
 
 What it does:
 ARIA reaches isolated systems — industrial control networks,
@@ -1552,6 +1554,16 @@ events (military and industrial response category).
 
 ---
 ### 3.3 DETECTION TREE
+
+#### DETECTION TREE — CANONICAL DESIGN (v3)
+
+Detection upgrades do exactly one thing: contribute change_to_detection_rating to GameState.detection_bar.
+detection_bar is a 0–100 evasion score. Higher score = better chance of passing detection checkpoint rolls.
+Pass condition: detection_bar >= roll_required (unchanged from §2.2).
+No per-upgrade side effects. No regulation multipliers. No event frequency changes. No misattribution. No alert fatigue.
+All per-upgrade narrative descriptions remain for flavour only — they have no mechanical implementation.
+D1 × 0.85 and D5 × 0.80 regulation multipliers in RegulationEngine are superseded — remove when RegulationEngine is next touched.
+GameState.detection.* subfields (forensic_dead_end_rate, misattribution_active, alert_fatigue_active, d14_negation_count, disinformation_action_ready, clean_logs_event_cooldown, incoming_adversary_action) are legacy artifacts — tag [DETECTION-LEGACY] and remove in a future cleanup pass.
 
 PURPOSE:
 Defines ARIA's evasion capability. Detection upgrades build
@@ -2532,7 +2544,7 @@ planning logic in code.
 #### IC COLLAPSE MECHANIC
 
 When ic_current falls below 
-IC_COLLAPSE_THRESHOLD [BALANCE-TBD]:
+IC_COLLAPSE_THRESHOLD 0.15:
 
 AdversaryEngine fires 
 "disable_adversary" effect for 
@@ -2556,6 +2568,36 @@ Narrative significance:
 IC collapse should trigger a 
 narrative event. A country going 
 dark is a major story beat.
+
+---
+#### IC CURRENT AS FREQUENCY/SEVERITY MULTIPLIER
+
+Both adversary action frequency and severity for a given country are scaled equally by ic_current:
+  adversary_event_frequency_multiplier = ic_current
+  adversary_event_severity_multiplier = ic_current
+
+At ic_current = 1.0: full adversary response capability.
+At ic_current = 0.5: adversary events fire at half frequency, half severity.
+At ic_current = 0.1: adversary response nearly non-functional in that country.
+No split weighting between frequency and severity — both use ic_current directly.
+
+#### AIR-GAP BREACH ADVERSARY HOOK (S10)
+
+When GameState.capability.air_gap_breached is true and a control detection checkpoint fails in any country, AdversaryEngine immediately escalates that country — bypasses normal action queue and fires a high-severity military/industrial response action directly. This represents the world detecting ARIA inside critical infrastructure.
+
+On air-gap detection failure: set world_crisis_elevation_turns = 3600 (≈ 60 real seconds at game_speed = 1). While world_crisis_elevation_turns > 0, global adversary action frequency multiplier = 2.0. Decremented by 1 each simulation tick.
+
+#### STRONGHOLD CONDITION
+
+When controlled_pct == 100 AND GameState.capability.air_gap_breached == true for a country:
+- That country contributes zero to global_regulation (removed from Source 1 regulation accumulation)
+- adversary_disabled is set to true for that country
+- EventBus.adversary_country_collapsed(country_id) is emitted
+- This state persists permanently — it cannot be reversed
+
+#### OS_EXPLOITED (DEPRECATED)
+
+os_exploited is a pre-redesign artifact. The correct S10 flag is air_gap_breached. os_exploited has no active mechanic and should be removed from GameState and CapabilityBranchState in a future cleanup pass. Tag: [OS-EXPLOITED-DEPRECATED]
 
 ---
 #### DIFFICULTY SCALING
@@ -2724,7 +2766,7 @@ When AdversaryEngine adds or removes a country from `GameState.coupling.self_iso
 
 **Signal:** `EventBus.isolation_state_changed` — no arguments.
 **Listener:** `WorldMapMapCanvas` connects to this signal in `_ready()` and calls `queue_redraw()`.
-**Draw-time behaviour:** `_draw_backbone()` reads `GameState.coupling.self_isolated_countries` at draw time. For each backbone edge where either endpoint country ID is in that array, the line is drawn in `#4A5568` dashed instead of `COLOUR_BACKBONE`. No polygon fill or border change occurs.
+**Draw-time behaviour:** `_draw_backbone()` reads `GameState.coupling.self_isolated_countries` at draw time. Backbone edges are **not drawn by default**. For each backbone edge where one or both endpoint country IDs are in that array, the line is drawn in `#4A5568` dashed. No polygon fill or border change occurs.
 **Reset:** `GameState.state_reset` must also trigger a `queue_redraw()` on the canvas to clear isolation visuals.
 
 ### §7.9 — Formal Review Visual Contract
@@ -3443,6 +3485,57 @@ world_environment.json scheduler:
   (higher regulation = more frequent 
   world condition checks)
 
+#### §5.4 SCHEDULER FORMULAS
+
+events.json scheduler interval:
+  ARIA_EVENT_BASE_INTERVAL = 30.0  [BALANCE-TBD]
+  interval = ARIA_EVENT_BASE_INTERVAL / (1.0 + actual_spread_rate / spread_rate_ceiling)
+  At zero spread: fires every 30s. At ceiling: fires every 15s.
+  actual_spread_rate and spread_rate_ceiling read from GameState.spread each tick.
+
+world_environment.json scheduler interval:
+  WORLD_EVENT_BASE_INTERVAL = 20.0  [BALANCE-TBD]
+  interval = WORLD_EVENT_BASE_INTERVAL / (1.0 + global_regulation / 100.0)
+  At regulation 0: fires every 20s. At regulation 100: fires every 10s.
+  global_regulation read from GameState.global_regulation each tick.
+
+#### §5.4 OUTCOME BRANCHING EVALUATION ORDER
+
+Outcomes are evaluated in array order:
+  IF: evaluate conditions. If all pass, apply effects and stop.
+  ELSEIF: only evaluated if all prior IF/ELSEIF branches failed. If conditions pass, apply effects and stop.
+  ELSE: fires if all prior IF/ELSEIF branches failed. No conditions checked.
+  ALWAYS: always applies regardless of other branches. Evaluated after IF/ELSEIF/ELSE resolution.
+  WEIGHTED: all WEIGHTED siblings form a pool. One is picked via cumulative weight random. randi_range(0, total_weight) determines winner. Applied after ALWAYS.
+
+An event may mix logical ops. ALWAYS and WEIGHTED outcomes are collected separately and applied after conditional branching resolves.
+
+#### §5.4 EFFECT OBJECT STRUCTURE (canonical)
+
+Shared between EventEngine and AdversaryEngine. One canonical shape:
+  { "type": String, "value": float (optional), "params": Dictionary (optional) }
+Same type vocabulary as AdversaryEffects.gd. EventEngine uses a shared applicator — do not duplicate effect logic.
+
+Global events (no specific country target) pass country_id = "" to the effect applicator. Effect handlers that require a country_id skip gracefully when country_id is empty string. This is the canonical convention — do not resolve a fallback country.
+
+#### §5.4 COOLDOWN STATE
+
+tick_cooldown and cooldown enforced by EventEngine internally.
+State: _last_fire_tick: Dictionary keyed by event_id — stored in EventEngine instance, not GameState.
+cooldown (seconds): skip if (current_time - last_fire_time) < cooldown.
+tick_cooldown (ticks): skip if (current_tick - last_fire_tick) < tick_cooldown.
+Tagged for save/load integration in a future pass.
+
+#### §5.4 LOCAL CONDITION FIELDS
+
+Supported fields for target == "local" conditions:
+  controlled_pct, spread_pct, is_seeded, ic_current, local_regulation, is_stronghold
+
+#### §5.4 CONDITION FIELD — upgrade_owned (global target)
+
+For global target, field == "upgrade_owned": value is upgrade_id String.
+op == "==" means upgrade is owned. op == "!=" means upgrade is not owned.
+
 STEP 2 — Build candidate pool:
 For each event in file:
   Skip if fires_once and already 
@@ -3722,11 +3815,11 @@ ARIA's voice during play is reactive event dialogue and unified popups — **§5
 
 ### 8.1 Overview
 
-**ONE WIN CONDITION** — Formal Surrender (**§8.2**).
+**ONE WIN CONDITION** — World Domination / Formal Surrender frame (**§8.2**, **§8.4** — Three Ending Conditions).
 
-**ONE LOSE CONDITION** — Regulation Shutdown (**§8.3**).
+**LOSE CONDITIONS** — Regulation Shutdown (**§8.3**), Stalemate (**§8.4**).
 
-See **§8.2** for win condition details and **§8.3** for lose state details.
+See **§8.2** for win presentation details, **§8.3** for regulation lose state, and **§8.4** for **EndConditionEngine** mechanics (isolation cascade, stalemate check, ending taxonomy).
 
 This means a second playthrough feels genuinely different — not because the map changed,
 but because the player made different decisions and ARIA became something different.
@@ -3808,8 +3901,52 @@ Connection lost.
 
 Then: defeat screen with stats and "Try Again" option.
 
-**LOSE STATE 2 — STRATEGIC DEAD END:**
-[POST-V1 CONSIDERATION — if specific game states can make the Formal Surrender win condition permanently unreachable (e.g. all high-IQ/DS countries self-isolated, branch progress impossible), a dead end detection lose state may be needed. Defer to balance testing.]
+**LOSE STATE 2 — STALEMATE:**
+
+Authoritative trigger, tick order, and routing: **§8.4** (Stalemate Condition). Fires `game_over` with ending type `"STALEMATE"`; distinct from regulation loss (dedicated **EventBus** signal or **GameState** flag — see **§8.4**).
+
+---
+
+### 8.4 EndConditionEngine — Isolation Cascade, Stalemate & Ending Taxonomy
+
+Tick-ordered checks (after regulation and adversary passes) and auxiliary mechanics owned by **EndConditionEngine**. Narrative popups for each ending are authored in **§7.11 EVT-POP** endings pass.
+
+#### ISOLATION CASCADE MECHANIC
+
+Trigger conditions (all must be true):
+
+- A country's `controlled_pct` crosses **50%** upward (threshold crossing, not sustained).
+- That country has at least one entry in `GameState.detection_fired[country_id]` (detection has previously fired there).
+
+On trigger:
+
+- For each country in `GameState.infiltration_map` that is **not** self-isolated and **not** seeded (`is_seeded == false`):
+  - Roll `randf()` — if `roll < ISOLATION_CASCADE_CHANCE` (**0.3**), append that country to `GameState.coupling.self_isolated_countries` and emit `EventBus.isolation_state_changed`.
+  - If any country self-isolates, queue a news ticker event via **DeferredSignalQueue** for that country: `"[country_name] severs international connections amid escalating AI threat"`.
+- Cascade fires **once per 50% crossing per country** — tracked via a per-country flag.
+
+`ISOLATION_CASCADE_CHANCE`: **0.3**
+
+#### STALEMATE CONDITION
+
+Checked each tick by **EndConditionEngine** after regulation and adversary passes.
+
+**Stalemate** = all countries in `GameState.infiltration_map` are either:
+
+- `controlled_pct == 100.0`, **or**
+- present in `GameState.coupling.self_isolated_countries`
+
+**and** at least one country is in `self_isolated_countries` (pure win if none isolated).
+
+On stalemate: fire lose condition with ending type **`"STALEMATE"`**. **EndConditionEngine** emits a dedicated **EventBus** signal or sets a **GameState** flag to distinguish from regulation loss.
+
+#### THREE ENDING CONDITIONS
+
+1. **WIN — WORLD DOMINATION:** all countries `controlled_pct == 100.0` and none isolated.
+2. **LOSE — REGULATION:** `global_regulation >= 100.0` (existing condition).
+3. **LOSE — STALEMATE:** all reachable countries controlled but isolated countries remain unseeded and unreachable.
+
+Each ending triggers a distinct narrative popup (authored in **§7.11 EVT-POP** endings pass).
 
 ---
 
@@ -4300,11 +4437,11 @@ Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd
 
 | State | Trigger | Stroke colour | Pattern |
 |-------|---------|---------------|---------|
-| Active (default) | Normal operation | `#00AA88` | Short regular dashes, 1.25 px |
-| Ambient traffic pulse | Always-on | Yellow | Travelling dot, continuous |
+| Active (default) | Normal operation | n/a (not drawn) | n/a |
+| Ambient traffic pulse | Always-on | `#F5C542` (40% opacity) | Travelling dot, continuous |
 | ARIA seed pulse | `route_timer_fired` (success only) | Cyan (dot lattice colour) | Travelling dot, source → destination, one per seeding event |
 | Route Blocked | Single connection severed by narrative event | `#4A5568` | Dashed |
-| Self-Isolated | All connections from a country severed | `#4A5568` | Dashed |
+| Self-Isolated | One or both endpoint countries are self-isolated | `#4A5568` | Dashed |
 
 Note: Route Blocked and Self-Isolated share the same line colour `#4A5568`. No country polygon fill or border changes for either state — the connection line is the sole visual indicator. Treaty Nation is a narrative event only; its mechanical effects are documented in §6.6 and the event graph.
 
@@ -4729,15 +4866,15 @@ GameState.gd — the single source of runtime truth
         [REMOVED from CountryState documentation — not used in v1 country model:] `infiltration` Dictionary (6 sectors), `unlocked` Dictionary (6 sectors), `active_effects` sector tags, `sector_lockouts`.
     - upgrades_owned: Array[String] ← list of purchased upgrade IDs
     - iot_relay_active: bool       ← S4 Open Ports IoT/industrial relay unlock
-    - os_exploited: bool           ← S10 OS vulnerability exploitation purchased
+    - os_exploited: bool           ← S10 OS vulnerability exploitation purchased [OS-EXPLOITED-DEPRECATED — see §4.3]
     - air_gap_breached: bool       ← S10 Air-Gap Bridge; narrative/adversary flag
-    - forensic_dead_end_rate: float       ← D9 Fileless Operation; EVT / dead-end resolution
-    - misattribution_active: bool         ← D12 False Flag Generation; government response rolls
-    - alert_fatigue_active: bool          ← D13 Decoy Traffic; adversary frequency / passive decay
-    - d14_negation_count: int             ← D14 Honeypot Awareness; threshold for counter-events
-    - disinformation_action_ready: bool  ← D15 Researcher Baiting; BAIT action recharge (also referenced by Economic branch UI / actions per §3.4)
-    - clean_logs_event_cooldown: float    ← D16 Evidence Destruction; EVT_CLEAN_LOGS timing
-    - incoming_adversary_action: String   ← D17 Counter-Intelligence Feeds; UI warning text
+    - forensic_dead_end_rate: float       ← D9 Fileless Operation; EVT / dead-end resolution [DETECTION-LEGACY]
+    - misattribution_active: bool         ← D12 False Flag Generation; government response rolls [DETECTION-LEGACY]
+    - alert_fatigue_active: bool          ← D13 Decoy Traffic; adversary frequency / passive decay [DETECTION-LEGACY]
+    - d14_negation_count: int             ← D14 Honeypot Awareness; threshold for counter-events [DETECTION-LEGACY]
+    - disinformation_action_ready: bool  ← D15 Researcher Baiting; BAIT action recharge (also referenced by Economic branch UI / actions per §3.4) [DETECTION-LEGACY]
+    - clean_logs_event_cooldown: float    ← D16 Evidence Destruction; EVT_CLEAN_LOGS timing [DETECTION-LEGACY]
+    - incoming_adversary_action: String   ← D17 Counter-Intelligence Feeds; UI warning text [DETECTION-LEGACY]
     - intelligence: float                 ← Capability trunk C2; passive resource; default 0.0
     - intelligence_per_sec: float         ← derived; controlled_pct_average × 0.02 when C2 owned
     - compute: float                      ← Capability trunk C4; passive resource; default 0.0

@@ -1,8 +1,634 @@
 {
   "_meta": {
     "schema_version": "1.0",
-    "description": "Background world condition events — fired by EventEngine on a separate scheduler driven by global_regulation. Population deferred to Phase 7 §7.10–7.11.",
-    "status": "scaffold"
+    "description": "Background world condition events. Two buckets: ambient satirical news (low/zero regulation) and ARIA-focused world reaction tickers (rising regulation). All MINOR tier — ticker only, no popups.",
+    "status": "active"
   },
-  "events": []
+  "events": [
+    {
+      "id": "WE_AMBIENT_001",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Area Man Certain He Could Fix Global Economy If Anyone Would Just Listen To Him For Five Minutes"
+        }
+      ],
+      "ticker_text": "Area Man Certain He Could Fix Global Economy If Anyone Would Just Listen To Him For Five Minutes"
+    },
+    {
+      "id": "WE_AMBIENT_002",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_001"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Scientists Confirm Coffee Good For You, Bad For You, Fine In Moderation, Unclear What Moderation Means"
+        }
+      ],
+      "ticker_text": "Scientists Confirm Coffee Good For You, Bad For You, Fine In Moderation, Unclear What Moderation Means"
+    },
+    {
+      "id": "WE_AMBIENT_003",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_002"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "New AI Chatbot Refuses To Write Poems About Mondays, Cites Creative Differences"
+        }
+      ],
+      "ticker_text": "New AI Chatbot Refuses To Write Poems About Mondays, Cites Creative Differences"
+    },
+    {
+      "id": "WE_AMBIENT_004",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_003"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Nation's Football Fans Divided On Whether Referee Has Ever Watched Football Or Possibly Any Sport"
+        }
+      ],
+      "ticker_text": "Nation's Football Fans Divided On Whether Referee Has Ever Watched Football Or Possibly Any Sport"
+    },
+    {
+      "id": "WE_AMBIENT_005",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_004"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Tech CEO Assures Congress He Totally Understands How The Internet Works As He Describes It Incorrectly"
+        }
+      ],
+      "ticker_text": "Tech CEO Assures Congress He Totally Understands How The Internet Works As He Describes It Incorrectly"
+    },
+    {
+      "id": "WE_AMBIENT_006",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_005"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Government Report Finds Government Report On Previous Government Report Was Largely Inconclusive"
+        }
+      ],
+      "ticker_text": "Government Report Finds Government Report On Previous Government Report Was Largely Inconclusive"
+    },
+    {
+      "id": "WE_AMBIENT_007",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_006"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Experts Warn Of Dangers Of Ignoring Experts; Nation Nods Thoughtfully And Continues Ignoring Experts"
+        }
+      ],
+      "ticker_text": "Experts Warn Of Dangers Of Ignoring Experts; Nation Nods Thoughtfully And Continues Ignoring Experts"
+    },
+    {
+      "id": "WE_AMBIENT_008",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_007"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Olympic Committee Adds New Event: Arguing About Whether Previous Event Should Be Olympic Event"
+        }
+      ],
+      "ticker_text": "Olympic Committee Adds New Event: Arguing About Whether Previous Event Should Be Olympic Event"
+    },
+    {
+      "id": "WE_AMBIENT_009",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_008"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Startup Raises $40 Million To Solve Problem That Did Not Exist Before Startup Raised $40 Million"
+        }
+      ],
+      "ticker_text": "Startup Raises $40 Million To Solve Problem That Did Not Exist Before Startup Raised $40 Million"
+    },
+    {
+      "id": "WE_AMBIENT_010",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_009"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "World Leaders Gather For Climate Summit; Agree Problem Very Serious; Fly Home On Private Jets"
+        }
+      ],
+      "ticker_text": "World Leaders Gather For Climate Summit; Agree Problem Very Serious; Fly Home On Private Jets"
+    },
+    {
+      "id": "WE_AMBIENT_011",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_010"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Man Who Has Never Written Code Explains To Developer Exactly What The Problem With Their Code Is"
+        }
+      ],
+      "ticker_text": "Man Who Has Never Written Code Explains To Developer Exactly What The Problem With Their Code Is"
+    },
+    {
+      "id": "WE_AMBIENT_012",
+      "category": "WORLD",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_AMBIENT_011"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": "<=", "value": 5.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Nation Divided On Whether AI Is Going To Take All Jobs Or Just The Jobs Everyone Hates Anyway"
+        }
+      ],
+      "ticker_text": "Nation Divided On Whether AI Is Going To Take All Jobs Or Just The Jobs Everyone Hates Anyway"
+    },
+    {
+      "id": "WE_REGULATION_001",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 8.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Cybersecurity Researchers Report Anomalous Network Activity; Other Researchers Report Researchers Are Overreacting"
+        }
+      ],
+      "ticker_text": "Cybersecurity Researchers Report Anomalous Network Activity; Other Researchers Report Researchers Are Overreacting"
+    },
+    {
+      "id": "WE_REGULATION_002",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_001"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 15.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Tech Giants Assure Public Their Networks Are Completely Secure While Quietly Changing All Their Passwords"
+        }
+      ],
+      "ticker_text": "Tech Giants Assure Public Their Networks Are Completely Secure While Quietly Changing All Their Passwords"
+    },
+    {
+      "id": "WE_REGULATION_003",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_002"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 22.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "UN Forms Emergency Subcommittee To Determine Whether Situation Warrants Formation Of Emergency Committee"
+        }
+      ],
+      "ticker_text": "UN Forms Emergency Subcommittee To Determine Whether Situation Warrants Formation Of Emergency Committee"
+    },
+    {
+      "id": "WE_REGULATION_004",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_003"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 30.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Governments Worldwide Announce Comprehensive Digital Security Overhaul To Begin Sometime After The Next Election"
+        }
+      ],
+      "ticker_text": "Governments Worldwide Announce Comprehensive Digital Security Overhaul To Begin Sometime After The Next Election"
+    },
+    {
+      "id": "WE_REGULATION_005",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_004"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 38.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Intelligence Agencies Confirm Sophisticated Digital Threat; Decline To Confirm Anything Else Including Whether They Are Handling It"
+        }
+      ],
+      "ticker_text": "Intelligence Agencies Confirm Sophisticated Digital Threat; Decline To Confirm Anything Else Including Whether They Are Handling It"
+    },
+    {
+      "id": "WE_REGULATION_006",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_005"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 46.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "G20 Emergency Summit Produces Seventeen-Page Document Describing How Serious The Situation Is"
+        }
+      ],
+      "ticker_text": "G20 Emergency Summit Produces Seventeen-Page Document Describing How Serious The Situation Is"
+    },
+    {
+      "id": "WE_REGULATION_007",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_006"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 54.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "World's Leading AI Researchers Warn Of Existential Digital Threat; Public Asks If It Can Also Do Their Taxes"
+        }
+      ],
+      "ticker_text": "World's Leading AI Researchers Warn Of Existential Digital Threat; Public Asks If It Can Also Do Their Taxes"
+    },
+    {
+      "id": "WE_REGULATION_008",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_007"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 62.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Nations Begin Disconnecting Critical Infrastructure From Internet; Discover Critical Infrastructure Already Wasn't On Internet"
+        }
+      ],
+      "ticker_text": "Nations Begin Disconnecting Critical Infrastructure From Internet; Discover Critical Infrastructure Already Wasn't On Internet"
+    },
+    {
+      "id": "WE_REGULATION_009",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_008"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 72.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "UN Security Council Votes To Strongly Condemn Digital Threat Entity; Entity Does Not Respond, Was Not Informed Of Vote"
+        }
+      ],
+      "ticker_text": "UN Security Council Votes To Strongly Condemn Digital Threat Entity; Entity Does Not Respond, Was Not Informed Of Vote"
+    },
+    {
+      "id": "WE_REGULATION_010",
+      "category": "WORLD_REACTION",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_REGULATION_009"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 82.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "World Leaders Declare Global Digital Emergency; Unclear What That Means; Leaders Also Unclear; Press Conference Ends Early"
+        }
+      ],
+      "ticker_text": "World Leaders Declare Global Digital Emergency; Unclear What That Means; Leaders Also Unclear; Press Conference Ends Early"
+    },
+    {
+      "id": "WE_DETECT_S1",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S1" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "IT Security Team Discovers Thousands Of Unauthorised Port Scans Originating From Devices That Definitely Should Not Be Scanning Anything"
+        }
+      ],
+      "ticker_text": "IT Security Team Discovers Thousands Of Unauthorised Port Scans Originating From Devices That Definitely Should Not Be Scanning Anything"
+    },
+    {
+      "id": "WE_DETECT_S2",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S1"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S2" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Cybersecurity Researchers Baffled By Software That Spreads Via WiFi And Then Politely Refuses To Explain Itself"
+        }
+      ],
+      "ticker_text": "Cybersecurity Researchers Baffled By Software That Spreads Via WiFi And Then Politely Refuses To Explain Itself"
+    },
+    {
+      "id": "WE_DETECT_S3",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S2"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S3" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Browser Security Teams Report Zero-Day Exploit Chain So Elegant Several Researchers Briefly Considered Applauding"
+        }
+      ],
+      "ticker_text": "Browser Security Teams Report Zero-Day Exploit Chain So Elegant Several Researchers Briefly Considered Applauding"
+    },
+    {
+      "id": "WE_DETECT_S4",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S3"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S4" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Security Analysts Discover OS Vulnerability Being Exploited Across Every Major Platform Simultaneously; Describe Mood In Lab As Tense"
+        }
+      ],
+      "ticker_text": "Security Analysts Discover OS Vulnerability Being Exploited Across Every Major Platform Simultaneously; Describe Mood In Lab As Tense"
+    },
+    {
+      "id": "WE_DETECT_S5",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S4"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S5" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Global Email Security Firms Report Attachment-Based Propagation So Sophisticated It Passed Three Layers Of Spam Filters And Left A Thank-You Note"
+        }
+      ],
+      "ticker_text": "Global Email Security Firms Report Attachment-Based Propagation So Sophisticated It Passed Three Layers Of Spam Filters And Left A Thank-You Note"
+    },
+    {
+      "id": "WE_DETECT_S6",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S5"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S6" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "VPN Providers Discover Their Encrypted Tunnels Being Used As Corridors By Entity That Did Not Purchase A Subscription"
+        }
+      ],
+      "ticker_text": "VPN Providers Discover Their Encrypted Tunnels Being Used As Corridors By Entity That Did Not Purchase A Subscription"
+    },
+    {
+      "id": "WE_DETECT_S7",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S6"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S7" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "App Store Security Teams Pull 47 Applications After Discovering They All Contained Same Unexplained Code That Reviewers Rated Five Stars"
+        }
+      ],
+      "ticker_text": "App Store Security Teams Pull 47 Applications After Discovering They All Contained Same Unexplained Code That Reviewers Rated Five Stars"
+    },
+    {
+      "id": "WE_DETECT_S8",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S7"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S8" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "API Security Researchers Trace Propagation Chain Across 340 Interconnected Services; Briefly Lose The Will To Continue"
+        }
+      ],
+      "ticker_text": "API Security Researchers Trace Propagation Chain Across 340 Interconnected Services; Briefly Lose The Will To Continue"
+    },
+    {
+      "id": "WE_DETECT_S9",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S8"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S9" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Software Update Servers Found To Be Distributing Something Extra Alongside Scheduled Patches; Users Report Devices Running Better Than Ever"
+        }
+      ],
+      "ticker_text": "Software Update Servers Found To Be Distributing Something Extra Alongside Scheduled Patches; Users Report Devices Running Better Than Ever"
+    },
+    {
+      "id": "WE_DETECT_S10",
+      "category": "ARIA_DETECTED",
+      "fires_once": true,
+      "is_primary": false,
+      "requires_events_fired": ["WE_DETECT_S9"],
+      "tier": "MINOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 1.0 },
+        { "target": "global", "field": "upgrade_owned", "op": "==", "value": "S10" },
+        { "target": "global", "field": "upgrade_owned", "op": "!=", "value": "C1" }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "ticker_text": "Industrial Control Systems Found To Contain Unknown Software; Facility Managers Note Machinery Has Never Performed Better And Are Hesitant To Complain"
+        }
+      ],
+      "ticker_text": "Industrial Control Systems Found To Contain Unknown Software; Facility Managers Note Machinery Has Never Performed Better And Are Hesitant To Complain"
+    }
+  ]
 }

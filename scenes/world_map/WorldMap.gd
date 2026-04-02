@@ -7,6 +7,7 @@ extends Control
 ## mid-run is out of scope for this implementation.
 
 const _RouteLane := preload("res://scenes/world_map/WorldMapRoutePulseLane.gd")
+const _AmbientLane := preload("res://scenes/world_map/WorldMapAmbientPulseLane.gd")
 const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebrationPushback.gd")
 const _InfiltrationPoll := preload("res://scenes/world_map/WorldMapInfiltrationPoll.gd")
 const _CPEngine := preload("res://scripts/systems/CPEngine.gd")
@@ -16,6 +17,9 @@ const _UpgradeEngine := preload("res://scripts/systems/UpgradeEngine.gd")
 const _DetectionCheckpointEngine := preload("res://scripts/systems/DetectionCheckpointEngine.gd")
 const _RegulationEngine := preload("res://scripts/systems/RegulationEngine.gd")
 const _ResourceEngine := preload("res://scripts/systems/ResourceEngine.gd")
+const _AdversaryEngine := preload("res://scripts/systems/AdversaryEngine.gd")
+const _EventEngine := preload("res://scripts/systems/EventEngine.gd")
+const _EndConditionEngine := preload("res://scripts/systems/EndConditionEngine.gd")
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
 const COLOUR_BACKDROP := Color(0.0392157, 0.054902, 0.0784314, 1.0)
@@ -28,6 +32,7 @@ const COLOUR_OCEAN := Color(0.0509804, 0.0823529, 0.12549, 1.0)
 @onready var _hud: Control = $HUD as Control ## Placeholder for later HUD chrome (§2.7+).
 
 var _route_lane: _RouteLane = _RouteLane.new()
+var _ambient_lane: _AmbientLane = _AmbientLane.new()
 var _celebration_pushback: _CelebrationPushback = _CelebrationPushback.new()
 var _infiltration_poll: _InfiltrationPoll = _InfiltrationPoll.new()
 var _cp_engine: _CPEngine = _CPEngine.new()
@@ -37,6 +42,9 @@ var _upgrade_engine: _UpgradeEngine = _UpgradeEngine.new()
 var _detection_checkpoint_engine: _DetectionCheckpointEngine = _DetectionCheckpointEngine.new()
 var _regulation_engine: _RegulationEngine = _RegulationEngine.new()
 var _resource_engine: _ResourceEngine = _ResourceEngine.new()
+var _adversary_engine: _AdversaryEngine = _AdversaryEngine.new()
+var _event_engine: _EventEngine = _EventEngine.new()
+var _end_condition_engine: _EndConditionEngine = _EndConditionEngine.new()
 
 var _dot_pools: Dictionary = {}
 var _dots_lit: Dictionary = {}
@@ -56,6 +64,8 @@ func _ready() -> void:
 	_ocean.color = COLOUR_OCEAN
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EventBus.route_timer_fired.connect(_on_route_timer_fired)
+	EventBus.adversary_action_fired.connect(_on_adversary_action_fired)
+	_ambient_lane.initialise_from_backbone(WorldMapGraph.build_deduped_country_pairs())
 	_layout_map_area()
 	_dot_pools = InfiltrationDotLatticeLayout.build_country_pools(
 		DataManager.get_all_country_ids()
@@ -69,12 +79,17 @@ func _ready() -> void:
 	_control_engine.initialise()
 	_detection_checkpoint_engine.initialise()
 	_regulation_engine.initialise()
+	_adversary_engine.initialise(_regulation_engine)
+	_event_engine.initialise(_regulation_engine)
+	_end_condition_engine.initialise()
 	set_process(true)
 
 
 func _exit_tree() -> void:
 	if EventBus.route_timer_fired.is_connected(_on_route_timer_fired):
 		EventBus.route_timer_fired.disconnect(_on_route_timer_fired)
+	if EventBus.adversary_action_fired.is_connected(_on_adversary_action_fired):
+		EventBus.adversary_action_fired.disconnect(_on_adversary_action_fired)
 
 
 func _notification(what: int) -> void:
@@ -89,6 +104,9 @@ func get_map_rect() -> Rect2:
 
 func get_route_pulses() -> Array:
 	return _route_lane.pulses
+
+func get_ambient_pulses() -> Array:
+	return _ambient_lane.pulses
 
 func get_dot_pools() -> Dictionary:
 	return _dot_pools
@@ -153,44 +171,37 @@ func _compute_map_rect() -> Rect2:
 func _run_simulation_tick(delta: float) -> void:
 	# Phase 1 — InfiltrationEngine (spread drift, route timers, transfer_spread)
 	_infiltration_engine.tick(delta)
-
 	# Phase 2 — ControlEngine (controlled_pct toward spread_pct via transfer_controlled)
 	_control_engine.tick(delta)
-
 	# Phase 3 — DetectionCheckpointEngine
 	_detection_checkpoint_engine.tick(delta)
-
-	# Phase 4 — RegulationEngine (local/global regulation accumulation)
+	# Phase 3.5 — AdversaryEngine IC pass (writes ic_current before RegulationEngine reads it)
+	_adversary_engine.tick_ic(delta)
+	# Phase 4 — RegulationEngine (local/global regulation accumulation; reads ic_current)
 	_regulation_engine.tick(delta)
-
-	# Phase 5 — AdversaryEngine (ic_current, adversary state)
-	# TODO: AdversaryEngine.tick(delta)
-
+	# Phase 5 — AdversaryEngine action pass (reads up-to-date regulation state)
+	_adversary_engine.tick_actions(delta)
 	# Phase 6 — ResourceEngine (intelligence/compute rates, coupling, spread rates)
 	_resource_engine.tick(delta)
-
 	# Phase 7 — CPEngine (CP income, accumulator)
 	_cp_engine.tick(delta)
-
 	# Phase 8 — BurstNodeManager (GDD §1.2 — heartbeat, lifetimes, CP boost catch-up)
 	_burst_node_manager.tick(delta)
-
 	# Phase 9 — EventEngine (event evaluation)
-	# TODO: EventEngine.tick(delta)
-
+	_event_engine.tick(delta)
 	# Phase 10 — intentionally empty (get_global_influence() is on-demand, not tick-written)
-
 	# Phase 11 — flush all deferred gameplay signals in _PHASE_8_ORDER
 	DeferredSignalQueue.dispatch_deferred_signals()
-
 	# Phase 12 — EndConditionEngine (checks lose/win after deferred signals are emitted)
-	# TODO: EndConditionEngine.tick(delta)
+	_end_condition_engine.tick(delta)
 
 
 func _process(delta: float) -> void:
 	_run_simulation_tick(delta)
 	var needs_redraw := false
 	if _route_lane.advance(delta):
+		needs_redraw = true
+	if _ambient_lane.advance(delta):
 		needs_redraw = true
 	if _celebration_pushback.step_celebrations(delta):
 		needs_redraw = true
@@ -213,6 +224,7 @@ func _ambient_visuals_need_frame() -> bool:
 		or _any_pushback_visual_active()
 		or not _celebration_pushback.celebration_states.is_empty()
 		or not _route_lane.pulses.is_empty()
+		or not _ambient_lane.pulses.is_empty()
 	)
 
 
@@ -267,3 +279,11 @@ func _any_pushback_visual_active() -> bool:
 		if int(v) > 0:
 			return true
 	return false
+
+
+func _on_adversary_action_fired(country_id: String, action_id: String) -> void:
+	if action_id != "detection_checkpoint_control":
+		return
+	if not GameState.capability.air_gap_breached:
+		return
+	_adversary_engine.on_air_gap_detected(country_id)

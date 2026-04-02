@@ -17,9 +17,9 @@ var economic_branch_progress: float = 0.0
 var comms_branch_progress: float = 0.0
 # Derived: average of comms_infiltration_pct and comms_control_pct.
 var unified_threat_response_active: bool = false
-# Set true by AdversaryEngine when coupling_coefficient >= 0.6 (GDD §3.5 UTR unlock).
+# Set true by AdversaryEngine when coupling_coefficient >= 0.6 (GDD §3.5 UTR unlock). [UTR-V1-REMOVED]
 var utr_event_cooldown: float = 0.0
-# Pacing for periodic UTR rolls and events. Written by AdversaryEngine.
+# Pacing for periodic UTR rolls and events. Written by AdversaryEngine. [UTR-V1-REMOVED]
 var self_isolated_countries: Array = []
 # Country ids currently self-isolated. [COUNTRY-DESIGN-PENDING]
 # Populated by adversary self_isolate effect (duration BALANCE-TBD turns).

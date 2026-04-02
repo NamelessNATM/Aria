@@ -29,8 +29,12 @@ signal adversary_action_fired(country_id: String, action_id: String)
 signal threat_node_countered(country_id: String, action_id: String)
 # GDD §11.5 Phase 8 (5) — deferred from AdversaryEngine; §11.4 / §4.3.
 signal adversary_country_collapsed(country_id: String)
+signal game_over_regulation
+signal game_over_stalemate
+signal game_win_domination
 # GDD §11.5 Phase 8 (14) — branch coupling; §3.5; §11.4 EventBus.
 signal coupling_changed(old_value: float, new_value: float)
+signal connection_state_changed
 signal isolation_state_changed
 # GDD §6.6 / §9.5 — after mutating GameState.coupling.formal_review_countries; WorldMap outline; no args.
 signal formal_review_state_changed

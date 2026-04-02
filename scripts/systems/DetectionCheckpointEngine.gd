@@ -79,7 +79,6 @@ func _process_spread_checkpoints(country_id: String, spread_pct: float, ds: floa
 		if seen:
 			continue
 		var roll_required: float = _spread_roll_required(spread_pct, ds)
-		# [PHASE-5-STUB] GameState.detection_bar stays 0.0 until UpgradeEngine (Phase 5).
 		if GameState.detection_bar >= roll_required:
 			fired_spread.append(th)
 		else:
@@ -110,7 +109,6 @@ func _process_control_checkpoints(country_id: String, controlled_pct: float, ds:
 		if seen:
 			continue
 		var roll_required: float = _control_roll_required(controlled_pct, ds)
-		# [PHASE-5-STUB] GameState.detection_bar stays 0.0 until UpgradeEngine (Phase 5).
 		if GameState.detection_bar >= roll_required:
 			fired_control.append(th)
 		else:

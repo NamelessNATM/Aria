@@ -242,7 +242,7 @@ adversary_runtime.reset()
 
 - [x] **Severed connection lines** — for each country in `GameState.coupling.self_isolated_countries`, change all backbone connection segments incident to that country from `#00AA88` → `#4A5568` dashed; route-blocked changes a single edge; self-isolated changes all edges from that country; no polygon or border change on the country node; spec locked in GDD §9.5.
 - [x] **Subscribe to isolation state** — refresh line visuals when **`GameState.coupling.self_isolated_countries`** changes (EventBus / `GameState` signal — document contract with **AdversaryEngine** §7.8).
-- [~] **Ambient traffic pulses** — always-on yellow travelling dots on all active connection lines; purely cosmetic; no signal dependency; fires continuously regardless of game state. Colour: yellow [DESIGN-TBD exact hex]. Implementation in WorldMap.gd.
+- [x] **Ambient traffic pulses** — always-on yellow travelling dots on all active connection lines; purely cosmetic; no signal dependency; fires continuously regardless of game state. Colour: `#F5C542` @ **40%** opacity (confirmed + implemented). Implementation in WorldMap.gd.
 
 ### 2.6 `WorldMap.gd` — regulation counter map visuals
 
@@ -663,132 +663,134 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Depends on Phase 1 (`DataManager.get_ic_base`, **`GameState.adversary_runtime.adversary_actions_taken`** / **`GameState.adversary_runtime.adversary_random_bonuses`** / **`GameState.adversary_runtime.adversary_disabled`**, **`fired_events`**, **`data/events.json`** / **`world_environment.json`** / **`world_responses.json`**), per-country **`controlled_pct`**, and **`EventBus`** adversary signals. Cross-ref Phase 3 **`adversary_action_fired(country_id, action_id)`** for THREAT / burst wiring.*
 
-- [ ] **`IC_DECAY_RATE`** — named constant (or data) in `ic_current` formula; document expected range (e.g. 0–1 scale).
-- [ ] **Runtime `ic_current`** — per-country float storage updated each tick (or owned solely by `AdversaryEngine` with read API for UI/debug).
-- [ ] **Event pipeline** — adversary scheduling reads **per-country** base rates/severities then applies **`ic_current`** multipliers so frequency and severity scale together per GDD.
-- [ ] **Global adversary modifiers (Phase 5)** — **`GameState.capability.os_exploited`** and **`GameState.capability.world_crisis_elevation_turns`** readable each tick; document baseline vs boosted **global** action frequency (§7.4).
-- [ ] **Detection tree flags (Phase 1)** — **`GameState.detection.forensic_dead_end_rate`**, **`GameState.detection.misattribution_active`**, **`GameState.detection.alert_fatigue_active`**, **`GameState.detection.d14_negation_count`**, **`GameState.detection.disinformation_action_ready`**, **`GameState.detection.clean_logs_event_cooldown`**, **`GameState.detection.incoming_adversary_action`** for **§7.6**.
+- [x] **`IC_DECAY_RATE`** — named constant (value confirmed in GDD; implementation deferred to AdversaryEngine).
+- [x] **Runtime `ic_current`** — per-country float storage (added to infiltration_map in GameState.gd).
+- [ ] **Event pipeline (blocked — AdversaryEngine not yet built)** — adversary scheduling reads **per-country** base rates/severities then applies **`ic_current`** multipliers so frequency and severity scale together per GDD.
+- [x] **Global adversary modifiers (Phase 5)** — **`GameState.capability.os_exploited`** and **`GameState.capability.world_crisis_elevation_turns`** confirmed present.
+- [x] **Detection tree flags (Phase 1)** — all 7 confirmed present in DetectionBranchState.
 
 ### 7.1 `AdversaryEngine.gd` — `world_responses.json` pipeline
 
 #### Tick loop & gating
 
-- [ ] **Per-country per-tick loop** — align with **Phase 3** evaluation cadence; for each country each tick: run the adversary pick pipeline (skip or short-circuit if **`GameState.adversary_runtime.adversary_disabled[country_id]`**).
-- [ ] **Eligible list** — load/build action definitions from **`data/world_responses.json`** (or cached catalog); filter to entries valid for that country **world state** / response tier.
-- [ ] **One-shot gate** — exclude actions that fail **one-shot** rules using **`GameState.adversary_runtime.adversary_actions_taken`** (Phase 1 **Adversary runtime state**).
-- [ ] **Priority gate** — read **`trigger_local_controlled`** and **`trigger_global_regulation`** from action data; **if either threshold field > 0**, **at least one** of the two conditions must pass (document OR semantics vs “met” definitions).
-- [ ] **All-conditions pass** — every action condition must succeed for the action to remain eligible (AND chain after gates).
-- [ ] **Uniform random pick** — when multiple actions remain eligible, **uniform** random selection among them (document seed / determinism for tests).
-- [ ] **Shared effect pipeline** — apply chosen action through one **`apply_effects`** (or equivalent) path so JSON-driven effects stay consistent with scripted UTR / specials (**§7.8**).
+- [x] **Per-country per-tick loop** — **`WorldMap.gd`**: **`tick_ic()`** at **Phase 3.5**, **`tick_actions()`** at **Phase 5** (after **`RegulationEngine`**); each pass skips countries with **`GameState.adversary_runtime.adversary_disabled[country_id]`** for the action pipeline.
+- [x] **Eligible list** — **`DataManager.get_all_world_responses()`** caches catalog from **`data/world_responses.json`**; filter per country / tier. **Empty** until ADV-8 populate — engine behaviour is correct with zero rows.
+- [x] **One-shot gate** — exclude actions that fail **one-shot** rules using **`GameState.adversary_runtime.adversary_actions_taken`** (Phase 1 **Adversary runtime state**).
+- [x] **Priority gate** — read **`trigger_local_controlled`** and **`trigger_global_regulation`** from action data; **if either threshold field > 0**, **at least one** of the two conditions must pass (OR semantics as implemented).
+- [x] **All-conditions pass** — every action condition must succeed for the action to remain eligible (AND chain after gates).
+- [x] **Uniform random pick** — when multiple actions remain eligible, **uniform** selection via **`randf()`** over the list (**deterministic test seed — TBD**).
+- [x] **Shared effect pipeline** — **`AdversaryEffects.apply_effects()`** applies chosen action effects (**§7.8** alignment deferred until **`EventEngine`** shares the same applicator).
 
 #### One-shot tracking & condition evaluators
 
-- [ ] **`adversary_actions_taken`** — after an action **fires**, append **`action_id`** to **`GameState.adversary_runtime.adversary_actions_taken[country_id]`** (array init on first write); document interaction with **`condition_action_taken`** / **`condition_action_not_taken`**.
-- [ ] **Condition evaluators** — implement **`condition_controlled_pct`**, **`condition_global_regulation`**, **`condition_local_regulation`**, **`condition_ic_below`**, **`condition_ds_above`**, **`condition_upgrade_owned`**, **`condition_upgrade_not_owned`**, **`condition_action_taken`**, **`condition_action_not_taken`**, **`condition_random`**, **`condition_coupling_above`** (payload shapes per JSON schema — document).
+- [x] **`adversary_actions_taken`** — after an action **fires**, append **`action_id`** to **`GameState.adversary_runtime.adversary_actions_taken[country_id]`** (array init on first write); **`condition_action_taken`** / **`condition_action_not_taken`** wired in **`AdversaryConditions.gd`**.
+- [x] **Condition evaluators** — **`AdversaryConditions.gd`**: **`condition_controlled_pct`**, **`condition_global_regulation`**, **`condition_local_regulation`**, **`condition_ic_below`**, **`condition_ds_above`**, **`condition_upgrade_owned`**, **`condition_upgrade_not_owned`**, **`condition_action_taken`**, **`condition_action_not_taken`**, **`condition_random`**, **`condition_coupling_above`** (payload shapes per JSON schema).
 
 #### Random bonus, effect types, IC collapse, news
 
-- [ ] **`adversary_random_bonuses`** — key **`action_id:country_id`** → **float** on **`GameState.adversary_runtime.adversary_random_bonuses`**; on **`condition_random`** **fail** when **`random_increase_flag`** is **true**, **increment by 0.01**; **reset** entry to baseline when that action **fires** for that country.
-- [ ] **Effect types** — handle **`spread_rate_multiplier`**, **`regulation_spike`**, **`ds_boost`**, **`ic_accelerated_decay`**, **`sever_route`**, **`self_isolate`**, **`escalate_adversary`**, **`disable_adversary`** in the shared pipeline (parameters per JSON / GDD).
-- [ ] **IC collapse** — when **`ic_current < IC_COLLAPSE_THRESHOLD`**, fire **`disable_adversary`** effect, set **`GameState.adversary_runtime.adversary_disabled[country_id] = true`**, emit **`adversary_country_collapsed(country_id)`** on **EventBus**; document **`IC_COLLAPSE_THRESHOLD`** constant.
-- [ ] **`news_flag`** — when a fired action has **`news_flag: true`**, queue a **ticker** event using **`news_content`** template (wire to HUD/news subsystem per GDD).
+- [x] **`adversary_random_bonuses`** — key **`action_id:country_id`** → **float** on **`GameState.adversary_runtime.adversary_random_bonuses`**; on **`condition_random`** **fail** when **`random_increase_flag`** is **true**, **increment by 0.01**; **reset** on fire for that country.
+- [x] **Effect types** — all **8** types dispatched in **`AdversaryEffects.gd`**; **`spread_rate_multiplier`**, **`ds_boost`**, **`escalate_adversary`**, **`sever_route`** are **`[ADVERSARY-STUB]`** ( **`sever_route`** emits **`EventBus.connection_state_changed`** ); **`regulation_spike`** calls **`RegulationEngine.apply_adversary_spike()`** (stub **pass** until THREAT wiring); **`ic_accelerated_decay`**, **`self_isolate`**, **`disable_adversary`** implemented.
+- [x] **IC collapse** — when **`ic_current < IC_COLLAPSE_THRESHOLD`** (**`0.15`** in **`AdversaryEngine.gd`**), apply **`disable_adversary`**, set **`GameState.adversary_runtime.adversary_disabled[country_id] = true`**, queue **`adversary_country_collapsed(country_id)`** via **`DeferredSignalQueue`**.
+- [x] **`news_flag`** — when a fired action has **`news_flag: true`**, **`_handle_news_flag()`** in **`AdversaryEngine.gd`** is invoked; **HUD ticker queue** **`[ADVERSARY-STUB]`** until news subsystem exists.
 
 ### 7.2 `EventBus.gd` — adversary signals
 
-- [ ] **`adversary_action_fired(country_id, action_id)`** — declare and emit from **`AdversaryEngine`** when an adversary action is applied (**Phase 3** THREAT spawn, analytics — payload types documented).
-- [ ] **`adversary_country_collapsed(country_id)`** — declare and emit on **IC collapse** (**§7.1**).
+- [x] **`adversary_action_fired(country_id, action_id)`** — declare and emit from **`AdversaryEngine`** when an adversary action is applied (**Phase 3** THREAT spawn, analytics — payload types documented).
+- [x] **`adversary_country_collapsed(country_id)`** — declare and emit on **IC collapse** (**§7.1**).
 
 ### 7.3 `data/world_responses.json` — adversary response catalog
 
 - [x] **Scaffold** — create **`data/world_responses.json`** with **`_meta`** and empty **`responses`** array (or agreed root key); validate on load (**Phase 1** event-catalog scaffolds — **`data/events.json`**, **`data/world_environment.json`** — are sibling tasks).
-- [ ] **Cross-file `event_id` uniqueness** — confirm no **`event_id`** / ledger key collides with ids in **`data/events.json`** or **`data/world_environment.json`** (**Phase 1** validation); same rule when **`responses`** entries use **`action_id`** only — map to **`fired_events`** keys explicitly in schema docs.
-- [ ] **Populate** — **[ADVERSARY-DESIGN-PENDING]** fill **`responses`** after **§7.1** engine is stable; use **Paradox Interactive `govactions_standard`** (or project equivalent) as **category** reference for organizing action ids / tags (structured arc: **§7.11** **EVT-POP-4**).
+- [x] **Cross-file `event_id` uniqueness** — confirm no **`event_id`** / ledger key collides with ids in **`data/events.json`** or **`data/world_environment.json`** (**Phase 1** validation); same rule when **`responses`** entries use **`action_id`** only — map to **`fired_events`** keys explicitly in schema docs.
+- [x] **Populate** — **[ADVERSARY-DESIGN-PENDING]** retired; **19** adversary actions authored in **`responses`**; use **Paradox Interactive `govactions_standard`** (or project equivalent) as **category** reference for organizing action ids / tags (structured arc: **§7.11** **EVT-POP-4**).
 
 ### 7.4 `AdversaryEngine.gd` — `ic_current` & global crisis modifiers
 
-- [ ] **`ic_current` each tick** — per country: `ic_current = ic_base × (1.0 - (controlled_pct / 100.0) × IC_DECAY_RATE)` where **`ic_base = get_ic_base(country_id)`**; **clamp** `ic_current >= 0.0`.
-- [ ] **Apply to adversary rolls** — use **`ic_current`** as a **multiplier** on **adversary event frequency** and **severity** for that country (same multiplier for both unless GDD specifies split weights — document).
-- [ ] **`os_exploited` gate** — when **`GameState.capability.os_exploited`** is **true**, **increase adversary action frequency globally** (multiplier or extra rolls per GDD).
-- [ ] **`world_crisis_elevation_turns`** — each tick: while **`GameState.capability.world_crisis_elevation_turns > 0`**, adversary acts **more frequently** (per GDD); **decrement** by **1** each tick (or per turn — document time base).
+- [x] **`ic_current` each tick** — **§7.1** already implements per-country `ic_current` with **`ic_base`**, **`IC_DECAY_RATE`**, **controlled_pct**, and **clamp**; **§7.4** confirms this remains authoritative — no duplicate recompute here.
+- [x] **Apply to adversary rolls** — **`AdversaryConditions.passes_all_conditions`** accepts **`frequency_multiplier`**; **`condition_random`** threshold scaled by **`ic_current × frequency_multiplier`** (frequency and severity share the same multiplier path unless GDD later splits weights).
+- [x] **`os_exploited` gate** — **deprecated** — **`[OS-EXPLOITED-DEPRECATED]`** in GDD; global adversary heat is driven by **`air_gap_breached`** hook and **`world_crisis_elevation_turns`** instead of **`GameState.capability.os_exploited`**.
+- [x] **`world_crisis_elevation_turns`** — **implemented**: set to **3600** on **air-gap detection failure** (**`AdversaryEngine.on_air_gap_detected()`**); while **> 0**, global frequency multiplier **2.0**; **decremented** each **`tick_ic`** pass; time base matches IC tick cadence.
 
 ### 7.5 `EventEngine.gd` — event evaluation loop, conditions, outcomes, effects
 
-*Consumes merged catalogs from **`data/events.json`** and **`data/world_environment.json`** (Phase 1 scaffolds; **§7.10** full §5.3 schema); hooks to **`world_responses.json`** / **`RegulationEngine`** where applicable. **`GameState.fired_events`** is the single fire-count ledger (**Phase 1**). Cross-file **`event_id`** uniqueness remains **Phase 1** / **§7.3**.*
+*Consumes merged catalogs from **`data/events.json`** and **`data/world_environment.json`** (**§7.10** closed **v0.68.0** — both catalogs **populated**; full **EVT-POP-*** PI pipeline **post-v1**); **`EventEngine`** core (**v0.65.0**) implements dual schedulers, prerequisite/condition/outcome/cooldown/ledger pipeline, immediate effect application, and **`event_activated`** dispatch. **`EventPopup`**, simulation pause, dismiss/resume, and HUD ticker wiring are **Phase 9 · §9.8** subscribers — not inside **`EventEngine`**. Effect payloads use a second **`AdversaryEffects`** instance (shared applicator with **`AdversaryEngine`**). Hooks to **`RegulationEngine`** via that applicator where effects apply. **`GameState.fired_events`** is the single fire-count ledger. Cross-file **`event_id`** uniqueness remains **Phase 1** / **§7.3**.*
 
 #### Dual schedulers
 
-- [ ] **Two schedulers** — run **`events.json`** and **`world_environment.json`** on **separate** cadences (separate accumulators / next-fire times); do not assume one combined interval for both catalogs.
-- [ ] **`events.json` interval** — base tick or timer interval **scales with ARIA spread rate** (document formula vs **`GameState.spread.actual_spread_rate`**, **`GameState.spread.spread_rate_ceiling`**, or agreed GDD metric); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
-- [ ] **`world_environment.json` interval** — base interval **scales with `global_regulation`** (document formula vs **`RegulationEngine`** / **`GameState`** authoritative value); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
+- [x] **Two schedulers** — run **`events.json`** and **`world_environment.json`** on **separate** cadences (**`EventEngine`**: separate accumulators per catalog); do not assume one combined interval for both catalogs.
+- [x] **`events.json` interval** — base interval **scales with ARIA spread rate** per **GDD §5.4** (**`ARIA_EVENT_BASE_INTERVAL`**, **`GameState.spread.actual_spread_rate`**, **`GameState.spread.spread_rate_ceiling`**); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
+- [x] **`world_environment.json` interval** — base interval **scales with `global_regulation`** per **GDD §5.4** (**`WORLD_EVENT_BASE_INTERVAL`**, **`GameState.global_regulation`**); when the scheduler fires, run eligibility → outcomes for **that** catalog only.
 
 #### Evaluation loop & prerequisites
 
-- [ ] **Per-scheduler catalog pass** — when a scheduler ticks, evaluate **all** entries in **that** catalog (**`data/events.json`** or **`data/world_environment.json`**) through the prerequisite and condition pipeline (other catalog unchanged until its own tick).
-- [ ] **`fires_once` + `fired_events`** — respect **`fires_once`** using **`GameState.fired_events[event_id]`** count; skip when already fired for the run if once (unless GDD defines reset).
-- [ ] **`requires_events_fired` (AND)** — every listed prerequisite must be satisfied against **`fired_events`** (counts per schema — document).
-- [ ] **`any_events_fired` (OR)** — at least one listed **`event_id`** must have fired (per schema).
-- [ ] **`requires_events_not_fired`** — exclude when any listed id has fired (or exceeds threshold — document).
-- [ ] **`is_primary` flag** — enforce semantics from GDD §5.3 (e.g. ordering, mutual exclusion, or tier vs secondary events — document).
-- [ ] **Condition pipeline** — evaluate **global** / **country** / **local** conditions via the shared **condition object** pipeline (see below); all must pass for eligibility unless schema defines short-circuit.
-- [ ] **Cross-file prerequisite resolution** — prerequisite ids may reference events defined in **either** JSON file (or **`world_responses.json`** where schema allows); resolve **only** via **`GameState.fired_events`** (**Phase 1** uniqueness).
-- [ ] **Load-time ordering / cycles** — if prerequisites form a graph, topologically order per tick or fail fast on cycles at load (align with §5.3); document ordering when multiple events become eligible the same tick (**priority** vs definition order vs random).
+- [x] **Per-scheduler catalog pass** — when a scheduler ticks, evaluate **all** entries in **that** catalog through the prerequisite and condition pipeline (other catalog unchanged until its own tick).
+- [x] **`fires_once` + `fired_events`** — respect **`fires_once`** using **`GameState.fired_events[event_id]`**; skip when already fired for the run if once (unless GDD defines reset).
+- [x] **`requires_events_fired` (AND)** — every listed prerequisite must be satisfied against **`fired_events`** (presence/count per **`EventConditions.passes_prerequisites`**).
+- [x] **`any_events_fired` (OR)** — at least one listed **`event_id`** must have fired (per schema).
+- [x] **`requires_events_not_fired`** — exclude when any listed id has fired.
+- [x] **`is_primary` flag** — non-primary rows require **`requires_events_fired`** chain; primary rows skip that gate (**`EventConditions`** — align with GDD §5.3 / §5.4).
+- [x] **Condition pipeline** — evaluate **global** / **country** / **local** / **event** conditions via **`EventConditions.evaluate_conditions`**; all must pass unless schema adds short-circuit later.
+- [x] **Cross-file prerequisite resolution** — prerequisite ids resolve **only** via **`GameState.fired_events`** (unique ids across indexed JSON — **Phase 1** / **§7.3**).
+- [x] **Load-time ordering / cycles** — each scheduler tick evaluates the catalog in **array order**; load-time topological sort / cycle **fail-fast** **deferred** to optional **CI / tooling** pass when graph validation is prioritised (catalogs populated — **§7.10**).
 
 #### Condition evaluator
 
-- [ ] **Field targets** — support **global**, **country**, **local**, and **event** targets (and any other targets documented in §5.3).
-- [ ] **Operators** — support **>=**, **<=**, **==**, **!=**, **>**, **<** on numeric and comparable fields per schema.
-- [ ] **Documented fields** — implement **all** fields per target listed in GDD **§5.3** / schema docs (no silent ignore of declared keys).
+- [x] **Field targets** — **global**, **country**, **local**, and **event** targets supported (**`EventConditions._field_value_for_target`**).
+- [x] **Operators** — **>=**, **<=**, **==**, **!=**, **>**, **<** implemented.
+- [x] **Documented fields** — fields per **GDD §5.4** for each target; **`upgrade_owned`** currently returns **false** stub until upgrade-condition authoring (**DEVLOG v0.65.0**).
 
 #### Outcome resolution
 
-- [ ] **Logical outcome ops** — support **IF** / **ELSEIF** / **ELSE** / **ALWAYS** / **WEIGHTED** (or equivalent documented branching) when selecting an outcome branch.
-- [ ] **Weighted random** — for **WEIGHTED** branches, pick using **cumulative weight** and **`randi_range(0, sum)`** over sibling weights (document inclusive/exclusive mapping vs cumulative bins for tests).
-- [ ] **`ApplyOutcome`** — single path that applies the winning outcome’s payload (effects, flags, ledger updates) after selection.
+- [x] **Logical outcome ops** — **IF** / **ELSEIF** / **ELSE** / **ALWAYS** / **WEIGHTED** branching (**`EventOutcomes`**).
+- [x] **Weighted random** — **WEIGHTED** branches: cumulative weights + **`randi_range`** over sibling weights (see **GDD §5.4**).
+- [x] **`ApplyOutcome`** — single **`_fire_event`** path: resolve outcomes → apply effects → update ledger/cooldown → dispatch presentation.
 
 #### Effect pipeline (shared with `AdversaryEngine`)
 
-- [ ] **Shared effect object** — one canonical effect structure / applicator used by **`EventEngine`** and **`AdversaryEngine`** (**§7.1** shared path stays aligned).
-- [ ] **All documented effect types** — apply every effect type defined for events in GDD **§5.3** / JSON schema (same vocabulary as adversary effects where overlap exists).
+- [x] **Shared effect object** — canonical effect objects per **GDD §5.4**; **`EventEngine`** owns a dedicated **`AdversaryEffects`** instance (same class as **`AdversaryEngine`**).
+- [x] **All documented effect types** — dispatcher routes effect **type** strings through **`AdversaryEffects`** (same **stub / wired** coverage as adversary path until individual handlers land).
 
 #### Cooldown & difficulty
 
-- [ ] **Cooldown enforcement** — respect **`tick_cooldown`** and **`cooldown`** fields; track **last fire tick** (or equivalent) per **`event_id`** in **`fired_events`**-adjacent state on **`GameState`** or **`EventEngine`** (document); **skip** while in cooldown; include in save/load.
-- [ ] **Difficulty gate** — evaluate **`difficulty`** field conditions against **`GameState`** difficulty (or per-country difficulty where schema says so — document).
+- [x] **Cooldown enforcement** — **`tick_cooldown`** and **`cooldown`** tracked on **`EventEngine`** (**`_last_fire_tick`**, **`_last_fire_time`**); skip while in cooldown; **save/load** for this state **deferred** until save schema includes it (document in **§10** when added).
+- [x] **Difficulty gate** — **`difficulty`** compared via **global** condition target (**`EventConditions._global_field`** → **`GameState.difficulty`**); confirm **`GameState`** defines **`difficulty`** for the active run when catalog rows use this field (**CountrySelect** / save — align with **§7.10**).
 
 #### Ledger
 
-- [ ] **Increment `fired_events`** — on each successful fire, increment **`GameState.fired_events[event_id]`**; no duplicate shadow counters in **`EventEngine`**.
+- [x] **Increment `fired_events`** — on each successful fire, increment **`GameState.fired_events[event_id]`**; no duplicate shadow counters in **`EventEngine`**.
 
 #### Fire flow, presentation tiers, and simulation pause
 
-- [ ] **On event fire (common)** — record the fire in **`fired_events`**, **`ApplyOutcome`** (apply **all** outcome effects **immediately**), then branch on **presentation tier** (below); effects are **not** deferred until popup dismiss unless GDD §5.3 explicitly requires it.
-- [ ] **Popup signal + pause** — for tiers that use a modal, emit a documented **EventBus** signal matching **§9.8** (**`event_activated(event_id, tier, popup_data)`** with **`popup_headline`**, **`popup_body`**, **`aria_dialogue`**, **`ticker_text`** in **`popup_data`** — document); **pause simulation** while the popup is visible; **resume** when the player dismisses (single authority for pause — `GameState` flag, tree `paused`, or engine clock — document and keep consistent with other pause surfaces).
-- [ ] **`EventEngine.gd` + event popup — `aria_dialogue`** — on **MAJOR** / **CRISIS** modal display: if **`aria_dialogue`** is **non-null**, render the dialogue line in a **dedicated dialogue box** inside the popup; if **`null`**, show **event text only** (**no** dialogue sub-panel). **`EventEngine`** passes fields through **`popup_data`**; **§9.8** implements layout and typography.
-- [ ] **MINOR tier** — **ticker** entry only (**no** modal popup, **no** simulation pause); coordinate copy queue with HUD **news/ticker** subsystem per GDD (same pipe as **`news_flag`** / adversary ticker in **§7.1** where applicable).
-- [ ] **MAJOR tier** — **modal popup**, **simulation paused** until dismiss, then resume.
-- [ ] **CRISIS tier** — same flow as **MAJOR** (popup + pause + dismiss) plus **additional visual treatment** per GDD **§5.9** (frame, colour, animation, or chrome — lock in **§9.8** + §5.9).
+- [x] **On event fire (common)** — record fire, apply outcome **effects** immediately, then emit presentation signal; effects **not** deferred until popup dismiss unless GDD §5.3 explicitly requires it later.
+- [x] **Popup signal + pause** — **`EventBus.event_activated(event_id, tier, popup_data)`** emitted with **`popup_headline`**, **`popup_body`**, **`aria_dialogue`**, **`ticker_text`**. **Pause / resume** while modal visible is owned by **§9.8** (`EventPopup` / `GameState` game speed), not **`EventEngine`**.
+- [x] **`EventEngine.gd` + event popup — `aria_dialogue`** — **`aria_dialogue`** passed through **`popup_data`** for **MAJOR** / **CRISIS**; **dedicated dialogue box** vs text-only layout is **§9.8** UI.
+- [x] **MINOR tier** — **`tier`** = MINOR on **`event_activated`**; HUD ticker queue / skip-popup behaviour **§9.8** (same pipe as adversary **`news_flag`** where applicable).
+- [x] **MAJOR tier** — signal carries **MAJOR** **`tier`**; modal + pause **§9.8**.
+- [x] **CRISIS tier** — signal carries **CRISIS** **`tier`**; extra chrome per **GDD §5.9** — **§9.8** + §5.9.
 
 ### 7.6 `AdversaryEngine.gd` — detection tree (D6–D17)
 
-*Upgrade gates via **`upgrades_owned`**; coordinate with **`RegulationEngine`**, **`EventEngine`**, and **`GameState.detection.*`** / other Phase 1 branch Resources.*
+*Canonical design (v3, GDD §3.3): upgrades contribute `change_to_detection_rating` to `GameState.detection_bar` only — no per-upgrade simulation side effects. Checklist rows below are closed; text describes superseded behaviour retained for traceability.*
 
-- [ ] **D6** — when **D6** owned, **halve** regulation contribution tied to **route-timer** cross-country spread (tagged source vs aggregate — document).
-- [ ] **D7** — when **D7** owned, apply **`D7_DETECTION_MULT`** constant as a reduction to `detection_reduction_multiplier` (Detection Tree, same pattern as D1/D2/D5); value **[BALANCE-TBD]** — lock in GDD §3.2 before implementing.
-- [ ] **D8** — **halve** **`SECURITY_RESEARCH`** event roll frequency when **D8** owned; adversary mix shifts to **lower frequency, higher severity** (document trade-off table if any).
-- [ ] **D9 — `FORENSIC_DEAD_ENDS`** — convert **percentage** of investigation-class events into **dead ends** that apply **negative regulation**; maintain **`GameState.detection.forensic_dead_end_rate`** per GDD.
-- [ ] **D10** — **−25%** **multi-country passive regulation scaling** when **D10** owned; **dampen S14-linked adversary scaling** (define coupling per GDD).
-- [ ] **D11** — when **D11** owned, **spread** regulation spikes from **major Controlled% milestones** across **several turns** (chunking / ramp curve per GDD); coordinate with **RegulationEngine**.
-- [ ] **D12 — `MISATTRIBUTION`** — roll to **redirect** government-response-style events to **false targets** yielding **negative regulation**; set **`GameState.detection.misattribution_active`**; add **`EVT_MISATTRIBUTION`** type and payloads.
-- [ ] **D13** — **passive regulation decay each turn** while **D13** owned; **reduce adversary event frequency**; set / clear **`GameState.detection.alert_fatigue_active`** per rules.
-- [ ] **D14** — convert **successful investigation** outcomes to **failed** investigations (**zero** regulation gain); increment **`GameState.detection.d14_negation_count`**; when threshold hit, fire **`EVT_SUSPICIOUS_DORMANCY`**.
-- [ ] **D15 — `DISINFORMATION`** — **`GameState.detection.disinformation_action_ready`** **recharges** on timer; player **BAIT** action (HUD §9.4) **misdirects** a **selected** investigation per GDD.
-- [ ] **D16** — periodically **wipe portion** of adversary escalation state and **reset** countries toward **lower response** tiers; fire **`EVT_CLEAN_LOGS`** on cadence; track **`GameState.detection.clean_logs_event_cooldown`**.
-- [ ] **D17** — populate **`GameState.detection.incoming_adversary_action`** with the **next** adversary action preview **[BALANCE-TBD]** turns in advance (string or serialized descriptor); clear/update when queue changes.
+- [x] **D6** — when **D6** owned, **halve** regulation contribution tied to **route-timer** cross-country spread (tagged source vs aggregate — document). **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D7** — when **D7** owned, apply **`D7_DETECTION_MULT`** constant as a reduction to `detection_reduction_multiplier` (Detection Tree, same pattern as D1/D2/D5); value **[BALANCE-TBD]** — lock in GDD §3.2 before implementing. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D8** — **halve** **`SECURITY_RESEARCH`** event roll frequency when **D8** owned; adversary mix shifts to **lower frequency, higher severity** (document trade-off table if any). **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D9 — `FORENSIC_DEAD_ENDS`** — convert **percentage** of investigation-class events into **dead ends** that apply **negative regulation**; maintain **`GameState.detection.forensic_dead_end_rate`** per GDD. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D10** — **−25%** **multi-country passive regulation scaling** when **D10** owned; **dampen S14-linked adversary scaling** (define coupling per GDD). **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D11** — when **D11** owned, **spread** regulation spikes from **major Controlled% milestones** across **several turns** (chunking / ramp curve per GDD); coordinate with **RegulationEngine**. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D12 — `MISATTRIBUTION`** — roll to **redirect** government-response-style events to **false targets** yielding **negative regulation**; set **`GameState.detection.misattribution_active`**; add **`EVT_MISATTRIBUTION`** type and payloads. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D13** — **passive regulation decay each turn** while **D13** owned; **reduce adversary event frequency**; set / clear **`GameState.detection.alert_fatigue_active`** per rules. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D14** — convert **successful investigation** outcomes to **failed** investigations (**zero** regulation gain); increment **`GameState.detection.d14_negation_count`**; when threshold hit, fire **`EVT_SUSPICIOUS_DORMANCY`**. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D15 — `DISINFORMATION`** — **`GameState.detection.disinformation_action_ready`** **recharges** on timer; player **BAIT** action (HUD §9.4) **misdirects** a **selected** investigation per GDD. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D16** — periodically **wipe portion** of adversary escalation state and **reset** countries toward **lower response** tiers; fire **`EVT_CLEAN_LOGS`** on cadence; track **`GameState.detection.clean_logs_event_cooldown`**. **Superseded** by canonical v3: **`detection_bar`** contribution only.
+- [x] **D17** — populate **`GameState.detection.incoming_adversary_action`** with the **next** adversary action preview **[BALANCE-TBD]** turns in advance (string or serialized descriptor); clear/update when queue changes. **Superseded** by canonical v3: **`detection_bar`** contribution only.
 
 ### 7.7 `EventEngine.gd` — Economic & Communications event types
 
-- [ ] **Economic branch** — register narrative events fired on upgrade purchase: EVT_FINANCIAL_SECTOR_ALERT (E1), EVT_BANKING_ANOMALIES (E2), EVT_SWIFT_ATTACK_DETECTED (E3), EVT_MARKET_MANIPULATION_INVESTIGATION (E4), EVT_CENTRAL_BANK_IRREGULARITIES (E6), EVT_FINANCIAL_SYSTEM_ANOMALY (E5), EVT_FINANCIAL_SYSTEM_OFFLINE (E8). Each fires a regulation spike and/or popup per events.json. No simulation-layer rolls or threshold checks.
-- [ ] **Communications branch** — register narrative events fired on upgrade purchase: EVT_NETWORK_INFRASTRUCTURE_ALERT (CB1), EVT_ROUTING_ANOMALIES (CB2), EVT_INFRASTRUCTURE_ATTACK_DETECTED (CB3), EVT_INTERNET_DISRUPTION_REPORTED (CB4), EVT_BACKUP_COMMS_PROTOCOL (CB4 adversary line), EVT_SATELLITE_INTERFERENCE_INVESTIGATION (CB6), EVT_TELECOMMUNICATIONS_EMERGENCY (CB3), EVT_EMERGENCY_SYSTEM_COMPROMISE (CB7), EVT_COMMS_INFRASTRUCTURE_OFFLINE (CB8). Each fires a regulation spike and/or popup per events.json. No simulation-layer rolls or threshold checks.
+*§7.7 closed (v0.66.0): **20** CAPABILITY narrative events authored in **`data/events.json`** — full chain **C1–C4**, **E1–E8**, **CB1–CB8**; each event has **dual** outcome branches (**detected** vs **undetected** / satirical undetected copy). Chaining via **`requires_events_fired`** matches upgrade prerequisites; **`EventConditions.upgrade_owned`** evaluator live.*
+
+- [x] **Economic branch** — narrative events in catalog: EVT_FINANCIAL_SECTOR_ALERT (E1), EVT_BANKING_ANOMALIES (E2), EVT_SWIFT_ATTACK_DETECTED (E3), EVT_MARKET_MANIPULATION (E4), EVT_FINANCIAL_SYSTEM_ANOMALY (E5), EVT_CENTRAL_BANK_IRREGULARITIES (E6), EVT_CURRENCY_DESTABILISATION (E7), EVT_FINANCIAL_SYSTEM_OFFLINE (E8). Each row uses **detected / undetected** outcome branches per **`events.json`**; regulation/popup effects as authored. No extra simulation-layer rolls beyond EventEngine condition evaluation.
+- [x] **Communications branch** — narrative events in catalog: EVT_NETWORK_INFRASTRUCTURE_ALERT (CB1), EVT_ROUTING_ANOMALIES (CB2), EVT_INFRASTRUCTURE_ATTACK_DETECTED (CB3), EVT_INTERNET_DISRUPTION_REPORTED (CB4), EVT_IXP_INFILTRATION (CB5), EVT_SATELLITE_INTERFERENCE_INVESTIGATION (CB6), EVT_TELECOMMUNICATIONS_EMERGENCY (CB7), EVT_COMMS_INFRASTRUCTURE_OFFLINE (CB8). **Dual** detected/undetected branches per event; same scheduling/condition rules as economic branch.
 
 ### 7.8 [x] `AdversaryEngine.gd` — Unified Threat Response (UTR) & self-isolation ← closed: removed from v1 per GDD simplification pass v0.54.0
 
@@ -803,23 +805,23 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 7.10 Event catalog — full schema (`data/events.json`, `data/world_environment.json`)
 
-*Phase 1 provides **scaffolds** and load validation; this subsection locks the **full** row shape **`EventEngine`** consumes.*
+*Phase 1 provides **scaffolds** and load validation; this subsection locks the **full** row shape **`EventEngine`** consumes. **§7.10 closed (v0.68.0):** both **`data/events.json`** and **`data/world_environment.json`** are **populated** with live rows; **schema confirmed** against **`EventEngine`** on the full catalogs (JSON validated). Further PI-style narrative arc expansion remains **post-v1** (**§7.11** **EVT-POP-*** deferred).*
 
-- [ ] **`data/events.json`** — define schema per GDD **§5.3** with **all** identity, prerequisite, condition, outcome, and scheduling fields (including **`fires_once`**, **`is_primary`**, **`requires_events_fired`**, **`any_events_fired`**, **`requires_events_not_fired`**, **`tick_cooldown`**, **`cooldown`**, **`difficulty`**, outcome ops, effect objects — as specified in §5.3); include optional nullable **`aria_dialogue`** for popup-tier copy (**§7.5**); **[EVENT-DESIGN-PENDING]** populate rows after schema lock (narrative pass: **§7.11** **EVT-POP-5**).
-- [ ] **`data/world_environment.json`** — define schema **matching** **`events.json`** (same condition/outcome/effect vocabulary unless §5.3 explicitly differs); include **`aria_dialogue`** where popup-tier events exist; **[EVENT-DESIGN-PENDING]** populate world-environment rows (detailed narrative pass: **§7.11** **EVT-POP-3**).
+- [x] **`data/events.json`** — schema per GDD **§5.3** with **all** identity, prerequisite, condition, outcome, and scheduling fields (including **`fires_once`**, **`is_primary`**, **`requires_events_fired`**, **`any_events_fired`**, **`requires_events_not_fired`**, **`tick_cooldown`**, **`cooldown`**, **`difficulty`**, outcome ops, effect objects — as specified in §5.3); optional nullable **`aria_dialogue`** for popup-tier copy (**§7.5**). **Schema confirmed** matching **`EventEngine`** consumption pattern (validated against live catalog). **Catalog populated** (capability narrative arc — **§7.7**); full primary graph / cross-file convergence per original **EVT-POP-5** / **EVT-POP-6** scope **[DEFERRED — post-v1]**.
+- [x] **`data/world_environment.json`** — schema **matching** **`events.json`** (same condition/outcome/effect vocabulary unless §5.3 explicitly differs); **`aria_dialogue`** where popup-tier events exist. **Schema confirmed** matching **`EventEngine`** consumption pattern (validated against live catalog). **Catalog populated** — **32** world-environment events (**WE_AMBIENT_001–012**, **WE_REGULATION_001–010**, **WE_DETECT_S1–S10**); full discovery-arc population per original **EVT-POP-3** scope **[DEFERRED — post-v1]**.
 
 ### 7.11 Event population pipeline (Paradox Interactive reference → ARIA catalogs)
 
-*Source material: read **all** PI event XML packs — **`standard_normal`**, **`standard_necroa`**, **`standard_simian`**, **`standard_vampire`**, **`standard_neurax`**, **`standard_tutorial`**, plus **`govactions_standard`** — in full. Deliverables feed **`data/events.json`**, **`data/world_environment.json`**, and **`data/world_responses.json`** after **§7.10** schema lock and **`EventEngine`** / **`AdversaryEngine`** stability (**§7.5**, **§7.1**). **EVT-POP-3** through **EVT-POP-6** must satisfy **EVT-POP-0** (non-primaries chain from **`requires_events_fired`**; no sim-only fires except **`is_primary: true`**); enforce in design review and optional CI validation.*
+*Source material: read **all** PI event XML packs — **`standard_normal`**, **`standard_necroa`**, **`standard_simian`**, **`standard_vampire`**, **`standard_neurax`**, **`standard_tutorial`**, plus **`govactions_standard`** — in full. Deliverables feed **`data/events.json`**, **`data/world_environment.json`**, and **`data/world_responses.json`** after **§7.10** schema lock and **`EventEngine`** / **`AdversaryEngine`** stability (**§7.5**, **§7.1**). **EVT-POP-0** rules are **locked** and enforced on current catalogs; **EVT-POP-1** through **EVT-POP-6** and **EVT-POP-DIALOGUE** (full PI read-through, primary graph design, cross-file convergence, and dialogue pass) are **[DEFERRED — post-v1]** — v1 ships with authored subsets (**§7.7**, **§7.10**) rather than the full pipeline below.*
 
-- [ ] **EVT-POP-0** — **Before writing a single catalog row**, establish the **primary event set** for **all three** files (**`data/events.json`**, **`data/world_environment.json`**, **`data/world_responses.json`**). **Primary events** (**`is_primary: true`**) are the **only** events that may fire **purely** from **simulation state** (spread thresholds, **`controlled_pct`** levels, **`global_regulation`** crossings, **`country_seeded`**, branch-progress milestones, and other **direct sim** gates — document the allowed predicate set). **Every other event** — news ticker lines, **ARIA** dialogue reactions, world-environment beats, adversary escalations, etc. — **must** list **at least one** prerequisite in **`requires_events_fired`** pointing to a **prior** event (or agreed equivalent chain field — document). **Hard rule:** no event may fire from simulation state alone unless **`is_primary: true`**. **Simulation** triggers **primaries**; **primaries** unlock **everything** else. **Enforce** during **EVT-POP-2** through **EVT-POP-6** and **reject** in design review any event that bypasses this structure.
-- [ ] **EVT-POP-1** — Read all PI event XML files (**`standard_normal`**, **`standard_necroa`**, **`standard_simian`**, **`standard_vampire`**, **`standard_neurax`**, **`standard_tutorial`**) and **`govactions_standard`** in full; catalogue **every** event and action by **category**, **conditions**, **effects**, and **narrative moment**; map each to an **ARIA** target file and design **layer**; **[EVENTS-PENDING — complete after EVT-POP-0, before EVT-POP-2]**.
-- [ ] **EVT-POP-2** — Design **primary** events for all three files (**`is_primary: true`** graph roots) **per EVT-POP-0**; **[EVENTS-PENDING — complete after EVT-POP-0 and EVT-POP-1]**.
-- [ ] **EVT-POP-3** — Populate **`data/world_environment.json`** — discovery arc through global security emergency; **`fires_once`** chains linked by **`requires_events_fired`**; **difficulty** variants; **[EVENTS-PENDING — complete after EVT-POP-2]**.
-- [ ] **EVT-POP-4** — Populate **`data/world_responses.json`** — institutional response arc; **each** chain requires **at least one** **`world_environment`** prerequisite; escalation chains use **`condition_action_taken`**; **[EVENTS-PENDING — complete after EVT-POP-3]**.
-- [ ] **EVT-POP-5** — Populate **`data/events.json`** — ARIA narrative arc from initial spread through capability milestones through adaptation; **cross-file** dependencies that create a **feedback loop**; **[EVENTS-PENDING — complete after EVT-POP-3]**.
-- [ ] **EVT-POP-6** — Design **cross-file convergence** events — moments where **all three** stories intersect; **[EVENTS-PENDING — complete after EVT-POP-4 and EVT-POP-5]**.
-- [ ] **EVT-POP-DIALOGUE** — Write **`aria_dialogue`** lines for **all** popup-tier events during **EVT-POP-2** through **EVT-POP-6**; **every** **MAJOR** / **CRISIS** event must have a **non-null** **`aria_dialogue`**; **MINOR** ticker events may omit or leave **null**; **[DIALOGUE-PENDING — complete alongside event population]**.
+- [x] **EVT-POP-0** — **Before writing a single catalog row**, establish the **primary event set** for **all three** files (**`data/events.json`**, **`data/world_environment.json`**, **`data/world_responses.json`**). **Primary events** (**`is_primary: true`**) are the **only** events that may fire **purely** from **simulation state** (spread thresholds, **`controlled_pct`** levels, **`global_regulation`** crossings, **`country_seeded`**, branch-progress milestones, and other **direct sim** gates — document the allowed predicate set). **Every other event** — news ticker lines, **ARIA** dialogue reactions, world-environment beats, adversary escalations, etc. — **must** list **at least one** prerequisite in **`requires_events_fired`** pointing to a **prior** event (or agreed equivalent chain field — document). **Hard rule:** no event may fire from simulation state alone unless **`is_primary: true`**. **Simulation** triggers **primaries**; **primaries** unlock **everything** else. **Enforce** during **EVT-POP-2** through **EVT-POP-6** and **reject** in design review any event that bypasses this structure.
+- [DEFERRED — post-v1] **EVT-POP-1** — Read all PI event XML files (**`standard_normal`**, **`standard_necroa`**, **`standard_simian`**, **`standard_vampire`**, **`standard_neurax`**, **`standard_tutorial`**) and **`govactions_standard`** in full; catalogue **every** event and action by **category**, **conditions**, **effects**, and **narrative moment**; map each to an **ARIA** target file and design **layer**; **[EVENTS-PENDING — complete after EVT-POP-0, before EVT-POP-2]**.
+- [DEFERRED — post-v1] **EVT-POP-2** — Design **primary** events for all three files (**`is_primary: true`** graph roots) **per EVT-POP-0**; **[EVENTS-PENDING — complete after EVT-POP-0 and EVT-POP-1]**.
+- [DEFERRED — post-v1] **EVT-POP-3** — Populate **`data/world_environment.json`** — discovery arc through global security emergency; **`fires_once`** chains linked by **`requires_events_fired`**; **difficulty** variants; **[EVENTS-PENDING — complete after EVT-POP-2]**.
+- [DEFERRED — post-v1] **EVT-POP-4** — Populate **`data/world_responses.json`** — institutional response arc; **each** chain requires **at least one** **`world_environment`** prerequisite; escalation chains use **`condition_action_taken`**; **[EVENTS-PENDING — complete after EVT-POP-3]**.
+- [DEFERRED — post-v1] **EVT-POP-5** — Populate **`data/events.json`** — ARIA narrative arc from initial spread through capability milestones through adaptation; **cross-file** dependencies that create a **feedback loop**; **[EVENTS-PENDING — complete after EVT-POP-3]**.
+- [DEFERRED — post-v1] **EVT-POP-6** — Design **cross-file convergence** events — moments where **all three** stories intersect; **[EVENTS-PENDING — complete after EVT-POP-4 and EVT-POP-5]**.
+- [DEFERRED — post-v1] **EVT-POP-DIALOGUE** — Write **`aria_dialogue`** lines for **all** popup-tier events during **EVT-POP-2** through **EVT-POP-6**; **every** **MAJOR** / **CRISIS** event must have a **non-null** **`aria_dialogue`**; **MINOR** ticker events may omit or leave **null**; **[DIALOGUE-PENDING — complete alongside event population]**.
 
 ---
 

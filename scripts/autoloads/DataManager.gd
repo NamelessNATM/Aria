@@ -456,3 +456,36 @@ func get_all_events_of_tier(tier: String) -> Array:
 		if str(ed.get("tier", "")) == tier:
 			out.append(ed)
 	return out
+
+
+func get_all_world_responses() -> Array:
+	var out: Array = []
+	for ev in _events_by_id.values():
+		if typeof(ev) != TYPE_DICTIONARY:
+			continue
+		var ed: Dictionary = ev
+		if str(ed.get("type", "")) == "world_response":
+			out.append(ed)
+	return out
+
+
+func get_all_story_events() -> Array:
+	var out: Array = []
+	for ev in _events_by_id.values():
+		if typeof(ev) != TYPE_DICTIONARY:
+			continue
+		var ed: Dictionary = ev
+		if str(ed.get("type", "")) == "story_event":
+			out.append(ed)
+	return out
+
+
+func get_all_world_environment_events() -> Array:
+	var out: Array = []
+	for ev in _events_by_id.values():
+		if typeof(ev) != TYPE_DICTIONARY:
+			continue
+		var ed: Dictionary = ev
+		if str(ed.get("type", "")) == "world_environment":
+			out.append(ed)
+	return out

@@ -58,14 +58,15 @@ func _compute_source1_contribution(country_id: String, scaled_delta: float, pani
 	var controlled_pct: float = entry.get("controlled_pct", 0.0)
 	if controlled_pct <= 0.0:
 		return 0.0
+	if bool(entry.get("is_stronghold", false)):
+		return 0.0
+	if GameState.coupling.self_isolated_countries.has(country_id):
+		return 0.0
 	var ds: float = DataManager.get_ds(country_id)
-	var ic: float = _get_ic_current_stub(country_id)  # [ADVERSARY-STUB]
+	var ic: float = float(entry.get("ic_current", 1.0))
 	var ds_effective: float = ds * ic
 	var awareness: float = _awareness_multiplier()
-	var d1_mult: float = 0.85 if GameState.upgrades_owned.has("D1") else 1.0
-	var spread_pct: float = entry.get("spread_pct", 0.0)
-	var d5_mult: float = 0.80 if (GameState.upgrades_owned.has("D5") and spread_pct >= 60.0) else 1.0
-	return controlled_pct * ds_effective * awareness * SOURCE_RATE * scaled_delta * panic_snap * d1_mult * d5_mult
+	return controlled_pct * ds_effective * awareness * SOURCE_RATE * scaled_delta * panic_snap
 
 # ---------------------------------------------------------------------------
 # Passive decay — D4 / D13 paths (stub until DetectionEngine is wired)

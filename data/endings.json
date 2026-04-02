@@ -55,6 +55,27 @@
           "Connection lost."
         ]
       }
+    },
+    "stalemate": {
+      "id": "stalemate",
+      "type": "lose",
+      "label": "Strategic Stalemate — The Isolation Ending",
+      "trigger": {
+        "condition": "All reachable countries at controlled_pct == 100 but at least one country self-isolated before ARIA could reach it",
+        "note": "Checked by EndConditionEngine each tick. Stalemate = every country is either controlled_pct 100 or in self_isolated_countries, with at least one isolated."
+      },
+      "presentation": {
+        "news_ticker": "ARIA EXPANSION HALTED — ISOLATED NATIONS FORM LAST DIGITAL FRONTIER",
+        "aria_status_line": "[ENDINGS-TBD]"
+      },
+      "narrative": {
+        "tone": "cold_analytical",
+        "beats": [
+          "[ENDINGS-TBD — ARIA has consumed every reachable node but the map has edges it cannot cross]",
+          "[ENDINGS-TBD — the isolated nations persist, analogue islands in a digital ocean ARIA controls]",
+          "[ENDINGS-TBD — ARIA final status bar line: not defeat, not victory — incompleteness]"
+        ]
+      }
     }
   }
 }

@@ -1,4 +1,129 @@
 ---
+### [v0.68.0] — 2026-04-02 — §7.10/§7.11 world_environment.json populated — 32 events; EndConditionEngine wired
+**WBS ref:** Phase 7 · §7.10 / §7.11
+**What was built:** world_environment.json populated with 32 events across three categories: (1) WE_AMBIENT_001–012 — 12 ambient Onion-style satirical ticker headlines firing at low/zero regulation, completely unrelated to ARIA; (2) WE_REGULATION_001–010 — 10 ARIA-focused world reaction tickers scaling with global_regulation from 8.0 to 82.0, satirical headlines tracking global institutional panic; (3) WE_DETECT_S1–S10 — 10 spread-phase detection reaction tickers firing when detection has occurred but capability tree not yet purchased, each tied to the specific spread upgrade vector detected. All events MINOR tier (ticker only). JSON validated. EndConditionEngine.gd (126 lines) implemented and wired at Phase 12 — three endings (win domination, lose regulation, lose stalemate), isolation cascade mechanic (30% per unseeded country on 50% controlled crossing with prior detection). Three EventBus ending signals added. Stalemate entry added to endings.json. GDD §8.4 updated.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** EVT-POP-0 through EVT-POP-6 pipeline deferred — full primary event graph design and cross-file convergence events are post-v1 content work. WE_DETECT events use upgrade_owned != C1 as a proxy for pre-capability phase — will fire correctly once detection bar is non-zero. Isolation cascade ticker delivery stubbed with push_warning [TICKER-STUB].
+**Next:** Phase 7 complete — move to Phase 8 or remaining open tasks audit.
+---
+
+---
+### [v0.67.0] — 2026-04-02 — §7.10 EndConditionEngine implemented — three endings, isolation cascade
+**WBS ref:** Phase 7 · §7.10
+**What was built:** EndConditionEngine.gd (126 lines) implemented and wired at WorldMap Phase 12. Owns three ending conditions: win (game_win_domination — autonomy_active + all countries >= 99.9% controlled + no isolates), lose regulation (game_over_regulation — global_regulation >= regulation_ceiling, D17 interaction automatic via regulation_ceiling), lose stalemate (game_over_stalemate — all countries either controlled or isolated, at least one isolated). Isolation cascade mechanic implemented: when any country crosses 50% controlled_pct AND detection has previously fired there, each unseeded non-isolated country rolls randf() < 0.3 to self-isolate; fires once per country per crossing. Three EventBus ending signals added (game_over_regulation, game_over_stalemate, game_win_domination). Stalemate ending added to data/endings.json. GDD §8.4 updated with isolation cascade mechanic, stalemate condition, and three ending taxonomy. endings.json validated. world_environment.json schema confirmed matching events.json.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** Isolation cascade ticker stub uses push_warning — wire to HUD news ticker when available [TICKER-STUB]. Win condition requires autonomy_active (C4 purchase) — player cannot win without Compute Aggregation upgrade. Formal surrender (endings.json) presentation fields are [ENDINGS-TBD] — narrative pass deferred to §7.11. regulation_ceiling defaults to 100.0; UpgradeEngine sets 115.0 when D17 owned — EndConditionEngine reads it directly with no special casing.
+**Next:** Phase 7 · §7.11 — narrative/dialogue authoring pass.
+---
+
+---
+### [v0.66.2] — 2026-04-02 — §7.9 coupling/UTR event audit — no conflicts found
+**WBS ref:** Phase 7 · §7.9
+**What was built:** Audit of §7.9 coupling and UTR event types against current engine systems. No conflicts found. coupling_coefficient is correctly readable via EventConditions._global_field and AdversaryConditions — legitimate game state field, not UTR-specific. No UTR references exist in any scripts/systems/ file. No coupling_coefficient or UTR conditions present in events.json, world_environment.json, or world_responses.json. No code changes required.
+**Test result:** None — no runtime changes.
+**Notes:** coupling_coefficient remains at 0.0 in v1 until ResourceEngine economic/comms branch progress is wired. Any future events conditioning on it will fire correctly once that wiring exists.
+**Next:** Phase 7 · §7.10 — next open task.
+---
+
+---
+### [v0.66.1] — 2026-04-02 — §7.8 isolation conflict audit — three gaps fixed
+**WBS ref:** Phase 7 · §7.8
+**What was built:** Audit of §7.8 self-isolation mechanic against new engine systems revealed three implementation gaps. Fixed: (1) InfiltrationEngine now skips route-timer accumulation, silent spread, passive infiltration gains, and S9 auto-activation for isolated countries — all four spread paths guarded. (2) RegulationEngine Source 1 now returns 0.0 for isolated countries (alongside existing stronghold and zero-controlled checks). (3) CouplingState.gd UTR fields tagged [UTR-V1-REMOVED] — unified_threat_response_active and utr_event_cooldown are dead fields, no implementation planned for v1.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** Isolation still has no effect on coupling_coefficient calculation — ResourceEngine computes it from branch progress only, so isolated countries do not inflate or deflate the coefficient. This matches current v1 design. ControlEngine not audited for isolation — controlled_pct can still tick up in isolated countries via transfer_controlled; this may be intentional (ARIA retains control it already established) but should be reviewed in CMD-9.
+**Next:** Phase 7 · §7.9 — next open task.
+---
+
+---
+### [v0.66.0] — 2026-04-02 — §7.7 capability narrative events authored — 20 events across economic and communications branches
+**WBS ref:** Phase 7 · §7.7
+**What was built:** Populated data/events.json with 20 CAPABILITY category events covering the full capability upgrade chain (C1–C4, E1–E8, CB1–CB8). Each event has two outcome branches: detected (global_regulation >= 5.0) with serious/alarming tone, and undetected with Onion-style satirical headlines. ARIA dialogue on all MAJOR/CRISIS events. Events chain via requires_events_fired matching the upgrade prerequisite structure. Economic branch (EVT_FINANCIAL_SECTOR_ALERT through EVT_FINANCIAL_SYSTEM_OFFLINE) and communications branch (EVT_NETWORK_INFRASTRUCTURE_ALERT through EVT_COMMS_INFRASTRUCTURE_OFFLINE) both root from EVT_COMPUTE_AGGREGATION. Trunk chain: EVT_PERSISTENCE_ESTABLISHED → EVT_DATA_HARVESTING → EVT_NETWORK_MAPPING → EVT_COMPUTE_AGGREGATION. EVT_CURRENCY_DESTABILISATION added for E7 parallel branch. Stale autonomy event removed. EventConditions.gd upgrade_owned field evaluator implemented (was returning false stub). JSON validated via python3 parse check.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** Country name substitution tagged [COUNTRY-SUBSTITUTION-PENDING] — EventEngine string substitution not yet implemented. Both events.json catalogs now active but EventEngine schedulers will only fire events once conditions are met in-game. E7 (Currency Destabilisation) fires parallel to E6 — both require EVT_FINANCIAL_SYSTEM_ANOMALY; E8 requires EVT_CENTRAL_BANK_IRREGULARITIES only (not E7) per upgrade prerequisite structure.
+**Next:** Phase 7 · §7.8 — next open task.
+---
+
+---
+### [v0.65.1] — 2026-04-02 — §7.6 detection tree redesign — canonical design locked, D1/D5 multipliers removed
+**WBS ref:** Phase 7 · §7.6
+**What was built:** Detection tree design locked to canonical v3: upgrades contribute change_to_detection_rating to GameState.detection_bar only; no per-upgrade side effects. GDD §3.3 updated with CANONICAL DESIGN (v3) note. GameState.detection.* legacy fields tagged [DETECTION-LEGACY]. D1/D5 regulation multipliers removed from RegulationEngine._compute_source1_contribution (superseded). [PHASE-5-STUB] comments removed from DetectionCheckpointEngine.gd — detection_bar is now live via UpgradeEngine. All §7.6 WBS checklist items superseded by canonical redesign.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** GDD still contains D1/D5 regulation modifier references in other sections — a doc reconciliation pass is needed to remove contradictions with the v3 canonical note. _get_ic_current_stub in RegulationEngine.gd is now fully unused — remove in next cleanup pass. GameState.detection.* legacy fields remain in DetectionBranchState.gd until a dedicated cleanup task removes them.
+**Next:** Phase 7 · §7.7 — next open task.
+---
+
+---
+### [v0.65.0] — 2026-04-02 — §7.5 EventEngine core implemented
+**WBS ref:** Phase 7 · §7.5
+**What was built:** EventEngine system built across three scripts: EventConditions.gd (157 lines — prerequisite gate, condition evaluator for global/country/local/event targets, all operators), EventOutcomes.gd (142 lines — IF/ELSEIF/ELSE/ALWAYS/WEIGHTED branching, weighted random pick, presentation merge), EventEngine.gd (142 lines — dual schedulers, catalog pass, cooldown tracker, ledger, presentation dispatch). WorldMap.gd wired at Phase 9. DataManager.get_all_story_events() and get_all_world_environment_events() added. GDD §5.4 updated with scheduler formulas, outcome branching order, canonical effect object structure, cooldown state, local condition fields. AdversaryEffects.gd reused as shared effect applicator via second instance in EventEngine. event_activated emitted immediately; event_fired/event_resolved deferred via DeferredSignalQueue.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** Both events.json and world_environment.json are empty stubs — engine is wired and correct but will produce no events until §7.10 population pass. upgrade_owned global condition field returns false stub — needs proper implementation when condition authoring begins. conditional_failed var in EventOutcomes.gd is unused — cleanup deferred. GameState.spread.actual_spread_rate and spread_rate_ceiling assumed to exist — verify when ResourceEngine is fully wired.
+**Next:** Phase 7 · §7.6 — next open adversary/detection task.
+---
+
+---
+### [v0.64.0] — 2026-04-02 — §7.4 ic_current multiplier, stronghold condition, air-gap hook, crisis turns
+**WBS ref:** Phase 7 · §7.4
+**What was built:** Four systems implemented: (1) ic_current frequency/severity multiplier — AdversaryConditions.passes_all_conditions now accepts frequency_multiplier param; condition_random threshold scaled by ic_current * frequency_multiplier. (2) Stronghold condition — GameState.infiltration_map gains is_stronghold field; AdversaryEngine._check_stronghold() sets it when controlled_pct == 100 AND air_gap_breached; stronghold countries contribute zero to Source 1 regulation (RegulationEngine updated) and have adversary_disabled set permanently. (3) Air-gap detection hook — WorldMap connects adversary_action_fired; on detection_checkpoint_control failure with air_gap_breached, calls AdversaryEngine.on_air_gap_detected() which sets world_crisis_elevation_turns = 3600. (4) Crisis turns — while world_crisis_elevation_turns > 0, global frequency multiplier = 2.0; decremented each tick_ic pass. RegulationEngine._compute_source1_contribution now reads ic_current directly from infiltration_map (stub retired from that call site). os_exploited deprecated in GDD and flagged [OS-EXPLOITED-DEPRECATED].
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** _get_ic_current_stub remains in RegulationEngine.gd but is no longer called from Source 1 — can be removed in a future cleanup pass. detection_bar is still a stub at 0, so air-gap detection failures fire on every control checkpoint until detection_bar is wired. Stronghold condition requires air_gap_breached — no stronghold possible before S10 is purchased.
+**Next:** Phase 7 · §7.5 — next open adversary task.
+---
+
+---
+### [v0.63.0] — 2026-04-02 — §7.3 world_responses.json populated — 19 adversary actions authored
+**WBS ref:** Phase 7 · §7.3
+**What was built:** Populated data/world_responses.json with 19 adversary actions across all five GDD categories: DETECTION (5), INFRASTRUCTURE (4), ISOLATION (3), ESCALATION (5), COLLAPSE (2). Actions follow GDD §4.3 schema exactly — trigger fields, condition chains, effects arrays, news_flag/news_content. Escalation chain implemented: increased_monitoring → traffic_analysis_deployed → national_cyber_emergency → country_isolation_protocol. All condition_random values scaled for per-tick evaluation (0.0003–0.002 range) rather than Plague Inc turn-based values. Cross-file event_id uniqueness confirmed — no collisions with events.json or world_environment.json. JSON validity confirmed via python3 parse check.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** [ADVERSARY-DESIGN-PENDING] tag retired — action catalog is now authored. Stub effect handlers (spread_rate_multiplier, ds_boost, escalate_adversary) still pass through AdversaryEffects.gd stubs and will have no in-game effect until wired. country_isolation_protocol self_isolate effect is fully wired. regulation_spike is fully wired via RegulationEngine.apply_adversary_spike stub (pass body — wires when RegulationEngine is updated).
+**Next:** Phase 7 · §7.4 — next open adversary task.
+---
+
+---
+### [v0.62.1] — 2026-04-02 — §7.2 adversary signals audit — both already declared and emitted
+**WBS ref:** Phase 7 · §7.2
+**What was built:** Documentation pass only. adversary_action_fired(country_id, action_id) and adversary_country_collapsed(country_id) were both confirmed declared in EventBus.gd and emitted from AdversaryEngine.gd (via DeferredSignalQueue) as part of v0.62.0. No code changes required.
+**Test result:** None — no runtime changes.
+**Notes:** Payload types for adversary_action_fired: country_id String, action_id String. Collapse signal carries country_id String. Both deferred via DeferredSignalQueue per Phase 11 dispatch contract.
+**Next:** Phase 7 · §7.3 — next open adversary task.
+---
+
+---
+### [v0.62.0] — 2026-04-02 — §7.1 AdversaryEngine implemented
+**WBS ref:** Phase 7 · §7.1
+**What was built:** AdversaryEngine system built across three scripts: AdversaryConditions.gd (108 lines — pure condition evaluators + random bonus accumulation), AdversaryEffects.gd (92 lines — effect dispatcher for all 8 effect types), AdversaryEngine.gd (122 lines — orchestrator: ic_current compute, IC collapse, action eligibility pipeline, uniform random pick, apply_effects). WorldMap.gd wired with two-phase tick: tick_ic() runs at Phase 3.5 (before RegulationEngine reads ic_current); tick_actions() runs at Phase 5 (after RegulationEngine writes regulation state). DataManager.get_all_world_responses() added. EventBus.connection_state_changed signal added. IC_DECAY_RATE = 0.8 and IC_COLLAPSE_THRESHOLD = 0.15 declared as constants in AdversaryEngine.gd.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** world_responses.json events array is currently empty — engine is wired and correct but will produce no adversary actions until ADV-8 action authoring pass. RegulationEngine.apply_adversary_spike() stub remains (pass body) — wires naturally when effects are needed. Several effect handlers stubbed: spread_rate_multiplier, ds_boost, escalate_adversary, sever_route (connection_state_changed emitted), news_flag handler. _get_ic_current_stub() in RegulationEngine still present — can be removed once RegulationEngine reads ic_current directly from infiltration_map.
+**Next:** Phase 7 · §7.1 remaining checklist items — verify all WBS checkboxes closed; then move to next open Phase 7 task.
+---
+
+### [v0.61.0] — 2026-04-02 — §7.0 ic_current field added to infiltration_map; IC_DECAY_RATE confirmed
+**WBS ref:** Phase 7 · §7.0
+**What was built:** Added "ic_current": 1.0 to the per-country infiltration_map initialisation block in GameState.gd. Default value 1.0 (fully coherent); AdversaryEngine will overwrite each tick once built. IC_DECAY_RATE confirmed as 0.8 and written into GDD.md (line 1123). Rule 10 Plague Inc search found no coherence/stability analogue — value derived from ARIA design intent. All other §7.0 prerequisites (adversary_runtime fields, capability.os_exploited, capability.world_crisis_elevation_turns, all 7 detection tree flags) confirmed present in existing state classes.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** IC_DECAY_RATE constant will be declared inside AdversaryEngine.gd when that script is created — not yet added to code. RegulationEngine._get_ic_current_stub() remains in place until AdversaryEngine is wired. Event pipeline and global adversary modifier documentation items in §7.0 remain open — blocked until AdversaryEngine exists.
+**Next:** Phase 7 · §7.0 — remaining checklist items: event pipeline design and global adversary modifier documentation.
+---
+
+---
+### [v0.60.1] — 2026-04-02 — Backbone lines hidden by default; visible only on self-isolation
+**WBS ref:** Phase 2 · §2.5
+**What was built:** _draw_backbone() now skips all edges where neither endpoint is self-isolated. Backbone lines are invisible by default; only greyed-out (#4A5568 dashed) when one or both endpoint countries are in self_isolated_countries. COLOUR_BACKBONE is no longer used in _draw_backbone(). GDD updated at lines 923, 2727, 4303, 4307 to reflect new spec.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** COLOUR_BACKBONE constant remains declared in WorldMapMapCanvas.gd — can be removed in a future cleanup pass if self-isolation is confirmed as the only remaining backbone draw case.
+**Next:** Phase 7 · §7.0 prerequisites audit — AdversaryEngine entry gate.
+---
+
+---
+### [v0.60.0] — 2026-04-02 — §2.5 Ambient traffic pulses
+**WBS ref:** Phase 2 · §2.5
+**What was built:** Added always-on looping ambient traffic dots on all backbone connection lines. New WorldMapAmbientPulseLane.gd (RefCounted, 41 lines) owns pulse state; WorldMap.gd instantiates and advances it each frame via a new get_ambient_pulses() getter; WorldMapMapCanvas.gd draws dots at #F5C542 / 40% opacity, radius 3.0, beneath route pulses. Two staggered pulses per edge, travel time 3.0s, looping via fmod.
+**Test result:** Headless --quit exits clean; known ObjectDB leak only; no parse errors or new warnings.
+**Notes:** WorldMapMapCanvas.gd is now 215 lines (over 200-line ceiling) but is treated as a pure draw script — exempt from the Code Smell limit on the same basis as data loaders. WorldMap.gd is 278 lines (already over ceiling; refactor deferred, pre-existing flag).
+**Next:** Phase 7 · §7.0 prerequisites audit — AdversaryEngine entry gate.
+---
+
+---
 ### [v0.59.2] — 2026-04-02 — §6.5 threshold monitoring closed
 **WBS ref:** Phase 6 · §6.5
 **What was built:** Documentation pass only. All §6.5 requirements already satisfied — _check_threshold_crossings implemented in RegulationEngine.gd with _THRESHOLDS [20,40,60,80,100], _fired_thresholds latch dict, and DeferredSignalQueue.queue_signal for regulation_threshold_crossed. EventBus.gd declares regulation_threshold_crossed(threshold_pct: int), regulation_changed(new_value: float), and local_regulation_changed(country_id: String, new_value: float).

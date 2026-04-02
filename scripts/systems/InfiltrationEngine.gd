@@ -23,10 +23,9 @@ func tick(delta: float) -> void:
 	_tick_drift_actual_spread_rate(scaled_delta)
 	_apply_infiltration_gains(scaled_delta)
 	_tick_route_timers(scaled_delta)
-	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
-	if "S8" in owned:
+	if GameState.upgrades_owned.has("S8"):
 		_tick_silent_spread_layer(scaled_delta)
-	if "S9" in owned:
+	if GameState.upgrades_owned.has("S9"):
 		_tick_s9_auto_activation()
 
 
@@ -69,29 +68,25 @@ func _compute_local_spread_rate(country_id: String, scaled_delta: float) -> floa
 
 # GDD §2.2 — snowball multiplier uses k=4 or k=5 with S2 (WiFi Proximity).
 func _snowball_k() -> int:
-	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
-	if GameState.S2_UPGRADE_ID in owned:
+	if GameState.upgrades_owned.has(GameState.S2_UPGRADE_ID):
 		return 5
 	return 4
 
 
 func _s6_mult() -> float:
-	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
-	if "S6" in owned:
+	if GameState.upgrades_owned.has("S6"):
 		return S6_ROUTE_TIMER_MULT
 	return 1.0
 
 
 func _s3_mult() -> float:
-	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
-	if "S3" in owned:
+	if GameState.upgrades_owned.has("S3"):
 		return S3_SPREAD_RATE_MULT
 	return 1.0
 
 
 func _s7_mult() -> float:
-	var owned: Array = GameState.capability.get("upgrades_owned", []) as Array
-	if "S7" in owned:
+	if GameState.upgrades_owned.has("S7"):
 		return S7_SPREAD_RATE_MULT
 	return 1.0
 
@@ -100,6 +95,8 @@ func _s7_mult() -> float:
 func _apply_infiltration_gains(scaled_delta: float) -> void:
 	for country_id_variant in GameState.infiltration_map:
 		var country_id: String = str(country_id_variant)
+		if GameState.coupling.self_isolated_countries.has(country_id):
+			continue
 		var entry: Dictionary = GameState.infiltration_map[country_id]
 		if entry.get("is_seeded", false) == false:
 			continue
@@ -121,6 +118,9 @@ func _tick_route_timers(scaled_delta: float) -> void:
 			continue
 		var source: String = str(parts[0])
 		var dest: String = str(parts[1])
+		var _isolated: Array = GameState.coupling.self_isolated_countries
+		if _isolated.has(source) or _isolated.has(dest):
+			continue
 		var source_state: Dictionary = GameState.infiltration_map.get(source, {}) as Dictionary
 		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
@@ -147,6 +147,9 @@ func _tick_silent_spread_layer(scaled_delta: float) -> void:
 			continue
 		var source: String = str(parts[0])
 		var dest: String = str(parts[1])
+		var _isolated: Array = GameState.coupling.self_isolated_countries
+		if _isolated.has(source) or _isolated.has(dest):
+			continue
 		var source_state: Dictionary = GameState.infiltration_map.get(source, {}) as Dictionary
 		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
@@ -178,6 +181,8 @@ func _tick_s9_auto_activation() -> void:
 	if eligible.is_empty():
 		return
 	var target: String = eligible[randi() % eligible.size()]
+	if GameState.coupling.self_isolated_countries.has(target):
+		return
 	GameState.transfer_spread(target, S9_SEED_AMOUNT, GameState.TRANSFER_SOURCE_SPREAD_S9)
 	GameState.infiltration_map[target]["is_seeded"] = true
 	DeferredSignalQueue.queue_signal(&"country_seeded_changed", [target])
