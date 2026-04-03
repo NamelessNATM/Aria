@@ -30,6 +30,7 @@ const COLOUR_OCEAN := Color(0.0509804, 0.0823529, 0.12549, 1.0)
 @onready var _map_canvas: WorldMapMapCanvas = $MapCanvas as WorldMapMapCanvas
 @onready var _burst_node_manager: BurstNodeManager = $BurstNodes as BurstNodeManager
 @onready var _hud: Control = $HUD as Control ## Placeholder for later HUD chrome (§2.7+).
+@onready var _formal_surrender_orchestrator: Node = $FormalSurrenderOrchestrator
 
 var _route_lane: _RouteLane = _RouteLane.new()
 var _ambient_lane: _AmbientLane = _AmbientLane.new()
@@ -129,6 +130,11 @@ func get_border_pulse_accum_sec() -> Dictionary:
 func get_formal_review_pulse_accum_sec() -> float:
 	return _formal_review_pulse_acc_sec
 
+func get_formal_surrender_pulse_t() -> float:
+	if is_instance_valid(_formal_surrender_orchestrator):
+		return _formal_surrender_orchestrator.get_formal_surrender_pulse_t()
+	return 0.0
+
 func get_pushback_active() -> Dictionary:
 	return _dots_pushback
 
@@ -169,6 +175,9 @@ func _compute_map_rect() -> Rect2:
 
 
 func _run_simulation_tick(delta: float) -> void:
+	# Phase 0 — Run clock (raw wall-clock delta; gated so presentation hold does not accrue time)
+	if GameState.game_speed > 0.0:
+		GameState.run_seconds += delta
 	# Phase 1 — InfiltrationEngine (spread drift, route timers, transfer_spread)
 	_infiltration_engine.tick(delta)
 	# Phase 2 — ControlEngine (controlled_pct toward spread_pct via transfer_controlled)

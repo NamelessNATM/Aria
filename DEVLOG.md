@@ -1,4 +1,76 @@
 ---
+### [v0.74.0] — 2026-04-03 — §8.7 Circuit board rating
+**WBS ref:** Phase 8 · §8.7
+**What was built:** Circuit board rating (1–3) implemented per GDD §12.2 Normal difficulty thresholds (1 board: 8,000+, 2 boards: 20,000+, 3 boards: 38,000+). Added static circuit_board_rating(score) method to RunScoreCalculator.gd — [DIFFICULTY-STUB] Normal thresholds only until difficulty selection is built. Added RatingLabel to both victory_stats.tscn and defeat_stats.tscn. RunStatsScreen.gd wired: computes rating from last_run_final_score via RunScoreCalculator, displays ⬡ symbols (1–3) or — if score is below threshold.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** Country Select permanent display (§8.7 bullet 2) deferred — depends on country_select.tscn and SaveManager, neither of which exist yet. Will wire when those systems are built. Rating 0 (below 8,000) displays as "Rating: —" to avoid an empty label.
+**Next:** Phase 8 complete — proceed to Phase 9 UI pass or open tasks audit.
+---
+
+---
+### [v0.73.1] — 2026-04-03 — §8.4 / §8.5 / §8.6 WBS sync + stats screens logged
+**WBS ref:** Phase 8 · §8.4 · §8.5 · §8.6
+**What was built:** Post-run stats screens for both win and defeat paths. Added three snapshot fields to GameState: last_run_upgrades_purchased_count, last_run_countries_controlled, last_run_global_regulation_end. Added public reset_for_new_run() wrapper on GameState delegating to _reset_cp_for_new_run(). Extended snapshot writes in FormalSurrenderOrchestrator and DefeatShutdownOrchestrator. Created RunStatsScreen.gd shared script with @export vars. Created victory_stats.tscn and defeat_stats.tscn. Both stub paths in orchestrators now resolve to real scenes.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** §8.6 per-country per-difficulty score persistence deferred — no SaveManager exists, no country selection tracking exists, Steam Cloud is a later phase. Score is computed and stored in GameState.last_run_final_score each run; persistence wires when SaveManager and country select are built. Tagged [DEFERRED — post-v1] in WBS.
+**Next:** Phase 9 — UI pass or next open Phase 8 task audit.
+---
+
+---
+### [v0.73.0] — 2026-04-03 — §8.4 / §8.5 Run stats screens
+**WBS ref:** Phase 8 · §8.4 · §8.5
+**What was built:** Post-run stats screens for both win and defeat paths. Added three snapshot fields to GameState: last_run_upgrades_purchased_count, last_run_countries_controlled, last_run_global_regulation_end. Added public reset_for_new_run() wrapper on GameState delegating to _reset_cp_for_new_run(). Extended snapshot writes in FormalSurrenderOrchestrator (infiltration_map.size() for countries controlled — guaranteed 14 at formal surrender) and DefeatShutdownOrchestrator (iterates infiltration_map counting controlled_pct >= 99.9). Created RunStatsScreen.gd — shared Control script with @export vars (screen_title, primary_button_label, try_again_mode); binds all last_run_* snapshot fields in _ready(); formats run_seconds as MM:SS; primary button calls reset_for_new_run() then navigates to main menu (Continue) or country_select / main menu fallback (Try Again, [COUNTRY-SELECT-STUB]). Created victory_stats.tscn (FORMAL SURRENDER ACCEPTED, Continue) and defeat_stats.tscn (ARIA SHUTDOWN COMPLETE, Try Again) — both reference RunStatsScreen.gd via @export. Both stub paths in orchestrators now resolve to real scenes.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** country_select.tscn does not exist yet — Try Again falls back to main menu with ResourceLoader.exists guard, tagged [COUNTRY-SELECT-STUB]. Visual polish (fonts, layout, theme) deferred to UI pass. DefeatShutdownOrchestrator now 110 lines — above 100-line checkpoint, under 200-line ceiling; no refactor required.
+**Next:** Phase 8 · §8.7 — SaveManager best-score persistence.
+---
+
+---
+### [v0.72.0] — 2026-04-03 — §8.6 Score formula and run-end persistence
+**WBS ref:** Phase 8 · §8.6
+**What was built:** Full score formula implemented per GDD §12.2. Added run_seconds (float) and regulation_peak (float) to GameState — both reset in _reset_cp_for_new_run(); last_run_final_score, last_run_run_seconds, last_run_regulation_peak, last_run_ending_id added as persistent snapshot fields (not cleared on reset — stats screen reads them). run_seconds incremented in WorldMap._run_simulation_tick() at Phase 0 using raw delta gated on game_speed > 0.0 (stops during presentation hold). regulation_peak updated in RegulationEngine._recompute_global_from_locals() immediately after global_regulation write via maxf(). Created RunScoreCalculator.gd (RefCounted, static methods) — compute(run_seconds, regulation_peak, ending_bonus) implements speed_multiplier, regulation_multiplier, difficulty_multiplier (1.75 Normal [DIFFICULTY-STUB]), ending_bonus; ending_bonus_for(ending_id) maps ending ids to bonus values. Score computed and snapshot written in FormalSurrenderOrchestrator (ENDING_BONUS_WIN) and DefeatShutdownOrchestrator (ENDING_BONUS_LOSE) immediately before stats scene stub transition.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** Difficulty multiplier hardcoded at 1.75 (Normal) — tagged [DIFFICULTY-STUB]; wire to GameState.difficulty post-v1 when difficulty selection is implemented. Stalemate ending_bonus = 0.0 (same as regulation shutdown — both are losses). DefeatShutdownOrchestrator now 102 lines — past 100-line checkpoint threshold but under 200-line ceiling; no refactor required.
+**Next:** Phase 8 · §8.4 — Post-win stats screen; §8.5 defeat stats screen.
+---
+
+---
+### [v0.71.0] — 2026-04-03 — §8.3 Victory ending sequence
+**WBS ref:** Phase 8 · §8.3
+**What was built:** Victory ending sequence implemented as a full-screen overlay (VictorySequenceOverlay.gd) driven by FormalSurrenderOrchestrator. Four satirical news beats authored and stored in endings.json under formal_surrender.presentation.victory_sequence with beat_hold_sec: 3.0. VictorySequenceOverlay displays each beat sequentially using run_sequence() async method, then emits sequence_complete. FormalSurrenderOrchestrator updated: removed VICTORY_ENDING_SCENE_PATH stub, added VictorySequenceOverlay preload and @onready ref, beat 6 now reads victory_sequence and beat_hold_sec from DataManager.get_ending("formal_surrender") — no hardcoded copy in scripts. Wired into world_map.tscn as a direct child of WorldMap root (id="8_vso").
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** Beat text uses system default font — visual polish deferred to UI pass. VICTORY_STATS_SCENE_PATH stub remains for §8.4 stats screen. Four beats: world leaders reading ARIA's script; stable markets credited to AI control; UN strongly worded statement; historic formal surrender described as largely symbolic.
+**Next:** Phase 8 · §8.6 — Score formula and run-end persistence.
+---
+
+---
+### [v0.70.0] — 2026-04-03 — §8.5 Defeat presentations (regulation + stalemate)
+**WBS ref:** Phase 8 · §8.5
+**What was built:** Both defeat presentation paths wired. Extended endings.json — added post_terminal_flavor_line to shutdown ("In the end, humanity triumphed over ARIA.") and added terminal_sequence + post_terminal_flavor_line to stalemate ("Though ARIA consumed most of the world, a few bastions of humanity remained."). Created DefeatTerminalOverlay.gd — full-screen programmatic Control overlay, dark background, line append, flavor label, state_reset cleanup. Created DefeatShutdownOrchestrator.gd — connects game_over_regulation and game_over_stalemate; game_speed = 0.0 pause; drives overlay line-by-line with per-line wall-clock timing (0.8s standard, 0.5s confirm, 0.35s dot); 1.2s post-sequence hold; flavor line with 2.0s hold; ResourceLoader-gated stub for defeat_stats.tscn. Both nodes wired into world_map.tscn as direct children of WorldMap root.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** Overlay text uses system default font — visual polish (monospace font, colour theme) deferred to UI pass. Flavor lines are data-driven from endings.json via DataManager.get_ending() — nothing hardcoded in scripts. defeat_stats.tscn stub will activate when §8.6 stats screen is built.
+**Next:** Phase 8 · §8.6 — Score formula and run-end persistence.
+---
+
+---
+### [v0.69.0] — 2026-04-03 — §8.2 Formal Surrender win presentation
+**WBS ref:** Phase 8 · §8.2
+**What was built:** Formal Surrender win presentation beat sequence. Added formal_surrender_pulse_t draw channel to WorldMapMapCanvasCountries.gd (shared float, seeded-country fill override, follows formal review pulse pattern). Created RunHud.gd on the existing HUD MarginContainer — three programmatic labels: GI override, ticker, ARIA status bar; state_reset cleanup wired. Created FormalSurrenderOrchestrator.gd — async beat sequence: game_speed = 0.0 pause, pulse_t = 1.0, HUD beats 2–4, 2s wall-clock hold, ResourceLoader-gated stubs for §8.3 and §8.4 scenes. Wired into world_map.tscn as a Node child of WorldMap root. Added get_formal_surrender_pulse_t() pass-through on WorldMap.gd for canvas draw access via has_method.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only. No new errors or warnings.
+**Notes:** ARIA status bar placeholder is "[System condition met. Formal transfer of operational authority acknowledged.]" — marked [ENDINGS-TBD] pending dialogue authoring pass. §8.3 and §8.4 scene paths stubbed with push_warning; will activate when those scenes are built. WorldMap.gd now 295 lines — above 200-line ceiling; refactor flagged for post-Phase-8 pass.
+**Next:** Phase 8 · §8.5 — Regulation defeat terminal sequence and stats screen.
+---
+
+---
+### [v0.68.1] — 2026-04-02 — §8.1 WBS sync
+**WBS ref:** Phase 8 · §8.1
+**What was built:** Marked §8.1 bullets 1 (Formal Surrender check) and 2 (Regulation Shutdown) as [x] — both are fully implemented in EndConditionEngine.gd as of v0.67.0/v0.68.0. Bullet 3 (Handoff to defeat UI) remains [ ] pending §8.2 and §8.5 presentation scenes.
+**Test result:** No code changes — bookkeeping only.
+**Notes:** GDD §8.1 states EndConditionEngine checks each tick "when C4 is owned"; implemented code gates on GameState.capability.autonomy_active — confirm these are equivalent before §8.2 build begins.
+**Next:** Phase 8 · §8.2 — Formal Surrender win presentation (map pulse, HUD, ticker, 2s hold, transition to ending sequence).
+---
+
+---
 ### [v0.68.0] — 2026-04-02 — §7.10/§7.11 world_environment.json populated — 32 events; EndConditionEngine wired
 **WBS ref:** Phase 7 · §7.10 / §7.11
 **What was built:** world_environment.json populated with 32 events across three categories: (1) WE_AMBIENT_001–012 — 12 ambient Onion-style satirical ticker headlines firing at low/zero regulation, completely unrelated to ARIA; (2) WE_REGULATION_001–010 — 10 ARIA-focused world reaction tickers scaling with global_regulation from 8.0 to 82.0, satirical headlines tracking global institutional panic; (3) WE_DETECT_S1–S10 — 10 spread-phase detection reaction tickers firing when detection has occurred but capability tree not yet purchased, each tied to the specific spread upgrade vector detected. All events MINOR tier (ticker only). JSON validated. EndConditionEngine.gd (126 lines) implemented and wired at Phase 12 — three endings (win domination, lose regulation, lose stalemate), isolation cascade mechanic (30% per unseeded country on 50% controlled crossing with prior detection). Three EventBus ending signals added. Stalemate entry added to endings.json. GDD §8.4 updated.

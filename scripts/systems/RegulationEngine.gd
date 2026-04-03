@@ -100,6 +100,7 @@ func _recompute_global_from_locals() -> void:
 	for country_id: String in keys:
 		total += GameState.infiltration_map[country_id].get("local_regulation", 0.0)
 	GameState.global_regulation = total / float(keys.size())
+	GameState.regulation_peak = maxf(GameState.regulation_peak, GameState.global_regulation)
 
 # ---------------------------------------------------------------------------
 # Threshold crossings

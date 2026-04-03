@@ -51,6 +51,9 @@ static func draw_fills_and_borders(
 	var fr_pulse: float = 0.0
 	if parent.has_method(&"get_formal_review_pulse_accum_sec"):
 		fr_pulse = float(parent.call(&"get_formal_review_pulse_accum_sec"))
+	var surrender_t: float = 0.0
+	if parent.has_method(&"get_formal_surrender_pulse_t"):
+		surrender_t = clampf(float(parent.call(&"get_formal_surrender_pulse_t")), 0.0, 1.0)
 	for country_id: String in DataManager.get_all_country_ids():
 		var poly: Dictionary = DataManager.get_country_polygon(country_id)
 		if poly.is_empty():
@@ -66,6 +69,9 @@ static func draw_fills_and_borders(
 			var ft: float = clampf(float(celeb_fill[country_id]), 0.0, 1.0)
 			var e: float = _CountryMapVisualState.ease_in_out(ft)
 			fill_col = fill_col.lerp(Color(1.0, 1.0, 1.0, fill_col.a), e)
+		var is_seeded: bool = GameState.infiltration_map[country_id].get("is_seeded", false)
+		if is_seeded and surrender_t > 0.0:
+			fill_col = fill_col.lerp(Color(1.0, 1.0, 1.0, fill_col.a), surrender_t)
 		canvas.draw_colored_polygon(local_pts, fill_col)
 		var tier: int = int(tiers.get(country_id, 0))
 		var push_active: bool = bool(push_active_by_country.get(country_id, false))

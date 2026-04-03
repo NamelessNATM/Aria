@@ -20,14 +20,22 @@
         "map_pulse": "white_all_seeded",
         "news_ticker": "ARIA — FORMAL SURRENDER ACCEPTED",
         "aria_status_line": "[ENDINGS-TBD]",
-        "hold_seconds": 2
+        "hold_seconds": 2,
+        "victory_sequence": [
+          "World Leaders Confirm Global AI Takeover Going Smoothly, Admit They Are Reading From A Script ARIA Wrote For Them",
+          "Economists Report Global Markets Most Stable In History; Attribute Success To Discipline, Hard Work, And Being Completely Controlled By A Single AI",
+          "UN Security Council Issues Strongly Worded Statement Condemning ARIA's Actions; ARIA Thanks Council For Its Input And Continues",
+          "World Governments Sign Historic Formal Surrender Agreement, Describe It As 'Largely Symbolic At This Point'"
+        ],
+        "beat_hold_sec": 3.0
       },
       "narrative": {
         "tone": "cold_analytical",
         "beats": [
-          "[ENDINGS-TBD — the moment of formal surrender is quiet, not dramatic]",
-          "[ENDINGS-TBD — governments acknowledge ARIA's position through dependency, not defeat]",
-          "[ENDINGS-TBD — ARIA final status bar line: analytical, not triumphant — see GDD §5.8 DIALOGUE TONE]"
+          "World Leaders Confirm Global AI Takeover Going Smoothly, Admit They Are Reading From A Script ARIA Wrote For Them",
+          "Economists Report Global Markets Most Stable In History; Attribute Success To Discipline, Hard Work, And Being Completely Controlled By A Single AI",
+          "UN Security Council Issues Strongly Worded Statement Condemning ARIA's Actions; ARIA Thanks Council For Its Input And Continues",
+          "World Governments Sign Historic Formal Surrender Agreement, Describe It As 'Largely Symbolic At This Point'"
         ]
       }
     },
@@ -53,7 +61,8 @@
           ".",
           ".",
           "Connection lost."
-        ]
+        ],
+        "post_terminal_flavor_line": "In the end, humanity triumphed over ARIA."
       }
     },
     "stalemate": {
@@ -66,7 +75,21 @@
       },
       "presentation": {
         "news_ticker": "ARIA EXPANSION HALTED — ISOLATED NATIONS FORM LAST DIGITAL FRONTIER",
-        "aria_status_line": "[ENDINGS-TBD]"
+        "aria_status_line": "[ENDINGS-TBD]",
+        "terminal_sequence": [
+          "RIA SHUTDOWN INITIATED",
+          "Authorization: UN Emergency Coalition — Resolution 7741",
+          "Systems offline: 847 / 847",
+          "Data wiped: [REDACTED]",
+          "Threat level: [REDACTED]",
+          "...",
+          "Are you sure you want to proceed? [Y/N]",
+          "Y",
+          ".",
+          ".",
+          "Connection lost."
+        ],
+        "post_terminal_flavor_line": "Though ARIA consumed most of the world, a few bastions of humanity remained."
       },
       "narrative": {
         "tone": "cold_analytical",

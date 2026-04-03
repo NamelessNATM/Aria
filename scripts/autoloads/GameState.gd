@@ -37,6 +37,17 @@ var global_regulation: float = 0.0
 # [WBS-6.2-TODO] D17 toggle not yet implemented; UpgradeEngine will write this on purchase/refund.
 var regulation_ceiling: float = 100.0
 
+# --- Run tracking & last-run snapshot (GDD §8.6 / §12.2) ---
+var run_seconds: float = 0.0          # Raw wall-clock seconds elapsed this run (game_speed > 0 only)
+var regulation_peak: float = 0.0      # Highest global_regulation reached this run
+var last_run_final_score: float = 0.0 # Score computed at run end by RunScoreCalculator
+var last_run_run_seconds: float = 0.0 # run_seconds value at run end
+var last_run_regulation_peak: float = 0.0 # regulation_peak value at run end
+var last_run_ending_id: String = ""   # Ending id string at run end (e.g. "formal_surrender", "shutdown", "stalemate")
+var last_run_upgrades_purchased_count: int = 0  # Count of upgrades_owned at run end
+var last_run_countries_controlled: int = 0       # Count of countries at controlled_pct >= 99.9 at run end
+var last_run_global_regulation_end: float = 0.0  # global_regulation value at run end (not peak)
+
 # --- Resource Stocks ---
 var intelligence: float = 0.0
 var compute: float = 0.0
@@ -163,8 +174,14 @@ func _reset_cp_for_new_run() -> void:
 	# Reset regulation state for new run.
 	global_regulation = 0.0
 	regulation_ceiling = 100.0
+	run_seconds = 0.0
+	regulation_peak = 0.0
 	for country_id in infiltration_map:
 		infiltration_map[country_id]["local_regulation"] = 0.0
+
+# Public entry point for stats screen and menu navigation.
+func reset_for_new_run() -> void:
+	_reset_cp_for_new_run()
 
 func tick_passive_cp(scaled_delta: float) -> int:
 	return PassiveCpPipeline.tick_passive_cp(scaled_delta)

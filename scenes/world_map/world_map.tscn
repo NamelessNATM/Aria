@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://scenes/world_map/WorldMap.gd" id="1_wm"]
 [ext_resource type="Script" path="res://scenes/world_map/WorldMapMapCanvas.gd" id="2_canvas"]
 [ext_resource type="Script" path="res://scenes/world_map/BurstNodeManager.gd" id="3_bnm"]
+[ext_resource type="Script" path="res://scenes/world_map/RunHud.gd" id="4_runhud"]
+[ext_resource type="Script" path="res://scenes/world_map/FormalSurrenderOrchestrator.gd" id="5_fso"]
+[ext_resource type="Script" path="res://scenes/world_map/DefeatShutdownOrchestrator.gd" id="6_dso"]
+[ext_resource type="Script" path="res://scenes/world_map/DefeatTerminalOverlay.gd" id="7_dto"]
+[ext_resource type="Script" path="res://scenes/world_map/VictorySequenceOverlay.gd" id="8_vso"]
 
 [node name="WorldMap" type="Control"]
 layout_mode = 3
@@ -12,6 +17,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wm")
+
+[node name="FormalSurrenderOrchestrator" type="Node" parent="."]
+script = ExtResource("5_fso")
+
+[node name="DefeatShutdownOrchestrator" type="Node" parent="."]
+script = ExtResource("6_dso")
+
+[node name="DefeatTerminalOverlay" type="Control" parent="."]
+script = ExtResource("7_dto")
+
+[node name="VictorySequenceOverlay" type="Control" parent="."]
+script = ExtResource("8_vso")
 
 [node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
@@ -53,3 +70,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("4_runhud")

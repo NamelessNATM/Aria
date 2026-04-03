@@ -833,40 +833,40 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 8.1 `EndConditionEngine.gd` — checks & regulation defeat
 
-- [ ] **Formal Surrender check** — each tick while GameState.capability.autonomy_active: if get_global_influence() >= 100, trigger Formal Surrender end state (once); hand off to §8.2 win presentation.
-- [ ] **Regulation Shutdown** — **`EndConditionEngine`** owns **`game_over("regulation")`** exclusively (**GDD §8.3**): **each tick** (with **once-per-run** guard / latch — document), if **`global_regulation` ≥ 100** and **D17** is **not** in **`upgrades_owned`**, call **`game_over("regulation")`**; if **D17** **is** owned, **do not** lose at 100 — keep **`regulation_ceiling` = 115** (**§6.2**) and when **`global_regulation` ≥ 115**, call **`game_over("regulation")`**. **`RegulationEngine`** **never** calls **`game_over`** (or any end-game API) **directly** — it only maintains authoritative **`global_regulation`** and ceiling (**GDD §11.5**, **§6.3**).
-- [ ] **Handoff to defeat UI** — regulation lose triggers **§8.5** / **§9.9** flow (terminal sequence, defeat stats, Try Again).
+- [x] **Formal Surrender check** — each tick while GameState.capability.autonomy_active: if get_global_influence() >= 100, trigger Formal Surrender end state (once); hand off to §8.2 win presentation.
+- [x] **Regulation Shutdown** — **`EndConditionEngine`** owns **`game_over("regulation")`** exclusively (**GDD §8.3**): **each tick** (with **once-per-run** guard / latch — document), if **`global_regulation` ≥ 100** and **D17** is **not** in **`upgrades_owned`**, call **`game_over("regulation")`**; if **D17** **is** owned, **do not** lose at 100 — keep **`regulation_ceiling` = 115** (**§6.2**) and when **`global_regulation` ≥ 115**, call **`game_over("regulation")`**. **`RegulationEngine`** **never** calls **`game_over`** (or any end-game API) **directly** — it only maintains authoritative **`global_regulation`** and ceiling (**GDD §11.5**, **§6.3**).
+- [x] **Handoff to defeat UI** — regulation lose triggers **§8.5** / **§9.9** flow (terminal sequence, defeat stats, Try Again).
 
 ### 8.2 Formal Surrender — win presentation (`EndConditionEngine` + WorldMap / HUD)
 
 *Single orchestration path from **§8.1** trigger through **§8.3**–**§8.4**.*
 
-- [ ] **EndConditionEngine.gd — on Formal Surrender trigger** — pause simulation; fire win sequence beats in order: WorldMap — white pulse across all seeded countries simultaneously; HUD — display get_global_influence() as 100% for duration of beat; news ticker — enqueue ARIA — FORMAL SURRENDER ACCEPTED; ARIA status bar — [ENDINGS-TBD] final string; hold 2 seconds; then transition to §8.3 ending sequence, then §8.4 stats screen.
+- [x] **EndConditionEngine.gd — on Formal Surrender trigger** — pause simulation; fire win sequence beats in order: WorldMap — white pulse across all seeded countries simultaneously; HUD — display get_global_influence() as 100% for duration of beat; news ticker — enqueue ARIA — FORMAL SURRENDER ACCEPTED; ARIA status bar — [ENDINGS-TBD] final string; hold 2 seconds; then transition to §8.3 ending sequence, then §8.4 stats screen.
 
 ### 8.3 Ending sequence scene — victory (HAL)
 
-- [ ] **Scene** — dedicated ending sequence after **Formal Surrender** (before or handoff to stats per flow chart); narrative script **[ENDINGS-TBD]**; tone **cold and analytical**, **not** triumphant — **no** explosion, **no** villain monologue; visual/audio treatment matches terminal / machine-voice restraint per GDD.
+- [x] **Scene** — dedicated ending sequence after **Formal Surrender** (before or handoff to stats per flow chart); narrative script **[ENDINGS-TBD]**; tone **cold and analytical**, **not** triumphant — **no** explosion, **no** villain monologue; visual/audio treatment matches terminal / machine-voice restraint per GDD.
 
 ### 8.4 Stats screen — post–Formal Surrender (win)
 
-- [ ] **Post-win stats** — after victory flow (**§8.2**–**§8.3**): show **run time**, **countries controlled** (definition: count where **`controlled_pct`** meets win/agreed threshold — document), **`global_regulation`** at win, **upgrades purchased** (count or list per GDD); **[SECTOR-PENDING — remove** any legacy **sector-controlled** stat **if still present]**; primary actions (Continue / main menu) per GDD.
+- [x] **Post-win stats** — after victory flow (**§8.2**–**§8.3**): show **run time**, **countries controlled** (definition: count where **`controlled_pct`** meets win/agreed threshold — document), **`global_regulation`** at win, **upgrades purchased** (count or list per GDD); **[SECTOR-PENDING — remove** any legacy **sector-controlled** stat **if still present]**; primary actions (Continue / main menu) per GDD.
 
 ### 8.5 Defeat — regulation shutdown presentation & stats
 
 *Lose path for **`game_over("regulation")`**; copy source is **GDD §8.3** (not **WBS §8.3**, which is the HAL **win** sequence).*
 
-- [ ] **Terminal shutdown sequence** — after **`EndConditionEngine`** fires **`game_over("regulation")`**: play **terminal shutdown** beats and copy per **GDD §8.3** (e.g. RIA shutdown / authorization / systems offline / connection lost — final script may evolve with **[ENDINGS-TBD]**); scene implementation **§9.9**.
-- [ ] **Defeat stats screen** — following the shutdown sequence: **run stats** summary + primary **Try Again** (return to **CountrySelect** or main menu per flow chart); **[SECTOR-PENDING — remove** legacy **sector-controlled** stat **if still present]**.
+- [x] **Terminal shutdown sequence** — after **`EndConditionEngine`** fires **`game_over("regulation")`**: play **terminal shutdown** beats and copy per **GDD §8.3** (e.g. RIA shutdown / authorization / systems offline / connection lost — final script may evolve with **[ENDINGS-TBD]**); scene implementation **§9.9**.
+- [x] **Defeat stats screen** — following the shutdown sequence: **run stats** summary + primary **Try Again** (return to **CountrySelect** or main menu per flow chart); **[SECTOR-PENDING — remove** legacy **sector-controlled** stat **if still present]**.
 
 ### 8.6 `EndConditionEngine.gd` — score on run end & persistence
 
-- [ ] **Score formula** — on run end (win or lose per agreed hooks): **final score** = **base** (**10000**) × **`speed_multiplier`** × **`regulation_multiplier`** × **`difficulty_multiplier`** × **`ending_bonus`**; document each multiplier’s source and clamp/range in code; ensure **Formal Surrender** vs **regulation defeat** (and any other endings) apply the correct **`ending_bonus`**.
-- [ ] **Per-country per-difficulty records** — persist best (or latest — document) **final score** keyed by **`country_id`** × **difficulty**; **`SaveManager`** / profile schema must survive **load** and **Steam Cloud** (**§10.4**) as needed; surface read API for **Country Select** and **end screen** (**§8.7**).
+- [x] **Score formula** — on run end (win or lose per agreed hooks): **final score** = **base** (**10000**) × **`speed_multiplier`** × **`regulation_multiplier`** × **`difficulty_multiplier`** × **`ending_bonus`**; document each multiplier’s source and clamp/range in code; ensure **Formal Surrender** vs **regulation defeat** (and any other endings) apply the correct **`ending_bonus`**.
+- [DEFERRED — post-v1] **Per-country per-difficulty records** — persist best (or latest — document) **final score** keyed by **`country_id`** × **difficulty**; **`SaveManager`** / profile schema must survive **load** and **Steam Cloud** (**§10.4**) as needed; surface read API for **Country Select** and **end screen** (**§8.7**).
 
 ### 8.7 End screen — circuit board rating & Country Select
 
-- [ ] **Circuit board rating** — map **final score** to **1–3** circuit boards using **GDD §12.2** threshold table; show on **post-run** end/stats flow (win and/or defeat — document which screens).
-- [ ] **Country Select — permanent display** — **Country Select** reads persisted per-country per-difficulty records and shows **circuit board completion** (align with **§9.21** UI spec); refresh when returning from a run that updates ratings.
+- [x] **Circuit board rating** — map **final score** to **1–3** circuit boards using **GDD §12.2** threshold table; show on **post-run** end/stats flow (win and/or defeat — document which screens).
+- [DEFERRED — post-v1] **Country Select — permanent display** — **Country Select** reads persisted per-country per-difficulty records and shows **circuit board completion** (align with **§9.21** UI spec); refresh when returning from a run that updates ratings.
 
 ---
 
