@@ -1,4 +1,13 @@
 ---
+### [v0.76.0] — 2026-04-03 — §9.0 prerequisites: simulation_tick_completed, current_tick, regulation_delta_per_sec mirror
+**WBS ref:** Phase 9 · §9.0 Prerequisites
+**What was built:** Added simulation_tick_completed signal to EventBus. Added current_tick (int) and regulation_delta_per_sec (float) mirror fields to GameState — both reset in _reset_cp_for_new_run(). Removed regulation_delta_per_sec instance variable from RegulationEngine; it now writes directly to GameState.regulation_delta_per_sec in _recompute_global_from_locals(scaled_delta). WorldMap._run_simulation_tick() now increments GameState.current_tick and emits EventBus.simulation_tick_completed as its final two statements, after Phase 12 (EndConditionEngine).
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only — no new errors or warnings.
+**Notes:** simulation_tick_completed fires after EndConditionEngine — HUD subscribers receive batched state after all sim writes are complete. regulation_delta_per_sec is now readable by any dumb UI script via GameState without coupling to the RegulationEngine instance. current_tick drives ticker staleness per GDD §9.2.
+**Next:** Phase 9 · §9.0 — HUD shell: create scenes/world_map/hud/ folder, build child scenes, rewrite RunHud.gd as thin coordinator.
+---
+
+---
 ### [v0.75.0] — 2026-04-03 — §9.0 prerequisites: ticker_queue, starting_country_id, regulation_delta_per_sec
 **WBS ref:** Phase 9 · §9.0 Prerequisites
 **What was built:** Added ticker_queue (Array, cleared on reset) to GameState.gd for news ticker runtime state. Added starting_country_id (String, empty on reset) to GameState.gd as the sole receptacle for CountrySelect's chosen country — CountrySelect is the only writer. Added regulation_delta_per_sec (float) to RegulationEngine.gd, computed per tick as signed Δ/sec inside _recompute_global_from_locals(scaled_delta) — scaled_delta passed from tick() call site.

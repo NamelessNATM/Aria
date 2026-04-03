@@ -22,6 +22,7 @@ var cp_accumulator: float = 0.0
 # Computed each tick by PassiveCpPipeline.refresh_cp_per_sec. Sum of (controlled_pct × country_cp_multiplier) across all seeded countries. [BALANCE-TBD]
 var stream_b_rate: float = 0.0
 var cp_per_sec: float = 0.0
+var current_tick: int = 0
 
 # --- Upgrade Tree Purchase Counters ---
 var spread_tree_purchases: int = 0
@@ -32,6 +33,7 @@ var capability_tree_purchases: int = 0
 var upgrades_owned: Dictionary = {}
 # Set-pattern: { upgrade_id: true }. Use .has("C1") to test ownership.
 var global_regulation: float = 0.0
+var regulation_delta_per_sec: float = 0.0
 # 0–100. Written by UpgradeEngine / AdversaryEngine. Read by cost drift formula.
 
 # Regulation ceiling — baseline 100.0; 115.0 when D17 is owned.
@@ -177,8 +179,10 @@ func _reset_cp_for_new_run() -> void:
 	EventBus.state_reset.emit()
 	# Reset regulation state for new run.
 	global_regulation = 0.0
+	regulation_delta_per_sec = 0.0
 	regulation_ceiling = 100.0
 	run_seconds = 0.0
+	current_tick = 0
 	regulation_peak = 0.0
 	for country_id in infiltration_map:
 		infiltration_map[country_id]["local_regulation"] = 0.0

@@ -203,6 +203,8 @@ func _run_simulation_tick(delta: float) -> void:
 	DeferredSignalQueue.dispatch_deferred_signals()
 	# Phase 12 — EndConditionEngine (checks lose/win after deferred signals are emitted)
 	_end_condition_engine.tick(delta)
+	GameState.current_tick += 1
+	EventBus.simulation_tick_completed.emit()
 
 
 func _process(delta: float) -> void:

@@ -879,8 +879,8 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 - [ ] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
 - [ ] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation).
 - [x] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
-- [ ] **Detection HUD bindings** — HUD reads **`GameState.detection.disinformation_action_ready`** and **`GameState.detection.incoming_adversary_action`** for §9.4; subscribe to flag / signal updates.
-- [ ] **Capability & branch HUD** — read intelligence and compute from GameState for §9.5 display. No economic_control_pct, comms_control_pct, probe flags, or cooldown fields — all removed from v1.
+- [x] **Detection HUD bindings** — **`disinformation_action_ready`** and **`incoming_adversary_action`** on **`GameState.detection`** — fields confirmed present; HUD wiring deferred to **§9.4**.
+- [x] **Capability & branch HUD** — **intelligence** and **compute** on **GameState** — fields confirmed present; §9.5 display scope unchanged (no economic_control_pct, comms_control_pct, probe flags, or cooldown fields — all removed from v1).
 - [x] **Regulation aggregate rate** — authoritative **net `global_regulation` change per second** (signed) for **§9.7** label; same source as sim (**RegulationEngine** or `GameState` mirror — document).
 
 ### 9.1 HUD — CP display

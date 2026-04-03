@@ -15,8 +15,6 @@ const _THRESHOLDS: Array[int] = [20, 40, 60, 80, 100]
 # Per-run latch: { threshold_pct (int): true } — prevents re-firing on oscillation.
 var _fired_thresholds: Dictionary = {}
 
-var regulation_delta_per_sec: float = 0.0
-
 # ---------------------------------------------------------------------------
 # Lifecycle
 # ---------------------------------------------------------------------------
@@ -103,7 +101,7 @@ func _recompute_global_from_locals(scaled_delta: float) -> void:
 		total += GameState.infiltration_map[country_id].get("local_regulation", 0.0)
 	var _prev: float = GameState.global_regulation
 	GameState.global_regulation = total / float(keys.size())
-	regulation_delta_per_sec = (GameState.global_regulation - _prev) / scaled_delta if scaled_delta > 0.0 else 0.0
+	GameState.regulation_delta_per_sec = (GameState.global_regulation - _prev) / scaled_delta if scaled_delta > 0.0 else 0.0
 	GameState.regulation_peak = maxf(GameState.regulation_peak, GameState.global_regulation)
 
 # ---------------------------------------------------------------------------
