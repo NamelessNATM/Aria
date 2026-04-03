@@ -119,6 +119,7 @@
 
         <div class="relative flex-1 pointer-events-none">
             
+            <!-- TOP-LEFT: CP COUNTER HUD -->
             <div class="absolute top-4 left-4 w-[220px] pointer-events-auto">
                 
                 <div class="bg-aria-bg/90 border border-aria-border p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur-sm">
@@ -180,7 +181,29 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <!-- BOTTOM-LEFT: UPGRADE PANEL BUTTON (GDD 9.11) -->
+            <div class="absolute bottom-4 left-4 pointer-events-auto">
+                <button id="btn-upgrades" class="group relative bg-aria-bg/90 border border-aria-border p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur-sm w-[220px] flex items-center justify-between overflow-hidden transition-all hover:border-aria-accent hover:shadow-[0_0_20px_rgba(0,170,136,0.3)]">
+                    
+                    <div class="absolute inset-0 bg-aria-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-200 ease-out"></div>
+                    
+                    <div class="relative z-10 flex items-center">
+                        <span class="text-xs text-gray-500 font-bold mr-3 group-hover:text-aria-accent transition-colors">></span>
+                        <span class="text-sm font-bold tracking-widest text-white transition-colors">UPGRADES</span>
+                    </div>
+                    
+                    <!-- Affordability Badge -->
+                    <div class="relative z-10 flex items-center space-x-1.5 bg-black/60 px-2 py-0.5 rounded-sm border border-aria-border group-hover:border-aria-accent/50 transition-colors" title="3 upgrades affordable">
+                        <span class="text-aria-cyan text-[10px] animate-pulse">●</span>
+                        <span class="text-aria-cyan font-bold text-xs font-mono">3</span>
+                    </div>
+
+                    <!-- Corner Accents -->
+                    <div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-transparent group-hover:border-aria-accent transition-colors"></div>
+                    <div class="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-transparent group-hover:border-aria-accent transition-colors"></div>
+                </button>
             </div>
             
         </div>
@@ -196,6 +219,11 @@
             currentCP += (cpPerSec / 10);
             cpTotalElement.textContent = Math.floor(currentCP).toLocaleString('en-US');
         }, 100);
+
+        // Map Button Click to trigger Upgrade wireframe transition
+        document.getElementById('btn-upgrades').addEventListener('click', () => {
+            alert("Wireframe Note: This will slide in the Upgrade Panel (GDD §9.14) from the left edge of the screen.");
+        });
 
         // --- MAP RENDERER ---
         const mapData = {

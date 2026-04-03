@@ -23,6 +23,11 @@ func get_evolve_cost(upgrade_id: String) -> int:
 	return _cost_model.get_evolve_cost(upgrade_id)
 
 
+# GDD §1.3 — detection pressure multiplier applied to evolve CP costs.
+func get_drift_multiplier() -> float:
+	return _cost_model.get_drift_multiplier()
+
+
 # Attempts to purchase an upgrade. Returns true on success, false on failure.
 # Deducts CP, increments tree bucket, records ownership, applies effects, emits signals.
 func purchase_upgrade(upgrade_id: String) -> bool:

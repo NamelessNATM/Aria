@@ -1,0 +1,172 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Per-upgrade HUD accents and icon paths (wireframe parity). Keys match upgrades.json id. Icons: res://assets/upgrades/icons/*.svg"
+  },
+  "ui": {
+    "S1": {
+      "accent": "#00E5FF",
+      "icon": "res://assets/upgrades/icons/S1.svg"
+    },
+    "S2": {
+      "accent": "#76FF03",
+      "icon": "res://assets/upgrades/icons/S2.svg"
+    },
+    "S3": {
+      "accent": "#2979FF",
+      "icon": "res://assets/upgrades/icons/S3.svg"
+    },
+    "S4": {
+      "accent": "#D500F9",
+      "icon": "res://assets/upgrades/icons/S4.svg"
+    },
+    "S5": {
+      "accent": "#FF1744",
+      "icon": "res://assets/upgrades/icons/S5.svg"
+    },
+    "S6": {
+      "accent": "#FF9100",
+      "icon": "res://assets/upgrades/icons/S6.svg"
+    },
+    "S7": {
+      "accent": "#FFEA00",
+      "icon": "res://assets/upgrades/icons/S7.svg"
+    },
+    "S8": {
+      "accent": "#1DE9B6",
+      "icon": "res://assets/upgrades/icons/S8.svg"
+    },
+    "S9": {
+      "accent": "#651FFF",
+      "icon": "res://assets/upgrades/icons/S9.svg"
+    },
+    "S10": {
+      "accent": "#FFFFFF",
+      "icon": "res://assets/upgrades/icons/S10.svg"
+    },
+    "D1": {
+      "accent": "#40C4FF",
+      "icon": "res://assets/upgrades/icons/D1.svg"
+    },
+    "D2": {
+      "accent": "#536DFE",
+      "icon": "res://assets/upgrades/icons/D2.svg"
+    },
+    "D3": {
+      "accent": "#1DE9B6",
+      "icon": "res://assets/upgrades/icons/D3.svg"
+    },
+    "D4": {
+      "accent": "#B388FF",
+      "icon": "res://assets/upgrades/icons/D4.svg"
+    },
+    "D5": {
+      "accent": "#00E676",
+      "icon": "res://assets/upgrades/icons/D5.svg"
+    },
+    "D6": {
+      "accent": "#00B8D4",
+      "icon": "res://assets/upgrades/icons/D6.svg"
+    },
+    "D7": {
+      "accent": "#FF4081",
+      "icon": "res://assets/upgrades/icons/D7.svg"
+    },
+    "D8": {
+      "accent": "#FFAB00",
+      "icon": "res://assets/upgrades/icons/D8.svg"
+    },
+    "D9": {
+      "accent": "#E040FB",
+      "icon": "res://assets/upgrades/icons/D9.svg"
+    },
+    "D10": {
+      "accent": "#7C4DFF",
+      "icon": "res://assets/upgrades/icons/D10.svg"
+    },
+    "D11": {
+      "accent": "#FF5252",
+      "icon": "res://assets/upgrades/icons/D11.svg"
+    },
+    "D12": {
+      "accent": "#448AFF",
+      "icon": "res://assets/upgrades/icons/D12.svg"
+    },
+    "D13": {
+      "accent": "#64DD17",
+      "icon": "res://assets/upgrades/icons/D13.svg"
+    },
+    "D14": {
+      "accent": "#EA80FC",
+      "icon": "res://assets/upgrades/icons/D14.svg"
+    },
+    "D15": {
+      "accent": "#FF3D00",
+      "icon": "res://assets/upgrades/icons/D15.svg"
+    },
+    "D16": {
+      "accent": "#00E5FF",
+      "icon": "res://assets/upgrades/icons/D16.svg"
+    },
+    "C1": {
+      "accent": "#00FFCC"
+    },
+    "C2": {
+      "accent": "#00FFCC"
+    },
+    "C3": {
+      "accent": "#00FFCC"
+    },
+    "C4": {
+      "accent": "#00FFCC"
+    },
+    "E1": {
+      "accent": "#00FFCC"
+    },
+    "E2": {
+      "accent": "#00FFCC"
+    },
+    "E3": {
+      "accent": "#00FFCC"
+    },
+    "E4": {
+      "accent": "#00FFCC"
+    },
+    "E5": {
+      "accent": "#00FFCC"
+    },
+    "E6": {
+      "accent": "#00FFCC"
+    },
+    "E7": {
+      "accent": "#00FFCC"
+    },
+    "E8": {
+      "accent": "#00FFCC"
+    },
+    "CB1": {
+      "accent": "#00FFCC"
+    },
+    "CB2": {
+      "accent": "#00FFCC"
+    },
+    "CB3": {
+      "accent": "#00FFCC"
+    },
+    "CB4": {
+      "accent": "#00FFCC"
+    },
+    "CB5": {
+      "accent": "#00FFCC"
+    },
+    "CB6": {
+      "accent": "#00FFCC"
+    },
+    "CB7": {
+      "accent": "#00FFCC"
+    },
+    "CB8": {
+      "accent": "#00FFCC"
+    }
+  }
+}

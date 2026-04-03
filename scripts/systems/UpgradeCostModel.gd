@@ -24,6 +24,11 @@ func _tree_cost_step_for_upgrade(upgrade_def: Dictionary) -> int:
 func _drift_multiplier() -> float:
 	return 1.0 + (GameState.global_regulation / 100.0) * 0.8
 
+
+## Current detection pressure cost multiplier (read-only; HUD / upgrade terminal).
+func get_drift_multiplier() -> float:
+	return _drift_multiplier()
+
 # Returns the number of prior purchases in the same tree bucket.
 func _tree_purchase_count(tree: String) -> int:
 	match tree:

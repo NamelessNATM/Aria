@@ -4,6 +4,7 @@ var _countries: Dictionary = {}
 var _polygons: Dictionary = {}
 var _upgrades: Dictionary = {}
 var _upgrade_dependents: Dictionary = {}
+var _upgrade_ui: Dictionary = {}
 var _events_by_id: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
@@ -39,6 +40,9 @@ func _load_all_files() -> void:
 	var upgrades_root: Variant = _load_json_variant("res://data/upgrades.json")
 	assert(upgrades_root != null)
 	_assign_upgrades(upgrades_root)
+	var upgrade_ui_root: Variant = _load_json_variant("res://data/upgrade_ui.json")
+	if upgrade_ui_root != null:
+		_assign_upgrade_ui(upgrade_ui_root)
 	var events_root: Variant = _load_json_variant("res://data/events.json")
 	assert(events_root != null)
 	_assign_events(events_root, "story_event")
@@ -242,6 +246,16 @@ func _assign_upgrades(root: Variant) -> void:
 			dep_list.append(upgrade_id)
 
 
+func _assign_upgrade_ui(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		return
+	var d: Dictionary = root
+	var ui_raw: Variant = d.get("ui", {})
+	if typeof(ui_raw) != TYPE_DICTIONARY:
+		return
+	_upgrade_ui = ui_raw
+
+
 func _assign_events(root: Variant, source_type: String) -> void:
 	if typeof(root) != TYPE_DICTIONARY:
 		return
@@ -341,8 +355,20 @@ func get_upgrade(id: String) -> Dictionary:
 	return _upgrades.get(id, {})
 
 
+func get_all_upgrade_ids() -> Array:
+	return _upgrades.keys()
+
+
 func get_upgrade_dependents(id: String) -> Array:
 	return _upgrade_dependents.get(id, [])
+
+
+## Optional presentation data (accent colour hex, optional icon path) keyed by upgrade id.
+func get_upgrade_ui(id: String) -> Dictionary:
+	var v: Variant = _upgrade_ui.get(id, {})
+	if typeof(v) != TYPE_DICTIONARY:
+		return {}
+	return v
 
 
 func get_event(id: String) -> Dictionary:

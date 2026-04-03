@@ -46,6 +46,7 @@ var _resource_engine: _ResourceEngine = _ResourceEngine.new()
 var _adversary_engine: _AdversaryEngine = _AdversaryEngine.new()
 var _event_engine: _EventEngine = _EventEngine.new()
 var _end_condition_engine: _EndConditionEngine = _EndConditionEngine.new()
+var _upgrade_panel: Control
 
 var _dot_pools: Dictionary = {}
 var _dots_spread_lit: Dictionary = {}
@@ -67,6 +68,12 @@ func _ready() -> void:
 	_backdrop.color = COLOUR_BACKDROP
 	_ocean.color = COLOUR_OCEAN
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _hud.has_signal(&"upgrade_panel_requested"):
+		_hud.upgrade_panel_requested.connect(_on_upgrade_panel_requested)
+	var upgrade_panel_scene := load("res://scenes/world_map/hud/upgrade_panel_overlay.tscn")
+	_upgrade_panel = upgrade_panel_scene.instantiate()
+	add_child(_upgrade_panel)
+	_upgrade_panel.setup(_upgrade_engine)
 	EventBus.route_timer_fired.connect(_on_route_timer_fired)
 	EventBus.adversary_action_fired.connect(_on_adversary_action_fired)
 	_ambient_lane.initialise_from_backbone(WorldMapGraph.build_deduped_country_pairs())
@@ -304,3 +311,8 @@ func _on_adversary_action_fired(country_id: String, action_id: String) -> void:
 	if not GameState.capability.air_gap_breached:
 		return
 	_adversary_engine.on_air_gap_detected(country_id)
+
+
+func _on_upgrade_panel_requested() -> void:
+	if _upgrade_panel:
+		_upgrade_panel.open()
