@@ -1,4 +1,13 @@
 ---
+### [v0.74.1] — 2026-04-03 — stream_a_rate removal & two-phase economy GDD
+**WBS ref:** Phase 9 · §9.0 Prerequisites
+**What was built:** Removed stream_a_rate from GameState.gd (declaration and reset) and PassiveCpPipeline.gd (formula and comment). cp_per_sec is now solely stream_b_rate. GDD updated to document the two-phase economy: Phase 1 income from burst nodes (lump-sum, per-country spread_pct gated), Phase 2 passive income from stream_b_rate once the Control-phase Capability upgrade is purchased. Unseeded countries cannot spawn burst nodes.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only — no new errors or warnings.
+**Notes:** stream_a_rate was declared [BALANCE-TBD] and never written by any engine. Removal is clean with no regressions. Burst node spawn logic (per-country spread_pct gating) is not yet implemented — that is a separate task.
+**Next:** Phase 9 · §9.0 — continue prerequisites: add country_id field to GameState, add ticker_queue to GameState, add regulation Δ/sec cache to RegulationEngine, then HUD shell.
+---
+
+---
 ### [v0.74.0] — 2026-04-03 — §8.7 Circuit board rating
 **WBS ref:** Phase 8 · §8.7
 **What was built:** Circuit board rating (1–3) implemented per GDD §12.2 Normal difficulty thresholds (1 board: 8,000+, 2 boards: 20,000+, 3 boards: 38,000+). Added static circuit_board_rating(score) method to RunScoreCalculator.gd — [DIFFICULTY-STUB] Normal thresholds only until difficulty selection is built. Added RatingLabel to both victory_stats.tscn and defeat_stats.tscn. RunStatsScreen.gd wired: computes rating from last_run_final_score via RunScoreCalculator, displays ⬡ symbols (1–3) or — if score is below threshold.

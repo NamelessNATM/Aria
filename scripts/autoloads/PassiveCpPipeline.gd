@@ -16,9 +16,9 @@ static func _calculate_stream_b_rate() -> float:
 
 
 static func refresh_cp_per_sec() -> void:
-	# Stream A (flat) + Stream B (infiltration) combined rate.
+	# Stream B (infiltration) is the sole passive CP source.
 	GameState.stream_b_rate = _calculate_stream_b_rate()
-	GameState.cp_per_sec = GameState.stream_a_rate + GameState.stream_b_rate
+	GameState.cp_per_sec = GameState.stream_b_rate
 
 
 static func _step_cp_accumulator(scaled_delta: float) -> void:

@@ -34,24 +34,24 @@ The resource metaphor: ARIA is buying server time, training runs, and infrastruc
 
 ---
 
-### 1.2 Three Income Streams
+### 1.2 Two-Phase Economy & CP Income
 
 #### Control Points (CP) + Economy
 
 - **Starting CP:** `10 CP` (allows immediate first action).
-- **Passive Income:** **Stream A** (below) supplies a flat passive rate, increased only by certain Spread tree upgrades — not by infiltration.
+- **Two-Phase Economy**
+  - **Phase 1 (Spread phase):** Player's primary income is from burst node collection (lump-sum CP). Burst nodes spawn per country based on that country's **spread_pct** — a country becomes eligible to spawn a burst node as its **spread_pct** rises. No flat passive CP income exists in this phase.
+  - **Phase 2 (Control phase):** Player purchases a capability upgrade that begins growing **controlled_pct**. **stream_b_rate** (sum of **spread_pct**/100 × **country_cp_multiplier** per seeded country) becomes the primary passive CP/sec income source.
+  - Burst nodes continue to appear in Phase 2 but are supplementary.
 - **Milestone Income:** Breaching a new sector grants `+5 CP` instantly. **`country_seeded_changed`** fires when a country first becomes active via route timer spread or S9 (Update Server Takeover) automatic seeding. **`+10 CP`** is awarded on that first activation (per country). The starting country is active from run start (see §2.6); align initialisation with this signal and CP award in implementation [BALANCE-TBD].
 - **Upgrade cost scaling:** Upgrade costs use per-tree cost buckets — see §1.3.
 
-CP accumulates from three runtime streams:
+Passive CP/sec uses **Stream B** only. Until the Control-phase Capability upgrade that unlocks **controlled_pct** growth is owned, passive accrual is disabled (**stream_b_rate** is treated as `0` for tick purposes regardless of spread layout).
 
-#### Stream A — Spread Passive Income
-- Stream A is a flat passive rate increased by certain Spread tree upgrades. It is not tied to infiltration or sectors.
-
-#### Stream B — Infiltration Passive Income
-- Stream B income is earned from how far ARIA has spread (`spread_pct`), not how much it controls. CP represents reach — devices ARIA has infiltrated. Control deepens presence but does not generate income directly.
-- `country_cp = spread_pct × country_cp_multiplier`
-- Summed across all **active** countries (see §2.3); inactive countries contribute `0`.
+#### Stream B — Infiltration Passive Income (Control phase)
+- **stream_b_rate** = Σ over **seeded** countries of `(spread_pct / 100) × country_cp_multiplier`. Unseeded or inactive countries contribute `0`.
+- **cp_per_sec** = **stream_b_rate**
+- Stream B reflects how far ARIA has spread (`spread_pct`). CP passive represents reach — devices infiltrated. **controlled_pct** deepens presence and is required for passive CP/sec to run, but the rate is driven by spread reach and multipliers, not by **controlled_pct** magnitude directly.
 - `country_cp_multiplier` varies per country based on economic and strategic weight. [BALANCE-TBD — values to be set in balance pass]
 - Placeholder default: 1.0 for all countries until CMD-9 balance pass. [BALANCE-TBD] — tuned per country alongside DS/IQ values in data/countries.json.
 - Higher multipliers on high-**IQ** countries (see §2.9) reward prioritising those targets. **[COUNTRY-DESIGN-PENDING — `cp_multiplier` tuning aligned to IQ/DS during country design pass]**
@@ -61,7 +61,7 @@ CP accumulates from three runtime streams:
 
 Three node types tied to simulation events (see **BURST NODE SYSTEM** below):
 
-- **CONTROL** nodes: primary CP income, heartbeat-driven, scales with global **controlled_pct** (average across seeded countries).
+- **CONTROL** nodes: lump-sum CP on collection; heartbeat-driven; spawn interval scales with global **controlled_pct** (average across seeded countries). In Spread phase these are a primary income source; in Control phase they supplement **stream_b_rate**.
 - **SPREAD** nodes: bonus CP on successful cross-country seeding (`route_timer_fired`).
 - **THREAT** nodes: adversary pressure reduction — clicking reduces the regulation spike from that adversary action by 50%; missing means the full spike lands.
 
@@ -75,7 +75,7 @@ Burst nodes are clickable map objects that reward the player with CP or reduce a
 THREE NODE TYPES:
 
 ---
-CONTROL NODES (primary CP income):
+CONTROL NODES (heartbeat lump-sum CP):
 Spawn trigger: Heartbeat timer.
 Interval scales with controlled_pct_average:
   interval = BASE_INTERVAL /
@@ -450,12 +450,12 @@ apply** to the refunded amount).
 
 - CP is displayed in the top-left HUD as a running total and current income rate:
   `[CP: 347]  [+6.2/sec]`
-- The `/sec` rate updates in real time as country **spread_pct** values change (Stream B passive; §1.2) and as other CP income components update.
-- Tooltip shows per-country income breakdown only. No per-sector breakdown — two-bucket model.
+- The `/sec` rate updates in real time with **stream_b_rate** (§1.2): `0` in Spread phase, then the sum of per-country Stream B contributions once Control phase passive is unlocked.
+- Tooltip shows per-country passive breakdown only. No per-sector breakdown — two-bucket model.
 - Hovering over the income rate shows a breakdown tooltip:
-  - Base income: X/sec
-  - Country bonuses: X/sec (itemised per **active** country)
-  - Total: X/sec
+  - Passive (Stream B): X/sec
+  - Per-country Stream B: X/sec (itemised per **seeded** country)
+  - Total: X/sec (= **cp_per_sec** = **stream_b_rate**)
 
 ---
 
@@ -472,7 +472,7 @@ Target values for balance. Tune aggressively during playtesting.
 
 > [NOTE: Economy benchmarks require rebalancing after per-country multiplier values are set in balance pass. [BALANCE-TBD]]
 
-> **Note:** Endgame CP/sec remains high due to strong **spread_pct** presence (Stream B passive) and other infiltration-linked CP income even as costs spike,
+> **Note:** Endgame CP/sec remains high due to strong **spread_pct** presence (**stream_b_rate**) and other infiltration-linked CP income even as costs spike,
 > but the player must spend aggressively on Detection Tree and Spread Tree upgrades (Regulation mitigation and spread capability) simultaneously.
 > This creates an intentional resource squeeze — the player is always slightly behind.
 
@@ -4247,7 +4247,7 @@ Document both in GDD §11.4.
 └─────────────────────────┘
 ```
 
-- `[?]` hover tooltip shows income breakdown (base + per-country bonuses itemised)
+- `[?]` hover tooltip shows income breakdown (Stream B passive total + per-country Stream B itemised; §1.2)
 - CP number updates every 0.1 seconds (smooth tick, not integer jumps)
 - Background: panel card [DESIGN-TBD — single UI theme or difficulty variant; not GI tone stages]
 
@@ -4667,7 +4667,7 @@ ARIA/
 │   │   ├── SeedBubble.gd           [REMOVED]
 │   │   └── SeedBubbleManager.gd    [REMOVED — SeedBubbleManager.gd removed. Country activation handled by InfiltrationEngine route timer system.]
 │   ├── /systems/
-│   │   ├── ComputeSystem.gd        ← CP income calculation (all 3 streams, Section 1)
+│   │   ├── ComputeSystem.gd        ← CP passive: stream_b_rate / cp_per_sec (§1.2); burst lump-sum via BurstNodeManager
 │   │   ├── InfiltrationSystem.gd   ← Spread rate calc, Pushback, route timer system
 │   │   ├── RegulationSystem.gd     ← Regulation buildup, threshold checks, consequences
 │   │   ├── UpgradeSystem.gd        ← Purchase, refund, Drift multiplier; [REMOVED — Synergy system deleted in v1. The three upgrade trees (Spread/Detection/Capability) interact through the simulation directly — Detection upgrades reduce regulation generated by Spread upgrades, Capability upgrades amplify what Spread has built. Explicit synergy combos add unnecessary complexity on top of emergent interaction that already exists. Post-v1 consideration if specific synergies prove compelling during balance testing.]
@@ -4835,9 +4835,9 @@ GameState.gd — the single source of runtime truth
         Source tags include **`TRANSFER_SOURCE_ROUTE_TIMER`** for route-timer cross-country seeding (§2.3).
     Variables:
     - cp: int                       ← Spendable balance; whole points only. Fractional income held in `cp_accumulator` before grant.
-    - cp_accumulator: float         ← default 0.0. Fractional CP income accumulator. Each tick: cp_accumulator += stream_a_rate * scaled_delta. When cp_accumulator >= 1.0: cp += int(cp_accumulator); cp_accumulator = fmod(cp_accumulator, 1.0).
-    - stream_a_rate: float          ← Flat passive Stream A income rate; increased by Spread tree upgrades. [BALANCE-TBD]
-    - cp_per_sec: float             ← current total income rate
+    - cp_accumulator: float         ← default 0.0. Fractional passive CP accumulator. Each tick: cp_accumulator += stream_b_rate * scaled_delta (Spread phase: stream_b_rate is 0). When cp_accumulator >= 1.0: cp += int(cp_accumulator); cp_accumulator = fmod(cp_accumulator, 1.0).
+    - stream_b_rate: float          ← Passive CP/sec; Σ seeded (spread_pct/100 × country_cp_multiplier); 0 until Control-phase Capability unlock (§1.2).
+    - cp_per_sec: float             ← cp_per_sec = stream_b_rate (§1.2)
     - spread_rate_ceiling: float    ← §2.2; max spread rate given upgrades; default = BASE_RATE
     - actual_spread_rate: float     ← §2.2; current spread rate; drifts toward ceiling; default = BASE_RATE
     - regulation: float             ← 0.0–115.0
@@ -5441,12 +5441,12 @@ Emits immediately (display only):
   intelligence_changed, compute_changed
 
 PHASE 7 — CPEngine
-Reads: controlled_pct (Phase 2),
+Reads: spread_pct per country,
   country cp_multiplier values,
-  adoption_passive_bonus,
-  upgrade ownership
-Writes: cp_per_sec, cp accumulator,
-  GameState.cp
+  seeded country set,
+  Capability upgrade ownership (Control phase / stream_b gate; §1.2)
+Writes: stream_b_rate, cp_per_sec,
+  cp accumulator, GameState.cp
 Emits immediately (display only):
   cp_changed
 

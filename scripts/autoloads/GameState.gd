@@ -15,9 +15,10 @@ const BASE_RATE: float = 0.01
 # GDD §2.6 / §530 — default run entry until CountrySelect writes a chosen id.
 const DEFAULT_RUN_ENTRY_COUNTRY_ID: String = "usa"
 
+var starting_country_id: String = ""
+
 var cp: int = 10
 var cp_accumulator: float = 0.0
-var stream_a_rate: float = 0.0 # [BALANCE-TBD] — no starting value in GDD.
 # Computed each tick by PassiveCpPipeline.refresh_cp_per_sec. Sum of (controlled_pct × country_cp_multiplier) across all seeded countries. [BALANCE-TBD]
 var stream_b_rate: float = 0.0
 var cp_per_sec: float = 0.0
@@ -136,7 +137,6 @@ func _reset_cp_for_new_run() -> void:
 	global_regulation = 0.0
 	cp = 10
 	cp_accumulator = 0.0
-	stream_a_rate = 0.0
 	stream_b_rate = 0.0
 	spread_tree_purchases = 0
 	detection_tree_purchases = 0
@@ -148,6 +148,7 @@ func _reset_cp_for_new_run() -> void:
 	spread.reset(BASE_RATE)
 	control.reset()
 	game_speed = 1.0
+	starting_country_id = ""
 	pushback_disabled_permanent = false
 	detection.reset()
 	capability.reset()
