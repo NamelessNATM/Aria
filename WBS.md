@@ -885,19 +885,19 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.1 HUD — CP display
 
-- [ ] **Running total** — show current `cp` (formatted per GDD).
-- [ ] **/sec rate** — show combined passive CP/sec next to or under total (source: `GameState.cp_per_sec` or authoritative engine value — same as §9.0).
-- [ ] **CP total refresh cadence** — update the **CP total** label on a **~0.1s** timer or throttled tick (smooth readout without fighting every `cp_changed` if emission rate is high — document chosen approach).
-- [ ] **Real-time updates** — subscribe to **`cp_changed`** on EventBus (or equivalent); ensure displayed total converges to authoritative `cp` (same as §9.0).
-- [ ] **Layout** — **CP panel** **top-left** with **16px** outer margin; panel width **~220px**; safe margins vs notch/ultrawide if applicable.
+- [x] **Running total** — show current `cp` (formatted per GDD).
+- [x] **/sec rate** — show combined passive CP/sec next to or under total (source: `GameState.cp_per_sec` or authoritative engine value — same as §9.0).
+- [x] **CP total refresh cadence** — update the **CP total** label on a **~0.1s** timer or throttled tick (smooth readout without fighting every `cp_changed` if emission rate is high — document chosen approach).
+- [x] **Real-time updates** — subscribe to **`cp_changed`** on EventBus (or equivalent); ensure displayed total converges to authoritative `cp` (same as §9.0).
+- [x] **Layout** — **CP panel** **top-left** with **16px** outer margin; panel width **~220px**; safe margins vs notch/ultrawide if applicable.
 
 ### 9.2 HUD — /sec income tooltip
 
-- [ ] **Hover target** — **`[?]`** control (or equivalent affordance) on the **CP panel**; tooltip shows **income breakdown** per **active** country; sensible delay/show-hide behaviour.
-- [ ] **Content — base line** — first row: **base income** (Stream A / flat passive as implemented).
-- [ ] **Content — per-country** — list **each active country** with its current Stream B contribution; hide zero rows or show all per GDD.
-- [ ] **Content — total** — final row: **total /sec** aligned with HUD rate display.
-- [ ] **Live refresh** — while tooltip is open, re-query breakdown (or listen to ticks / `cp_changed` / country updates) so lines **update live** without closing the tooltip.
+- [x] **Hover target** — **`[?]`** control (or equivalent affordance) on the **CP panel**; tooltip shows **income breakdown** per **active** country; sensible delay/show-hide behaviour.
+- [x] **Content — base line** — first row: **base income** (Stream A / flat passive as implemented).
+- [x] **Content — per-country** — list **each active country** with its current Stream B contribution; hide zero rows or show all per GDD.
+- [x] **Content — total** — final row: **total /sec** aligned with HUD rate display.
+- [x] **Live refresh** — while tooltip is open, re-query breakdown (or listen to ticks / `cp_changed` / country updates) so lines **update live** without closing the tooltip.
 
 ### 9.3 Country select & run bootstrap
 

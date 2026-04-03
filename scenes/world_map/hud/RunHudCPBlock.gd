@@ -25,6 +25,7 @@ var _bar_timers:      Array[float]     = [0.0, 0.0, 0.0]
 func _ready() -> void:
 	custom_minimum_size = Vector2(220, 0)
 	_build_tree()
+	get_parent().add_child(_tooltip_panel)
 	_refresh_cp(GameState.cp)
 	_refresh_rate()
 	EventBus.cp_changed.connect(_on_cp_changed)
@@ -125,7 +126,6 @@ func _build_tree() -> void:
 	_tooltip_panel.visible = false
 	_tooltip_panel.position = Vector2(0, size.y + 4)
 	_tooltip_panel.z_index = 50
-	add_child(_tooltip_panel)
 
 	_tooltip_rows = VBoxContainer.new()
 	_tooltip_rows.add_theme_constant_override("separation", 2)
@@ -136,7 +136,7 @@ func _process(delta: float) -> void:
 	for i in 3:
 		_bar_timers[i] = fmod(_bar_timers[i] + delta, BAR_CYCLE)
 		var phase := fmod(_bar_timers[i] + BAR_PHASES[i], BAR_CYCLE) / BAR_CYCLE
-		var alpha := 0.3 + 0.7 * abs(sin(phase * PI))
+		var alpha: float = 0.3 + 0.7 * abs(sin(phase * PI))
 		_stack_bars[i].color = Color(ACCENT.r, ACCENT.g, ACCENT.b, alpha)
 
 # ── Refresh helpers ──────────────────────────────────────────────────────────
@@ -198,6 +198,7 @@ func _make_tooltip_row(label_text: String, value: float) -> HBoxContainer:
 # ── Tooltip visibility ───────────────────────────────────────────────────────
 func _show_tooltip() -> void:
 	_refresh_tooltip()
+	_tooltip_panel.global_position = global_position + Vector2(0, size.y + 4)
 	_tooltip_panel.visible = true
 
 func _hide_tooltip() -> void:
@@ -209,6 +210,8 @@ func _on_cp_changed(new_cp: int) -> void:
 
 func _on_tick() -> void:
 	_refresh_rate()
+	if _tooltip_panel.visible:
+		_refresh_tooltip()
 
 func _on_state_reset() -> void:
 	_refresh_cp(GameState.cp)

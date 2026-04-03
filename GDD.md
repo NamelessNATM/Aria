@@ -451,11 +451,12 @@ apply** to the refunded amount).
 - CP is displayed in the top-left HUD as a running total and current income rate:
   `[CP: 347]  [+6.2/sec]`
 - The `/sec` rate updates in real time with **stream_b_rate** (§1.2): `0` in Spread phase, then the sum of per-country Stream B contributions once Control phase passive is unlocked.
-- Tooltip shows per-country passive breakdown only. No per-sector breakdown — two-bucket model.
+- Tooltip shows passive CP/sec breakdown only. No per-sector breakdown — two-bucket model.
 - Hovering over the income rate shows a breakdown tooltip:
-  - Passive (Stream B): X/sec
-  - Per-country Stream B: X/sec (itemised per **seeded** country)
-  - Total: X/sec (= **cp_per_sec** = **stream_b_rate**)
+  - **Per-country rows:** one row per **active** country with **spread_pct** > 0, each showing that country's Stream B contribution (§1.2 per-country term).
+  - **Footer row:** `TOTAL … / sec` equal to **cp_per_sec** (matches the HUD `/sec` figure; `0` when passive CP/sec is disabled in Spread phase).
+  - There is **no** separate base or aggregate passive line above the country rows.
+  - **Live refresh:** while the tooltip is visible, the HUD re-queries the breakdown on every **`simulation_tick_completed`** signal so the rows and footer stay current without closing the tooltip.
 
 ---
 
@@ -4247,7 +4248,7 @@ Document both in GDD §11.4.
 └─────────────────────────┘
 ```
 
-- `[?]` hover tooltip shows income breakdown (Stream B passive total + per-country Stream B itemised; §1.2)
+- `[?]` hover tooltip shows passive CP/sec breakdown: one Stream B row per **active** country with **spread_pct** > 0, plus a **`TOTAL / sec`** footer equal to **cp_per_sec**; refreshes live on **`simulation_tick_completed`** while open (§1.2, §1.5).
 - CP number updates every 0.1 seconds (smooth tick, not integer jumps)
 - Background: panel card [DESIGN-TBD — single UI theme or difficulty variant; not GI tone stages]
 

@@ -1,4 +1,13 @@
 ---
+### [v0.78.0] — 2026-04-03 — §9.1 / §9.2 CP block fixes + GDD tooltip spec update
+**WBS ref:** Phase 9 · §9.1 CP display / §9.2 Income tooltip
+**What was built:** Fixed tooltip positioning — tooltip panel reparented to canvas parent and positioned via global_position so MarginContainer layout does not override placement. Implemented live tooltip refresh — _on_tick() now calls _refresh_tooltip() when tooltip is visible so per-country rows and total update on every simulation_tick_completed without closing the tooltip. Removed Stream A base line from tooltip spec (two-phase economy — no flat passive income). GDD §1.5 and §9.3 updated to reflect: per-country rows only (spread_pct > 0), TOTAL / sec footer, live refresh on simulation_tick_completed, no base/aggregate passive line.
+**Test result:** Manual test confirmed tooltip appears below CP block, rows update live while open.
+**Notes:** CP total refresh cadence — updates on every cp_changed emission (signal-driven, not throttled timer). Chosen approach documented here; acceptable given cp_changed is not high-frequency at early game. Revisit if performance issues arise.
+**Next:** Phase 9 — news ticker (RunHudNewsTicker.gd) then close §9.1 and §9.2 WBS items.
+---
+
+---
 ### [v0.77.0] — 2026-04-03 — §9.0 CPBlock widget + starting country seeding fix
 **WBS ref:** Phase 9 · §9.0 Prerequisites / §9.3 CP Block
 **What was built:** Created scenes/world_map/hud/RunHudCPBlock.gd (216 lines) — self-contained MarginContainer widget that builds its own node tree in _ready(). Displays CP integer (via cp_changed signal), rate label (+X.X / sec from cp_per_sec on simulation_tick_completed), animated stack bars (3-bar pulse with phase offsets), and a hover tooltip showing per-country Stream B income breakdown from infiltration_map. Subscribes to cp_changed, simulation_tick_completed, state_reset. Fixed GameState._reset_cp_for_new_run() seeding logic — starting country now prefers starting_country_id when non-empty, falls back to DEFAULT_RUN_ENTRY_COUNTRY_ID ("usa"). Fix is inert until CountrySelect is built.
