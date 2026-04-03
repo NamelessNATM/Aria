@@ -60,6 +60,8 @@ var _formal_review_pulse_acc_sec: float = 0.0
 
 
 func _ready() -> void:
+	# Run shell entry: infiltration_map must match DataManager ids before any _draw() (map canvas reads it).
+	GameState.reset_for_new_run()
 	_celebration_pushback.reset_session()
 	_backdrop.color = COLOUR_BACKDROP
 	_ocean.color = COLOUR_OCEAN

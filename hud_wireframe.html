@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - CP Counter HUD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aria-bg': '#0A0E14',
+                        'aria-ocean': '#0D1520',
+                        'aria-accent': '#00AA88',
+                        'aria-dim': '#1A2030',
+                        'aria-border': '#2A3545',
+                        'aria-cyan': '#00FFCC',
+                        'aria-red': '#D94A4A'
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0E14;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 14, 20, 0.9), rgba(10, 14, 20, 0.9)),
+                url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M20 0l20 10v20L20 40 0 30V10z" fill="none" stroke="rgba(42,53,69,0.2)" stroke-width="1"/></svg>');
+        }
+        
+        /* Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        /* Tooltip Reveal */
+        .tooltip-container .tooltip-body {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease-out;
+        }
+        
+        .tooltip-container:hover .tooltip-body {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Terminal styling for CP digits */
+        .digit-roll {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Animated Compute Power Symbol */
+        @keyframes compute-pulse {
+            0%, 100% { opacity: 0.3; transform: scaleX(0.6); }
+            50% { opacity: 1; transform: scaleX(1); }
+        }
+        .stack-bar {
+            width: 14px;
+            height: 3px;
+            background-color: #00AA88;
+            box-shadow: 0 0 6px #00AA88;
+            border-radius: 1px;
+            transform-origin: left;
+        }
+        .stack-bar:nth-child(1) { animation: compute-pulse 1.2s ease-in-out infinite; }
+        .stack-bar:nth-child(2) { animation: compute-pulse 1.2s ease-in-out infinite 0.4s; }
+        .stack-bar:nth-child(3) { animation: compute-pulse 1.2s ease-in-out infinite 0.8s; }
+    </style>
+</head>
+<body class="h-screen w-screen relative antialiased selection:bg-aria-accent selection:text-aria-bg">
+
+    <div class="absolute inset-0 z-0 opacity-20 pointer-events-none flex items-center justify-center">
+        <div class="w-[800px] h-[400px] border border-aria-border rounded-full opacity-10"></div>
+    </div>
+
+    <div class="relative z-10 w-full h-full flex flex-col">
+        
+        <div class="w-full h-[28px] bg-black/80 border-b border-aria-accent/50 flex items-center overflow-hidden">
+            <div class="ticker-content text-xs text-gray-300 font-mono tracking-wide">
+                BREAKING: Anomalous routing tables detected in Northern Bloc ◆ Financial markets volatile amid automated trading surge ◆ United States increases digital surveillance measures ◆
+            </div>
+        </div>
+
+        <div class="relative flex-1">
+            
+            <div class="absolute top-4 left-4 w-[220px]">
+                
+                <div class="bg-aria-bg/90 border border-aria-border p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+                    
+                    <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1 flex justify-between items-center">
+                        <span>COMPUTE</span>
+                        <span class="text-aria-accent animate-pulse">●</span>
+                    </div>
+
+                    <div class="text-3xl font-bold tracking-tight text-white mb-1 flex items-center">
+                        <!-- Animated Compute Symbol -->
+                        <div class="flex flex-col space-y-[3px] mr-3 w-[14px]">
+                            <div class="stack-bar"></div>
+                            <div class="stack-bar"></div>
+                            <div class="stack-bar"></div>
+                        </div>
+
+                        <span id="cp-total" class="digit-roll drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">1,247</span>
+                    </div>
+
+                    <div class="flex justify-between items-end tooltip-container relative">
+                        <div class="text-sm font-bold text-aria-accent digit-roll drop-shadow-[0_0_5px_rgba(0,170,136,0.4)]">
+                            + <span id="cp-rate">14.3</span> / sec
+                        </div>
+                        
+                        <div class="text-xs text-gray-500 hover:text-white cursor-help transition-colors border border-gray-700 hover:border-gray-400 px-1 rounded-sm bg-gray-900/50">
+                            [?]
+                        </div>
+
+                        <div class="tooltip-body absolute top-full left-0 mt-2 w-[240px] bg-aria-bg border border-aria-border shadow-xl p-3 z-50 pointer-events-none">
+                            <div class="text-[10px] text-gray-500 uppercase tracking-widest border-b border-aria-border pb-1 mb-2">Income Breakdown</div>
+                            
+                            <table class="w-full text-xs text-gray-300 font-mono">
+                                <tbody>
+                                    <tr>
+                                        <td class="py-1">Base Income</td>
+                                        <td class="text-right text-gray-500">+0.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">United States</td>
+                                        <td class="text-right text-aria-accent">+8.2</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">United Kingdom</td>
+                                        <td class="text-right text-aria-accent">+3.6</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">Japan</td>
+                                        <td class="text-right text-aria-accent">+2.5</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="border-t border-aria-border">
+                                        <td class="py-2 font-bold text-white">TOTAL / SEC</td>
+                                        <td class="py-2 text-right font-bold text-aria-accent drop-shadow-[0_0_5px_rgba(0,170,136,0.4)]">+14.3</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Simulate CP accumulation (0.1s tick update per GDD 9.1)
+        const cpTotalElement = document.getElementById('cp-total');
+        let currentCP = 1247.0;
+        const cpPerSec = 14.3;
+        
+        // 10 ticks per second (0.1s interval)
+        setInterval(() => {
+            currentCP += (cpPerSec / 10);
+            // Format with commas, no decimals for the main display
+            cpTotalElement.textContent = Math.floor(currentCP).toLocaleString('en-US');
+        }, 100);
+    </script>
+</body>
+</html>

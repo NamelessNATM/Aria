@@ -876,8 +876,8 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Depends on Phase 1 (`GameState.cp`, `cp_per_sec` or equivalent) and Phase 3 **`cp_changed`** on EventBus. Tooltip needs the same numbers ResourceEngine uses for Stream A + Stream B.*
 
-- [ ] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
-- [ ] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation).
+- [~] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
+- [x] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation). *`stream_b_rate` per-country tooltip implemented in `RunHudCPBlock.gd`.*
 - [x] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
 - [x] **Detection HUD bindings** — **`disinformation_action_ready`** and **`incoming_adversary_action`** on **`GameState.detection`** — fields confirmed present; HUD wiring deferred to **§9.4**.
 - [x] **Capability & branch HUD** — **intelligence** and **compute** on **GameState** — fields confirmed present; §9.5 display scope unchanged (no economic_control_pct, comms_control_pct, probe flags, or cooldown fields — all removed from v1).

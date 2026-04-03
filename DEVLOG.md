@@ -1,4 +1,13 @@
 ---
+### [v0.77.0] — 2026-04-03 — §9.0 CPBlock widget + starting country seeding fix
+**WBS ref:** Phase 9 · §9.0 Prerequisites / §9.3 CP Block
+**What was built:** Created scenes/world_map/hud/RunHudCPBlock.gd (216 lines) — self-contained MarginContainer widget that builds its own node tree in _ready(). Displays CP integer (via cp_changed signal), rate label (+X.X / sec from cp_per_sec on simulation_tick_completed), animated stack bars (3-bar pulse with phase offsets), and a hover tooltip showing per-country Stream B income breakdown from infiltration_map. Subscribes to cp_changed, simulation_tick_completed, state_reset. Fixed GameState._reset_cp_for_new_run() seeding logic — starting country now prefers starting_country_id when non-empty, falls back to DEFAULT_RUN_ENTRY_COUNTRY_ID ("usa"). Fix is inert until CountrySelect is built.
+**Test result:** Game runs as intended per manual test. Headless --quit exit 0.
+**Notes:** CPBlock not yet visible in game — RunHud.gd does not instantiate it yet. HUD wiring is next. Code Smell flag: RunHudCPBlock.gd is 216 lines — all structural (_build_tree), no gameplay logic, no refactor required.
+**Next:** Wire RunHudCPBlock into RunHud.gd with correct top-left anchor positioning.
+---
+
+---
 ### [v0.76.0] — 2026-04-03 — §9.0 prerequisites: simulation_tick_completed, current_tick, regulation_delta_per_sec mirror
 **WBS ref:** Phase 9 · §9.0 Prerequisites
 **What was built:** Added simulation_tick_completed signal to EventBus. Added current_tick (int) and regulation_delta_per_sec (float) mirror fields to GameState — both reset in _reset_cp_for_new_run(). Removed regulation_delta_per_sec instance variable from RegulationEngine; it now writes directly to GameState.regulation_delta_per_sec in _recompute_global_from_locals(scaled_delta). WorldMap._run_simulation_tick() now increments GameState.current_tick and emits EventBus.simulation_tick_completed as its final two statements, after Phase 12 (EndConditionEngine).

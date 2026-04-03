@@ -173,8 +173,9 @@ func _reset_cp_for_new_run() -> void:
 			"is_stronghold": false,
 			"local_regulation": 0.0,
 		}
-	if infiltration_map.has(DEFAULT_RUN_ENTRY_COUNTRY_ID):
-		infiltration_map[DEFAULT_RUN_ENTRY_COUNTRY_ID]["is_seeded"] = true
+	var _seed_id: String = starting_country_id if starting_country_id != "" else DEFAULT_RUN_ENTRY_COUNTRY_ID
+	if infiltration_map.has(_seed_id):
+		infiltration_map[_seed_id]["is_seeded"] = true
 	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
 	# Reset regulation state for new run.
