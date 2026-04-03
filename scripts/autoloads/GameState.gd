@@ -137,6 +137,7 @@ func _ready() -> void:
 	adversary_runtime = AdversaryRuntimeState.new()
 
 func _reset_cp_for_new_run() -> void:
+	var _chosen_country: String = starting_country_id if starting_country_id != "" else DEFAULT_RUN_ENTRY_COUNTRY_ID
 	upgrades_owned.clear()
 	global_regulation = 0.0
 	cp = 10
@@ -173,9 +174,9 @@ func _reset_cp_for_new_run() -> void:
 			"is_stronghold": false,
 			"local_regulation": 0.0,
 		}
-	var _seed_id: String = starting_country_id if starting_country_id != "" else DEFAULT_RUN_ENTRY_COUNTRY_ID
-	if infiltration_map.has(_seed_id):
-		infiltration_map[_seed_id]["is_seeded"] = true
+	if infiltration_map.has(_chosen_country):
+		infiltration_map[_chosen_country]["is_seeded"] = true
+		transfer_spread(_chosen_country, 1.0, "run_start_seed")
 	PassiveCpPipeline.refresh_cp_per_sec()
 	EventBus.state_reset.emit()
 	# Reset regulation state for new run.

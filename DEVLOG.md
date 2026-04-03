@@ -1,4 +1,22 @@
 ---
+### [v0.80.0] — 2026-04-03 — Two-layer infiltration dots + starting spread_pct
+**WBS ref:** Phase 9 · §9.0 / §9.5 Map visuals
+**What was built:** Split infiltration dot system into two visual layers per GDD §2.8. spread_pct → cyan (#00FFD9) dots, controlled_pct → purple (#9B59B6) dots, pushback/red remains controlled peak overshoot only. WorldMapInfiltrationPoll.gd updated to produce dots_spread_lit and dots_controlled_lit (replacing old dots_lit which was incorrectly reading controlled_pct). WorldMap.gd updated with _dots_spread_lit and _dots_controlled_lit dicts and getters. WorldMapMapCanvas.gd updated with COLOUR_DOT_CONTROLLED constant and single-pass three-slice draw (purple inner, red peak overshoot, cyan outer). CountryMapVisualState.gd: added COLOUR_DOT_CONTROLLED (#9B59B6, alpha 0.72). GameState._reset_cp_for_new_run() now calls transfer_spread with source tag "run_start_seed" to set starting country spread_pct = 1.0 at run start.
+**Test result:** Headless --quit exit 0. Manual test confirmed cyan spread dots appear on starting country. Purple controlled dots will appear when capability upgrades are purchased (controlled_pct > 0).
+**Notes:** WorldMapMapCanvas.gd is now 219 lines — Code Smell flag, do not add further logic without refactor. WorldMap.gd is 306 lines — same flag.
+**Next:** Phase 9 — DEVLOG/WBS sync, commit, then continue HUD widgets (news ticker, regulation block, ARIA status bar).
+---
+
+---
+### [v0.79.0] — 2026-04-03 — Country select screen + country data pass
+**WBS ref:** Phase 9 · §9.0 Prerequisites / Country Select
+**What was built:** Full country select screen implemented — scenes/country_select/country_select.tscn, CountrySelect.gd (289 lines, root coordinator), CountrySelectMapCanvas.gd (121 lines, polygon draw + hit test). Countries clickable via Geometry2D.is_point_in_polygon, preview card shows name/difficulty/DS/IQ/flavour_text from DataManager. COMMENCE INFILTRATION writes GameState.starting_country_id and loads world_map.tscn. ESC closes card first, then returns to main menu. Ocean click clears selection. main_menu.gd new_run now loads country_select.tscn. countries.json updated with name, flavour_text, detection_sensitivity, infrastructure_quality, institutional_coherence_base, and difficulty for all 14 countries using formula (DS×0.40) + (IQ×0.20) + (IC×0.40) with thresholds easy/medium/hard/very_hard. GameState._reset_cp_for_new_run() fixed to capture starting_country_id before clearing it so chosen country survives reset.
+**Test result:** Manual test confirmed — country select appears on New Game, all 14 countries selectable, preview card populates correctly, COMMENCE INFILTRATION loads world map, ESC and ocean click dismiss card. Headless --quit exit 0.
+**Notes:** Card repositioning uses double await process_frame to ensure layout is complete before measuring height. Code Smell note: CountrySelect.gd is 289 lines — majority is _build_tree() structural code, no gameplay logic, acceptable for now.
+**Next:** Phase 9 — remove debug prints (done), commit, then continue HUD widgets (news ticker, regulation block, ARIA status bar).
+---
+
+---
 ### [v0.78.0] — 2026-04-03 — §9.1 / §9.2 CP block fixes + GDD tooltip spec update
 **WBS ref:** Phase 9 · §9.1 CP display / §9.2 Income tooltip
 **What was built:** Fixed tooltip positioning — tooltip panel reparented to canvas parent and positioned via global_position so MarginContainer layout does not override placement. Implemented live tooltip refresh — _on_tick() now calls _refresh_tooltip() when tooltip is visible so per-country rows and total update on every simulation_tick_completed without closing the tooltip. Removed Stream A base line from tooltip spec (two-phase economy — no flat passive income). GDD §1.5 and §9.3 updated to reflect: per-country rows only (spread_pct > 0), TOTAL / sec footer, live refresh on simulation_tick_completed, no base/aggregate passive line.

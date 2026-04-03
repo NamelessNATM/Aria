@@ -1,29 +1,44 @@
 extends RefCounted
 class_name WorldMapInfiltrationPoll
 ## Dot counts + tier/dot-colour cache for §2.3 (mutates caller-owned dictionaries).
+## Two-layer system: spread_pct → dots_spread_lit (cyan), controlled_pct → dots_controlled_lit (purple).
+## Pushback/red applies to controlled layer only (peak_controlled_pct overshoot).
 
 const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
 const _CelebrationPushback := preload("res://scenes/world_map/WorldMapCelebrationPushback.gd")
 
-
 func poll_lit_and_celebration(
 	dot_pools: Dictionary,
-	dots_lit: Dictionary,
+	dots_spread_lit: Dictionary,
+	dots_controlled_lit: Dictionary,
 	dots_pushback: Dictionary,
 	canvas_size: Vector2,
 	celeb: _CelebrationPushback
 ) -> bool:
-	var next_lit: Dictionary = {}
+	var next_spread: Dictionary = {}
+	var next_controlled: Dictionary = {}
 	for country_id: Variant in dot_pools:
 		var cid: String = str(country_id)
 		var state: Dictionary = GameState.infiltration_map.get(cid, {})
-		var controlled_pct: float = float(state.get("controlled_pct", 0.0))
 		var pool_size: int = (dot_pools[cid] as Dictionary)["pool"].size()
-		var lit: int = clampi(
+
+		# Spread layer
+		var spread_pct: float = float(state.get("spread_pct", 0.0))
+		var spread_lit: int = clampi(
+			int(floor(spread_pct / 100.0 * float(pool_size))),
+			0, pool_size
+		)
+		next_spread[cid] = spread_lit
+
+		# Controlled layer
+		var controlled_pct: float = float(state.get("controlled_pct", 0.0))
+		var controlled_lit: int = clampi(
 			int(floor(controlled_pct / 100.0 * float(pool_size))),
 			0, pool_size
 		)
-		next_lit[cid] = lit
+		next_controlled[cid] = controlled_lit
+
+		# Peak / pushback on controlled layer only
 		var peak: float = float(state.get("peak_controlled_pct", 0.0))
 		if controlled_pct > peak:
 			peak = controlled_pct
@@ -32,22 +47,27 @@ func poll_lit_and_celebration(
 			int(floor(peak / 100.0 * float(pool_size))),
 			0, pool_size
 		)
-		var red: int = clampi(peak_lit - lit, 0, pool_size - lit)
+		var red: int = clampi(peak_lit - controlled_lit, 0, pool_size - controlled_lit)
 		dots_pushback[cid] = red
+
 	var any_changed := false
-	for country_id: Variant in next_lit:
+	for country_id: Variant in next_spread:
 		var cid: String = str(country_id)
-		var new_lit: int = int(next_lit[cid])
-		var prev_lit: int = int(dots_lit.get(cid, -1))
-		if new_lit != prev_lit:
+		var new_spread: int = int(next_spread[cid])
+		var new_controlled: int = int(next_controlled[cid])
+		if new_spread != int(dots_spread_lit.get(cid, -1)):
 			any_changed = true
-		dots_lit[cid] = new_lit
+		if new_controlled != int(dots_controlled_lit.get(cid, -1)):
+			any_changed = true
+		dots_spread_lit[cid] = new_spread
+		dots_controlled_lit[cid] = new_controlled
+
 		var state2: Dictionary = GameState.infiltration_map.get(cid, {})
 		var pct_now: float = float(state2.get("controlled_pct", 0.0))
 		if celeb.after_poll_country(cid, pct_now, canvas_size):
 			any_changed = true
-	return any_changed
 
+	return any_changed
 
 func refresh_tiers_and_dot_colours(
 	dot_pools: Dictionary,

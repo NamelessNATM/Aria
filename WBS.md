@@ -227,6 +227,7 @@ adversary_runtime.reset()
 - [x] **Pre-positioning** — place every dot **inside** that country’s polygon (reject/retry samples until inside bounds); cache positions for the session.
 - [x] **`dots_lit` rule** — `dots_lit = floor(controlled_pct / 100.0 × POOL_SIZE)`; clamp to `POOL_SIZE`; recalculated each tick from `GameState.infiltration_map` (poll — no signal subscription needed).
 - [x] **Activation order** — light dots **outward from centroid** (sort by distance from centroid ascending or pre-assigned ring index) so rising **Controlled%** “fills” the territory from core to edge.
+- [x] **Two-layer dot visual system (spread cyan / controlled purple)** — `spread_pct` drives cyan `#00FFD9`; `controlled_pct` drives purple `#9B59B6`; poll exposes `dots_spread_lit` / `dots_controlled_lit` (replaces conflated `dots_lit`).
 
 ### 2.3 `WorldMap.gd` — country visual states & celebration
 
@@ -236,6 +237,7 @@ adversary_runtime.reset()
 ### 2.4 `WorldMap.gd` — pushback visual
 
 - [x] **Three-state dot renderer** — extend WorldMapMapCanvas dot draw to support three dot states per country: dark (unlit), cyan (controlled), red (pushback). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan count. Render red dots from the same pre-positioned pool, outward-from-centroid order, immediately after cyan dots in the activation sequence.
+- [x] **controlled_pct color #9B59B6 purple** — inner “controlled” layer per GDD §2.8 two-layer model (`COLOUR_DOT_CONTROLLED` on canvas + `CountryMapVisualState`).
 - [x] **Peak tracking** — add `peak_controlled_pct` field to `GameState.infiltration_map` per country (alongside `controlled_pct`). Update each tick: if `controlled_pct > peak_controlled_pct`, set `peak = controlled_pct`. Expose in `WorldMapInfiltrationPoll` so renderer can read both values. Update debug commands: `fire_pushback usa 20` snaps `controlled_pct` to 20 (adversary reclaim sim); `grow_pushback usa 15` reduces `controlled_pct` by 15 over time animated (timer-based, mirrors grow_controlled). Neither command touches peak — peak only ever rises.
 
 ### 2.5 `WorldMap.gd` — self-isolation visual
@@ -876,7 +878,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Depends on Phase 1 (`GameState.cp`, `cp_per_sec` or equivalent) and Phase 3 **`cp_changed`** on EventBus. Tooltip needs the same numbers ResourceEngine uses for Stream A + Stream B.*
 
-- [~] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
+- [x] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
 - [x] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation). *`stream_b_rate` per-country tooltip implemented in `RunHudCPBlock.gd`.*
 - [x] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
 - [x] **Detection HUD bindings** — **`disinformation_action_ready`** and **`incoming_adversary_action`** on **`GameState.detection`** — fields confirmed present; HUD wiring deferred to **§9.4**.
@@ -903,14 +905,15 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 #### `CountrySelect` scene
 
-- [ ] **14-country map** — interactive map matching game `country_id`s; **click** a country to select **starting** country.
-- [ ] **Preview card** — on selection, show: **country name**, **detection_sensitivity** / **infrastructure_quality** (DS / IQ labels) **[COUNTRY-DESIGN-PENDING]** until final copy, **difficulty** rating, **flavour** description, **starting bonus** note (per GDD).
+- [x] **14-country map** — interactive map matching game `country_id`s; **click** a country to select **starting** country.
+- [x] **Preview card** — on selection, show: **country name**, **detection_sensitivity** / **infrastructure_quality** (DS / IQ labels) **[COUNTRY-DESIGN-PENDING]** until final copy, **difficulty** rating, **flavour** description, **starting bonus** note (per GDD).
 
 #### `GameState.gd` — run start
 
-- [ ] **Apply starting country** — on run start (after CountrySelect confirm): chosen country **`controlled_pct`** = fixed value **[BALANCE-TBD]**; its **`is_seeded`** = **true**.
-- [ ] **Reset all others** — every **other** country **`controlled_pct`** = **0**, **`is_seeded`** = **false**.
-- [ ] **Single write path** — prefer routing the starting bump through **`transfer_controlled`** with a dedicated **source tag** (or document exception if bootstrap bypasses remainder semantics).
+- [x] **Starting country spread_pct = 1.0 on run start** — `_reset_cp_for_new_run()` calls **`transfer_spread`** with source tag **`run_start_seed`** for the starting country.
+- [x] **Apply starting country** — **`controlled_pct`** = **0.0** by design — capability upgrades only; **`is_seeded`** = **true** via seeding block.
+- [x] **Reset all others** — done by **`infiltration_map`** rebuild in **`_reset_cp_for_new_run`**.
+- [x] **Single write path** — not applicable at bootstrap; **`controlled_pct`** starts at **0.0**, no **`transfer_controlled`** call needed.
 
 ### 9.4 HUD — detection upgrades (D15, D17)
 

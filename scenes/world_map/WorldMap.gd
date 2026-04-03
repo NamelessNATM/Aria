@@ -48,7 +48,8 @@ var _event_engine: _EventEngine = _EventEngine.new()
 var _end_condition_engine: _EndConditionEngine = _EndConditionEngine.new()
 
 var _dot_pools: Dictionary = {}
-var _dots_lit: Dictionary = {}
+var _dots_spread_lit: Dictionary = {}
+var _dots_controlled_lit: Dictionary = {}
 var _dots_pushback: Dictionary = {}
 
 var _country_tiers: Dictionary = {}
@@ -114,8 +115,11 @@ func get_ambient_pulses() -> Array:
 func get_dot_pools() -> Dictionary:
 	return _dot_pools
 
-func get_dots_lit() -> Dictionary:
-	return _dots_lit
+func get_dots_spread_lit() -> Dictionary:
+	return _dots_spread_lit
+
+func get_dots_controlled_lit() -> Dictionary:
+	return _dots_controlled_lit
 
 func get_dots_lit_colours() -> Dictionary:
 	return _dots_lit_colours
@@ -264,7 +268,7 @@ func _any_formal_review_visual_active() -> bool:
 
 func _poll_infiltration_dots() -> bool:
 	return _infiltration_poll.poll_lit_and_celebration(
-		_dot_pools, _dots_lit, _dots_pushback, _map_canvas.size, _celebration_pushback
+		_dot_pools, _dots_spread_lit, _dots_controlled_lit, _dots_pushback, _map_canvas.size, _celebration_pushback
 	)
 
 

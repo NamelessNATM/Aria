@@ -206,10 +206,10 @@ func _save_exists() -> bool:
 func _on_nav_row(action: StringName) -> void:
 	match action:
 		&"new_run":
-			if FileAccess.file_exists(WORLD_MAP_SCENE):
-				get_tree().change_scene_to_file(WORLD_MAP_SCENE)
+			if FileAccess.file_exists(COUNTRY_SELECT_SCENE):
+				get_tree().change_scene_to_file(COUNTRY_SELECT_SCENE)
 			else:
-				push_warning("World map scene missing: %s" % WORLD_MAP_SCENE)
+				push_warning("Country select scene missing: %s" % COUNTRY_SELECT_SCENE)
 		&"restore":
 			if _save_exists():
 				push_warning("Restore session not yet implemented")

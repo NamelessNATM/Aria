@@ -605,10 +605,11 @@ Each country has two separate infiltration values:
 
 2. **`controlled_pct`** (0–100) — ARIA is actively controlling devices. Driven by `ControlEngine.gd` per tick. Ceiling: `spread_pct` — ARIA can only control what she has already spread to.
 
-**Starting values and growth gates:**
-- Default value: 0.0 on all countries at game start, including the seed country.
-- `spread_pct` only grows after at least one Spread tree upgrade is purchased.
-- `controlled_pct` only grows after at least one Capabilities tree upgrade is purchased.
+**Starting values and growth gates (run initialisation):**
+- **Starting country:** `spread_pct = 1.0` (first compromised device / initial foothold), `controlled_pct = 0.0`. The `1.0` is applied via `transfer_spread` with source tag `run_start_seed` at run initialisation — the only bootstrap that bypasses the normal spread engine tick (see §9.0).
+- **All other countries:** `spread_pct = 0.0`, `controlled_pct = 0.0`, `is_seeded = false`.
+- **`spread_pct` growth (beyond the run-start foothold):** driven by the spread engine per tick; Spread tree upgrades raise `spread_rate_ceiling` and are required for material spread progression. **Detection tree upgrades** modify detection checkpoint rolls — they do **not** drive `spread_pct`.
+- **`controlled_pct` growth:** only when Capability tree upgrades are purchased (and the control engine runs); detection upgrades do not increase `controlled_pct`.
 
 **Invariant:** `controlled_pct` ≤ `spread_pct` ≤ 100.0 at all times; `transfer_controlled` enforces the `spread_pct` ceiling at write time.
 
@@ -623,7 +624,7 @@ Each country has two separate infiltration values:
 1. **`spread_rate_ceiling` (global, float)**
    The maximum spread rate ARIA can achieve given current spread upgrades.
    `spread_rate_ceiling = sum of all change_to_spread_rate from owned spread upgrades`
-   At zero spread upgrades: `spread_rate_ceiling = 0`. ARIA is completely inert.
+   At zero spread upgrades: `spread_rate_ceiling = 0` — no per-tick spread growth; the starting country may still hold **`spread_pct = 1.0`** from **`run_start_seed`** (§9.0).
    Raised by: Spread Tree upgrades (S1–S10)
    Stored on: GameState
 
@@ -660,6 +661,7 @@ SOURCE TAGS:
 `TRANSFER_SOURCE_SPREAD_ROUTE_TIMER`
 `TRANSFER_SOURCE_SPREAD_EVENT`
 `TRANSFER_SOURCE_SPREAD_STARTING`
+`run_start_seed` — starting country receives `spread_pct = 1.0` at run initialisation (see §9.0); sole path that bypasses the normal spread engine tick for that grant.
 `TRANSFER_SOURCE_SPREAD_DEBUG`
 
 ---
@@ -929,7 +931,7 @@ Note: This connection list is provisional — adjust during country design pass 
 
 ### 2.6 Starting Country Selection
 
-The player selects a starting country before the run begins. Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No manual seeding action is required. All other countries begin at 0% Controlled and become active only through route timer spread or S9.
+The player selects a starting country before the run begins. **Run initialisation values:** the **starting country** has **`spread_pct = 1.0`** (initial foothold) and **`controlled_pct = 0.0`** (`controlled_pct` only increases after Capability upgrades are purchased). **All other countries** have **`spread_pct = 0.0`**, **`controlled_pct = 0.0`**, **`is_seeded = false`**. The starting country's `spread_pct = 1.0` is applied via **`transfer_spread`** with source tag **`run_start_seed`** (see §9.0) — the only bootstrap that bypasses the normal spread engine tick. No manual seeding action is required; other countries become active only through route timer spread or S9.
 
 Before each game, the player picks **one starting country** from the **full 14-country map.**
 All countries are available from the start — no unlocks required.
@@ -939,7 +941,7 @@ Each starting country shows a preview card with:
 - **[COUNTRY-DESIGN-PENDING — archetype labels replaced by DS/IQ axis values during country design pass]** (strategic summary; replaces categorical "type" line)
 - Difficulty rating
 - A one-line flavour description
-- **Starting bonus:** Both spread_pct and controlled_pct are 0.0 on all countries at game start, including the seed country. No value moves until the corresponding upgrade tree has at least one upgrade purchased. No sector bonuses — two-bucket model only. Preview card shows DS/IQ axis values and difficulty rating.
+- **Starting state:** preview reflects **`spread_pct = 1.0`** / **`controlled_pct = 0.0`** on the chosen country at run start; all others at 0% spread, 0% controlled, unseeded. No sector bonuses — two-bucket model only. Preview card shows DS/IQ axis values and difficulty rating.
 
 ---
 
@@ -956,9 +958,12 @@ Every country has a **Cybersecurity Rating**.
 
 ### 2.8 Infiltration Visuals (per country node on the map)
 
+**Two visual layers (separate readouts):** **`spread_pct`** (infiltration / sleeper presence) and **`controlled_pct`** (active control) are drawn as **two independent dot (or fill) layers** with **distinct colours** — do not merge into a single hue. **Spread / infiltration layer:** `#00FFD9` (cyan). **Controlled layer:** `#9B59B6` (purple).
+
 Each country polygon contains a **pre-positioned dot pool** (pool size derived from polygon area per **Area-derived pool sizing** below — not a fixed global range), placed inside the country shape at layout time.
 
-- **`dots_lit = floor(controlled_pct / 100 × pool_size)`** — number of dots shown as active (Controlled).
+- **`dots_spread_lit = floor(spread_pct / 100 × pool_size)`** — dots (or equivalent fill) shown for infiltration reach (**`#00FFD9`**).
+- **`dots_controlled_lit = floor(controlled_pct / 100 × pool_size)`** — dots shown as actively controlled (**`#9B59B6`**). Implementation may use one pool with layered drawing or two aligned pools; the spec requires both metrics visible per the colour split above.
 
 ---
 
@@ -970,32 +975,32 @@ Each country polygon contains a **pre-positioned dot pool** (pool size derived f
 
 ---
 
-- Dots **activate outward from the visual origin point** (starting centroid or first infection point) as **Controlled%** rises; remaining dots stay dim/unlit (Healthy).
+- **Spread layer:** dots (or fill) **activate outward** from the visual origin as **`spread_pct`** rises (**cyan**). **Controlled layer:** dots **activate outward** as **`controlled_pct`** rises (**purple**), subject to the invariant that control cannot exceed spread.
 
 **Aggregate visual states (in addition to dot activation):**
 
 | Infiltration State | Visual |
 |-------------------|--------|
-| 0% (untouched) | Dark fill, dim border, no glow; all pool dots inactive |
-| Active / growing | Lit dot count rises; border may brighten; optional pulse |
-| Near full control | Most pool dots lit; strong fill / glow |
+| 0% (untouched) | Dark fill, dim border, no glow; spread/controlled dot layers inactive as applicable |
+| Active / growing | Spread (cyan) and/or controlled (purple) lit counts rise; border may brighten; optional pulse |
+| Near full control | Most relevant pool dots lit; strong fill / glow |
 | Fully Controlled (100% Controlled%) | Full celebration — bright fill, ARIA watermark optional, steady glow |
-| Pushback active | Dots freed by a controlled_pct reduction do NOT go dark — they turn `#E74C3C` (red). Red dots = territory ARIA had and the adversary reclaimed. Cyan dot count = floor(controlled_pct / 100 × pool_size). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan dot count. Dark dots = never reached by ARIA. Polygon fill remains `#1A2030`; border `#E74C3C`. Red dots animate in the same fashion as cyan dots activate (outward from centroid, same timing). Triggered by AdversaryEngine reducing controlled_pct. Clears (red dots go dark) only if controlled_pct recovers to match peak_controlled_pct. |
+| Pushback active | Dots freed by a **controlled_pct** reduction do NOT go dark — they turn `#E74C3C` (red). Red dots = controlled territory the adversary reclaimed. **Purple** controlled dot count = floor(controlled_pct / 100 × pool_size). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − purple dot count. Dark dots = never reached by ARIA on the **controlled** layer. Polygon fill remains `#1A2030`; border `#E74C3C`. Red dots animate like purple controlled dots activating (outward from centroid, same timing). Triggered by AdversaryEngine reducing controlled_pct. Clears (red dots go dark) only if controlled_pct recovers to match peak_controlled_pct. |
 
-**Dot state model:**
+**Dot state model (controlled layer — purple):**
 
-Each dot in a country's pool is in exactly one of three states at any time:
+Each dot in a country's **controlled** pool is in exactly one of three states at any time:
 
 | Dot state | Colour | Meaning |
 |-----------|--------|---------|
 | Unlit | Dark (`#1A2030`) | ARIA has never reached this dot — controlled_pct has never been high enough |
-| Controlled | Cyan (`#00FFD9`) | ARIA currently owns this territory |
-| Pushback | Red (`#E74C3C`) | ARIA previously owned this, adversary reclaimed it |
+| Controlled | Purple (`#9B59B6`) | ARIA currently controls this slice of the pool |
+| Pushback | Red (`#E74C3C`) | ARIA previously controlled this, adversary reclaimed it |
 
-Counts:
-- `dots_cyan = floor(controlled_pct / 100 × pool_size)`
-- `dots_red = floor(peak_controlled_pct / 100 × pool_size) − dots_cyan`
-- `dots_dark = pool_size − dots_cyan − dots_red`
+Counts (controlled layer):
+- `dots_purple = floor(controlled_pct / 100 × pool_size)`
+- `dots_red = floor(peak_controlled_pct / 100 × pool_size) − dots_purple`
+- `dots_dark = pool_size − dots_purple − dots_red`
 
 `peak_controlled_pct` per country: highest value `controlled_pct` has reached
 this run. Initialises to 0. Updated each tick — if `controlled_pct > peak`,
@@ -1003,7 +1008,7 @@ this run. Initialises to 0. Updated each tick — if `controlled_pct > peak`,
 alongside controlled_pct as `"peak_controlled_pct": float`.
 
 Red dot animation: when `controlled_pct` drops, the newly freed dots animate
-to red in the same outward-from-centroid fashion that cyan dots animate in
+to red in the same outward-from-centroid fashion that purple controlled dots animate in
 when controlled_pct rises. Not instant — animated at the same rate.
 
 **Fully Controlled Celebration — Animation Spec**
@@ -1291,13 +1296,13 @@ There are three upgrade trees: Spread (S1–S10), Detection (D1–D16), and Capa
 
 The game tracks three values that the upgrade trees directly feed:
 
-**Spread bar** — `spread_pct` per country (0–100). ARIA is present but dormant. Like a sleeper. Without spread upgrades ARIA is completely inert — `spread_pct` does not grow at all. Each spread upgrade adds a `change_to_spread_rate` delta (additive stacking). The simulation grows `spread_pct` per country each tick using:
+**Spread bar** — `spread_pct` per country (0–100). ARIA is present but dormant. Like a sleeper. **Progression:** `spread_pct` **grows via Spread tree upgrades** feeding the spread engine (per-tick growth). The **starting country** begins at **`spread_pct = 1.0`** from the **`run_start_seed`** `transfer_spread` bootstrap (§2.6, §9.0) — aside from that one-time grant, there is no spread growth without Spread tree investment driving `spread_rate_ceiling`. Each spread upgrade adds a `change_to_spread_rate` delta (additive stacking). The simulation grows `spread_pct` per country each tick using:
 spread_pct_delta = spread_rate × (1 - spread_pct/100) × scaled_delta
 Where `spread_rate` = sum of all `change_to_spread_rate` values from owned spread upgrades. Natural diminishing returns — fast early, slow near 100%.
 
-**Detection bar** — global (0–100). ARIA's evasion capability. Built entirely from detection upgrades via additive `change_to_detection_rating` stacking. Higher = better chance of passing detection checkpoint rolls.
+**Detection bar** — global (0–100). ARIA's evasion capability. Built entirely from detection upgrades via additive `change_to_detection_rating` stacking. Higher = better chance of passing detection checkpoint rolls. **Clarification:** Detection upgrades **protect against detection checkpoints**; they **do not** increase `spread_pct` or `controlled_pct`.
 
-**Control bar** — `controlled_pct` per country (0–100). ARIA actively controlling devices. Only grows when capability upgrades are purchased. Rate determined by type and number of capability upgrades owned via additive `change_to_control_rate` stacking.
+**Control bar** — `controlled_pct` per country (0–100). ARIA actively controlling devices. **`controlled_pct` grows only when capability upgrades are purchased** (control engine). Rate determined by type and number of capability upgrades owned via additive `change_to_control_rate` stacking.
 
 #### DETECTION CHECKPOINT ROLLS
 
@@ -1357,8 +1362,7 @@ Refund returns base_cost.cp only. Tree purchase bucket does not decrease. drift_
 PURPOSE:
 Defines the pathways through which ARIA spreads its presence
 across devices and borders. Spread upgrades grow spread_pct
-per country. Without any spread upgrades ARIA is completely
-inert — spread_pct does not move at all.
+per country via the spread engine. **Note:** the **Detection** tree affects checkpoint rolls only — it does **not** drive spread. **Without any spread upgrades**, `spread_rate_ceiling` stays **0** and **`spread_pct` does not increase beyond the run-start `1.0` foothold** on the starting country (§2.2, §2.6, §9.0).
 
 STRUCTURE: Fully linear. S1 must be owned before S2, S2 before
 S3, and so on through S10.
@@ -2844,7 +2848,7 @@ If **r < threshold + suspicion_accum**: detection fires.
 
 - **AdversaryEngine** fires a narrative adversary action in that country (routed through `world_responses.json` prerequisites and cooldown rules like any adversary action)
 - That action's payload carries a regulation spike applied to **both** `local_regulation` for that country **and** a separate spike to `global_regulation` directly
-- Pushback follows from the adversary action payload (controlled_pct reduction in that country) — visual readout is cyan dots turning red (§2.8 / §9.5)
+- Pushback follows from the adversary action payload (controlled_pct reduction in that country) — visual readout is **purple** controlled-layer dots turning red (§2.8 / §9.5)
 - **THREAT** burst nodes can intercept this event before it fires, reducing the regulation spike by 50% (same rule as all adversary actions — no special-casing)
 
 **Storage**
@@ -3957,6 +3961,10 @@ Each ending triggers a distinct narrative popup (authored in **§7.11 EVT-POP** 
 
 ## 9. UI LAYOUT & PRESENTATION
 
+### 9.0 Run initialisation (map / simulation bootstrap)
+
+At run start, after the player’s **starting country** is chosen, initialisation applies **`spread_pct = 1.0`** to that country **only** via **`transfer_spread(..., source_tag: "run_start_seed")`**. This grant is the **only** bootstrap that **bypasses the normal spread engine tick**; all further `spread_pct` changes go through the standard spread pipeline (engine + `transfer_spread` with other source tags). **`controlled_pct`** remains **`0.0`** until Capability upgrades unlock control growth (§2.2). **All other countries:** `spread_pct = 0.0`, `controlled_pct = 0.0`, `is_seeded = false` (§2.6).
+
 ### 9.1 Design Philosophy
 
 Three rules govern every UI decision in ARIA:
@@ -4415,6 +4423,8 @@ The world map is a **custom 2D vector illustration** — not a licensed real-wor
 Stylised landmass shapes, fictional country borders. Aesthetic: like a network topology
 diagram crossed with a political map. Cold, precise, slightly inhuman.
 
+**Spread vs controlled map colours (two layers):** **`spread_pct`** infiltration dots/fill use **`#00FFD9` (cyan)** — unchanged. **`controlled_pct`** dots/fill use **`#9B59B6` (purple)** — distinct from spread. **Spread** and **controlled** are **two separate visual layers**; do not conflate them into one colour readout (see §2.8).
+
 **Map background:** Near-black `#0A0E14` with a faint grid overlay (10% opacity, hex grid)
 **Ocean/background:** Dark navy `#0D1520`
 **Country borders:** Thin lines [DESIGN-TBD — not tone-stage driven]
@@ -4428,11 +4438,11 @@ diagram crossed with a political map. Cold, precise, slightly inhuman.
 | Growing 10–50% | `#1A2030` | ARIA colour | Medium pulse 2s |
 | Dominant 50–90% | `#1A2030` | ARIA colour bright | Fast pulse 1s |
 | Controlled 90–100% | `#1A2030` | Full bright | Steady glow |
-| Pushback active | `#1A2030` | `#E74C3C` | Freed dots animate to red (not dark). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − cyan dot count. Same outward-from-centroid animation as cyan activation. Driven by controlled_pct dropping below peak_controlled_pct. |
+| Pushback active | `#1A2030` | `#E74C3C` | Freed **controlled-layer** dots animate to red (not dark). Red dot count = floor(peak_controlled_pct / 100 × pool_size) − purple dot count. Same outward-from-centroid animation as purple activation. Driven by controlled_pct dropping below peak_controlled_pct. |
 | Route Blocked | n/a — line state only | n/a | See connection line states below |
 | Self-Isolated | n/a — line state only | n/a | See connection line states below |
 
-Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd`). Used for country border tints and pulse animations only — not polygon fills. Polygon fill is static `#1A2030` for all infiltration states; the dot lattice (§2.2) is the sole visual readout for infiltration progression.
+Note: **Spread / infiltration accent** = `#00FFD9` (cyan) — spread dot layer and related pulses (§2.8). **Controlled dot colour** = `#9B59B6` (purple). Border tints and pulse animations may follow the cyan accent for “ARIA presence” where a single accent is needed; polygon fill remains static `#1A2030`. The **dot lattice** (§2.8) is the authoritative readout for **both** `spread_pct` (cyan) and `controlled_pct` (purple) as separate layers.
 
 **Connection line states:**
 
@@ -4440,7 +4450,7 @@ Note: ARIA colour = `#00FFD9` (matches `COLOUR_DOT_LIT` in `WorldMapMapCanvas.gd
 |-------|---------|---------------|---------|
 | Active (default) | Normal operation | n/a (not drawn) | n/a |
 | Ambient traffic pulse | Always-on | `#F5C542` (40% opacity) | Travelling dot, continuous |
-| ARIA seed pulse | `route_timer_fired` (success only) | Cyan (dot lattice colour) | Travelling dot, source → destination, one per seeding event |
+| ARIA seed pulse | `route_timer_fired` (success only) | Cyan `#00FFD9` (spread / infiltration layer colour) | Travelling dot, source → destination, one per seeding event |
 | Route Blocked | Single connection severed by narrative event | `#4A5568` | Dashed |
 | Self-Isolated | One or both endpoint countries are self-isolated | `#4A5568` | Dashed |
 

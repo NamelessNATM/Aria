@@ -3,6 +3,7 @@ class_name WorldMapMapCanvas
 ## Single paint pass: hex → countries (§2.3) → dots → backbone → route pulses → celebration particles.
 
 const _WorldMapMapCanvasCountries := preload("res://scenes/world_map/WorldMapMapCanvasCountries.gd")
+const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
 
 const VIEWBOX_SIZE := Vector2(2000.0, 857.0)
 
@@ -13,6 +14,7 @@ const COLOUR_AMBIENT := Color(0.961, 0.773, 0.259, 0.4)
 const AMBIENT_PULSE_RADIUS := 3.0
 ## Fallback if parent has no §2.3 getters.
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
+const COLOUR_DOT_CONTROLLED := _CountryMapVisualState.COLOUR_DOT_CONTROLLED
 const COLOUR_DOT_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 0.72)
 
 const HEX_CELL_RADIUS_DATA := 72.0
@@ -184,12 +186,15 @@ func _draw_infiltration_dots() -> void:
 	var p: Node = get_parent()
 	if p == null:
 		return
-	if not p.has_method(&"get_dot_pools") or not p.has_method(&"get_dots_lit"):
+	if not p.has_method(&"get_dot_pools") or not p.has_method(&"get_dots_spread_lit"):
 		return
 	var dot_pools: Dictionary = p.call(&"get_dot_pools") as Dictionary
-	var dots_lit: Dictionary = p.call(&"get_dots_lit") as Dictionary
-	if dot_pools.is_empty() or dots_lit.is_empty():
+	var dots_spread_lit: Dictionary = p.call(&"get_dots_spread_lit") as Dictionary
+	if dot_pools.is_empty() or dots_spread_lit.is_empty():
 		return
+	var dots_controlled_lit: Dictionary = {}
+	if p.has_method(&"get_dots_controlled_lit"):
+		dots_controlled_lit = p.call(&"get_dots_controlled_lit") as Dictionary
 	var dots_pushback: Dictionary = {}
 	if p.has_method(&"get_dots_pushback"):
 		dots_pushback = p.call(&"get_dots_pushback") as Dictionary
@@ -199,13 +204,16 @@ func _draw_infiltration_dots() -> void:
 		var pool: PackedVector2Array = entry["pool"] as PackedVector2Array
 		var radius_data: float = float(entry["radius"])
 		var radius_px: float = maxf(radius_data * scale_px, 0.5)
-		var lit: int = clampi(dots_lit.get(country_id, 0), 0, pool.size())
-		var red: int = clampi(int(dots_pushback.get(country_id, 0)), 0, pool.size() - lit)
-		# Cyan slice: indices 0 .. lit-1
-		for i in range(lit):
+		var s: int = clampi(dots_spread_lit.get(country_id, 0), 0, pool.size())
+		var c: int = clampi(dots_controlled_lit.get(country_id, 0), 0, s)
+		var red: int = clampi(int(dots_pushback.get(country_id, 0)), 0, s - c)
+		var p_peak: int = c + red
+		# Single pass: classify each index in the spread-lit prefix
+		for i in range(s):
 			var local_pos: Vector2 = _data_point_to_local(pool[i])
-			draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)
-		# Red slice: indices lit .. lit+red-1
-		for i in range(lit, lit + red):
-			var local_pos: Vector2 = _data_point_to_local(pool[i])
-			draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)
+			if i < c:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_CONTROLLED)
+			elif i < p_peak:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)
+			else:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)
