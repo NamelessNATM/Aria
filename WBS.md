@@ -917,22 +917,22 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.4 HUD — detection upgrades (D15, D17)
 
-- [ ] **D15 — BAIT** — **BAIT** control **visible** and **enabled** only when **`GameState.detection.disinformation_action_ready == true`**; click wires to **D15** misdirect flow (target selection per GDD).
-- [ ] **D17 — incoming adversary** — warning/readout element shows **`GameState.detection.incoming_adversary_action`** preview; updates when **`GameState.detection`** field changes; empty/hidden state when no forecast.
+- [x] **D15 — BAIT** — **BAIT** control **visible** and **enabled** only when **`GameState.detection.disinformation_action_ready == true`**; click wires to **D15** misdirect flow (target selection per GDD).
+- [x] **D17 — incoming adversary** — warning/readout element shows **`GameState.detection.incoming_adversary_action`** preview; updates when **`GameState.detection`** field changes; empty/hidden state when no forecast.
 
 ### 9.5 HUD — capability & Economic / Communications actions
 
-- [ ] **C1 / C2 resources** — show **Intelligence** (stock + /sec) when **C1** owned; show **Compute** when **C2** owned; live updates via **`intelligence_changed`** / **`compute_changed`**.
+- [x] **C1 / C2 resources** — show **Intelligence** (stock + /sec) when **C1** owned; show **Compute** when **C2** owned; live updates via **`intelligence_changed`** / **`compute_changed`**.
 - [x] **E3 / CB3 probes** — **pause** button for probe loop; **status** indicator (active / paused, last roll outcome if per GDD).
 - [x] **E5 — Market disruption** — **country target** selector each turn when roll applies.
 - [x] **E7 — Currency crisis** — action button + **`GameState.capability.currency_crisis_cooldown`** countdown / disabled state.
 - [x] **CB5 — Satellite blackout** — **region** selector + **`GameState.capability.satellite_blackout_cooldown`** display.
-- [ ] **CB6 — Telecoms seizure** — **country** selector + cooldown if GDD requires pacing.
+- [x] **CB6 — Telecoms seizure** — **country** selector + cooldown if GDD requires pacing.
 - [x] **CB7 — Broadcast injection** — **country** selector + **SILENCE** / **INJECT** choice; **INJECT** confirms **`EVT_EMERGENCY_SYSTEM_COMPROMISE`**.
 
 ### 9.6 Map — C4 infrastructure & high-value layer
 
-- [ ] **C4 unlock** — when **C4** owned, show **infrastructure nodes** and **high-value targets** as distinct from country polygons (layout / glyphs **[DESIGN-TBD]**); click-through and labels per GDD.
+- [x] **C4 unlock** — when **C4** owned, show **infrastructure nodes** and **high-value targets** as distinct from country polygons (layout / glyphs **[DESIGN-TBD]**); click-through and labels per GDD.
 
 ### 9.7 HUD — regulation bar (counter display)
 
@@ -1000,8 +1000,8 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.11 HUD — upgrade panel affordance
 
-- [ ] **Button** — **bottom-left** **`[ UPGRADES ]`** (or styled equivalent); opens **Upgrade Panel** scene (**§9.14**).
-- [ ] **Affordability badge** — show count of upgrades **currently affordable** (CP ≥ cost, prerequisites met — same rules as purchase path); refresh on **`cp_changed`**, purchase, refund, or tree unlock.
+- [x] **Button** — **bottom-left** **`[ UPGRADES ]`** (or styled equivalent); opens **Upgrade Panel** scene (**§9.14**).
+- [x] **Affordability badge** — show count of upgrades **currently affordable** (CP ≥ cost, prerequisites met — same rules as purchase path); refresh on **`cp_changed`**, purchase, refund, or tree unlock.
 
 ### 9.12 HUD — speed controls
 
@@ -1018,11 +1018,11 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Cross-ref **Phase 5** **`UpgradeEngine`** costing (**`drift_multiplier`**, **`get_evolve_cost`**) and **§5.3** refund confirmation wiring.*
 
-- [ ] **Motion & chrome** — slides in from **left** over **150ms** **ease-out**; **max width** **420px**; overlays **map** without resizing it (GDD **§9.4**).
-- [ ] **Tabs** — three tabs: **SPREAD**, **DETECTION**, **CAPABILITY**; switch tree content without losing panel open state (document default tab on open).
-- [ ] **Detection Pressure Multiplier** — readout at **panel top** on **all** tabs (authoritative **`drift_multiplier`** or agreed label from **`UpgradeEngine`** / `GameState` — same value as evolve costing).
-- [ ] **Per-upgrade node** — **name**; **cost** = **`get_evolve_cost(upgrade_id)`** (multiplier applied — not raw **`base_cost`** alone); **status** ∈ **PURCHASE** / **OWNED** / **LOCKED** (derive LOCKED from prerequisites / tree gates per **§5.1**); **REFUND** control on **OWNED** nodes only (cascade disable: button disabled when UpgradeEngine._refund_blocked_by_dependent returns true; confirmation dialog: UI-local, no EventBus; on accept call refund_upgrade(upgrade_id); on cancel no engine call); **one** **ARIA** description line per node (e.g. **`flavour_line`** or GDD copy source — document).
-- [ ] **Dismiss** — **`[×]`** closes panel; **click** on **visible map** area (not obscured by panel) **dismisses** panel (slide out — same duration/easing or document).
+- [x] **Motion & chrome** — slides in from **left** over **150ms** **ease-out**; **max width** **420px**; overlays **map** without resizing it (GDD **§9.4**).
+- [x] **Tabs** — three tabs: **SPREAD**, **DETECTION**, **CAPABILITY**; switch tree content without losing panel open state (document default tab on open).
+- [x] **Detection Pressure Multiplier** — readout at **panel top** on **all** tabs (authoritative **`drift_multiplier`** or agreed label from **`UpgradeEngine`** / `GameState` — same value as evolve costing).
+- [x] **Per-upgrade node** — **name**; **cost** = **`get_evolve_cost(upgrade_id)`** (multiplier applied — not raw **`base_cost`** alone); **status** ∈ **PURCHASE** / **OWNED** / **LOCKED** (derive LOCKED from prerequisites / tree gates per **§5.1**); **REFUND** control on **OWNED** nodes only (cascade disable: button disabled when UpgradeEngine._refund_blocked_by_dependent returns true; confirmation dialog: UI-local, no EventBus; on accept call refund_upgrade(upgrade_id); on cancel no engine call); **one** **ARIA** description line per node (e.g. **`flavour_line`** or GDD copy source — document).
+- [x] **Dismiss** — **`[×]`** closes panel; **click** on **visible map** area (not obscured by panel) **dismisses** panel (slide out — same duration/easing or document).
 
 ### 9.15 `CountryDetailPanel` scene (slide-in)
 
