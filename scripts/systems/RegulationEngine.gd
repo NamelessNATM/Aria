@@ -15,6 +15,8 @@ const _THRESHOLDS: Array[int] = [20, 40, 60, 80, 100]
 # Per-run latch: { threshold_pct (int): true } — prevents re-firing on oscillation.
 var _fired_thresholds: Dictionary = {}
 
+var regulation_delta_per_sec: float = 0.0
+
 # ---------------------------------------------------------------------------
 # Lifecycle
 # ---------------------------------------------------------------------------
@@ -36,7 +38,7 @@ func tick(delta: float) -> void:
 	var panic_snap: float = _panic_multiplier(old_global)
 	_accumulate_source1(scaled_delta, panic_snap)
 	_apply_passive_decay(scaled_delta)
-	_recompute_global_from_locals()
+	_recompute_global_from_locals(scaled_delta)
 	_check_threshold_crossings(old_global, GameState.global_regulation)
 	_emit_regulation_signals(old_global)
 
@@ -90,7 +92,7 @@ func _apply_passive_decay(scaled_delta: float) -> void:
 # Global derivation
 # ---------------------------------------------------------------------------
 
-func _recompute_global_from_locals() -> void:
+func _recompute_global_from_locals(scaled_delta: float) -> void:
 	# Denominator is infiltration_map.keys() — equivalent to the canonical 14-country set
 	# because infiltration_map is populated from DataManager.get_all_country_ids() on run start.
 	var keys: Array = GameState.infiltration_map.keys()
@@ -99,7 +101,9 @@ func _recompute_global_from_locals() -> void:
 	var total: float = 0.0
 	for country_id: String in keys:
 		total += GameState.infiltration_map[country_id].get("local_regulation", 0.0)
+	var _prev: float = GameState.global_regulation
 	GameState.global_regulation = total / float(keys.size())
+	regulation_delta_per_sec = (GameState.global_regulation - _prev) / scaled_delta if scaled_delta > 0.0 else 0.0
 	GameState.regulation_peak = maxf(GameState.regulation_peak, GameState.global_regulation)
 
 # ---------------------------------------------------------------------------

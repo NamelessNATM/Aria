@@ -80,6 +80,8 @@ var route_timer_map: Dictionary = {}   # keyed "source_id:dest_id" e.g. "usa:uk"
 ## Save/load integration is deferred to SaveManager (later phase).
 var fired_events: Dictionary = {}
 
+var ticker_queue: Array = []
+
 var game_speed: float = 1.0
 # Drives sim integration (GDD §2.7). Consumers use: scaled_delta = delta * GameState.game_speed
 # Engine.time_scale must NEVER be set to game_speed — this causes double speed application (GDD BUG-2).
@@ -155,6 +157,7 @@ func _reset_cp_for_new_run() -> void:
 	coupling.reset()
 	adversary_runtime.reset()
 	fired_events.clear()
+	ticker_queue.clear()
 	detection_fired.clear()
 	route_timer_map.clear()
 	infiltration_map.clear()

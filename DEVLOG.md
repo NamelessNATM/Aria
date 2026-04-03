@@ -1,4 +1,13 @@
 ---
+### [v0.75.0] — 2026-04-03 — §9.0 prerequisites: ticker_queue, starting_country_id, regulation_delta_per_sec
+**WBS ref:** Phase 9 · §9.0 Prerequisites
+**What was built:** Added ticker_queue (Array, cleared on reset) to GameState.gd for news ticker runtime state. Added starting_country_id (String, empty on reset) to GameState.gd as the sole receptacle for CountrySelect's chosen country — CountrySelect is the only writer. Added regulation_delta_per_sec (float) to RegulationEngine.gd, computed per tick as signed Δ/sec inside _recompute_global_from_locals(scaled_delta) — scaled_delta passed from tick() call site.
+**Test result:** Headless --quit exit 0. Pre-existing ObjectDB leak only — no new errors or warnings.
+**Notes:** regulation_delta_per_sec guards against scaled_delta == 0 to avoid division by zero. starting_country_id defaults to "" — "usa" constant remains as DEFAULT_RUN_ENTRY_COUNTRY_ID fallback elsewhere. ticker_queue shape: { text, priority, source, turn, country_id }.
+**Next:** Phase 9 · §9.0 — HUD shell (Architecture Checkpoint required — new scene and script).
+---
+
+---
 ### [v0.74.1] — 2026-04-03 — stream_a_rate removal & two-phase economy GDD
 **WBS ref:** Phase 9 · §9.0 Prerequisites
 **What was built:** Removed stream_a_rate from GameState.gd (declaration and reset) and PassiveCpPipeline.gd (formula and comment). cp_per_sec is now solely stream_b_rate. GDD updated to document the two-phase economy: Phase 1 income from burst nodes (lump-sum, per-country spread_pct gated), Phase 2 passive income from stream_b_rate once the Control-phase Capability upgrade is purchased. Unseeded countries cannot spawn burst nodes.

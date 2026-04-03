@@ -878,10 +878,10 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 - [ ] **HUD shell** — top-level HUD canvas/layer with **top-left** anchor for CP block; theme/fonts consistent with project.
 - [ ] **Income breakdown API** — expose a query or cached snapshot the UI can read: **base** passive line (Stream A / `stream_a_rate` or derived), **per active country** Stream B line (`controlled_pct × country_cp_multiplier` or current formula), and **total /sec** matching HUD rate (avoid drift between HUD and simulation).
-- [ ] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
+- [x] **Starting country selection** — `CountrySelect` (or flow) writes chosen **`country_id`** into `GameState` (or run config) **before** infiltration / HUD run; persists for save/new run rules per GDD.
 - [ ] **Detection HUD bindings** — HUD reads **`GameState.detection.disinformation_action_ready`** and **`GameState.detection.incoming_adversary_action`** for §9.4; subscribe to flag / signal updates.
 - [ ] **Capability & branch HUD** — read intelligence and compute from GameState for §9.5 display. No economic_control_pct, comms_control_pct, probe flags, or cooldown fields — all removed from v1.
-- [ ] **Regulation aggregate rate** — authoritative **net `global_regulation` change per second** (signed) for **§9.7** label; same source as sim (**RegulationEngine** or `GameState` mirror — document).
+- [x] **Regulation aggregate rate** — authoritative **net `global_regulation` change per second** (signed) for **§9.7** label; same source as sim (**RegulationEngine** or `GameState` mirror — document).
 
 ### 9.1 HUD — CP display
 
@@ -949,7 +949,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 #### `GameState.gd` — ticker queue & `current_tick`
 
-- [ ] **`ticker_queue`** — **Array** of **ticker item** dictionaries (schema: template text, priority, source turn, substitution keys — document); authoritative queue for **`HUD.gd`** consumption; **not** duplicated ad hoc on HUD.
+- [x] **`ticker_queue`** — **Array** of **ticker item** dictionaries (schema: template text, priority, source turn, substitution keys — document); authoritative queue for **`HUD.gd`** consumption; **not** duplicated ad hoc on HUD.
 - [ ] **`current_tick`** — **int**, increments **once per Phase 8** tick (or agreed sim tick boundary — document); used for staleness and ordering; **do not** persist in **save/load** (reset or derive on load per run rules).
 
 #### `HUD.gd` — news ticker
