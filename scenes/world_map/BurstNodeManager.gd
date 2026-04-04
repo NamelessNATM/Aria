@@ -21,6 +21,7 @@ var _control_bubble_showing: bool = false
 var _num_threat_bubbles: int = 0
 
 var _streams: Dictionary = {}
+var _polygon_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -53,6 +54,36 @@ func tick(delta: float) -> void:
 	_tick_lifetimes(scaled_delta)
 	_tick_control_heartbeat(scaled_delta)
 	_prev_cp_for_stale = GameState.cp
+
+
+## Two-pass burst click detection:
+## 1) Exact country-polygon match (fast, handles the common case).
+## 2) Generous proximity fallback in layer space — covers cases where the
+##    OS-level mouse offset pushes the resolved click outside the burst's
+##    country polygon (edge spawns on small countries).
+func try_handle_click(picked_country_id: String, layer_local_pos: Vector2) -> bool:
+	if not picked_country_id.is_empty():
+		var i: int = _active.size()
+		while i > 0:
+			i -= 1
+			var node: BurstNode = _active[i]
+			if not node.visible or node.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+				continue
+			if node.country_id == picked_country_id:
+				on_burst_node_clicked(node)
+				return true
+	var i: int = _active.size()
+	while i > 0:
+		i -= 1
+		var node: BurstNode = _active[i]
+		if not node.visible or node.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+			continue
+		var centre: Vector2 = node.position + node.size * 0.5
+		var rad: float = maxf(node.size.x, node.size.y) * 1.5
+		if centre.distance_to(layer_local_pos) <= rad:
+			on_burst_node_clicked(node)
+			return true
+	return false
 
 
 func on_burst_node_clicked(node: BurstNode) -> void:
@@ -151,13 +182,50 @@ func _layer_pos_for_country(country_id: String, jitter_data: Vector2) -> Vector2
 	return base + _data_to_layer_offset(jitter_data)
 
 
-func _apply_stack_offset(layer_centre: Vector2) -> Vector2:
+func _layer_to_data(layer_pos: Vector2) -> Vector2:
+	if size.x < 0.001 or size.y < 0.001:
+		return Vector2.ZERO
+	return Vector2(layer_pos.x / size.x * VIEWBOX_SIZE.x, layer_pos.y / size.y * VIEWBOX_SIZE.y)
+
+
+func _get_polygon_packed(country_id: String) -> PackedVector2Array:
+	if _polygon_cache.has(country_id):
+		return _polygon_cache[country_id] as PackedVector2Array
+	var poly: Dictionary = DataManager.get_country_polygon(country_id)
+	var pts_raw: Variant = poly.get("points", [])
+	var packed := WorldMapMapCanvas.polygon_points_to_data_packed(pts_raw as Array)
+	_polygon_cache[country_id] = packed
+	return packed
+
+
+func _is_data_point_in_country(country_id: String, data_pt: Vector2) -> bool:
+	var packed: PackedVector2Array = _get_polygon_packed(country_id)
+	if packed.size() < 3:
+		return true
+	return Geometry2D.is_point_in_polygon(data_pt, packed)
+
+
+func _constrained_jitter(country_id: String) -> Vector2:
+	var anchor: Array = DataManager.get_country_anchor(country_id)
+	if anchor.size() < 2:
+		return Vector2.ZERO
+	var anchor_pt := Vector2(float(anchor[0]), float(anchor[1]))
+	for attempt: int in 6:
+		var jitter: Vector2 = _jitter_data_vec()
+		if _is_data_point_in_country(country_id, anchor_pt + jitter):
+			return jitter
+	return Vector2.ZERO
+
+
+func _apply_stack_offset(layer_centre: Vector2, country_id: String) -> Vector2:
 	var out := layer_centre
 	var step_data: float = float(_cfg.get("stack_offset_data_units", 80.0))
 	var step_layer: Vector2 = _data_to_layer_offset(Vector2(step_data, 0.0))
 	var guard: int = 0
 	while _overlaps_active_centre(out) and guard < 12:
-		out += step_layer.rotated(TAU * 0.125 * float(guard))
+		var candidate: Vector2 = out + step_layer.rotated(TAU * 0.125 * float(guard))
+		if _is_data_point_in_country(country_id, _layer_to_data(candidate)):
+			out = candidate
 		guard += 1
 	return out
 
@@ -176,22 +244,20 @@ func _try_spawn_control() -> void:
 	var cid := _pick_random_seeded_country_id()
 	if cid.is_empty():
 		return
-	var jitter := _jitter_data_vec()
-	var centre := _apply_stack_offset(_layer_pos_for_country(cid, jitter))
+	var jitter := _constrained_jitter(cid)
+	var centre := _apply_stack_offset(_layer_pos_for_country(cid, jitter), cid)
 	_spawn_burst(_type_control(), cid, "", 0.0, jitter, centre)
 
 
 func _on_route_timer_fired(_source_country_id: String, destination_country_id: String) -> void:
-	var jitter := _jitter_data_vec()
-	var centre := _apply_stack_offset(_layer_pos_for_country(destination_country_id, jitter))
 	pass # [REMOVED IN V1] SPREAD burst nodes removed — CONTROL nodes handle CP income
 
 
 func _on_adversary_action_fired(country_id: String, action_id: String) -> void:
 	if _num_threat_bubbles >= 5:
 		return
-	var jitter := _jitter_data_vec()
-	var centre := _apply_stack_offset(_layer_pos_for_country(country_id, jitter))
+	var jitter := _constrained_jitter(country_id)
+	var centre := _apply_stack_offset(_layer_pos_for_country(country_id, jitter), country_id)
 	_spawn_burst(_type_threat(), country_id, action_id, 0.0, jitter, centre)
 
 

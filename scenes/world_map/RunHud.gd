@@ -192,8 +192,16 @@ func _on_hud_canvas_gui_input(event: InputEvent) -> void:
 	var map_rect: Rect2 = wm.call(&"get_map_rect") as Rect2
 	var mouse_wm: Vector2 = wm.get_local_mouse_position()
 	if map_rect.has_point(mouse_wm):
-		if wm.has_method(&"pick_country_at_world_local") and wm.has_method(&"on_map_canvas_country_pick"):
-			var picked: String = str(wm.call(&"pick_country_at_world_local", mouse_wm))
+		var picked: String = ""
+		if wm.has_method(&"pick_country_at_world_local"):
+			picked = str(wm.call(&"pick_country_at_world_local", mouse_wm))
+		var _burst_consumed: bool = false
+		if wm.has_method(&"try_consume_burst"):
+			_burst_consumed = bool(wm.call(&"try_consume_burst", picked, mouse_wm))
+		if _burst_consumed:
+			get_viewport().set_input_as_handled()
+			return
+		if wm.has_method(&"on_map_canvas_country_pick"):
 			wm.call(&"on_map_canvas_country_pick", picked)
 		get_viewport().set_input_as_handled()
 		return

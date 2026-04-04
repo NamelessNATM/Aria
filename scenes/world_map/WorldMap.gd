@@ -188,6 +188,16 @@ func pick_country_at_world_local(world_map_local: Vector2) -> String:
 	return _map_canvas.pick_country_at_local(local_on_canvas)
 
 
+## True when a burst was hit and collected (HUD forwards before country pick).
+## Two-pass: exact country match, then generous proximity fallback to handle
+## OS-level mouse offset (Linux/Wayland decoration, HiDPI rounding).
+func try_consume_burst(picked_country_id: String, world_map_local: Vector2) -> bool:
+	if not is_instance_valid(_burst_node_manager):
+		return false
+	var layer_local: Vector2 = world_map_local - _burst_node_manager.position
+	return _burst_node_manager.try_handle_click(picked_country_id, layer_local)
+
+
 func is_upgrade_panel_open() -> bool:
 	return is_instance_valid(_upgrade_panel) and _upgrade_panel.visible
 
