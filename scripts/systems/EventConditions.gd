@@ -95,6 +95,14 @@ func _global_field(field: String) -> Variant:
 			return false  # value is upgrade_id String; handled by caller via op "==" check
 		"difficulty":
 			return GameState.difficulty
+		"world_alerted":
+			return float(1.0 if GameState.world_alerted else 0.0)
+		"seeded_count":
+			var count := 0
+			for cid in GameState.infiltration_map:
+				if bool(GameState.infiltration_map[cid].get("is_seeded", false)):
+					count += 1
+			return float(count)
 	return null
 
 

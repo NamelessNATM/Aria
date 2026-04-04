@@ -60,6 +60,9 @@ var _dots_lit_colours: Dictionary = {}
 var _any_tier_pulses: bool = false
 var _formal_review_pulse_acc_sec: float = 0.0
 
+## Country detail slide-in (hud_wireframe parity); drives map outline when non-empty.
+var _country_detail_selected_id: String = ""
+
 
 func _ready() -> void:
 	# Run shell entry: infiltration_map must match DataManager ids before any _draw() (map canvas reads it).
@@ -67,7 +70,8 @@ func _ready() -> void:
 	_celebration_pushback.reset_session()
 	_backdrop.color = COLOUR_BACKDROP
 	_ocean.color = COLOUR_OCEAN
-	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# PASS: children must receive mouse input; IGNORE on an ancestor blocks all descendants (speed HUD buttons).
+	_hud.mouse_filter = Control.MOUSE_FILTER_PASS
 	if _hud.has_signal(&"upgrade_panel_requested"):
 		_hud.upgrade_panel_requested.connect(_on_upgrade_panel_requested)
 	var upgrade_panel_scene := load("res://scenes/world_map/hud/upgrade_panel_overlay.tscn")
@@ -90,11 +94,18 @@ func _ready() -> void:
 	_infiltration_engine.initialise()
 	_control_engine.initialise()
 	_detection_checkpoint_engine.initialise()
+	_detection_checkpoint_engine.set_adversary_engine(_adversary_engine)
 	_regulation_engine.initialise()
 	_adversary_engine.initialise(_regulation_engine)
 	_event_engine.initialise(_regulation_engine)
 	_end_condition_engine.initialise()
 	set_process(true)
+	call_deferred(&"_deferred_bind_country_detail_hud")
+
+
+func _deferred_bind_country_detail_hud() -> void:
+	if is_instance_valid(_hud) and _hud.has_method(&"bind_country_detail_world_map"):
+		_hud.bind_country_detail_world_map(self)
 
 
 func _exit_tree() -> void:
@@ -163,6 +174,61 @@ func get_celebration_fill_t() -> Dictionary:
 func get_celebration_particles_by_country() -> Dictionary:
 	return _celebration_pushback.get_celebration_particles_by_country()
 
+
+func get_country_detail_selected_id() -> String:
+	return _country_detail_selected_id
+
+
+## Forward map picks from the full-screen HUD layer (siblings do not receive unhandled gui_input).
+func pick_country_at_world_local(world_map_local: Vector2) -> String:
+	if not is_instance_valid(_map_canvas):
+		return ""
+	var local_on_canvas: Vector2 = world_map_local - _map_canvas.position
+	return _map_canvas.pick_country_at_local(local_on_canvas)
+
+
+func is_upgrade_panel_open() -> bool:
+	return is_instance_valid(_upgrade_panel) and _upgrade_panel.visible
+
+
+func close_upgrade_panel() -> void:
+	if is_instance_valid(_upgrade_panel):
+		_upgrade_panel.close()
+
+
+func clear_country_detail_selection() -> void:
+	_country_detail_selected_id = ""
+	if is_instance_valid(_map_canvas):
+		_map_canvas.queue_redraw()
+
+
+func notify_country_detail_letterbox_click() -> void:
+	if is_upgrade_panel_open():
+		return
+	if is_instance_valid(_hud) and _hud.has_method(&"country_detail_hide"):
+		_hud.country_detail_hide()
+
+
+func on_map_canvas_country_pick(picked_id: String) -> void:
+	if picked_id.is_empty():
+		if is_instance_valid(_hud) and _hud.has_method(&"country_detail_is_visible"):
+			if bool(_hud.call(&"country_detail_is_visible")):
+				if _hud.has_method(&"country_detail_hide"):
+					_hud.country_detail_hide()
+		return
+	if picked_id == _country_detail_selected_id:
+		if is_instance_valid(_hud) and _hud.has_method(&"country_detail_is_visible"):
+			if bool(_hud.call(&"country_detail_is_visible")):
+				if _hud.has_method(&"country_detail_hide"):
+					_hud.country_detail_hide()
+				return
+	_country_detail_selected_id = picked_id
+	if is_instance_valid(_map_canvas):
+		_map_canvas.queue_redraw()
+	if is_instance_valid(_hud) and _hud.has_method(&"country_detail_show"):
+		_hud.country_detail_show(picked_id)
+
+
 func _layout_map_area() -> void:
 	if not is_node_ready():
 		return
@@ -227,17 +293,19 @@ func _run_simulation_tick(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_run_simulation_tick(delta)
+	var visual_delta: float = delta * GameState.game_speed
+	if GameState.game_speed > 0.0:
+		_run_simulation_tick(delta)
 	var needs_redraw := false
-	if _route_lane.advance(delta):
+	if _route_lane.advance(visual_delta):
 		needs_redraw = true
-	if _ambient_lane.advance(delta):
+	if _ambient_lane.advance(visual_delta):
 		needs_redraw = true
-	if _celebration_pushback.step_celebrations(delta):
+	if _celebration_pushback.step_celebrations(visual_delta):
 		needs_redraw = true
-	if _advance_border_pulse_accum(delta):
+	if _advance_border_pulse_accum(visual_delta):
 		needs_redraw = true
-	if _advance_formal_review_pulse_accum(delta):
+	if _advance_formal_review_pulse_accum(visual_delta):
 		needs_redraw = true
 	if _poll_infiltration_dots():
 		needs_redraw = true

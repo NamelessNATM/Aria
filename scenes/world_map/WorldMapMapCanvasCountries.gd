@@ -28,12 +28,16 @@ static func polygon_points_to_local(
 	return out
 
 
+const COLOUR_DETAIL_SELECTED_BORDER := Color(0.0, 1.0, 0.8, 1.0)  # wireframe #00FFCC
+
+
 static func draw_fills_and_borders(
 	canvas: CanvasItem,
 	viewbox_size: Vector2,
 	canvas_size: Vector2,
 	to_local: Callable,
-	parent: Node
+	parent: Node,
+	selected_country_id: String = ""
 ) -> void:
 	if parent == null:
 		return
@@ -88,6 +92,16 @@ static func draw_fills_and_borders(
 				bcol, tier, float(pulse_acc.get(country_id, 0.0))
 			)
 		_draw_closed_polyline_on(canvas, local_pts, bcol, line_width)
+
+	if not selected_country_id.is_empty():
+		var sel_poly: Dictionary = DataManager.get_country_polygon(selected_country_id)
+		if not sel_poly.is_empty():
+			var sel_raw: Variant = sel_poly.get("points", [])
+			if typeof(sel_raw) == TYPE_ARRAY:
+				var sel_local := polygon_points_to_local(sel_raw as Array, to_local)
+				if sel_local.size() >= 3:
+					var sel_w: float = maxf(3.0 * scale_px, 2.0)
+					_draw_closed_polyline_on(canvas, sel_local, COLOUR_DETAIL_SELECTED_BORDER, sel_w)
 
 
 static func _draw_fallback_fill_only(canvas: CanvasItem, to_local: Callable, _parent: Node) -> void:

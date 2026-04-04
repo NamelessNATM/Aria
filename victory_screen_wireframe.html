@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - Formal Surrender</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aria-bg': '#0A0E14',
+                        'aria-accent': '#00AA88',
+                        'aria-border': '#2A3545',
+                        'aria-cyan': '#00FFCC'
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0E14;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(10, 14, 20, 0.92), rgba(10, 14, 20, 0.92)),
+                url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M20 0l20 10v20L20 40 0 30V10z" fill="none" stroke="rgba(0,170,136,0.1)" stroke-width="1"/></svg>');
+        }
+        
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 50;
+            position: absolute;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,255,204,0.05) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.5;
+            animation: scanline 6s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { top: -100px; }
+            100% { top: 100%; }
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .stat-leader {
+            flex-grow: 1;
+            border-bottom: 1px dashed #2A3545;
+            margin: 0 12px;
+            position: relative;
+            top: -5px;
+        }
+
+        .hex-rating {
+            font-size: 1.25rem;
+            letter-spacing: 4px;
+            color: #00FFCC;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.8);
+        }
+        
+        .hex-empty {
+            color: #2A3545;
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center relative antialiased selection:bg-aria-cyan selection:text-aria-bg">
+    
+    <div class="scanline"></div>
+
+    <div class="relative z-10 w-full max-w-2xl bg-aria-bg/95 border border-aria-cyan shadow-[0_0_40px_rgba(0,255,204,0.15)] backdrop-blur-md p-10 flex flex-col">
+        
+        <!-- Header -->
+        <div class="text-center mb-8 border-b border-aria-border pb-6">
+            <div class="text-xs text-aria-cyan tracking-widest mb-2 uppercase">SYS.OP // RUN TERMINATED</div>
+            <h1 class="text-4xl font-extrabold text-white tracking-tighter uppercase drop-shadow-[0_0_15px_rgba(0,255,204,0.4)]">
+                FORMAL SURRENDER ACCEPTED
+            </h1>
+            <p class="text-sm text-gray-400 italic mt-3">
+                "The world didn't lose. It simply stopped needing to resist."
+            </p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="flex flex-col space-y-2 mb-10 px-4">
+            
+            <div class="stat-row">
+                <span class="text-sm text-gray-400 font-bold tracking-widest uppercase">FINAL SCORE</span>
+                <div class="stat-leader"></div>
+                <span class="text-2xl font-extrabold text-white">42,080</span>
+            </div>
+
+            <div class="stat-row">
+                <span class="text-sm text-gray-400 font-bold tracking-widest uppercase">RATING</span>
+                <div class="stat-leader"></div>
+                <span class="hex-rating">⬡⬡⬡</span>
+            </div>
+
+            <div class="stat-row mt-4 pt-4 border-t border-aria-border/50">
+                <span class="text-sm text-gray-500 tracking-widest uppercase">RUN TIME</span>
+                <div class="stat-leader"></div>
+                <span class="text-lg font-bold text-aria-cyan">41:22</span>
+            </div>
+
+            <div class="stat-row">
+                <span class="text-sm text-gray-500 tracking-widest uppercase">COUNTRIES CONTROLLED</span>
+                <div class="stat-leader"></div>
+                <span class="text-lg font-bold text-aria-cyan">14 / 14</span>
+            </div>
+
+            <div class="stat-row">
+                <span class="text-sm text-gray-500 tracking-widest uppercase">REGULATION PEAK</span>
+                <div class="stat-leader"></div>
+                <span class="text-lg font-bold text-aria-cyan">74%</span>
+            </div>
+
+            <div class="stat-row">
+                <span class="text-sm text-gray-500 tracking-widest uppercase">UPGRADES PURCHASED</span>
+                <div class="stat-leader"></div>
+                <span class="text-lg font-bold text-aria-cyan">38</span>
+            </div>
+
+        </div>
+
+        <!-- Action Button -->
+        <div class="flex justify-center mt-2">
+            <button class="relative group bg-aria-cyan/10 border border-aria-cyan text-aria-cyan px-16 py-4 text-sm font-bold tracking-widest uppercase overflow-hidden transition-all hover:bg-aria-cyan hover:text-aria-bg hover:shadow-[0_0_20px_rgba(0,255,204,0.6)] w-full">
+                <span class="relative z-10">CONTINUE</span>
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

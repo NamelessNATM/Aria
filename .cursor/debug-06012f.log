@@ -1,0 +1,3 @@
+{"data":{"clip_valid":false,"label_a_valid":false,"ready_done":false},"hypothesisId":"A","location":"RunHudNewsTicker.gd:_notification","message":"NOTIFICATION_RESIZED","sessionId":"06012f","timestamp":5598}
+{"data":{"clip_valid":false},"hypothesisId":"B","location":"RunHudNewsTicker.gd:_ready","message":"ready_enter","sessionId":"06012f","timestamp":5598}
+{"data":{"clip_valid":true},"hypothesisId":"B","location":"RunHudNewsTicker.gd:_ready","message":"ready_exit","sessionId":"06012f","timestamp":5599}

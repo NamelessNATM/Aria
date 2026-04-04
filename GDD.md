@@ -611,6 +611,11 @@ Each country has two separate infiltration values:
    DRIFT_SPEED: 2.0 [BALANCE-TBD]
    Stored on: GameState
 
+- **Per-country `spread_rate_multiplier` (float):** default `1.0`, stored in `infiltration_map` as `"spread_rate_multiplier"`. Adversary `spread_rate_multiplier` effects multiply this field (not the global `spread_rate_ceiling`). Stacks multiplicatively. Floor of `0.1` per country.
+- **Per-country actual spread gain:** `global actual_spread_rate × country_spread_rate_multiplier × (iq/5) × (1/ds) × delta`
+- When adversary `spread_rate_multiplier` fires on a country, it also applies a direct reduction to that country's `spread_pct` proportional to `(1.0 - multiplier) × current_spread_pct × 0.1` (tunable [BALANCE-TBD]).
+- `spread_rate_multiplier` resets to `1.0` on new run for all countries.
+
 3. **`local_spread_rate` (per country, float)**
    `local_spread_rate = actual_spread_rate × (infrastructure_quality / 5.0) × (1.0 / detection_sensitivity) × delta`
    Not stored — calculated fresh each tick.
@@ -687,29 +692,37 @@ SOURCE TAGS:
 
 #### DETECTION CHECKPOINTS
 
-Both spread and control growth trigger detection rolls at threshold crossings. Control rolls are harder than spread rolls — actively commandeering a device is more detectable than silently being present.
+**Detection Checkpoint System:**
+
+Checkpoints fire once per country per upward threshold crossing (25/50/75/100%) for both `spread_pct` and `controlled_pct`. Pass condition: `GameState.detection_bar >= roll_required`.
+
+Control rolls are harder than spread rolls — actively commandeering a device is more detectable than silently being present.
 
 **Roll formula:**
-`roll_required = spread_pct × DS` (for spread checkpoints)
-`roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER` (for control checkpoints)
+- Spread: `roll_required = (spread_pct / 100.0) * ds` [BALANCE-TBD]
+- Control: `roll_required = (controlled_pct / 100.0) * ds * CONTROL_DETECTION_MULTIPLIER` [BALANCE-TBD]
 
-ARIA passes if: `detection_bar >= roll_required`
-Where `detection_bar = sum of all change_to_detection_rating from owned detection upgrades`
+Where `detection_bar` (on `GameState`) = sum of all `change_to_detection_rating` from owned detection upgrades.
 
 CONTROL_DETECTION_MULTIPLIER: **2.0** — makes control checkpoints meaningfully harder than spread checkpoints.
 
-On failure: adversary system activates in that country — regulation spikes, countering begins.
+**On first checkpoint failure anywhere in the world:**
+- `GameState.world_alerted` is set to true (permanent, irreversible for this run)
+- The failed checkpoint selects a world response action based on threshold tier and applies it via AdversaryEngine
+- From this point forward, all future detection checkpoints across all countries automatically fail — no further rolls are performed
+- The adversary system responds continuously to ARIA's spread and control as they grow
 
-**Spread checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]  
-**Control checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]
+**Threshold → World Response mapping** (applied via `AdversaryEngine.apply_action`):
+- 25% failure: random from [increased_monitoring, public_awareness_campaign, traffic_analysis_deployed] (spike 2–3)
+- 50% failure: random from [network_hardening_deployed, cyber_threat_bulletin_issued, critical_systems_air_gapped] (spike 3–4)
+- 75% failure: random from [forensic_audit_initiated, national_cyber_firewall, infrastructure_lockdown, institutional_crisis] (spike 5–6)
+- 100% failure: random from [national_cyber_emergency, emergency_ai_legislation, five_eyes_coordination, government_collapse_imminent, country_isolation_protocol] (spike 8–10)
 
-Checkpoints fire at those spread_pct and controlled_pct threshold crossings per country.
+**`GameState.world_alerted` field:** bool, default false, reset on new run. Once true, DetectionCheckpointEngine skips all rolls and treats every crossing as a failure.
 
-**One-shot tracking:** `GameState.detection_fired` — Dictionary keyed by country_id, value is an Array[float] of threshold values that have already fired this run. A threshold re-fires only if spread_pct or controlled_pct drops below it and re-crosses it. Cleared on state_reset.
+**`apply_adversary_spike` in RegulationEngine:** does **not** apply a one-time jump to `local_regulation`. It permanently increases that country's **`regulation_rate`** field in **`infiltration_map`** (adversary spikes stack **additively** on `regulation_rate` per country). **`regulation_rate`** starts at **0** for every country and is reset on a new run. Each tick, each country's **`regulation_rate`** is applied as a **continuous per-second** contribution to that country's `local_regulation`. The **global** regulation rate from this spike stack equals the **sum** of all countries' **`regulation_rate`** values.
 
-**action_id values for adversary_action_fired on detection failure:**
-- Spread checkpoint failure: action_id = "detection_checkpoint_spread"
-- Control checkpoint failure: action_id = "detection_checkpoint_control"
+**One-shot tracking:** `GameState.detection_fired` — Dictionary keyed by country_id, value is an Array[float] of threshold values that have already fired this run. A threshold re-fires only if `spread_pct` or `controlled_pct` drops below it and re-crosses it. Cleared on `state_reset`.
 
 ---
 
@@ -987,6 +1000,27 @@ alongside controlled_pct as `"peak_controlled_pct": float`.
 Red dot animation: when `controlled_pct` drops, the newly freed dots animate
 to red in the same outward-from-centroid fashion that purple controlled dots animate in
 when controlled_pct rises. Not instant — animated at the same rate.
+
+**Dot state model (spread layer — cyan):**
+
+Each dot in a country's **spread** pool is in exactly one of three states at any time:
+
+| Dot state | Colour | Meaning |
+|-----------|--------|---------|
+| Unlit | Dark (`#1A2030`) | Infiltration has never reached this dot — spread_pct has never been high enough |
+| Spread | Cyan (`#00FFD9`) | Infiltration currently reaches this slice of the pool |
+| Pushback | Red (`#E74C3C`) | ARIA previously reached this infiltration level; adversary pushback reduced spread_pct below the historical peak |
+
+Counts (spread layer):
+- `dots_cyan = floor(spread_pct / 100 × pool_size)` (same as `dots_spread_lit` above)
+- `dots_red = floor(peak_spread_pct / 100 × pool_size) − dots_spread_lit`
+- `dots_dark = pool_size − dots_spread_lit − dots_red`
+
+`peak_spread_pct` per country: highest value `spread_pct` has reached this run. Initialises to 0. Updated each tick when `spread_pct` rises — if `spread_pct > peak`, `peak = spread_pct`. Never decreases. Stored on `GameState.infiltration_map` alongside spread metrics as `"peak_spread_pct": float`.
+
+Pushback on the **spread** layer is triggered when adversary `spread_rate_multiplier` effects reduce `actual_spread_rate` below 0, causing `spread_pct` to fall below `peak_spread_pct`. Red clears only when `spread_pct` returns to `peak_spread_pct`.
+
+**`spread_rate_multiplier` (adversary effect):** Multiplies `GameState.spread.spread_rate_ceiling` by the multiplier value (e.g. `0.85`). Stacks multiplicatively across multiple actions. Minimum floor of `0.1` to prevent complete spread stoppage.
 
 **Fully Controlled Celebration — Animation Spec**
 
@@ -1283,17 +1317,14 @@ Where `spread_rate` = sum of all `change_to_spread_rate` values from owned sprea
 
 #### DETECTION CHECKPOINT ROLLS
 
-As `spread_pct` and `controlled_pct` climb in a country, threshold checkpoints trigger detection rolls. Roll difficulty scales with the country's `detection_sensitivity` (DS):
+As `spread_pct` and `controlled_pct` climb in a country, threshold checkpoints fire once per upward crossing (25/50/75/100%) per metric. Roll difficulty scales with the country's `detection_sensitivity` (DS):
 
-**Spread checkpoints:** `roll_required = spread_pct × DS`  
-**Control checkpoints:** `roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER`
+- **Spread:** `roll_required = (spread_pct / 100.0) * ds` [BALANCE-TBD]
+- **Control:** `roll_required = (controlled_pct / 100.0) * ds * CONTROL_DETECTION_MULTIPLIER` [BALANCE-TBD]
 
 **CONTROL_DETECTION_MULTIPLIER:** **2.0**
 
-ARIA passes the roll if her detection bar meets or exceeds `roll_required`. On failure: the adversary system activates in that country — regulation spikes, countering begins.
-
-**Spread checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]  
-**Control checkpoint thresholds (per country):** [0.25, 0.50, 0.75, 1.0]
+Pass condition: `GameState.detection_bar >= roll_required`. First failure worldwide, `world_alerted`, automatic failures thereafter, adversary mapping, `apply_adversary_spike`, and DetectionCheckpointEngine rules: see **Detection Checkpoint System** under **DETECTION CHECKPOINTS** (§2.2).
 
 #### COST SCALING
 
@@ -1571,8 +1602,8 @@ detection_bar = sum of all change_to_detection_rating
                 from owned detection upgrades
 
 CHECKPOINT ROLL:
-Spread: roll_required = spread_pct × DS
-Control: roll_required = controlled_pct × DS × CONTROL_DETECTION_MULTIPLIER
+Spread: roll_required = (spread_pct / 100.0) * ds  [BALANCE-TBD]
+Control: roll_required = (controlled_pct / 100.0) * ds * CONTROL_DETECTION_MULTIPLIER  [BALANCE-TBD]
 ARIA passes if detection_bar >= roll_required.
 
 ---
@@ -2191,7 +2222,7 @@ The bar is displayed prominently in the HUD at all times. Its colour shifts:
 Regulation builds from three gameplay sources, matching **§11.5 REGULATION ACCUMULATION — COMPLETE FORMULA**:
 
 1. **Source 1** — Continuous per-country contribution from spread presence (**controlled_pct**, **DS**, **IC**, upgrades).
-2. **Source 2** — **AdversaryEngine** actions that apply **`regulation_spike`** (data-driven; §4.3).
+2. **Source 2** — **World alert continuous** plus **adversary `regulation_rate`** (see **Source 2** below; §4.3).
 3. **Source 3** — **Event** resolution spikes from **Section 5** (sudden jumps, international / narrative pressure).
 
 A careful, slow player can delay escalation, but sustained expansion still increases pressure over time.
@@ -2235,15 +2266,15 @@ Per-country not per-sector: One contribution calculation per country using that 
 
 ---
 
-#### Source 2 — Adversary action spikes
+#### Source 2 — World alert continuous and adversary regulation rate
 
-**AdversaryEngine** evaluates **world_responses.json** each tick per country (§4.3). Actions may include a **`regulation_spike`** effect. These are reactive, data-driven jumps — not legacy sector **Pushback**.
+**`world_alert_continuous`:** When **`world_alerted`** is true, each country has a base continuous per-second contribution **`spread_pct × DS × WORLD_ALERT_RATE`** (per tick: multiply by `scaled_delta` / integrate as per-second rate into `local_regulation`).
 
-**Effective spike (per §11.5):**
+**Adversary spikes:** **`apply_adversary_spike`** permanently adds to that country's **`regulation_rate`** in **`infiltration_map`** (detection checkpoint / adversary mapping — see **Detection Checkpoint System**). These increments stack additively on **`regulation_rate`**; they are **not** one-time transfers into `local_regulation`.
 
-`spike_effective = spike_amount × ic_current`
+**Total per-country continuous rate** (this source) = **`world_alert_continuous` + `regulation_rate`** from spikes. Each tick, that combined rate applies as the continuous per-second contribution to that country's **`local_regulation`**.
 
-Institutional collapse in a country **dampens** how much regulation pressure that country's adversary responses generate.
+**AdversaryEngine** still evaluates **world_responses.json** each tick per country (§4.3); other adversary effects remain data-driven as listed there.
 
 ---
 
@@ -2347,9 +2378,22 @@ trigger_local_controlled: float
 trigger_global_regulation: float
   If > 0: global_regulation must 
   >= this value
-Gate logic: If either trigger > 0, 
+trigger_local_spread: float
+  If > 0: action becomes eligible for a 
+  country when that country's spread_pct 
+  >= this value. Works alongside 
+  trigger_local_controlled and 
+  trigger_global_regulation — any one 
+  passing is sufficient to clear the 
+  priority gate.
+Gate logic: If any trigger > 0, 
   at least one active trigger must 
-  pass. If both <= 0: gate skipped.
+  pass. If all <= 0: gate skipped.
+
+Note: world_responses.json needs 
+trigger_local_spread values added to 
+each action to enable spread-phase 
+adversary responses.
 
 This separates "is the situation 
 urgent enough?" from specific 
@@ -3433,9 +3477,10 @@ Note: world_responses.json is evaluated
 by AdversaryEngine (per country per 
 tick, one action fires). events.json 
 and world_environment.json are evaluated 
-by EventEngine (scheduled, condition-
-based). The fired_events tracker is 
-shared across all three.
+by EventEngine every simulation tick 
+(condition- and cooldown-gated). The 
+fired_events tracker is shared across 
+all three.
 
 ---
 ### 5.4 Event Evaluation Engines
@@ -3451,35 +3496,20 @@ AdversaryEngine evaluates:
 EventEngine evaluates:
   events.json
   world_environment.json
-  Scheduled + condition-based
-  See below for evaluation pipeline
+  Every simulation tick; no interval 
+  gate — see pipeline below
 
 EVENTENGINE PIPELINE 
 (events.json + world_environment.json):
 
-STEP 1 — Scheduler countdown:
-Separate scheduler per file.
-events.json scheduler: interval driven 
-  by ARIA's spread rate (faster spread 
-  = more frequent ARIA event checks)
-world_environment.json scheduler: 
-  interval driven by global_regulation 
-  (higher regulation = more frequent 
-  world condition checks)
-
-#### §5.4 SCHEDULER FORMULAS
-
-events.json scheduler interval:
-  ARIA_EVENT_BASE_INTERVAL = 30.0  [BALANCE-TBD]
-  interval = ARIA_EVENT_BASE_INTERVAL / (1.0 + actual_spread_rate / spread_rate_ceiling)
-  At zero spread: fires every 30s. At ceiling: fires every 15s.
-  actual_spread_rate and spread_rate_ceiling read from GameState.spread each tick.
-
-world_environment.json scheduler interval:
-  WORLD_EVENT_BASE_INTERVAL = 20.0  [BALANCE-TBD]
-  interval = WORLD_EVENT_BASE_INTERVAL / (1.0 + global_regulation / 100.0)
-  At regulation 0: fires every 20s. At regulation 100: fires every 10s.
-  global_regulation read from GameState.global_regulation each tick.
+EventEngine evaluates all events in 
+events.json and world_environment.json 
+every simulation tick — no interval 
+gate. Events fire as soon as their 
+conditions are met. fires_once events 
+fire only once per run. Repeating 
+events use cooldown and tick_cooldown 
+fields to control re-fire rate.
 
 #### §5.4 OUTCOME BRANCHING EVALUATION ORDER
 
@@ -3518,7 +3548,7 @@ Supported fields for target == "local" conditions:
 For global target, field == "upgrade_owned": value is upgrade_id String.
 op == "==" means upgrade is owned. op == "!=" means upgrade is not owned.
 
-STEP 2 — Build candidate pool:
+STEP 1 — Build candidate pool:
 For each event in file:
   Skip if fires_once and already 
     in fired_events
@@ -3534,14 +3564,14 @@ For each event in file:
     no prerequisites in fired_events
   Add to candidates
 
-STEP 3 — Country scan 
+STEP 2 — Country scan 
 (if country_conditions present):
 Same as previously designed (EVT-4).
 Scan all countries for valid targets.
 If no valid targets: remove from 
   candidates.
 
-STEP 4 — Weighted selection:
+STEP 3 — Weighted selection:
 If fires_once: true events present: 
   prioritise these over repeating events
   (story beats take precedence over 
@@ -3549,18 +3579,18 @@ If fires_once: true events present:
 Weight-based selection among remaining 
   candidates.
 
-STEP 5 — Fire event:
+STEP 4 — Fire event:
 Record in fired_events[event_id]
 Apply all event effects immediately.
   The player cannot prevent or branch
-  outcomes at fire time (see STEP 6).
+  outcomes at fire time (see STEP 5).
 Surface the beat per §5.9:
   MINOR — ticker only (no modal pause)
   MAJOR / CRISIS — unified popup;
   simulation pauses until the player
   dismisses, then resumes.
 
-STEP 6 — Resolution:
+STEP 5 — Resolution:
 Events are not player decisions. They
 are world beats that happen to you
 (Plague Inc–style): you invest in
@@ -3575,7 +3605,7 @@ alternate effects. Any legacy
 "on_ignore" or timeout-resolution
 branching is removed from design.
 
-Effects are final at fire (STEP 5).
+Effects are final at fire (STEP 4).
 
 The Detection Tree (D1–D17) is the
 counter system: those upgrades reduce

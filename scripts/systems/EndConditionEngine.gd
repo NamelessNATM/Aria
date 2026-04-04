@@ -67,8 +67,15 @@ func _tick_isolation_cascade() -> void:
 			if randf() < ISOLATION_CASCADE_CHANCE:
 				GameState.coupling.self_isolated_countries.append(target)
 				EventBus.isolation_state_changed.emit()
-				# [TICKER-STUB] Wire to HUD news ticker when available.
-				push_warning("EndConditionEngine: %s self-isolated via cascade (TODO: wire ticker)" % target)
+				var cascade_tmpl: String = DataManager.get_hud_ticker_cascade_template()
+				var nm: String = str(DataManager.get_country(target).get("name", target))
+				GameState.ticker_queue.append({
+					"text": cascade_tmpl % nm,
+					"priority": 3,
+					"source": "isolation_cascade",
+					"turn": GameState.current_tick,
+					"country_id": target,
+				})
 
 # --- End condition checks ---
 

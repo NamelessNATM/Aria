@@ -39,6 +39,17 @@ func tick_actions(delta: float) -> void:
 			continue
 		_evaluate_actions_for_country(country_id, frequency_multiplier)
 
+func apply_action_by_id(country_id: String, action_id: String) -> void:
+	for action_variant in _actions:
+		if typeof(action_variant) != TYPE_DICTIONARY:
+			continue
+		var action: Dictionary = action_variant
+		if str(action.get("id", "")) == action_id:
+			_apply_action(country_id, action)
+			return
+	# Fallback: queue signal directly if action not found in data
+	DeferredSignalQueue.queue_signal(&"adversary_action_fired", [country_id, action_id])
+
 # --- IC compute ---
 
 func _compute_ic_current(country_id: String) -> float:
@@ -119,13 +130,16 @@ func _passes_one_shot_gate(country_id: String, action: Dictionary) -> bool:
 func _passes_priority_gate(country_id: String, action: Dictionary) -> bool:
 	var trigger_controlled := float(action.get("trigger_local_controlled", 0.0))
 	var trigger_regulation := float(action.get("trigger_global_regulation", 0.0))
-	if trigger_controlled <= 0.0 and trigger_regulation <= 0.0:
+	var trigger_spread := float(action.get("trigger_local_spread", 0.0))
+	# If no triggers defined, gate is skipped
+	if trigger_controlled <= 0.0 and trigger_regulation <= 0.0 and trigger_spread <= 0.0:
 		return true
 	var entry: Dictionary = GameState.infiltration_map.get(country_id, {})
-	var controlled_pct := float(entry.get("controlled_pct", 0.0))
-	if trigger_controlled > 0.0 and controlled_pct >= trigger_controlled:
+	if trigger_controlled > 0.0 and float(entry.get("controlled_pct", 0.0)) >= trigger_controlled:
 		return true
 	if trigger_regulation > 0.0 and GameState.global_regulation >= trigger_regulation:
+		return true
+	if trigger_spread > 0.0 and float(entry.get("spread_pct", 0.0)) >= trigger_spread:
 		return true
 	return false
 
@@ -139,7 +153,7 @@ func _apply_action(country_id: String, action: Dictionary) -> void:
 	_mark_action_taken(country_id, action_id)
 	_conditions.reset_random_bonus(action_id, country_id)
 	DeferredSignalQueue.queue_signal(&"adversary_action_fired", [country_id, action_id])
-	_handle_news_flag(action)
+	_handle_news_flag(country_id, action)
 	_effects.apply_effects(country_id, action.get("effects", []))
 
 func _mark_action_taken(country_id: String, action_id: String) -> void:
@@ -147,7 +161,28 @@ func _mark_action_taken(country_id: String, action_id: String) -> void:
 		GameState.adversary_runtime.adversary_actions_taken[country_id] = []
 	GameState.adversary_runtime.adversary_actions_taken[country_id].append(action_id)
 
-func _handle_news_flag(action: Dictionary) -> void:
+func _handle_news_flag(country_id: String, action: Dictionary) -> void:
 	if not bool(action.get("news_flag", false)):
 		return
-	# [ADVERSARY-STUB] Wire to HUD news ticker when available.
+	var template: String = str(action.get("news_content", ""))
+	if template.is_empty():
+		return
+	var display_name: String = str(DataManager.get_country(country_id).get("name", country_id))
+	var text: String
+	if template.contains("%s"):
+		text = template % display_name
+	else:
+		text = template
+	var category: String = str(action.get("category", "")).to_upper()
+	var priority: int = 1
+	if category == "ISOLATION" or category == "COLLAPSE":
+		priority = 3
+	elif category == "ESCALATION":
+		priority = 2
+	GameState.ticker_queue.append({
+		"text": text,
+		"priority": priority,
+		"source": "adversary",
+		"turn": GameState.current_tick,
+		"country_id": country_id,
+	})

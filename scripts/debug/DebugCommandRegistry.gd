@@ -2,6 +2,8 @@ class_name DebugCommandRegistry
 extends RefCounted
 ## Single registry for debug console commands — add one Dictionary entry per command in _build_registry().
 
+const _EventEngine := preload("res://scripts/systems/EventEngine.gd")
+
 static var _registry: Dictionary = {}
 
 
@@ -60,6 +62,30 @@ static func _build_registry() -> void:
 		"description": "Sets is_seeded = true for a country in GameState.infiltration_map. Creates the entry if absent. Used to test Stream B income without waiting for route timers.",
 		"arg_count": 1,
 		"handler": Callable(DebugCommandRegistry, "_seed_country"),
+	}
+	_registry["cp"] = {
+		"usage": "cp add <amount>",
+		"description": "Adds integer CP to GameState.cp and emits cp_changed (debug grants).",
+		"arg_count": 2,
+		"handler": Callable(DebugCommandRegistry, "_cp"),
+	}
+	_registry["trigger"] = {
+		"usage": "trigger major | trigger crisis",
+		"description": "Emits EventBus.event_activated with sample MAJOR or CRISIS popup_data for RunHud UI preview.",
+		"arg_count": 1,
+		"handler": Callable(DebugCommandRegistry, "_trigger"),
+	}
+	_registry["trigger_win"] = {
+		"usage": "trigger_win",
+		"description": "Emits EventBus.game_win_domination — FormalSurrenderOrchestrator → victory stats (world map must be loaded).",
+		"arg_count": 0,
+		"handler": Callable(DebugCommandRegistry, "_trigger_win"),
+	}
+	_registry["trigger_lose"] = {
+		"usage": "trigger_lose",
+		"description": "Emits EventBus.game_over_regulation — DefeatShutdownOrchestrator → regulation shutdown / defeat stats (world map must be loaded).",
+		"arg_count": 0,
+		"handler": Callable(DebugCommandRegistry, "_trigger_lose"),
 	}
 
 
@@ -195,3 +221,58 @@ static func _seed_country(args: PackedStringArray) -> String:
 		GameState.infiltration_map[country_id] = {}
 	GameState.infiltration_map[country_id]["is_seeded"] = true
 	return "seeded %s (is_seeded = true)" % country_id
+
+
+static func _cp(args: PackedStringArray) -> String:
+	if String(args[0]).to_lower() != "add":
+		return "Usage: cp add <amount>"
+	if not args[1].is_valid_int():
+		return "cp add: amount must be an integer"
+	var delta: int = int(args[1])
+	if delta <= 0:
+		return "cp add: amount must be positive"
+	GameState.cp += delta
+	EventBus.cp_changed.emit(GameState.cp)
+	return "cp +%d -> %d" % [delta, GameState.cp]
+
+
+static func _trigger(args: PackedStringArray) -> String:
+	var kind: String = String(args[0]).to_lower()
+	var tier: int
+	var event_id: String
+	var headline: String
+	var body: String
+	var aria: String
+	match kind:
+		"major":
+			tier = _EventEngine.TIER_MAJOR
+			event_id = "debug_major_popup"
+			headline = "Major event (debug)"
+			body = "This is placeholder copy for the MAJOR tier modal. Cyan chrome, SYS.NOTICE header, no red flash."
+			aria = "Acknowledge when ready. Simulation is paused while this is open."
+		"crisis":
+			tier = _EventEngine.TIER_CRISIS
+			event_id = "debug_crisis_popup"
+			headline = "Crisis event (debug)"
+			body = "This is placeholder copy for the CRISIS tier modal. Red chrome, SYS.WARN header, screen flash loop."
+			aria = "Stabilise the narrative beat — this is a preview only."
+		_:
+			return "Usage: trigger major | trigger crisis"
+	var popup_data := {
+		"popup_headline": headline,
+		"popup_body": body,
+		"aria_dialogue": aria,
+		"ticker_text": "",
+	}
+	EventBus.event_activated.emit(event_id, tier, popup_data)
+	return "event_activated %s (tier %d)" % [event_id, tier]
+
+
+static func _trigger_win(_args: PackedStringArray) -> String:
+	EventBus.game_win_domination.emit()
+	return "game_win_domination emitted"
+
+
+static func _trigger_lose(_args: PackedStringArray) -> String:
+	EventBus.game_over_regulation.emit()
+	return "game_over_regulation emitted"

@@ -41,8 +41,21 @@ func _apply_effect(country_id: String, effect: Dictionary) -> void:
 
 
 func _effect_spread_rate_multiplier(country_id: String, effect: Dictionary) -> void:
-	# [ADVERSARY-STUB] Temporary spread rate reduction — wire to InfiltrationEngine when available.
-	pass
+	var params: Dictionary = effect.get("params", {})
+	var multiplier: float = float(params.get("multiplier", 1.0))
+	if multiplier <= 0.0 or multiplier >= 1.0:
+		return
+	var entry: Dictionary = GameState.infiltration_map.get(country_id, {})
+	if entry.is_empty():
+		return
+	# Apply multiplicative reduction to per-country spread_rate_multiplier
+	var current_mult: float = float(entry.get("spread_rate_multiplier", 1.0))
+	entry["spread_rate_multiplier"] = maxf(current_mult * multiplier, 0.1)
+	# Direct spread_pct reduction proportional to multiplier severity [BALANCE-TBD]
+	var current_spread: float = float(entry.get("spread_pct", 0.0))
+	if current_spread > 0.0:
+		var reduction: float = (1.0 - multiplier) * current_spread * 0.1
+		GameState.transfer_spread(country_id, -reduction, "adversary_spread_reduction")
 
 
 func _effect_regulation_spike(country_id: String, effect: Dictionary) -> void:

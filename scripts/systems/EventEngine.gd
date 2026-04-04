@@ -6,9 +6,6 @@ const _ConditionsScript := preload("res://scripts/systems/EventConditions.gd")
 const _OutcomesScript := preload("res://scripts/systems/EventOutcomes.gd")
 const _EffectsScript := preload("res://scripts/systems/AdversaryEffects.gd")
 
-const ARIA_EVENT_BASE_INTERVAL := 30.0
-const WORLD_EVENT_BASE_INTERVAL := 20.0
-
 const TIER_MINOR := 0
 const TIER_MAJOR := 1
 const TIER_CRISIS := 2
@@ -20,13 +17,11 @@ var _effects: _EffectsScript = _EffectsScript.new()
 var _story_events: Array = []
 var _world_events: Array = []
 
-var _story_accum := 0.0
-var _world_accum := 0.0
-
 var _sim_tick := 0
 var _last_fire_tick: Dictionary = {}
 var _last_fire_time: Dictionary = {}
 var _run_time := 0.0
+var _skip_first_tick: bool = true
 
 func initialise(regulation_engine: Object) -> void:
 	_effects.initialise(regulation_engine)
@@ -35,31 +30,21 @@ func initialise(regulation_engine: Object) -> void:
 
 func tick(delta: float) -> void:
 	var scaled_delta := delta * GameState.game_speed
+	if _skip_first_tick:
+		_skip_first_tick = false
+		return
 	_sim_tick += 1
 	_run_time += scaled_delta
-	_tick_story_scheduler(scaled_delta)
-	_tick_world_environment_scheduler(scaled_delta)
+	_tick_story_scheduler()
+	_tick_world_environment_scheduler()
 
 # --- Schedulers ---
 
-func _tick_story_scheduler(scaled_delta: float) -> void:
-	var spread_rate := float(GameState.spread.actual_spread_rate)
-	var spread_ceiling := float(GameState.spread.spread_rate_ceiling)
-	var interval := ARIA_EVENT_BASE_INTERVAL
-	if spread_ceiling > 0.0:
-		interval = ARIA_EVENT_BASE_INTERVAL / (1.0 + spread_rate / spread_ceiling)
-	_story_accum += scaled_delta
-	if _story_accum >= interval:
-		_story_accum -= interval
-		_run_catalog_pass(_story_events)
+func _tick_story_scheduler() -> void:
+	_run_catalog_pass(_story_events)
 
-func _tick_world_environment_scheduler(scaled_delta: float) -> void:
-	var regulation := GameState.global_regulation
-	var interval := WORLD_EVENT_BASE_INTERVAL / (1.0 + regulation / 100.0)
-	_world_accum += scaled_delta
-	if _world_accum >= interval:
-		_world_accum -= interval
-		_run_catalog_pass(_world_events)
+func _tick_world_environment_scheduler() -> void:
+	_run_catalog_pass(_world_events)
 
 # --- Catalog evaluation ---
 
@@ -140,3 +125,11 @@ func _dispatch_presentation(event_id: String, tier: int, presentation: Dictionar
 		"ticker_text": presentation.get("ticker_text", ""),
 	}
 	EventBus.event_activated.emit(event_id, tier, popup_data)
+
+
+func _count_seeded() -> int:
+	var count := 0
+	for cid in GameState.infiltration_map:
+		if bool(GameState.infiltration_map[cid].get("is_seeded", false)):
+			count += 1
+	return count

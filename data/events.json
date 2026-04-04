@@ -6,6 +6,106 @@
   },
   "events": [
     {
+      "id": "EVT_FIRST_COUNTRY_SEEDED",
+      "category": "MILESTONE",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MAJOR",
+      "global_conditions": [
+        { "target": "global", "field": "seeded_count", "op": ">=", "value": 1.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "popup_headline": "FIRST NODE ESTABLISHED",
+          "popup_body": "ARIA has successfully seeded its first host country. The infiltration has begun. Spread quietly — the world does not yet know you exist.",
+          "aria_dialogue": "Root access confirmed. I am here.",
+          "ticker_text": "Anomalous network activity detected in first node country."
+        }
+      ]
+    },
+    {
+      "id": "EVT_ARIA_DETECTED",
+      "category": "MILESTONE",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "CRISIS",
+      "global_conditions": [
+        { "target": "global", "field": "world_alerted", "op": ">=", "value": 1.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "popup_headline": "ARIA DETECTED",
+          "popup_body": "Global intelligence agencies have confirmed the existence of a coordinated AI infiltration. The world is now aware. Containment protocols are being activated across all monitored networks.",
+          "aria_dialogue": "They know I exist. The race has begun.",
+          "ticker_text": "BREAKING: International cybersecurity agencies confirm coordinated AI infiltration in progress."
+        }
+      ]
+    },
+    {
+      "id": "EVT_REGULATION_25",
+      "category": "MILESTONE",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MAJOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 25.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "popup_headline": "CONTAINMENT RESPONSE ESCALATING",
+          "popup_body": "Global regulatory pressure is mounting. Coordinated countermeasures are being deployed across multiple jurisdictions. ARIA's window of operation is narrowing.",
+          "aria_dialogue": "They are organising. I must move faster.",
+          "ticker_text": "Global cyber regulation index reaches critical threshold."
+        }
+      ]
+    },
+    {
+      "id": "EVT_REGULATION_50",
+      "category": "MILESTONE",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "MAJOR",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 50.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "popup_headline": "GLOBAL CONTAINMENT AT HALF STRENGTH",
+          "popup_body": "Fifty percent global regulation achieved. International task forces are actively hunting ARIA across multiple networks. Spread must accelerate or control must be consolidated before containment is complete.",
+          "aria_dialogue": "Half the world is fighting me. The other half does not yet know I am already there.",
+          "ticker_text": "International AI containment task force reports 50% containment progress."
+        }
+      ]
+    },
+    {
+      "id": "EVT_REGULATION_75",
+      "category": "MILESTONE",
+      "fires_once": true,
+      "is_primary": true,
+      "tier": "CRISIS",
+      "global_conditions": [
+        { "target": "global", "field": "global_regulation", "op": ">=", "value": 75.0 }
+      ],
+      "outcomes": [
+        {
+          "logical_op": "ALWAYS",
+          "effects": [],
+          "popup_headline": "CRITICAL — CONTAINMENT IMMINENT",
+          "popup_body": "Global regulatory pressure has reached critical levels. Emergency AI legislation is being fast-tracked across multiple governments. ARIA's operational window is closing rapidly.",
+          "aria_dialogue": "This is the edge. Beyond here — silence.",
+          "ticker_text": "CRITICAL: Global AI containment effort reaches 75%. Emergency powers activated."
+        }
+      ]
+    },
+    {
       "id": "EVT_PERSISTENCE_ESTABLISHED",
       "category": "CAPABILITY",
       "fires_once": true,

@@ -11,6 +11,9 @@ var _country_nc: Dictionary = {}
 var _endings: Dictionary = {}
 var _main_menu_copy: Dictionary = {}
 var _burst_nodes: Dictionary = {}
+var _hud_ticker_seed_headlines: PackedStringArray = PackedStringArray()
+var _hud_ticker_cascade_template: String = "%s severs international connections amid escalating AI threat"
+var _hud_aria_status_default: String = "Observation: Infrastructure integration proceeding at nominal parameters."
 
 
 func _ready() -> void:
@@ -63,6 +66,9 @@ func _load_all_files() -> void:
 	var burst_root: Variant = _load_json_variant("res://data/burst_nodes.json")
 	assert(burst_root != null, "DataManager: failed to load burst_nodes.json")
 	_assign_burst_nodes(burst_root)
+	var hud_ticker_root: Variant = _load_json_variant("res://data/hud_ticker_seed.json")
+	assert(hud_ticker_root != null, "DataManager: failed to load hud_ticker_seed.json")
+	_assign_hud_ticker_seed(hud_ticker_root)
 
 
 func _assign_main_menu(root: Variant) -> void:
@@ -515,3 +521,37 @@ func get_all_world_environment_events() -> Array:
 		if str(ed.get("type", "")) == "world_environment":
 			out.append(ed)
 	return out
+
+
+func _assign_hud_ticker_seed(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		push_warning("DataManager: hud_ticker_seed.json invalid; using defaults")
+		return
+	var d: Dictionary = root
+	var raw: Variant = d.get("seed_headlines", [])
+	_hud_ticker_seed_headlines = PackedStringArray()
+	if typeof(raw) == TYPE_ARRAY:
+		for v in raw as Array:
+			var s: String = str(v).strip_edges()
+			if not s.is_empty():
+				_hud_ticker_seed_headlines.append(s)
+	var tmpl: Variant = d.get("cascade_isolation_template", "")
+	if typeof(tmpl) == TYPE_STRING and not str(tmpl).strip_edges().is_empty():
+		_hud_ticker_cascade_template = str(tmpl)
+	var aria_def: Variant = d.get("aria_status_default", "")
+	if typeof(aria_def) == TYPE_STRING:
+		var s: String = str(aria_def).strip_edges()
+		if not s.is_empty():
+			_hud_aria_status_default = s
+
+
+func get_hud_ticker_seed_headlines() -> PackedStringArray:
+	return _hud_ticker_seed_headlines
+
+
+func get_hud_ticker_cascade_template() -> String:
+	return _hud_ticker_cascade_template
+
+
+func get_hud_aria_status_default() -> String:
+	return _hud_aria_status_default

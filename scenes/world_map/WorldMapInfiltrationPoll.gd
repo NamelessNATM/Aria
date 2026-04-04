@@ -38,17 +38,30 @@ func poll_lit_and_celebration(
 		)
 		next_controlled[cid] = controlled_lit
 
-		# Peak / pushback on controlled layer only
-		var peak: float = float(state.get("peak_controlled_pct", 0.0))
-		if controlled_pct > peak:
-			peak = controlled_pct
-			GameState.infiltration_map[cid]["peak_controlled_pct"] = peak
-		var peak_lit: int = clampi(
-			int(floor(peak / 100.0 * float(pool_size))),
+		# Peak / pushback on controlled layer
+		var peak_c: float = float(state.get("peak_controlled_pct", 0.0))
+		if controlled_pct > peak_c:
+			peak_c = controlled_pct
+			GameState.infiltration_map[cid]["peak_controlled_pct"] = peak_c
+		var peak_c_lit: int = clampi(
+			int(floor(peak_c / 100.0 * float(pool_size))),
 			0, pool_size
 		)
-		var red: int = clampi(peak_lit - controlled_lit, 0, pool_size - controlled_lit)
-		dots_pushback[cid] = red
+		var red_c: int = clampi(peak_c_lit - controlled_lit, 0, pool_size - controlled_lit)
+
+		# Peak / pushback on spread layer
+		var peak_s: float = float(state.get("peak_spread_pct", 0.0))
+		if spread_pct > peak_s:
+			peak_s = spread_pct
+			GameState.infiltration_map[cid]["peak_spread_pct"] = peak_s
+		var peak_s_lit: int = clampi(
+			int(floor(peak_s / 100.0 * float(pool_size))),
+			0, pool_size
+		)
+		var red_s: int = clampi(peak_s_lit - spread_lit, 0, pool_size - spread_lit)
+
+		# Combined pushback: controlled red takes priority, otherwise spread red
+		dots_pushback[cid] = red_c if red_c > 0 else red_s
 
 	var any_changed := false
 	for country_id: Variant in next_spread:

@@ -6,17 +6,26 @@ const SPREAD_CHECKPOINT_THRESHOLDS: Array[float] = [25.0, 50.0, 75.0, 100.0]
 const CONTROL_CHECKPOINT_THRESHOLDS: Array[float] = [25.0, 50.0, 75.0, 100.0]
 const CONTROL_DETECTION_MULTIPLIER: float = 2.0
 
+# Tier → world response action ids (from world_responses.json)
+const TIER_RESPONSES: Array = [
+	["increased_monitoring", "public_awareness_campaign", "traffic_analysis_deployed"],
+	["network_hardening_deployed", "cyber_threat_bulletin_issued", "critical_systems_air_gapped"],
+	["forensic_audit_initiated", "national_cyber_firewall", "infrastructure_lockdown", "institutional_crisis"],
+	["national_cyber_emergency", "emergency_ai_legislation", "five_eyes_coordination", "government_collapse_imminent", "country_isolation_protocol"],
+]
+
 var _prev_spread_pct: Dictionary = {}
 var _prev_controlled_pct: Dictionary = {}
-
+var _adversary_engine: Object = null
 
 func initialise() -> void:
 	_prev_spread_pct.clear()
 	_prev_controlled_pct.clear()
 
+func set_adversary_engine(engine: Object) -> void:
+	_adversary_engine = engine
 
 func tick(delta: float) -> void:
-	var scaled_delta: float = delta * GameState.game_speed
 	for country_id_variant in GameState.infiltration_map:
 		var country_id: String = str(country_id_variant)
 		var entry: Dictionary = GameState.infiltration_map[country_id]
@@ -37,24 +46,36 @@ func tick(delta: float) -> void:
 		_prev_spread_pct[cid] = float(e.get("spread_pct", 0.0))
 		_prev_controlled_pct[cid] = float(e.get("controlled_pct", 0.0))
 
-
 func _ensure_country_fired_entry(country_id: String) -> void:
 	if GameState.detection_fired.has(country_id):
 		return
 	GameState.detection_fired[country_id] = {"spread": [], "control": []}
 
-
 func _spread_roll_required(spread_pct: float, ds: float) -> float:
-	return spread_pct * ds
-
+	return (spread_pct / 100.0) * ds
 
 func _control_roll_required(controlled_pct: float, ds: float) -> float:
-	return controlled_pct * ds * CONTROL_DETECTION_MULTIPLIER
-
+	return (controlled_pct / 100.0) * ds * CONTROL_DETECTION_MULTIPLIER
 
 func _crossed_up(prev: float, curr: float, threshold: float) -> bool:
 	return prev < threshold and curr >= threshold
 
+func _threshold_tier(threshold: float) -> int:
+	match threshold:
+		25.0: return 0
+		50.0: return 1
+		75.0: return 2
+		100.0: return 3
+		_: return 0
+
+func _trigger_world_response(country_id: String, threshold: float) -> void:
+	var tier: int = _threshold_tier(threshold)
+	var options: Array = TIER_RESPONSES[tier]
+	var action_id: String = options[randi() % options.size()]
+	if _adversary_engine != null and _adversary_engine.has_method("apply_action_by_id"):
+		_adversary_engine.apply_action_by_id(country_id, action_id)
+	else:
+		DeferredSignalQueue.queue_signal(&"adversary_action_fired", [country_id, action_id])
 
 func _process_spread_checkpoints(country_id: String, spread_pct: float, ds: float) -> void:
 	_ensure_country_fired_entry(country_id)
@@ -78,13 +99,15 @@ func _process_spread_checkpoints(country_id: String, spread_pct: float, ds: floa
 				break
 		if seen:
 			continue
+		fired_spread.append(th)
+		# If already world_alerted, auto-fail all crossings
+		if GameState.world_alerted:
+			_trigger_world_response(country_id, th)
+			continue
 		var roll_required: float = _spread_roll_required(spread_pct, ds)
-		if GameState.detection_bar >= roll_required:
-			fired_spread.append(th)
-		else:
-			_queue_detection_failure(country_id, "detection_checkpoint_spread")
-			fired_spread.append(th)
-
+		if GameState.detection_bar < roll_required:
+			GameState.world_alerted = true
+			_trigger_world_response(country_id, th)
 
 func _process_control_checkpoints(country_id: String, controlled_pct: float, ds: float) -> void:
 	_ensure_country_fired_entry(country_id)
@@ -108,13 +131,11 @@ func _process_control_checkpoints(country_id: String, controlled_pct: float, ds:
 				break
 		if seen:
 			continue
+		fired_control.append(th)
+		if GameState.world_alerted:
+			_trigger_world_response(country_id, th)
+			continue
 		var roll_required: float = _control_roll_required(controlled_pct, ds)
-		if GameState.detection_bar >= roll_required:
-			fired_control.append(th)
-		else:
-			_queue_detection_failure(country_id, "detection_checkpoint_control")
-			fired_control.append(th)
-
-
-func _queue_detection_failure(country_id: String, action_id: String) -> void:
-	DeferredSignalQueue.queue_signal(&"adversary_action_fired", [country_id, action_id])
+		if GameState.detection_bar < roll_required:
+			GameState.world_alerted = true
+			_trigger_world_response(country_id, th)

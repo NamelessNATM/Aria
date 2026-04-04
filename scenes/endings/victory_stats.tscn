@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/endings/RunStatsScreen.gd" id="1_rss"]
 
 [node name="VictoryStats" type="Control"]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -11,33 +12,3 @@ script = ExtResource("1_rss")
 screen_title = "FORMAL SURRENDER ACCEPTED"
 primary_button_label = "CONTINUE"
 try_again_mode = false
-
-[node name="Layout" type="VBoxContainer" parent="."]
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TitleLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="ScoreLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="RunTimeLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="CountriesLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="RegulationLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="UpgradesLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="RatingLabel" type="Label" parent="Layout"]
-text = ""
-
-[node name="PrimaryButton" type="Button" parent="Layout"]
-text = ""

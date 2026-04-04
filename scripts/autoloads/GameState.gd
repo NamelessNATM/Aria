@@ -29,6 +29,7 @@ var spread_tree_purchases: int = 0
 var detection_tree_purchases: int = 0
 var detection_bar: float = 0.0
 var detection_fired: Dictionary = {}
+var world_alerted: bool = false
 var capability_tree_purchases: int = 0
 var upgrades_owned: Dictionary = {}
 # Set-pattern: { upgrade_id: true }. Use .has("C1") to test ownership.
@@ -82,6 +83,7 @@ var route_timer_map: Dictionary = {}   # keyed "source_id:dest_id" e.g. "usa:uk"
 ## Save/load integration is deferred to SaveManager (later phase).
 var fired_events: Dictionary = {}
 
+## News ticker pending lines: Array of Dictionary with at least "text": String; drained by RunHud each tick.
 var ticker_queue: Array = []
 
 var game_speed: float = 1.0
@@ -162,6 +164,7 @@ func _reset_cp_for_new_run() -> void:
 	fired_events.clear()
 	ticker_queue.clear()
 	detection_fired.clear()
+	world_alerted = false
 	route_timer_map.clear()
 	infiltration_map.clear()
 	for country_id_variant in DataManager.get_all_country_ids():
@@ -169,10 +172,13 @@ func _reset_cp_for_new_run() -> void:
 		infiltration_map[cid] = {
 			"controlled_pct": 0.0,
 			"spread_pct": 0.0,
+			"peak_spread_pct": 0.0,
+			"spread_rate_multiplier": 1.0,
 			"is_seeded": false,
 			"ic_current": 1.0,
 			"is_stronghold": false,
 			"local_regulation": 0.0,
+			"regulation_rate": 0.0,
 		}
 	if infiltration_map.has(_chosen_country):
 		infiltration_map[_chosen_country]["is_seeded"] = true
@@ -210,6 +216,19 @@ func get_global_influence() -> float:
 	if seeded_count == 0:
 		return 0.0
 	return total_controlled / float(seeded_count)
+
+
+## HUD-only: mean controlled_pct across every country in infiltration_map (all 14 at run start).
+## Distinct from get_global_influence() (seeded-only average) used by BurstNodeManager / economy.
+func get_hud_world_influence_pct() -> float:
+	var n: int = infiltration_map.size()
+	if n == 0:
+		return 0.0
+	var total: float = 0.0
+	for country_id in infiltration_map:
+		var state: Dictionary = infiltration_map[country_id]
+		total += float(state.get("controlled_pct", 0.0))
+	return total / float(n)
 
 
 func get_spread_pct_average() -> float:
@@ -302,6 +321,6 @@ func transfer_local_regulation(country_id: String, amount: float, source_tag: St
 		return amount
 	var current: float = infiltration_map[country_id].get("local_regulation", 0.0)
 	var raw: float = current + amount
-	var next: float = clampf(raw, 0.0, regulation_ceiling)
+	var next: float = maxf(raw, 0.0)
 	infiltration_map[country_id]["local_regulation"] = next
 	return raw - next

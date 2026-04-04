@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Idle HUD news ticker seed lines and system templates. Content only — no logic.",
+    "status": "active"
+  },
+  "aria_status_default": "Observation: Infrastructure integration proceeding at nominal parameters.",
+  "seed_headlines": [
+    "BREAKING: Anomalous routing tables detected in Northern Bloc",
+    "Financial markets volatile amid automated trading surge",
+    "United States increases digital surveillance measures"
+  ],
+  "cascade_isolation_template": "%s severs international connections amid escalating AI threat"
+}

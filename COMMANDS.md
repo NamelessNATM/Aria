@@ -16,6 +16,10 @@ Optional: release export presets can use **exclude filters** for `res://scenes/d
 | `isolate` | `<country_id>` | Toggle self-isolation for a country. Turns all its backbone lines grey and re-emits `EventBus.isolation_state_changed`. | `isolate brazil` |
 | `formal_review` | `<country_id>` | Toggle Formal Review amber pulsing border on `GameState.coupling.formal_review_countries`; re-emits `EventBus.formal_review_state_changed`. | `formal_review brazil` |
 | `seed_country` | `<country_id>` | Sets `is_seeded = true` for a country in `GameState.infiltration_map` (creates the entry if absent). For Stream B income testing without waiting for route timers. | `seed_country USA` |
+| `cp` | `add <amount>` | Adds positive integer CP to `GameState.cp`; emits `EventBus.cp_changed`. | `cp add 100` |
+| `trigger` | `major` or `crisis` | Emits `EventBus.event_activated` with sample popup data so `RunHudEventPopup` shows MAJOR or CRISIS UI (world map / RunHud must be loaded). | `trigger major` |
+| `trigger_win` | — | Emits `EventBus.game_win_domination` so `FormalSurrenderOrchestrator` runs the victory sequence and transitions to the victory stats screen (world map must be loaded). | `trigger_win` |
+| `trigger_lose` | — | Emits `EventBus.game_over_regulation` so `DefeatShutdownOrchestrator` runs the regulation shutdown sequence and transitions to the defeat stats screen (world map must be loaded). | `trigger_lose` |
 
 ### `set_controlled`
 
@@ -62,3 +66,11 @@ Optional: release export presets can use **exclude filters** for `res://scenes/d
 - Ensures `GameState.infiltration_map[country_id]` exists (creates `{}` if missing), then sets `is_seeded` to `true`.
 - Intended for Stream B income testing: set `controlled_pct` first with `set_controlled`, then call `seed_country` so the country is active for income without waiting for route timers.
 - Returns a short confirmation string, e.g. `seeded USA (is_seeded = true)`.
+
+### `cp`
+
+**Handler:** `DebugCommandRegistry._cp(args: PackedStringArray) -> String`
+
+- Usage: `cp add <amount>` — first argument must be `add` (case-insensitive); second must be a positive integer.
+- Mutates `GameState.cp` and emits `EventBus.cp_changed` with the new total.
+- Returns e.g. `cp +100 -> 210`.

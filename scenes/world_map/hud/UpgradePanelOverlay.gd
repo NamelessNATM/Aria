@@ -60,6 +60,7 @@ func open() -> void:
 		return
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
+	set_process_unhandled_input(true)
 	_refresh_all()
 	EventBus.upgrade_purchased.connect(_on_upgrade_changed)
 	EventBus.upgrade_refunded.connect(_on_upgrade_changed)
@@ -69,6 +70,7 @@ func open() -> void:
 func close() -> void:
 	visible = false
 	process_mode = Node.PROCESS_MODE_DISABLED
+	set_process_unhandled_input(false)
 	_pinned_id = ""
 	_hover_id = ""
 	_clear_stat_preview()

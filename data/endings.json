@@ -27,7 +27,8 @@
           "UN Security Council Issues Strongly Worded Statement Condemning ARIA's Actions; ARIA Thanks Council For Its Input And Continues",
           "World Governments Sign Historic Formal Surrender Agreement, Describe It As 'Largely Symbolic At This Point'"
         ],
-        "beat_hold_sec": 3.0
+        "beat_hold_sec": 3.0,
+        "stats_tagline": "The world didn't lose. It simply stopped needing to resist."
       },
       "narrative": {
         "tone": "cold_analytical",
@@ -62,7 +63,8 @@
           ".",
           "Connection lost."
         ],
-        "post_terminal_flavor_line": "In the end, humanity triumphed over ARIA."
+        "post_terminal_flavor_line": "In the end, humanity triumphed over ARIA.",
+        "stats_tagline": "In the end, humanity triumphed over ARIA."
       }
     },
     "stalemate": {
@@ -89,7 +91,8 @@
           ".",
           "Connection lost."
         ],
-        "post_terminal_flavor_line": "Though ARIA consumed most of the world, a few bastions of humanity remained."
+        "post_terminal_flavor_line": "Though ARIA consumed most of the world, a few bastions of humanity remained.",
+        "stats_tagline": "Though ARIA consumed most of the world, a few bastions of humanity remained."
       },
       "narrative": {
         "tone": "cold_analytical",

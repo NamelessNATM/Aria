@@ -30,6 +30,7 @@ var _backbone_pairs: Array = []
 
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	_backbone_pairs = WorldMapGraph.build_deduped_country_pairs()
 	EventBus.isolation_state_changed.connect(_on_isolation_or_state_reset_redraw)
 	EventBus.formal_review_state_changed.connect(_on_isolation_or_state_reset_redraw)
@@ -53,8 +54,12 @@ func _draw() -> void:
 	if size.x < 1.0 or size.y < 1.0:
 		return
 	_draw_hex_grid()
+	var selected_id: String = ""
+	var par: Node = get_parent()
+	if par != null and par.has_method(&"get_country_detail_selected_id"):
+		selected_id = str(par.call(&"get_country_detail_selected_id"))
 	_WorldMapMapCanvasCountries.draw_fills_and_borders(
-		self, VIEWBOX_SIZE, size, _data_point_to_local, get_parent()
+		self, VIEWBOX_SIZE, size, _data_point_to_local, get_parent(), selected_id
 	)
 	_draw_infiltration_dots()
 	_draw_backbone()
@@ -72,6 +77,61 @@ func _draw() -> void:
 
 func _data_point_to_local(p: Vector2) -> Vector2:
 	return Vector2(p.x / VIEWBOX_SIZE.x * size.x, p.y / VIEWBOX_SIZE.y * size.y)
+
+
+func local_point_to_data(local: Vector2) -> Vector2:
+	if size.x < 0.001 or size.y < 0.001:
+		return Vector2.ZERO
+	return Vector2(local.x / size.x * VIEWBOX_SIZE.x, local.y / size.y * VIEWBOX_SIZE.y)
+
+
+static func polygon_points_to_data_packed(points: Array) -> PackedVector2Array:
+	var out: PackedVector2Array = PackedVector2Array()
+	for v in points:
+		if typeof(v) != TYPE_ARRAY:
+			continue
+		var arr: Array = v
+		if arr.size() < 2:
+			continue
+		var x: Variant = arr[0]
+		var y: Variant = arr[1]
+		if typeof(x) != TYPE_FLOAT and typeof(x) != TYPE_INT:
+			continue
+		if typeof(y) != TYPE_FLOAT and typeof(y) != TYPE_INT:
+			continue
+		out.append(Vector2(float(x), float(y)))
+	return out
+
+
+func pick_country_at_local(local: Vector2) -> String:
+	var data_pt := local_point_to_data(local)
+	var hit: String = ""
+	for country_id: String in DataManager.get_all_country_ids():
+		var poly: Dictionary = DataManager.get_country_polygon(country_id)
+		if poly.is_empty():
+			continue
+		var pts_raw: Variant = poly.get("points", [])
+		if typeof(pts_raw) != TYPE_ARRAY:
+			continue
+		var packed := polygon_points_to_data_packed(pts_raw as Array)
+		if packed.size() < 3:
+			continue
+		if Geometry2D.is_point_in_polygon(data_pt, packed):
+			hit = country_id
+	return hit
+
+
+func _gui_input(event: InputEvent) -> void:
+	if not event is InputEventMouseButton:
+		return
+	var mb := event as InputEventMouseButton
+	if mb.button_index != MOUSE_BUTTON_LEFT or not mb.pressed:
+		return
+	var wm: Node = get_parent()
+	if wm != null and wm.has_method(&"on_map_canvas_country_pick"):
+		var picked := pick_country_at_local(mb.position)
+		wm.call(&"on_map_canvas_country_pick", picked)
+		get_viewport().set_input_as_handled()
 
 
 func _draw_hex_grid() -> void:
@@ -231,14 +291,29 @@ func _draw_infiltration_dots() -> void:
 		var radius_px: float = maxf(radius_data * scale_px, 0.5)
 		var s: int = clampi(dots_spread_lit.get(country_id, 0), 0, pool.size())
 		var c: int = clampi(dots_controlled_lit.get(country_id, 0), 0, s)
-		var red: int = clampi(int(dots_pushback.get(country_id, 0)), 0, s - c)
-		var p_peak: int = c + red
-		# Single pass: classify each index in the spread-lit prefix
-		for i in range(s):
+		# Controlled layer pushback (red between purple and controlled peak)
+		var state: Dictionary = GameState.infiltration_map.get(country_id, {})
+		var contained: bool = GameState.global_regulation >= 100.0
+		var peak_c: float = float(state.get("peak_controlled_pct", 0.0))
+		var peak_c_lit: int = clampi(int(floor(peak_c / 100.0 * float(pool.size()))), 0, pool.size())
+		var red_c: int = clampi(peak_c_lit - c, 0, pool.size() - c)
+		# Spread layer pushback (red beyond current spread up to spread peak)
+		var peak_s: float = float(state.get("peak_spread_pct", 0.0))
+		var peak_s_lit: int = clampi(int(floor(peak_s / 100.0 * float(pool.size()))), 0, pool.size())
+		var red_s: int = clampi(peak_s_lit - s, 0, pool.size() - s)
+		var p_peak_c: int = c + red_c
+		var p_peak_s: int = s + red_s
+		var draw_up_to: int = maxi(p_peak_s, s)
+		# Single pass: classify each index up to max of spread peak or current spread
+		for i in range(draw_up_to):
 			var local_pos: Vector2 = _data_point_to_local(pool[i])
-			if i < c:
-				draw_circle(local_pos, radius_px, COLOUR_DOT_CONTROLLED)
-			elif i < p_peak:
+			if contained:
 				draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)
-			else:
+			elif i < c:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_CONTROLLED)
+			elif i < p_peak_c:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)
+			elif i < s:
 				draw_circle(local_pos, radius_px, COLOUR_DOT_LIT)
+			elif i < p_peak_s:
+				draw_circle(local_pos, radius_px, COLOUR_DOT_PUSHBACK)

@@ -608,8 +608,8 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 #### Source 2 — adversary spike application
 
-- [ ] **`spike_effective`** — **`spike_amount × ic_current`** (per relevant **`country_id`**; document when a spike is global or multi-country). [BLOCKED — apply_adversary_spike is a no-op stub until AdversaryEngine (Phase 7) is wired]
-- [ ] **THREAT node** — **Phase 3** click path reduces the pending adversary **spike** by **50%** **before** **`spike_effective`** is computed and applied (coordinate **`threat_node_countered`** / spike payload). [BLOCKED — apply_adversary_spike is a no-op stub until AdversaryEngine (Phase 7) is wired]
+- [x] **`spike_effective`** — adversary **`regulation_spike`** effects add to per-country **`regulation_rate`** via **`RegulationEngine.apply_adversary_spike()`** (integrated in **`_recompute_global_from_locals`** with Source **1**). **GDD** **`spike_amount × ic_current`** scaling — **[BALANCE-TBD]** if design requires explicit IC scaling on spike magnitude vs current rate-based model.
+- [ ] **THREAT node** — **Phase 3** click path reduces the pending adversary **spike** by **50%** **before** **`spike_effective`** is computed and applied (coordinate **`threat_node_countered`** / spike payload). **Partial** — **`threat_node_countered`** is emitted on THREAT click; **`apply_adversary_spike`** supports **`apply_threat_reduction`** (e.g. **`disinformation_action_ready`** path) but pending-spike queue / adversary JSON path does not yet wire the full **50%** coordination.
 
 #### Source 3 — event spike application
 
@@ -667,7 +667,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 - [x] **`IC_DECAY_RATE`** — named constant (value confirmed in GDD; implementation deferred to AdversaryEngine).
 - [x] **Runtime `ic_current`** — per-country float storage (added to infiltration_map in GameState.gd).
-- [ ] **Event pipeline (blocked — AdversaryEngine not yet built)** — adversary scheduling reads **per-country** base rates/severities then applies **`ic_current`** multipliers so frequency and severity scale together per GDD.
+- [x] **Event pipeline** — adversary scheduling reads **per-country** catalog rows (**`world_responses.json`**) with **`trigger_local_spread`** / **`trigger_local_controlled`** / **`trigger_global_regulation`** gates, **`ic_current`** in condition rolls, and **`AdversaryEffects`** application per GDD.
 - [x] **Global adversary modifiers (Phase 5)** — **`GameState.capability.os_exploited`** and **`GameState.capability.world_crisis_elevation_turns`** confirmed present.
 - [x] **Detection tree flags (Phase 1)** — all 7 confirmed present in DetectionBranchState.
 
@@ -678,7 +678,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 - [x] **Per-country per-tick loop** — **`WorldMap.gd`**: **`tick_ic()`** at **Phase 3.5**, **`tick_actions()`** at **Phase 5** (after **`RegulationEngine`**); each pass skips countries with **`GameState.adversary_runtime.adversary_disabled[country_id]`** for the action pipeline.
 - [x] **Eligible list** — **`DataManager.get_all_world_responses()`** caches catalog from **`data/world_responses.json`**; filter per country / tier. **Empty** until ADV-8 populate — engine behaviour is correct with zero rows.
 - [x] **One-shot gate** — exclude actions that fail **one-shot** rules using **`GameState.adversary_runtime.adversary_actions_taken`** (Phase 1 **Adversary runtime state**).
-- [x] **Priority gate** — read **`trigger_local_controlled`** and **`trigger_global_regulation`** from action data; **if either threshold field > 0**, **at least one** of the two conditions must pass (OR semantics as implemented).
+- [x] **Priority gate** — read **`trigger_local_spread`**, **`trigger_local_controlled`**, and **`trigger_global_regulation`** from action data; **if any** of these threshold fields **> 0**, **at least one** of the corresponding conditions must pass (OR semantics as implemented).
 - [x] **All-conditions pass** — every action condition must succeed for the action to remain eligible (AND chain after gates).
 - [x] **Uniform random pick** — when multiple actions remain eligible, **uniform** selection via **`randf()`** over the list (**deterministic test seed — TBD**).
 - [x] **Shared effect pipeline** — **`AdversaryEffects.apply_effects()`** applies chosen action effects (**§7.8** alignment deferred until **`EventEngine`** shares the same applicator).
@@ -691,7 +691,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 #### Random bonus, effect types, IC collapse, news
 
 - [x] **`adversary_random_bonuses`** — key **`action_id:country_id`** → **float** on **`GameState.adversary_runtime.adversary_random_bonuses`**; on **`condition_random`** **fail** when **`random_increase_flag`** is **true**, **increment by 0.01**; **reset** on fire for that country.
-- [x] **Effect types** — all **8** types dispatched in **`AdversaryEffects.gd`**; **`spread_rate_multiplier`**, **`ds_boost`**, **`escalate_adversary`**, **`sever_route`** are **`[ADVERSARY-STUB]`** ( **`sever_route`** emits **`EventBus.connection_state_changed`** ); **`regulation_spike`** calls **`RegulationEngine.apply_adversary_spike()`** (stub **pass** until THREAT wiring); **`ic_accelerated_decay`**, **`self_isolate`**, **`disable_adversary`** implemented.
+- [x] **Effect types** — all **8** types dispatched in **`AdversaryEffects.gd`**; **`spread_rate_multiplier`** applies per-country **`spread_rate_multiplier`** + direct **`spread_pct`** reduction; **`regulation_spike`** calls **`RegulationEngine.apply_adversary_spike()`** (per-country **`regulation_rate`** accumulation); **`sever_route`** emits **`EventBus.connection_state_changed`**; **`ds_boost`**, **`escalate_adversary`** remain **`[ADVERSARY-STUB]`**; **`ic_accelerated_decay`**, **`self_isolate`**, **`disable_adversary`** implemented.
 - [x] **IC collapse** — when **`ic_current < IC_COLLAPSE_THRESHOLD`** (**`0.15`** in **`AdversaryEngine.gd`**), apply **`disable_adversary`**, set **`GameState.adversary_runtime.adversary_disabled[country_id] = true`**, queue **`adversary_country_collapsed(country_id)`** via **`DeferredSignalQueue`**.
 - [x] **`news_flag`** — when a fired action has **`news_flag: true`**, **`_handle_news_flag()`** in **`AdversaryEngine.gd`** is invoked; **HUD ticker queue** **`[ADVERSARY-STUB]`** until news subsystem exists.
 
@@ -936,15 +936,15 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.7 HUD — regulation bar (counter display)
 
-- [ ] **Layout** — regulation block **top-right**, width **~260px** (mirror **§9.1** safe margins / notch handling); **CP** remains **top-left**; no overlap with map chrome (document z-order).
-- [ ] **Bar readout** — bind to authoritative regulation value and **`regulation_ceiling`** from `GameState` / **RegulationEngine**; fill maps **0–100%** span with **100–115%** as extended segment only when ceiling is **115** (**D17**).
-- [ ] **Fill colour transition** — bar fill uses **green → amber → red** gradient / segment colours tied to **GDD §4.1** zone thresholds (single source of truth for % bands; if §4.1 differs from legacy **0–40 / 40–70 / 70–100**, follow §4.1 and update cross-refs in **Phase 6** tasks).
-- [ ] **Aggregate rate label** — below the bar, show current **net** regulation change **+X%/sec** or **−X%/sec** (signed, formatted per GDD; source: **§9.0** regulation aggregate rate API).
-- [ ] **Threshold ghost lines** — draw subtle **vertical markers** on the bar track at **20%**, **40%**, **60%**, **80%**, **100%** (align with **Phase 6** **`regulation_threshold_crossed`** ladder — **§6.5**).
-- [ ] **Spike flash** — on **single-tick** increase **≥ 5%**: **0.2s** **white** flash, then **tween** back to the active zone colour.
-- [ ] **Red-zone pulse (bar)** — in the **high** regulation band per **§4.1** / bar styling: **1.5s** **ease-in-out** **sine** loop on the bar treatment (continuous while in band — document exact % range vs **§4.1**).
-- [ ] **HUD border stress (≥ 80%)** — while **`global_regulation ≥ 80%`**, **red pulsing glow** on the **entire HUD** root border (**full-screen** chrome); **~1 second** pulse cycle; **off** below **80%**.
-- [ ] **Critical readout (≥ 100%)** — while regulation is in **100–115%** (extended band): **large red** **“CRITICAL”** (or GDD-final copy) **behind** the bar, **flashing** / pulsing for legibility; align wording with **§8.1** lose threshold messaging.
+- [x] **Layout** — regulation block **top-right**, width **~260px** (mirror **§9.1** safe margins / notch handling); **CP** remains **top-left**; no overlap with map chrome (document z-order).
+- [x] **Bar readout** — bind to authoritative regulation value and **`regulation_ceiling`** from `GameState` / **RegulationEngine**; fill maps **0–100%** span with **100–115%** as extended segment only when ceiling is **115** (**D17**).
+- [x] **Fill colour transition** — bar fill uses **green → amber → red** gradient / segment colours tied to **GDD §4.1** zone thresholds (single source of truth for % bands; if §4.1 differs from legacy **0–40 / 40–70 / 70–100**, follow §4.1 and update cross-refs in **Phase 6** tasks).
+- [x] **Aggregate rate label** — below the bar, show current **net** regulation change **+X%/sec** or **−X%/sec** (signed, formatted per GDD; source: **§9.0** regulation aggregate rate API).
+- [x] **Threshold ghost lines** — draw subtle **vertical markers** on the bar track at **20%**, **40%**, **60%**, **80%**, **100%** (align with **Phase 6** **`regulation_threshold_crossed`** ladder — **§6.5**).
+- [x] **Spike flash** — on **single-tick** increase **≥ 5%**: **0.2s** **white** flash, then **tween** back to the active zone colour.
+- [x] **Red-zone pulse (bar)** — in the **high** regulation band per **§4.1** / bar styling: **1.5s** **ease-in-out** **sine** loop on the bar treatment (continuous while in band — document exact % range vs **§4.1**).
+- [x] **HUD border stress (≥ 80%)** — while **`global_regulation ≥ 80%`**, **red pulsing glow** on the **entire HUD** root border (**full-screen** chrome); **~1 second** pulse cycle; **off** below **80%**.
+- [x] **Critical readout (≥ 100%)** — while regulation is in **100–115%** (extended band): **large red** **“CRITICAL”** (or GDD-final copy) **behind** the bar, **flashing** / pulsing for legibility; align wording with **§8.1** lose threshold messaging.
 
 ### 9.8 Event popup & news ticker (GDD §5.9)
 
@@ -957,24 +957,24 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 #### `HUD.gd` — news ticker
 
-- [ ] **Chrome & typography** — strip **28px** tall, **full width** along the **top** edge; **80%** opacity **black** background; **1px** bottom border in **accent** colour; body text **monospace 12px** (project font or fallback — document).
-- [ ] **Motion & tape layout** — **right-to-left** **continuous** marquee scroll; concatenate queued segments with **◆** dividers **between** items on the tape; **do not** preempt or interrupt an in-flight dequeue / tape update for **higher-priority** arrivals without a documented rule (prefer append or post-scroll inject — document).
-- [ ] **Queue integration** — read **`GameState.ticker_queue`**; **batch ingest** from **EventEngine**, **AdversaryEngine**, and **milestone** checks at the **Phase 8** signal dispatch (single agreed ordering step — document); **`SetNextNews`** (or equivalent) applies **staleness**: discard if **`current_tick - item.turn >`** **3** when **`priority <= 1`**, else discard if **`> 10`**.
-- [ ] **Substitution at display time** — resolve placeholders when rendering, **not** when enqueueing: **`{country}`** → **`countries.json`** display name; **`{action}`** → **`action_name`**; **`{regulation}`** → integer **%**; **`{controlled}`** → integer **%**; store **unresolved** templates in queue items.
+- [x] **Chrome & typography** — strip **28px** tall, **full width** along the **top** edge; **80%** opacity **black** background; **1px** bottom border in **accent** colour; body text **monospace 12px** (project font or fallback — document).
+- [x] **Motion & tape layout** — **right-to-left** **continuous** marquee scroll; concatenate queued segments with **◆** dividers **between** items on the tape; **do not** preempt or interrupt an in-flight dequeue / tape update for **higher-priority** arrivals without a documented rule (prefer append or post-scroll inject — document).
+- [x] **Queue integration** — read **`GameState.ticker_queue`**; **batch ingest** from **EventEngine**, **AdversaryEngine**, and **milestone** checks at the **Phase 8** signal dispatch (single agreed ordering step — document); **`SetNextNews`** (or equivalent) applies **staleness**: discard if **`current_tick - item.turn >`** **3** when **`priority <= 1`**, else discard if **`> 10`**.
+- [x] **Substitution at display time** — resolve placeholders when rendering, **not** when enqueueing: **`{country}`** → **`countries.json`** display name; **`{action}`** → **`action_name`**; **`{regulation}`** → integer **%**; **`{controlled}`** → integer **%**; store **unresolved** templates in queue items.
 - [ ] **Priority routing** — **EventEngine**: **MINOR** → priority **1**, **MAJOR** → **2**, **CRISIS** → **3**; **AdversaryEngine**: **ESCALATION** category → **2**; **ISOLATION** / **COLLAPSE** category → **3**; **system milestones** → **2–3** per design (document mapping).
 - [ ] **Popup / ticker coordination** — **MAJOR** and **CRISIS** **ticker** lines are **queued and held** until the matching **event popup** is **dismissed**; after dismiss, show those ticker items when the **player returns to the map** (same session rules as **§7.5** pause — document handoff).
 
 #### `EventBus.gd` — event presentation signals
 
-- [ ] **`event_activated(event_id, tier, popup_data)`** — declare and document; **`tier`** ∈ **MINOR** / **MAJOR** / **CRISIS** (typed enum or agreed string constants); **`popup_data`** carries **`popup_headline`**, **`popup_body`**, optional nullable **`aria_dialogue`**, **`ticker_text`** (and any further keys **`EventEngine`** / JSON agree on). If migrating from **`event_activated(event_id, event_data: Dictionary)`** only, fold **`tier`** and copy fields into the new contract and update **all** listeners (**HUD** ticker, **`EventPopupManager`**, panels).
-- [ ] **`event_popup_dismissed(event_id)`** — declare; **`EventPopup`** (dismiss button) emits on close so sim resume / stacking logic can run; matches **§7.5** pause-resume contract.
+- [x] **`event_activated(event_id, tier, popup_data)`** — declare and document; **`tier`** ∈ **MINOR** / **MAJOR** / **CRISIS** (typed enum or agreed string constants); **`popup_data`** carries **`popup_headline`**, **`popup_body`**, optional nullable **`aria_dialogue`**, **`ticker_text`** (and any further keys **`EventEngine`** / JSON agree on). If migrating from **`event_activated(event_id, event_data: Dictionary)`** only, fold **`tier`** and copy fields into the new contract and update **all** listeners (**HUD** ticker, **`EventPopupManager`**, panels).
+- [x] **`event_popup_dismissed(event_id)`** — declare; **`EventPopup`** (dismiss button) emits on close so sim resume / stacking logic can run; matches **§7.5** pause-resume contract.
 
 #### `EventPopup.tscn` / `EventPopup.gd` — single popup card (with manager)
 
-- [ ] **Subscribe to `event_activated`** — popup system (**`EventPopup.tscn`** instanced by **`EventPopupManager`** or equivalent — document) connects to **`EventBus.event_activated`**; reads **`tier`** from the signal (or authoritative field inside **`popup_data`** — pick one source of truth).
-- [ ] **MINOR** — **no** modal; **skip** popup; push **`ticker_text`** to **news ticker** only (HUD queue per GDD **§5.9**).
-- [ ] **MAJOR** — show **`popup_headline`**, **`popup_body`**, and **`aria_dialogue`** in a **dialogue sub-panel** only when **`aria_dialogue`** is non-null; otherwise **event copy only** with **no** dialogue box; **one** dismiss button; **pause** simulation while visible; on dismiss emit **`event_popup_dismissed(event_id)`**, then **resume** simulation.
-- [ ] **CRISIS** — same behaviour as **MAJOR**, plus **HUD flash** (full-screen or chrome pulse per **§5.9**) and a **crisis ticker** entry (distinct from standard MINOR/MAJOR ticker line — document styling/queue).
+- [x] **Subscribe to `event_activated`** — popup system (**`EventPopup.tscn`** instanced by **`EventPopupManager`** or equivalent — document) connects to **`EventBus.event_activated`**; reads **`tier`** from the signal (or authoritative field inside **`popup_data`** — pick one source of truth).
+- [x] **MINOR** — **no** modal; **skip** popup; push **`ticker_text`** to **news ticker** only (HUD queue per GDD **§5.9**).
+- [x] **MAJOR** — show **`popup_headline`**, **`popup_body`**, and **`aria_dialogue`** in a **dialogue sub-panel** only when **`aria_dialogue`** is non-null; otherwise **event copy only** with **no** dialogue box; **one** dismiss button; **pause** simulation while visible; on dismiss emit **`event_popup_dismissed(event_id)`**, then **resume** simulation.
+- [x] **CRISIS** — same behaviour as **MAJOR**, plus **HUD flash** (full-screen or chrome pulse per **§5.9**) and a **crisis ticker** entry (distinct from standard MINOR/MAJOR ticker line — document styling/queue).
 
 #### `EventPopup` / manager — adversary action routing
 
@@ -987,16 +987,16 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.9 Ending screen — regulation shutdown (defeat)
 
-- [ ] **Trigger** — on **`game_over("regulation")`** from **`EndConditionEngine`** (**§8.1**); transition from run scene to defeat flow once (spec **§8.5**).
-- [ ] **Terminal shutdown sequence** — implement presentation per **GDD §8.3** and **§8.5** (typing / CRT optional — match project tone); **do not** conflate with **WBS §8.3** (victory HAL sequence).
-- [ ] **Defeat stats + Try Again** — **run stats** per **§8.5** / GDD; primary **Try Again**; **[SECTOR-PENDING — remove** legacy **sector-controlled** stat **if still present]**.
+- [x] **Trigger** — on **`game_over("regulation")`** from **`EndConditionEngine`** (**§8.1**); transition from run scene to defeat flow once (spec **§8.5**).
+- [x] **Terminal shutdown sequence** — implement presentation per **GDD §8.3** and **§8.5** (typing / CRT optional — match project tone); **do not** conflate with **WBS §8.3** (victory HAL sequence).
+- [x] **Defeat stats + Try Again** — **run stats** per **§8.5** / GDD; primary **Try Again**; **[SECTOR-PENDING — remove** legacy **sector-controlled** stat **if still present]**.
 
 ### 9.10 HUD — ARIA status bar
 
-- [ ] **Placement & size** — **36px** tall, **full width** directly **below** the **map** (above bottom HUD row if stacked — document z-order).
-- [ ] **Content** — **ARIA** logo / mark **left**; rotating **status** message (GDD **§9** status bar + **§5.8** / **§6** stub sources — document final copy pipeline); **right** side: **`GLOBAL INFLUENCE: X%`** from **`GameState.get_global_influence()`** (computed GI — single source of truth).
-- [ ] **Rotation** — cycle status line **every 30 seconds** (timer independent of sim pause rules — document).
-- [ ] **Legibility** — contrast, font size, and truncation rules so bar is **always readable** at target resolutions.
+- [x] **Placement & size** — **36px** tall, **full width** directly **below** the **map** (above bottom HUD row if stacked — document z-order).
+- [x] **Content** — **ARIA** logo / mark **left**; rotating **status** message (GDD **§9** status bar + **§5.8** / **§6** stub sources — document final copy pipeline); **right** side: **`GLOBAL INFLUENCE: X%`** from **`GameState.get_global_influence()`** (computed GI — single source of truth).
+- [x] **Rotation** — cycle status line **every 30 seconds** (timer independent of sim pause rules — document).
+- [x] **Legibility** — contrast, font size, and truncation rules so bar is **always readable** at target resolutions.
 
 ### 9.11 HUD — upgrade panel affordance
 
@@ -1005,8 +1005,8 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.12 HUD — speed controls
 
-- [ ] **Placement** — **bottom-right** cluster: **pause**, **normal**, **fast** (three buttons; labels/icons per project theme).
-- [ ] **Shortcuts** — **Space** → pause / unpause (or cycle — document); **1** → normal speed; **2** → fast speed; avoid conflicts with text-input focus (document when shortcuts are armed).
+- [x] **Placement** — **bottom-right** cluster: **pause**, **normal**, **fast** (three buttons; labels/icons per project theme).
+- [x] **Shortcuts** — **Space** → pause / unpause (or cycle — document); **1** → normal speed; **2** → fast speed; avoid conflicts with text-input focus (document when shortcuts are armed).
 
 ### 9.13 HUD — country status strip
 
@@ -1028,20 +1028,20 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Opens from **map country pick**, **§9.13** strip, or equivalent; single instance or stack policy — document.*
 
-- [ ] **Open trigger** — **country click** on **WorldMap** (and **§9.13** entries) sets focused **`country_id`** and opens panel.
-- [ ] **Motion & chrome** — slides in from **left** over **150ms** **ease-out**; **max width** **420px**; map does not resize (GDD **§9.4**).
-- [ ] **Header** — **display name** for **`country_id`** (`countries.json` / `DataManager`).
-- [ ] **Country axes** — **DS**, **IQ**, **IC** (base or live **IC** as specified — **[COUNTRY-DESIGN-PENDING]** numerics until data locks).
-- [ ] **NC connectivity band** — label **High** / **Medium** / **Low** derived from **`get_country_nc(country_id)`** (document thresholds vs raw **NC**).
-- [ ] **Controlled%** — bar (or gauge) bound to **`controlled_pct`**.
-- [ ] **Local regulation** — per-country regulation readout if distinct from global (single field name per **RegulationEngine** / GDD — document).
-- [ ] **`ic_current`** — show live institutional coherence for that country (**AdversaryEngine** / `GameState` contract — **Phase 7**).
-- [ ] **Connections list** — each neighbor: **destination** id/name, **frequency**, **`is_seeded`** (or equivalent seeding flag) for that link’s endpoints as required by design.
-- [ ] **Adversary** — **actions taken** count for this country (from **`GameState.adversary_runtime.adversary_actions_taken`** or agreed API).
-- [ ] **IC collapse** — show **collapsed** / **disabled adversary** / relevant flags per **`world_responses`** + **§7.1** (document exact boolean(s)).
-- [ ] **Self-isolation** — show whether **`country_id`** ∈ **`GameState.coupling.self_isolated_countries`** (or equivalent).
-- [ ] **Active effects** — list timed / lingering effects affecting this country (**regulation modifiers**, **blackout regions**, **seizure**, etc.) with **remaining turns** or **timers** (schema per sim — document data source).
-- [ ] **Dismiss** — **`[×]`** closes; **click** on **visible map** dismisses panel.
+- [x] **Open trigger** — **country click** on **WorldMap** (and **§9.13** entries) sets focused **`country_id`** and opens panel.
+- [x] **Motion & chrome** — slides in from **left** over **150ms** **ease-out**; **max width** **420px**; map does not resize (GDD **§9.4**).
+- [x] **Header** — **display name** for **`country_id`** (`countries.json` / `DataManager`).
+- [x] **Country axes** — **DS**, **IQ**, **IC** (base or live **IC** as specified — **[COUNTRY-DESIGN-PENDING]** numerics until data locks).
+- [x] **NC connectivity band** — label **High** / **Medium** / **Low** derived from **`get_country_nc(country_id)`** (document thresholds vs raw **NC**).
+- [x] **Controlled%** — bar (or gauge) bound to **`controlled_pct`**.
+- [x] **Local regulation** — per-country regulation readout if distinct from global (single field name per **RegulationEngine** / GDD — document).
+- [x] **`ic_current`** — show live institutional coherence for that country (**AdversaryEngine** / `GameState` contract — **Phase 7**).
+- [x] **Connections list** — each neighbor: **destination** id/name, **frequency**, **`is_seeded`** (or equivalent seeding flag) for that link’s endpoints as required by design.
+- [x] **Adversary** — **actions taken** count for this country (from **`GameState.adversary_runtime.adversary_actions_taken`** or agreed API).
+- [x] **IC collapse** — show **collapsed** / **disabled adversary** / relevant flags per **`world_responses`** + **§7.1** (document exact boolean(s)).
+- [x] **Self-isolation** — show whether **`country_id`** ∈ **`GameState.coupling.self_isolated_countries`** (or equivalent).
+- [x] **Active effects** — list timed / lingering effects affecting this country (**regulation modifiers**, **blackout regions**, **seizure**, etc.) with **remaining turns** or **timers** (schema per sim — document data source).
+- [x] **Dismiss** — **`[×]`** closes; **click** on **visible map** dismisses panel.
 
 ### 9.16 Tutorial — contextual tooltips (**GDD §12.4**)
 
@@ -1058,17 +1058,17 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 9.18 Pause menu
 
-- [ ] **Open** — **Escape** and/or **`[ ‖ ]`** HUD control; **full simulation pause** (`game_speed` / tick gate — document); **semi-transparent** overlay over map.
-- [ ] **Actions** — **Resume**, **Save**, **Load**, **Settings**, **Quit** (labels/routing per main-menu flow).
-- [ ] **Run context** — show **run time** and **current score** (live formula or preview of end score — document).
-- [ ] **Save / Load UI** — **3** manual slots + **quicksave**; occupied slots show **country**, **difficulty**, **run time**, **timestamp**; **overwrite** confirmation dialog when saving to occupied slot.
+- [x] **Open** — **Escape** and/or **`[ ‖ ]`** HUD control; **full simulation pause** (`game_speed` / tick gate — document); **semi-transparent** overlay over map.
+- [x] **Actions** — **Resume**, **Save**, **Load**, **Settings**, **Quit** (labels/routing per main-menu flow).
+- [x] **Run context** — show **run time** and **current score** (live formula or preview of end score — document).
+- [x] **Save / Load UI** — **3** manual slots + **quicksave**; occupied slots show **country**, **difficulty**, **run time**, **timestamp**; **overwrite** confirmation dialog when saving to occupied slot.
 
 ### 9.19 Settings sub-panel
 
-- [ ] **Audio** — **music** and **SFX** volume sliders (0–100% or linear — document); apply via audio buses.
-- [ ] **Video** — **fullscreen** toggle; **resolution** dropdown; **VSync** toggle.
-- [ ] **Gameplay** — **default game speed** dropdown (applies to new runs or session default — document); **show detection pressure multiplier** toggle (readout visibility); **Reset Tutorial Tips** (**§9.16**).
-- [ ] **Chrome** — **Apply** and **Back** (or **OK** / **Cancel** — document); **Apply** commits pending changes without leaving pause flow if nested.
+- [x] **Audio** — **music** and **SFX** volume sliders (0–100% or linear — document); apply via audio buses.
+- [x] **Video** — **fullscreen** toggle; **resolution** dropdown; **VSync** toggle.
+- [x] **Gameplay** — **default game speed** dropdown (applies to new runs or session default — document); **show detection pressure multiplier** toggle (readout visibility); **Reset Tutorial Tips** (**§9.16**).
+- [x] **Chrome** — **Apply** and **Back** (or **OK** / **Cancel** — document); **Apply** commits pending changes without leaving pause flow if nested.
 
 ### 9.20 HUD — difficulty badge
 

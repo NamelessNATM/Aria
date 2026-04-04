@@ -63,7 +63,8 @@ func _compute_local_spread_rate(country_id: String, scaled_delta: float) -> floa
 		return 0.0
 	var iq: float = DataManager.get_iq(country_id)
 	var actual: float = GameState.spread.actual_spread_rate
-	return actual * (iq / 5.0) * (1.0 / ds) * scaled_delta
+	var country_multiplier: float = float(GameState.infiltration_map.get(country_id, {}).get("spread_rate_multiplier", 1.0))
+	return actual * country_multiplier * (iq / 5.0) * (1.0 / ds) * scaled_delta
 
 
 # GDD §2.2 — snowball multiplier uses k=4 or k=5 with S2 (WiFi Proximity).

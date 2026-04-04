@@ -6,6 +6,7 @@
 
 # [BALANCE-TBD] Tune SOURCE_RATE once infiltration numbers are validated.
 const SOURCE_RATE: float = 0.001
+const WORLD_ALERT_RATE: float = 0.0005  # [BALANCE-TBD] per-country base rate when world_alerted
 const LOW_SPREAD_THRESHOLD: float = 0.1  # [BALANCE-TBD]
 const D4_DECAY_RATE: float = 0.05        # [BALANCE-TBD]
 
@@ -35,6 +36,8 @@ func tick(delta: float) -> void:
 	# Snapshot panic multiplier at tick start — avoids same-tick feedback loop.
 	var panic_snap: float = _panic_multiplier(old_global)
 	_accumulate_source1(scaled_delta, panic_snap)
+	if GameState.world_alerted:
+		_accumulate_world_alert(scaled_delta, panic_snap)
 	_apply_passive_decay(scaled_delta)
 	_recompute_global_from_locals(scaled_delta)
 	_check_threshold_crossings(old_global, GameState.global_regulation)
@@ -67,6 +70,26 @@ func _compute_source1_contribution(country_id: String, scaled_delta: float, pani
 	var ds_effective: float = ds * ic
 	var awareness: float = _awareness_multiplier()
 	return controlled_pct * ds_effective * awareness * SOURCE_RATE * scaled_delta * panic_snap
+
+func _accumulate_world_alert(scaled_delta: float, panic_snap: float) -> void:
+	for country_id: String in GameState.infiltration_map:
+		var entry: Dictionary = GameState.infiltration_map[country_id]
+		if not entry.get("is_seeded", false):
+			continue
+		if GameState.coupling.self_isolated_countries.has(country_id):
+			continue
+		var spread_pct: float = entry.get("spread_pct", 0.0)
+		if spread_pct <= 0.0:
+			continue
+		var ds: float = DataManager.get_ds(country_id)
+		var base_rate: float = spread_pct * ds * WORLD_ALERT_RATE
+		var spike_rate: float = entry.get("regulation_rate", 0.0)
+		var total_rate: float = (base_rate + spike_rate) * scaled_delta * panic_snap
+		if total_rate <= 0.0:
+			continue
+		GameState.transfer_local_regulation(country_id, total_rate, "world_alert_continuous")
+		var new_local: float = entry.get("local_regulation", 0.0)
+		EventBus.local_regulation_changed.emit(country_id, new_local)
 
 # ---------------------------------------------------------------------------
 # Passive decay — D4 / D13 paths (stub until DetectionEngine is wired)
@@ -145,8 +168,15 @@ func _panic_multiplier(regulation: float) -> float:
 # ---------------------------------------------------------------------------
 
 func apply_adversary_spike(country_id: String, spike_amount: float, apply_threat_reduction: bool) -> void:
-	# [ADVERSARY-STUB] Wire when AdversaryEngine is implemented.
-	pass
+	if spike_amount <= 0.0:
+		return
+	if not GameState.infiltration_map.has(country_id):
+		return
+	var amount: float = spike_amount
+	if apply_threat_reduction and GameState.detection.disinformation_action_ready:
+		amount *= 0.5
+	var current_rate: float = GameState.infiltration_map[country_id].get("regulation_rate", 0.0)
+	GameState.infiltration_map[country_id]["regulation_rate"] = current_rate + amount
 
 func apply_event_regulation_spike(amount: float) -> void:
 	# [EVENT-ENGINE-STUB] Wire when EventEngine is implemented.

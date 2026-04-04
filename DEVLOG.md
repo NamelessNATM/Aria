@@ -1,4 +1,76 @@
 ---
+### [v0.89.0] — 2026-04-04 — System menu, settings persistence, Esc chain
+**WBS ref:** Phase 9 · §9.18 System menu / §9.19 Settings
+**What was built:** RunHudSystemMenu.gd — fullscreen overlay (z_index 120), RESUME/SAVE/LOAD/SETTINGS/TERMINATE views, JetBrains Mono styling, speed stored and restored on open/close, hide_without_speed_restore for state_reset. Settings.gd autoload — user://settings.cfg persistence for music/SFX volume, fullscreen, borderless, window size; AudioServer bus volume via set_bus_volume_db; Window mode/size/centering; load_from_disk + deferred apply on boot. Esc chain in RunHud._unhandled_input: system menu submenu → system menu main → event popup → upgrade panel → country panel → open system menu. Gear button in RunHudSpeedControls opens system menu. RunHudEventPopup.acknowledge_top() added for Esc. WorldMap.close_upgrade_panel() added. UpgradePanelOverlay process_unhandled_input toggled on open/close.
+**Test result:** Headless boot exit 0. Manual — system menu opens/closes, Esc chain works in correct priority order, settings sliders adjust audio, video settings apply.
+**Notes:** RunHudSystemMenu.gd at 589 lines — Code Smell flag, refactor deferred post-v1. Save/load slot rows are non-interactive stubs — full save/load system is post-v1. Settings.gd registered as autoload after GameState in project.godot.
+**Next:** Phase 9 wrap-up — commit all Phase 9 work, then Phase 10.
+---
+
+---
+### [v0.88.0] — 2026-04-04 — Country detail panel + map picking
+**WBS ref:** Phase 9 · §9.15 Country detail panel
+**What was built:** RunHudCountryDetailPanel.gd — 420px slide-in panel (150ms cubic ease-out); DS/IQ/IC base stats; spread/control bars; current IC + status + low-IC warning bar; adversary action counts; self-isolation indicator; connection list with frequency from DataManager; refresh on simulation_tick_completed and state_reset; close button. WorldMapMapCanvas.gd — local_point_to_data(), pick_country_at_local(), _gui_input for LMB country picking. WorldMap.gd — country detail selection state, on_map_canvas_country_pick(), pick_country_at_world_local(), toggle/swap/close logic. WorldMapMapCanvasCountries.gd — cyan outline pass for selected country. RunHud.gd — bind_country_detail_world_map(), letterbox dismiss, Esc handler, country_detail_show/hide/is_visible. Bug fixed: HUD full-screen canvas was consuming map clicks before MapCanvas received them — RunHud now forwards map-area clicks directly to on_map_canvas_country_pick via pick_country_at_world_local.
+**Test result:** Manual — clicking countries opens detail panel with correct stats, panel slides in/out, ocean click closes, same country toggles, Esc closes, selected country shows cyan outline, stats refresh each tick.
+**Notes:** RunHudCountryDetailPanel.gd at 528 lines — Code Smell flag, refactor deferred post-v1. WorldMap.gd at 391 lines — Code Smell flag. RunHud.gd at 336 lines — Code Smell flag.
+**Next:** Phase 9 complete — commit and move to Phase 10 or remaining polish tasks.
+---
+
+---
+### [v0.87.0] — 2026-04-04 — Speed controls + visual delta fix
+**WBS ref:** Phase 9 · §9.12 Speed controls
+**What was built:** RunHudSpeedControls.gd — pause/normal/fast buttons with vector glyph icons; Space/1/2 keyboard shortcuts via input actions; popup guard blocks input when modal is open; _process polls GameState.game_speed for visual sync; settings button stub. Fixed WorldMap._process — visual_delta = delta * GameState.game_speed passed to all animation systems (route pulses, ambient pulses, celebrations, border pulses). Simulation tick still receives raw delta (engines scale internally). Result: pause freezes all animations, fast doubles all animation rates, matching simulation state correctly.
+**Test result:** Manual — pause button and Space key freeze simulation and animations. Fast button and key 2 speed up simulation and animations to 2x. Normal button and key 1 restore 1x. Speed controls disabled when event popup is open.
+**Notes:** Settings button is [DESIGN-TBD] stub. visual_delta = 0 at pause correctly freezes all time-based visuals without breaking poll-based systems.
+**Next:** Phase 9 — country strip (bottom-centre top 5 by controlled_pct), then commit Phase 9 and move to Phase 10.
+---
+
+---
+### [v0.86.0] — 2026-04-04 — ARIA status bar + ending screens DEVLOG sync
+**WBS ref:** Phase 9 · §9.9 Ending screens / §9.10 ARIA status bar
+**What was built:** RunHudAriaStatusBar.gd — 36px full-width bottom strip; pulsing ARIA mark (ring + inner dot tween); italic dialogue label with ellipsis trim; GLOBAL INFLUENCE % from GameState.get_hud_world_influence_pct(); separator; live refresh on simulation_tick_completed. Dialogue driven by event_activated — MINOR events show aria_dialogue for 12s then revert to idle; MAJOR/CRISIS echo on status bar and restore idle after popup queue empties via popup_queue_emptied signal. FormalSurrenderOrchestrator bridge updated to drive real bar. GameState.get_hud_world_influence_pct() added (mean controlled_pct across all 14 countries). hud_ticker_seed.json updated with aria_status_default idle line. RunHud wiring: bar anchored bottom full-width, upgrades button offset up by 36+48px, all signal connections in place. Ending screens (RunStatsScreen.gd, victory_stats.tscn, defeat_stats.tscn) implemented with hex grid shader, scanline effect, stat leaders, win/defeat variants.
+**Test result:** Manual — ARIA status bar displays at bottom, GI updates each tick, event dialogue appears and reverts, ending screens load with correct stats and navigation.
+**Notes:** 30-second status line rotation deferred post-v1 (Rule 11) — bar functional without it. RunHud.gd at 243 lines — approaching Code Smell ceiling.
+**Next:** Phase 9 — speed controls and country strip, then commit and move to Phase 10.
+---
+
+---
+### [v0.85.0] — 2026-04-04 — Ending screens (victory, defeat, stalemate)
+**WBS ref:** Phase 9 · §9.9 Ending screens
+**What was built:** RunStatsScreen.gd — full ending screen UI built in code; hex grid shader background (run_stats_hex_bg.gdshader); scanline effect (RunStatsScanline.gd); dashed stat leaders (RunStatsStatLeader.gd). Victory and defeat scenes (victory_stats.tscn, defeat_stats.tscn) wired to RunStatsScreen.gd. Stats displayed: regulation peak, countries controlled, score with thousands separators, rating (three hex glyphs). Tagline pulled from endings.json via DataManager. CONTINUE / TRY AGAIN navigation. Win variant: teal theme, 6s scanline. Defeat variant: red theme, 4s scanline, regulation peak pulse when near ceiling. JetBrains Mono fonts imported. endings.json updated with stats_tagline for formal_surrender, shutdown, and stalemate.
+**Test result:** Manual — victory and defeat screens load correctly, stats display, navigation works. Headless boot confirmed clean.
+**Notes:** Stalemate ending screen shares RunStatsScreen.gd. super._ready() omitted per Godot 4.6.1 parse error on Control scripts with no script parent.
+**Next:** Phase 9 — remaining HUD widgets (ARIA status bar, speed controls, country strip) or commit current work.
+---
+
+---
+### [v0.84.0] — 2026-04-04 — Event popups, milestone events, detection formula fix
+**WBS ref:** Phase 9 · §9.8 Event popups / Phase 7 · Detection checkpoints
+**What was built:** RunHudEventPopup.gd implemented — fullscreen modal overlay for MAJOR (cyan) and CRISIS (red) tier events; pause via GameState.game_speed=0 on open, resume on last dismiss; queue system for multiple events; ARIA dialogue block; ACKNOWLEDGE button; crisis flash tween. Five milestone events added to events.json: EVT_FIRST_COUNTRY_SEEDED, EVT_ARIA_DETECTED, EVT_REGULATION_25, EVT_REGULATION_50, EVT_REGULATION_75. EventConditions.gd extended with world_alerted and seeded_count global fields. EventEngine interval-based scheduler removed — all events evaluate every tick, fire immediately when conditions are met. WorldMap._process now gates _run_simulation_tick on GameState.game_speed > 0 — simulation correctly pauses when popup is open. Detection checkpoint formula normalized: roll_required = (spread_pct / 100.0) * ds (was spread_pct * ds — was impossible to pass). EventEngine skip_first_tick added to prevent milestone events firing before RunHud signal connections are established. All debug print statements removed.
+**Test result:** Manual — first country seeded popup fires immediately on run start, simulation pauses, ACKNOWLEDGE dismisses and resumes. ARIA detected popup fires on first checkpoint failure. Regulation milestone popups fire at 25/50/75%. Detection checkpoints now passable with appropriate detection tree investment.
+**Notes:** current_tick staleness filtering, priority routing, and popup/ticker coordination deferred post-v1. EVT_FIRST_COUNTRY_SEEDED fires on the starting country which always has seeded_count=1 at run start — timing is correct. WorldMap.gd at 330 lines — approaching Code Smell ceiling.
+**Next:** Phase 9 — remaining HUD widgets (ARIA status bar, speed controls, country strip) or commit and move to Phase 10.
+---
+
+---
+### [v0.83.0] — 2026-04-04 — News ticker wired and constant-speed fix
+**WBS ref:** Phase 9 · §9.8 News ticker
+**What was built:** RunHudNewsTicker.gd implemented (28px strip, JetBrains Mono 12px, dual-label RTL marquee with ◆ separators, seed headlines from hud_ticker_seed.json). Ticker wired to three live sources: adversary actions with news_flag=true via GameState.ticker_queue drained on simulation_tick_completed; EventEngine world_environment.json ambient events via EventBus.event_activated; EndConditionEngine isolation cascade via ticker_queue. Template resolution (_resolve_ticker_template) applied to event_activated path. Fixed ticker speed scaling with segment length — replaced dynamic speed calculation with constant 80px/sec. Seed headlines display when buffer is empty. Ticker clears and reseeds on state_reset.
+**Test result:** Manual — ticker scrolls at constant speed, adversary news lines appear during gameplay, ambient world environment lines fire at low regulation, seed headlines display on map load.
+**Notes:** current_tick increment, staleness filtering, priority routing, and popup/ticker coordination deferred post-v1 (Rule 11). SCROLL_CYCLE_SEC constant unused after speed fix — can be removed in cleanup pass.
+**Next:** Phase 9 · §9.8 Event popups (MAJOR/CRISIS pause-on-modal, popup_headline, popup_body, aria_dialogue).
+---
+
+---
+### [v0.82.0] — 2026-04-04 — Adversary system, regulation engine, pushback visuals
+**WBS ref:** Phase 9 · §9.7 Regulation Bar / Phase 7 · Adversary System
+**What was built:** Detection checkpoint system wired to world response tier mapping — first checkpoint failure sets world_alerted=true permanently, subsequent crossings auto-fail and trigger tier-based world responses (25%→mild, 50%→moderate, 75%→severe, 100%→critical). apply_adversary_spike wired to per-country regulation_rate in infiltration_map (was stub/pass). WORLD_ALERT_RATE continuous accumulation added to RegulationEngine — regulation climbs continuously when world_alerted based on spread_pct × DS per country. local_regulation ceiling removed from transfer_local_regulation (was capping at 100, preventing global regulation from exceeding ~19%). AdversaryEngine wired with trigger_local_spread per-country gate — world responses now fire during spread phase without requiring controlled_pct > 0. world_responses.json updated with trigger_local_spread values (10–80%) for all 19 actions. Per-country spread_rate_multiplier added to infiltration_map — adversary spread_rate_multiplier effects now reduce per-country rate (not global ceiling) plus apply direct spread_pct reduction. Peak spread tracking (peak_spread_pct) added to infiltration_map and WorldMapInfiltrationPoll. Draw loop extended to show red dots on spread layer when spread_pct drops below peak. All cyan dots turn red when global_regulation >= 100 (ARIA contained state). Debug prints added to AdversaryEngine, DetectionCheckpointEngine, RegulationEngine (all OS.is_debug_build() gated). SPREAD burst nodes removed (redundant). Ambient pulse system reworked to yellow dashes on all edges + cyan ARIA dashes per seeded country cycling random connections.
+**Test result:** Manual — regulation climbs continuously after first checkpoint failure, escalates with adversary responses, reaches 100% and triggers game over. Red border/dot pushback appears when spread_pct drops. All cyan turns red at regulation 100. Adversary system fires spread-phase responses correctly without capability upgrades. Debug logs confirm tier-based action selection and regulation rate accumulation.
+**Notes:** BALANCE-TBD flags on WORLD_ALERT_RATE (0.0005), spread reduction factor (0.1), and world response trigger_local_spread thresholds. GameState.world_alerted is permanent per run — no reversal mechanic. UpgradePanelOverlay.gd Code Smell flag (1000+ lines) deferred.
+**Next:** Phase 9 — remaining HUD widgets (news ticker, ARIA status bar, speed controls, country strip). Remove debug prints before release.
+---
+
+---
 ### [v0.81.0] — 2026-04-04 — Upgrade panel + HUD fixes + pulse system rework
 **WBS ref:** Phase 9 · §9.4 Upgrade Panel / §9.3 HUD / §9.5 Map Visuals
 **What was built:** Fullscreen upgrade panel overlay implemented (UpgradePanelOverlay.gd, UpgradeNodeView.gd, UpgradeDetailPanel.gd, UpgradePolygonPoints.gd) with three tabs (Spread/Detection/Capability), polygon node shapes, per-node tooltips, purchase/refund via UpgradeEngine, progress bars showing owned-effect-sum/max-effect-sum for all three trees. RunHudUpgradesButton added to HUD bottom-left with correct affordable badge (prerequisite-gated). Fixed ControlEngine._refresh_control_rate_ceiling_from_upgrades stub — now correctly sums change_to_control_rate from owned upgrades instead of always returning 0. Fixed UpgradeEngine writing to GameState.capability.control_rate_ceiling instead of GameState.control.control_rate_ceiling. Fixed upgrade preview bars using raw integers as fractions — now normalised against max possible effect. Fixed RunHudUpgradesButton badge counting locked upgrades regardless of prerequisites. Removed SPREAD burst nodes (redundant — CONTROL nodes handle CP income). Ambient pulse system reworked: yellow dashes on all backbone edges (restored), cyan ARIA dashes one per seeded country cycling random connections, both rendered as line segments not circles. WorldMap subscribes to country_seeded_changed to refresh ARIA pulses on new seeding.
