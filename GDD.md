@@ -62,7 +62,7 @@ Passive CP/sec uses **Stream B** only. Until the Control-phase Capability upgrad
 Three node types tied to simulation events (see **BURST NODE SYSTEM** below):
 
 - **CONTROL** nodes: lump-sum CP on collection; heartbeat-driven; spawn interval scales with global **controlled_pct** (average across seeded countries). In Spread phase these are a primary income source; in Control phase they supplement **stream_b_rate**.
-- **SPREAD** nodes: bonus CP on successful cross-country seeding (`route_timer_fired`).
+- **SPREAD** burst nodes: **removed in v1.** CP income tied to spread_pct is handled by CONTROL burst nodes.
 - **THREAT** nodes: adversary pressure reduction — clicking reduces the regulation spike from that adversary action by 50%; missing means the full spike lands.
 
 The **CP boost** catch-up mechanic ensures the player is never starved of CONTROL nodes during slow spread periods.
@@ -119,31 +119,8 @@ Equivalent to Plague Inc's evoBoost
 mechanic.
 
 ---
-SPREAD NODES (seeding reward):
-Spawn trigger: EventBus.route_timer_fired
-  (when route timer successfully seeds
-  a new country).
-Spawn position: the newly seeded
-  destination country centroid.
-One node per seeding event maximum.
-
-Reward formula:
-  reward = max(1, roundi(
-    randf_range(0.4, 1.0)
-    × log(max(1.0, get_global_influence()))
-    + 1))
-Scales with global influence (average controlled_pct across seeded countries).
-log() guard: max(1.0, GI) prevents log(0) on first seeding event.
-No upgrade tier multiplier — SPREAD is a seeding event bonus, not primary income.
-Sourced from Plague Inc INFECT bubble formula (SPDisease.cs OnBonusIconClicked,
-  EBonusIconType.INFECT) via Rule 10. globalSeverity mapped to get_global_influence().
-  redBubbleMult omitted (no gene mechanic in ARIA).
-Practical range: GI=10 → 1–3 CP; GI=40 → 2–4 CP; GI=80 → 2–5 CP. [BALANCE-TBD]
-Represents ARIA harvesting the moment
-of successful cross-country propagation.
-
-Miss penalty: none.
-Expiry: 5 seconds. *(matched to CONTROL; Plague Inc showTime analogue (5f default for non-vampire disease).)*
+[REMOVED IN V1 — SPREAD burst nodes]
+SPREAD-type burst nodes are not implemented in v1. CONTROL burst nodes handle CP income tied to spread_pct. THREAT burst nodes remain as documented below.
 
 ---
 THREAT NODES (adversary response):

@@ -124,7 +124,7 @@ func _apply_effect_deltas(upgrade_def: Dictionary, sign: int) -> void:
 	if effect.has("change_to_detection_rating"):
 		GameState.detection_bar += sign * float(effect["change_to_detection_rating"])
 	if effect.has("change_to_control_rate"):
-		GameState.capability.control_rate_ceiling += sign * float(effect["change_to_control_rate"])
+		GameState.control.control_rate_ceiling += sign * float(effect["change_to_control_rate"])
 
 
 # ---------------------------------------------------------------------------

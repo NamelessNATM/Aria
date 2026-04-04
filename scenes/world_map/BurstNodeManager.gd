@@ -72,10 +72,6 @@ func on_burst_node_clicked(node: BurstNode) -> void:
 		_cp_boost = 0
 		_stale_cp_counter = 0
 		_ticks_without_cp_increase = 0
-	elif t == _type_spread():
-		var spread_rw: int = int(_cfg.get("spread_reward_cp", 5))
-		GameState.cp += spread_rw
-		EventBus.cp_changed.emit(GameState.cp)
 	_release_burst_node(node)
 
 
@@ -188,7 +184,7 @@ func _try_spawn_control() -> void:
 func _on_route_timer_fired(_source_country_id: String, destination_country_id: String) -> void:
 	var jitter := _jitter_data_vec()
 	var centre := _apply_stack_offset(_layer_pos_for_country(destination_country_id, jitter))
-	_spawn_burst(_type_spread(), destination_country_id, "", 0.0, jitter, centre)
+	pass # [REMOVED IN V1] SPREAD burst nodes removed — CONTROL nodes handle CP income
 
 
 func _on_adversary_action_fired(country_id: String, action_id: String) -> void:

@@ -496,11 +496,25 @@ func _clear_stat_preview() -> void:
 func _set_preview_from_effect(effect: Dictionary) -> void:
 	_clear_stat_preview()
 	if effect.has("change_to_spread_rate"):
-		_preview_spread = clampf(float(effect["change_to_spread_rate"]), 0.0, 1.0)
+		var max_spread := _get_max_spread_effects()
+		if max_spread > 0.0:
+			_preview_spread = clampf(float(effect["change_to_spread_rate"]) / max_spread, 0.0, 1.0)
 	if effect.has("change_to_detection_rating"):
-		_preview_det = clampf(float(effect["change_to_detection_rating"]), 0.0, 1.0)
+		_preview_det = clampf(float(effect["change_to_detection_rating"]) / 100.0, 0.0, 1.0)
 	if effect.has("change_to_control_rate"):
-		_preview_cap = clampf(float(effect["change_to_control_rate"]), 0.0, 1.0)
+		_preview_cap = clampf(float(effect["change_to_control_rate"]) / 100.0, 0.0, 1.0)
+
+
+func _get_max_spread_effects() -> float:
+	var total := 0.0
+	for uid in DataManager.get_all_upgrade_ids():
+		var data := DataManager.get_upgrade(uid)
+		if data.get("tree", "") != "spread":
+			continue
+		var val: float = float(data.get("effect", {}).get("change_to_spread_rate", 0.0))
+		if val > 0.0:
+			total += val
+	return total
 
 
 func _get_spread_capacity_pct() -> float:

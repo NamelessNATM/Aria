@@ -16,9 +16,16 @@ func tick(delta: float) -> void:
 	_apply_control_gains(scaled_delta)
 
 
-# [PHASE-5-STUB] Sum change_to_control_rate from owned capability upgrades; always 0 until upgrades_owned exists.
+# Sums change_to_control_rate from all owned capability upgrades.
 func _refresh_control_rate_ceiling_from_upgrades() -> void:
-	GameState.control.control_rate_ceiling = 0.0
+	var ceiling: float = 0.0
+	for upgrade_id in GameState.upgrades_owned:
+		var data := DataManager.get_upgrade(upgrade_id)
+		if data.is_empty():
+			continue
+		var effect: Dictionary = data.get("effect", {})
+		ceiling += float(effect.get("change_to_control_rate", 0.0))
+	GameState.control.control_rate_ceiling = ceiling
 
 
 func _tick_drift_actual_control_rate(scaled_delta: float) -> void:
