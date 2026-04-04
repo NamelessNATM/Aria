@@ -248,10 +248,10 @@ func _build_header() -> Control:
 	var spread_pct: float = _get_spread_capacity_pct()
 	bars_row.add_child(_make_stat_column("Spread Capacity", spread_pct, COLOUR_SPREAD, 0))
 
-	var det_pct: float = clampf(GameState.detection_bar / 100.0, 0.0, 1.0)
+	var det_pct: float = _get_detection_capacity_pct()
 	bars_row.add_child(_make_stat_column("Evasion (Detection)", det_pct, COLOUR_DET, 1))
 
-	var cap_pct: float = clampf(GameState.get_controlled_pct_average() / 100.0, 0.0, 1.0)
+	var cap_pct: float = _get_control_capacity_pct()
 	bars_row.add_child(_make_stat_column("Active Control", cap_pct, COLOUR_CAP, 2))
 
 	return panel
@@ -469,8 +469,8 @@ func _refresh_subtitle() -> void:
 
 func _refresh_header_stats() -> void:
 	var spread_pct: float = _get_spread_capacity_pct()
-	var det_pct: float = clampf(GameState.detection_bar / 100.0, 0.0, 1.0)
-	var cap_pct: float = clampf(GameState.get_controlled_pct_average() / 100.0, 0.0, 1.0)
+	var det_pct: float = _get_detection_capacity_pct()
+	var cap_pct: float = _get_control_capacity_pct()
 	var pcts: Array = [spread_pct, det_pct, cap_pct]
 	var previews: Array = [_preview_spread, _preview_det, _preview_cap]
 	var cols: Array = [COLOUR_SPREAD, COLOUR_DET, COLOUR_CAP]
@@ -533,6 +533,36 @@ func _get_spread_capacity_pct() -> float:
 	if max_spread_effects <= 0.0:
 		return 0.0
 	return clampf(owned_spread_effects / max_spread_effects, 0.0, 1.0)
+
+
+func _get_detection_capacity_pct() -> float:
+	var owned: float = 0.0
+	var total: float = 0.0
+	for uid in DataManager.get_all_upgrade_ids():
+		var data := DataManager.get_upgrade(uid)
+		if data.get("tree", "") != "detection":
+			continue
+		var val: float = float(data.get("effect", {}).get("change_to_detection_rating", 0.0))
+		if val > 0.0:
+			total += val
+			if GameState.upgrades_owned.has(uid):
+				owned += val
+	return 0.0 if total <= 0.0 else clampf(owned / total, 0.0, 1.0)
+
+
+func _get_control_capacity_pct() -> float:
+	var owned: float = 0.0
+	var total: float = 0.0
+	for uid in DataManager.get_all_upgrade_ids():
+		var data := DataManager.get_upgrade(uid)
+		if data.get("tree", "") != "capability":
+			continue
+		var val: float = float(data.get("effect", {}).get("change_to_control_rate", 0.0))
+		if val > 0.0:
+			total += val
+			if GameState.upgrades_owned.has(uid):
+				owned += val
+	return 0.0 if total <= 0.0 else clampf(owned / total, 0.0, 1.0)
 
 
 ## Trailing digits from upgrade id (S10→10, CB8→8). Non-numeric suffix → 0.

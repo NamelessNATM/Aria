@@ -183,6 +183,10 @@ func _refresh_badge() -> void:
 			continue
 		if GameState.upgrades_owned.has(upgrade_id):
 			continue
+		var prereqs: Array = data.get("prerequisites", [])
+		var prereqs_met: bool = prereqs.all(func(p): return GameState.upgrades_owned.has(p))
+		if not prereqs_met:
+			continue
 		var base_cost: Dictionary = data.get("base_cost", {})
 		var cost: float = float(base_cost.get("cp", 999999))
 		if GameState.cp >= cost:
