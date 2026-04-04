@@ -256,7 +256,7 @@ func get_highest_upgrade_tier() -> int:
 #   amount      : float   — delta to apply.
 #                           Positive = gain control (ARIA expands).
 #                           Negative = lose control (pushback, remediation, etc.)
-#   source_tag  : String  — use a TRANSFER_SOURCE_* constant above; logged in debug builds.
+#   source_tag  : String  — use a TRANSFER_SOURCE_* constant above.
 #
 # Returns:
 #   float — unapplied remainder after clamping to [0, 100].
@@ -281,21 +281,6 @@ func transfer_controlled(country_id: String, amount: float, source_tag: String) 
 	var next: float = clampf(raw, 0.0, spread_ceil)
 	infiltration_map[country_id]["controlled_pct"] = next
 	var remainder: float = raw - next
-	if OS.is_debug_build():
-		print(
-			"transfer_controlled: ",
-			country_id,
-			" ",
-			source_tag,
-			" amount=",
-			amount,
-			" current=",
-			current,
-			" next=",
-			next,
-			" remainder=",
-			remainder
-		)
 	return remainder
 
 func transfer_spread(country_id: String, amount: float, source_tag: String) -> float:

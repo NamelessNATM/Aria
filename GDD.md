@@ -4422,6 +4422,11 @@ Note: **Spread / infiltration accent** = `#00FFD9` (cyan) — spread dot layer a
 | Route Blocked | Single connection severed by narrative event | `#4A5568` | Dashed |
 | Self-Isolated | One or both endpoint countries are self-isolated | `#4A5568` | Dashed |
 
+**Ambient backbone pulses:**  
+- Ambient pulses only appear on edges connected to at least one seeded country  
+- Pulse count scales with seeded country count  
+- When all 14 countries are seeded, ambient pulses stop entirely  
+
 Note: Route Blocked and Self-Isolated share the same line colour `#4A5568`. No country polygon fill or border changes for either state — the connection line is the sole visual indicator. Treaty Nation is a narrative event only; its mechanical effects are documented in §6.6 and the event graph.
 
 **Clickable burst nodes** (Section 1.2, Burst Income) float above the map as animated circles.

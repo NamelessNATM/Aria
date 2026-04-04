@@ -77,6 +77,7 @@ func _ready() -> void:
 	EventBus.route_timer_fired.connect(_on_route_timer_fired)
 	EventBus.adversary_action_fired.connect(_on_adversary_action_fired)
 	_ambient_lane.initialise_from_backbone(WorldMapGraph.build_deduped_country_pairs())
+	EventBus.country_seeded_changed.connect(_on_country_seeded_changed)
 	_layout_map_area()
 	_dot_pools = InfiltrationDotLatticeLayout.build_country_pools(
 		DataManager.get_all_country_ids()
@@ -101,6 +102,8 @@ func _exit_tree() -> void:
 		EventBus.route_timer_fired.disconnect(_on_route_timer_fired)
 	if EventBus.adversary_action_fired.is_connected(_on_adversary_action_fired):
 		EventBus.adversary_action_fired.disconnect(_on_adversary_action_fired)
+	if EventBus.country_seeded_changed.is_connected(_on_country_seeded_changed):
+		EventBus.country_seeded_changed.disconnect(_on_country_seeded_changed)
 
 
 func _notification(what: int) -> void:
@@ -118,6 +121,9 @@ func get_route_pulses() -> Array:
 
 func get_ambient_pulses() -> Array:
 	return _ambient_lane.pulses
+
+func get_aria_pulses() -> Array:
+	return _ambient_lane.aria_pulses
 
 func get_dot_pools() -> Dictionary:
 	return _dot_pools
@@ -316,3 +322,7 @@ func _on_adversary_action_fired(country_id: String, action_id: String) -> void:
 func _on_upgrade_panel_requested() -> void:
 	if _upgrade_panel:
 		_upgrade_panel.open()
+
+
+func _on_country_seeded_changed(_country_id: String) -> void:
+	_ambient_lane.initialise_from_backbone(WorldMapGraph.build_deduped_country_pairs())

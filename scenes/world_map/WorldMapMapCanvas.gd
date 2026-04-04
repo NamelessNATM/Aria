@@ -61,6 +61,8 @@ func _draw() -> void:
 	var p: Node = get_parent()
 	if p != null and p.has_method(&"get_ambient_pulses"):
 		_draw_ambient_pulses(p.call(&"get_ambient_pulses") as Array)
+	if p != null and p.has_method(&"get_aria_pulses"):
+		_draw_aria_pulses(p.call(&"get_aria_pulses") as Array)
 	if p != null and p.has_method(&"get_route_pulses"):
 		_draw_route_pulses(p.call(&"get_route_pulses") as Array)
 	_WorldMapMapCanvasCountries.draw_celebration_particles(
@@ -162,7 +164,9 @@ func _draw_route_pulses(pulses: Array) -> void:
 			continue
 		var c := COLOUR_PULSE
 		c.a = alpha
-		draw_circle(pos, PULSE_RADIUS, c)
+		var dash_len := 8.0
+		var dir := (to - from).normalized()
+		draw_line(pos - dir * dash_len * 0.5, pos + dir * dash_len * 0.5, c, 2.5, true)
 
 
 func _draw_ambient_pulses(pulses: Array) -> void:
@@ -179,7 +183,28 @@ func _draw_ambient_pulses(pulses: Array) -> void:
 		var travel: float = float(p.get("travel_t", 0.0))
 		travel = clampf(travel, 0.0, 1.0)
 		var pos := from.lerp(to, travel)
-		draw_circle(pos, AMBIENT_PULSE_RADIUS, COLOUR_AMBIENT)
+		var dash_len := 6.0
+		var dir := (to - from).normalized()
+		draw_line(pos - dir * dash_len * 0.5, pos + dir * dash_len * 0.5, COLOUR_AMBIENT, 2.0, true)
+
+
+func _draw_aria_pulses(pulses: Array) -> void:
+	var colour := Color(0.0, 1.0, 0.851, 0.85)  # #00FFD9
+	for p_variant in pulses:
+		if typeof(p_variant) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = p_variant
+		var fd: Variant = p.get("from_data", Vector2.ZERO)
+		var td: Variant = p.get("to_data", Vector2.ZERO)
+		if typeof(fd) != TYPE_VECTOR2 or typeof(td) != TYPE_VECTOR2:
+			continue
+		var from := _data_point_to_local(fd as Vector2)
+		var to := _data_point_to_local(td as Vector2)
+		var travel: float = clampf(float(p.get("travel_t", 0.0)), 0.0, 1.0)
+		var pos := from.lerp(to, travel)
+		var dash_len := 10.0
+		var dir := (to - from).normalized()
+		draw_line(pos - dir * dash_len * 0.5, pos + dir * dash_len * 0.5, colour, 3.0, true)
 
 
 func _draw_infiltration_dots() -> void:
