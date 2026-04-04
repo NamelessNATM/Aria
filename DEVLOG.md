@@ -1,4 +1,22 @@
 ---
+### [v0.91.0] — 2026-04-04 — Save/Load slot UI wired in RunHudSystemMenu
+**WBS ref:** Phase 10 · UI wiring (10.1–10.2 follow-on)
+**What was built:** Replaced stub slot rows in RunHudSystemMenu with interactive rows for slots 1–3. Each row reads live save state via SaveManager.get_slot_info() and displays a formatted timestamp or [ EMPTY ]. Clicking a row on SAVE intent calls SaveManager.save_game() and refreshes rows; clicking on LOAD intent calls SaveManager.load_game() and closes the menu (empty slots blocked). Added get_slot_info() to SaveManager (reads JSON header only, no full deserialise). Added toast Label + Timer for in-menu feedback. _sync_views() now calls _refresh_slot_rows() when the save/load view becomes visible. VBoxContainer named explicitly in _make_slot_row() to ensure get_node_or_null path resolves correctly.
+**Test result:** Headless boot exit 0. Pre-existing ObjectDB leak warning only.
+**Notes:** RunHudSystemMenu.gd is now 662 lines — Code Smell, refactor deferred. Quicksave (slot 0) UI not yet exposed — deferred to a dedicated button pass. Steam Cloud (10.4) remains a dashboard config step, deferred to pre-ship.
+**Next:** Phase 10.4 Steam Cloud dashboard verification (manual, non-code), then move to next open phase.
+---
+
+---
+### [v0.90.0] — 2026-04-04 — Save/Load foundation: serialise, SaveManager, autosave
+**WBS ref:** Phase 10 · Tasks 10.1, 10.2, 10.3
+**What was built:** Added `to_dict()` / `from_dict()` to all six branch state files (SpreadBranchState, ControlBranchState, DetectionBranchState, CapabilityBranchState, CouplingState, AdversaryRuntimeState). Added `serialise()` / `deserialise()` to GameState.gd (excludes transient fields; recomputes derived rates via PassiveCpPipeline after load). Created SaveManager.gd autoload: slots 0–4 (quicksave/manual/autosave), JSON atomic write, version gate, migrate_save_data stub, 60s autosave timer wired to EventBus.state_reset. Added ui_toast_requested signal to EventBus. Registered SaveManager in project.godot after EventBus. GDD §11.7 updated to reflect JSON format, slot numbering, excluded fields, and post-deserialise sequence.
+**Test result:** Headless boot exit 0. Pre-existing ObjectDB leak warning only.
+**Notes:** GameState.gd is now 407 lines — above the 200-line Code Smell ceiling; refactor remains deferred (flagged in earlier session). SaveManager is 114 lines. save_game/load_game are not yet wired to any UI — RunHudSystemMenu slot rows remain non-interactive stubs. Task 10.4 (Steam Cloud) is a dashboard config step, not a code step; deferred until pre-ship.
+**Next:** Wire save/load slot UI in RunHudSystemMenu (interactive slot rows calling SaveManager.save_game / load_game), then 10.4 Steam Cloud dashboard verification.
+---
+
+---
 ### [v0.89.0] — 2026-04-04 — System menu, settings persistence, Esc chain
 **WBS ref:** Phase 9 · §9.18 System menu / §9.19 Settings
 **What was built:** RunHudSystemMenu.gd — fullscreen overlay (z_index 120), RESUME/SAVE/LOAD/SETTINGS/TERMINATE views, JetBrains Mono styling, speed stored and restored on open/close, hide_without_speed_restore for state_reset. Settings.gd autoload — user://settings.cfg persistence for music/SFX volume, fullscreen, borderless, window size; AudioServer bus volume via set_bus_volume_db; Window mode/size/centering; load_from_disk + deferred apply on boot. Esc chain in RunHud._unhandled_input: system menu submenu → system menu main → event popup → upgrade panel → country panel → open system menu. Gear button in RunHudSpeedControls opens system menu. RunHudEventPopup.acknowledge_top() added for Esc. WorldMap.close_upgrade_panel() added. UpgradePanelOverlay process_unhandled_input toggled on open/close.

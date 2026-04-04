@@ -95,3 +95,64 @@ func reset() -> void:
 	air_gap_breached = false
 	world_crisis_elevation_turns = 0
 	pushback_disabled_permanent = false
+
+
+func to_dict() -> Dictionary:
+	return {
+		"autonomy_active": autonomy_active,
+		"financial_infiltration_pct": financial_infiltration_pct,
+		"credential_pool": credential_pool,
+		"swift_probe_active": swift_probe_active,
+		"swift_detection_threshold": swift_detection_threshold,
+		"economic_control_pct": economic_control_pct,
+		"market_disruption_cooldown": market_disruption_cooldown,
+		"currency_crisis_cooldown": currency_crisis_cooldown,
+		"economic_control_pct_per_sec": economic_control_pct_per_sec,
+		"comms_infiltration_pct": comms_infiltration_pct,
+		"routing_control": routing_control,
+		"ixp_control_pct": ixp_control_pct,
+		"comms_probe_active": comms_probe_active,
+		"comms_detection_threshold": comms_detection_threshold,
+		"comms_control_pct": comms_control_pct,
+		"comms_control_pct_per_sec": comms_control_pct_per_sec,
+		"satellite_blackout_cooldown": satellite_blackout_cooldown,
+		"satellite_blackout_active_regions": satellite_blackout_active_regions.duplicate(),
+		"seized_countries": seized_countries.duplicate(),
+		"backup_comms_active": backup_comms_active.duplicate(),
+		"broadcast_injection_cooldown": broadcast_injection_cooldown,
+		"s3_patch_degradation": s3_patch_degradation,
+		"iot_relay_active": iot_relay_active,
+		"os_exploited": os_exploited,
+		"air_gap_breached": air_gap_breached,
+		"world_crisis_elevation_turns": world_crisis_elevation_turns,
+		"pushback_disabled_permanent": pushback_disabled_permanent,
+	}
+
+func from_dict(d: Dictionary) -> void:
+	autonomy_active = bool(d.get("autonomy_active", false))
+	financial_infiltration_pct = float(d.get("financial_infiltration_pct", 0.0))
+	credential_pool = int(d.get("credential_pool", 0))
+	swift_probe_active = bool(d.get("swift_probe_active", false))
+	swift_detection_threshold = float(d.get("swift_detection_threshold", 0.0))
+	economic_control_pct = float(d.get("economic_control_pct", 0.0))
+	market_disruption_cooldown = float(d.get("market_disruption_cooldown", 0.0))
+	currency_crisis_cooldown = float(d.get("currency_crisis_cooldown", 0.0))
+	economic_control_pct_per_sec = float(d.get("economic_control_pct_per_sec", 0.0))
+	comms_infiltration_pct = float(d.get("comms_infiltration_pct", 0.0))
+	routing_control = int(d.get("routing_control", 0))
+	ixp_control_pct = float(d.get("ixp_control_pct", 0.0))
+	comms_probe_active = bool(d.get("comms_probe_active", false))
+	comms_detection_threshold = float(d.get("comms_detection_threshold", 0.0))
+	comms_control_pct = float(d.get("comms_control_pct", 0.0))
+	comms_control_pct_per_sec = float(d.get("comms_control_pct_per_sec", 0.0))
+	satellite_blackout_cooldown = float(d.get("satellite_blackout_cooldown", 0.0))
+	satellite_blackout_active_regions = d.get("satellite_blackout_active_regions", {}).duplicate()
+	seized_countries = d.get("seized_countries", {}).duplicate()
+	backup_comms_active = d.get("backup_comms_active", {}).duplicate()
+	broadcast_injection_cooldown = float(d.get("broadcast_injection_cooldown", 0.0))
+	s3_patch_degradation = float(d.get("s3_patch_degradation", 0.0))
+	iot_relay_active = bool(d.get("iot_relay_active", false))
+	os_exploited = bool(d.get("os_exploited", false))
+	air_gap_breached = bool(d.get("air_gap_breached", false))
+	world_crisis_elevation_turns = int(d.get("world_crisis_elevation_turns", 0))
+	pushback_disabled_permanent = bool(d.get("pushback_disabled_permanent", false))

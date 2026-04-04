@@ -48,3 +48,4 @@ signal event_activated(event_id: String, tier: int, popup_data: Dictionary)
 signal event_popup_dismissed(event_id: String)
 signal state_reset
 signal simulation_tick_completed
+signal ui_toast_requested(message: String)

@@ -43,6 +43,10 @@ var _resolution_choices: Array[Vector2i] = []
 
 var _quit_dialog: ConfirmationDialog
 
+var _slot_rows: Array = []
+var _toast_timer: Timer = null
+var _toast_label: Label = null
+
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -225,45 +229,66 @@ func _build_saveload_view() -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-	v.add_child(_make_slot_row("SLOT 01", "SESSION [ --:--:-- ]"))
-	v.add_child(_make_slot_row("SLOT 02", "[ EMPTY ]"))
-	v.add_child(_make_slot_row("AUTO-SAVE", "SESSION [ --:--:-- ]"))
-
+	_slot_rows.clear()
+	for slot_index in [1, 2, 3]:
+		var row := _make_slot_row(slot_index)
+		_slot_rows.append(row)
+		v.add_child(row)
+	_toast_label = Label.new()
+	_toast_label.add_theme_font_override("font", FONT_REGULAR)
+	_toast_label.add_theme_font_size_override("font_size", 11)
+	_toast_label.add_theme_color_override("font_color", Color(0.9, 0.5, 0.3))
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.visible = false
+	_toast_label.text = ""
+	v.add_child(_toast_label)
+	_toast_timer = Timer.new()
+	_toast_timer.one_shot = true
+	_toast_timer.wait_time = 2.5
+	_toast_timer.timeout.connect(func() -> void:
+		if is_instance_valid(_toast_label):
+			_toast_label.visible = false
+	)
+	v.add_child(_toast_timer)
 	var back := _make_back_button()
 	back.pressed.connect(func() -> void: _show_view(_View.MAIN))
 	v.add_child(back)
-
 	return v
 
 
-func _make_slot_row(slot_label: String, status_text: String) -> PanelContainer:
+func _make_slot_row(slot_index: int) -> PanelContainer:
 	var panel := PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.tooltip_text = "Save/load persistence not yet implemented."
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.set_meta("slot_index", slot_index)
+	panel.tooltip_text = ""
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0, 0, 0, 0.5)
 	sb.border_color = BORDER
 	sb.set_border_width_all(1)
 	sb.set_content_margin_all(16)
 	panel.add_theme_stylebox_override("panel", sb)
-
 	var left := VBoxContainer.new()
+	left.name = "VBoxContainer"
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var slot_l := Label.new()
 	slot_l.add_theme_font_override("font", FONT_REGULAR)
 	slot_l.add_theme_font_size_override("font_size", 11)
 	slot_l.add_theme_color_override("font_color", Color(0.55, 0.57, 0.62))
-	slot_l.text = slot_label
+	slot_l.text = "SLOT 0%d" % slot_index
 	var status_l := Label.new()
 	status_l.add_theme_font_override("font", FONT_BOLD)
 	status_l.add_theme_font_size_override("font_size", 13)
 	status_l.add_theme_color_override("font_color", Color(0.45, 0.47, 0.52))
-	status_l.text = status_text
+	status_l.name = "StatusLabel"
+	status_l.text = "[ EMPTY ]"
 	left.add_child(slot_l)
 	left.add_child(status_l)
 	panel.add_child(left)
 	panel.custom_minimum_size.y = 72
+	panel.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_on_slot_row_pressed(slot_index)
+	)
 	return panel
 
 
@@ -578,6 +603,7 @@ func _sync_views() -> void:
 			_title.text = "SYSTEM MENU"
 		_View.SAVE_LOAD:
 			_title.text = "SAVE SESSION" if _save_load_intent == _SaveLoadIntent.SAVE else "LOAD SESSION"
+			_refresh_slot_rows()
 		_View.SETTINGS:
 			_title.text = "PARAMETERS"
 
@@ -587,3 +613,51 @@ func _on_quit_confirmed() -> void:
 	var st: SceneTree = get_tree()
 	if st != null:
 		st.change_scene_to_file(MAIN_SCENE)
+
+
+func _refresh_slot_rows() -> void:
+	for row in _slot_rows:
+		if not is_instance_valid(row):
+			continue
+		var slot_index: int = row.get_meta("slot_index", -1)
+		if slot_index < 0:
+			continue
+		var info: Dictionary = SaveManager.get_slot_info(slot_index)
+		var status_l: Label = row.get_node_or_null("VBoxContainer/StatusLabel") as Label
+		if status_l == null:
+			continue
+		if info["exists"]:
+			status_l.text = _format_timestamp(float(info["timestamp"]))
+			status_l.add_theme_color_override("font_color", Color(0.7, 0.75, 0.8))
+		else:
+			status_l.text = "[ EMPTY ]"
+			status_l.add_theme_color_override("font_color", Color(0.45, 0.47, 0.52))
+
+
+func _on_slot_row_pressed(slot_index: int) -> void:
+	if _save_load_intent == _SaveLoadIntent.SAVE:
+		SaveManager.save_game(slot_index)
+		_show_toast("SAVED TO SLOT 0%d" % slot_index)
+		_refresh_slot_rows()
+	else:
+		var info: Dictionary = SaveManager.get_slot_info(slot_index)
+		if not info["exists"]:
+			_show_toast("SLOT 0%d IS EMPTY" % slot_index)
+			return
+		SaveManager.load_game(slot_index)
+		close_menu()
+
+
+func _format_timestamp(unix: float) -> String:
+	if unix <= 0.0:
+		return "[ UNKNOWN ]"
+	var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(unix))
+	return "%04d-%02d-%02d  %02d:%02d" % [dt["year"], dt["month"], dt["day"], dt["hour"], dt["minute"]]
+
+
+func _show_toast(message: String) -> void:
+	if not is_instance_valid(_toast_label) or not is_instance_valid(_toast_timer):
+		return
+	_toast_label.text = message
+	_toast_label.visible = true
+	_toast_timer.start()

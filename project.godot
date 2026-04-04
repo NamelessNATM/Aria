@@ -20,6 +20,7 @@ DataManager="*res://scripts/autoloads/DataManager.gd"
 GameState="*res://scripts/autoloads/GameState.gd"
 Settings="*res://scripts/autoloads/Settings.gd"
 EventBus="*res://autoloads/EventBus.gd"
+SaveManager="*res://scripts/autoloads/SaveManager.gd"
 DeferredSignalQueue="*res://autoloads/DeferredSignalQueue.gd"
 DebugConsoleHost="*res://scripts/autoloads/DebugConsoleHost.gd"
 

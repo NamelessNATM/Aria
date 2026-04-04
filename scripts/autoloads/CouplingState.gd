@@ -34,3 +34,24 @@ func reset() -> void:
 	utr_event_cooldown = 0.0
 	self_isolated_countries = []
 	formal_review_countries = []
+
+
+func to_dict() -> Dictionary:
+	return {
+		"coupling_coefficient": coupling_coefficient,
+		"economic_branch_progress": economic_branch_progress,
+		"comms_branch_progress": comms_branch_progress,
+		"unified_threat_response_active": unified_threat_response_active,
+		"utr_event_cooldown": utr_event_cooldown,
+		"self_isolated_countries": self_isolated_countries.duplicate(),
+		"formal_review_countries": formal_review_countries.duplicate(),
+	}
+
+func from_dict(d: Dictionary) -> void:
+	coupling_coefficient = float(d.get("coupling_coefficient", 0.0))
+	economic_branch_progress = float(d.get("economic_branch_progress", 0.0))
+	comms_branch_progress = float(d.get("comms_branch_progress", 0.0))
+	unified_threat_response_active = bool(d.get("unified_threat_response_active", false))
+	utr_event_cooldown = float(d.get("utr_event_cooldown", 0.0))
+	self_isolated_countries = d.get("self_isolated_countries", []).duplicate()
+	formal_review_countries = d.get("formal_review_countries", []).duplicate()

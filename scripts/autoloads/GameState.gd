@@ -93,6 +93,9 @@ var game_speed: float = 1.0
 
 var pushback_disabled_permanent: bool = false
 
+## When true, next WorldMap._ready() skips reset_for_new_run() (main menu restore). Consumed once.
+var _world_map_preserve_state_once: bool = false
+
 # --- Branch State Resources ---
 var spread: SpreadBranchState
 var control: ControlBranchState
@@ -198,6 +201,17 @@ func _reset_cp_for_new_run() -> void:
 # Public entry point for stats screen and menu navigation.
 func reset_for_new_run() -> void:
 	_reset_cp_for_new_run()
+
+
+func request_world_map_preserve_state() -> void:
+	_world_map_preserve_state_once = true
+
+
+func consume_world_map_preserve_state() -> bool:
+	var out: bool = _world_map_preserve_state_once
+	_world_map_preserve_state_once = false
+	return out
+
 
 func tick_passive_cp(scaled_delta: float) -> int:
 	return PassiveCpPipeline.tick_passive_cp(scaled_delta)
@@ -324,3 +338,84 @@ func transfer_local_regulation(country_id: String, amount: float, source_tag: St
 	var next: float = maxf(raw, 0.0)
 	infiltration_map[country_id]["local_regulation"] = next
 	return raw - next
+
+
+func serialise() -> Dictionary:
+	return {
+		"starting_country_id": starting_country_id,
+		"cp": cp,
+		"cp_accumulator": cp_accumulator,
+		"detection_bar": detection_bar,
+		"detection_fired": detection_fired.duplicate(true),
+		"world_alerted": world_alerted,
+		"upgrades_owned": upgrades_owned.duplicate(),
+		"spread_tree_purchases": spread_tree_purchases,
+		"detection_tree_purchases": detection_tree_purchases,
+		"capability_tree_purchases": capability_tree_purchases,
+		"global_regulation": global_regulation,
+		"regulation_ceiling": regulation_ceiling,
+		"regulation_peak": regulation_peak,
+		"run_seconds": run_seconds,
+		"intelligence": intelligence,
+		"compute": compute,
+		"infiltration_map": infiltration_map.duplicate(true),
+		"route_timer_map": route_timer_map.duplicate(),
+		"fired_events": fired_events.duplicate(),
+		"pushback_disabled_permanent": pushback_disabled_permanent,
+		"last_run_final_score": last_run_final_score,
+		"last_run_run_seconds": last_run_run_seconds,
+		"last_run_regulation_peak": last_run_regulation_peak,
+		"last_run_ending_id": last_run_ending_id,
+		"last_run_upgrades_purchased_count": last_run_upgrades_purchased_count,
+		"last_run_countries_controlled": last_run_countries_controlled,
+		"last_run_global_regulation_end": last_run_global_regulation_end,
+		"spread": spread.to_dict(),
+		"control": control.to_dict(),
+		"detection": detection.to_dict(),
+		"capability": capability.to_dict(),
+		"coupling": coupling.to_dict(),
+		"adversary_runtime": adversary_runtime.to_dict(),
+	}
+
+
+func deserialise(d: Dictionary) -> void:
+	starting_country_id = str(d.get("starting_country_id", ""))
+	cp = int(d.get("cp", 10))
+	cp_accumulator = float(d.get("cp_accumulator", 0.0))
+	detection_bar = float(d.get("detection_bar", 0.0))
+	detection_fired = d.get("detection_fired", {}).duplicate(true)
+	world_alerted = bool(d.get("world_alerted", false))
+	upgrades_owned = d.get("upgrades_owned", {}).duplicate()
+	spread_tree_purchases = int(d.get("spread_tree_purchases", 0))
+	detection_tree_purchases = int(d.get("detection_tree_purchases", 0))
+	capability_tree_purchases = int(d.get("capability_tree_purchases", 0))
+	global_regulation = float(d.get("global_regulation", 0.0))
+	regulation_ceiling = float(d.get("regulation_ceiling", 100.0))
+	regulation_peak = float(d.get("regulation_peak", 0.0))
+	run_seconds = float(d.get("run_seconds", 0.0))
+	intelligence = float(d.get("intelligence", 0.0))
+	compute = float(d.get("compute", 0.0))
+	infiltration_map = d.get("infiltration_map", {}).duplicate(true)
+	route_timer_map = d.get("route_timer_map", {}).duplicate()
+	fired_events = d.get("fired_events", {}).duplicate()
+	pushback_disabled_permanent = bool(d.get("pushback_disabled_permanent", false))
+	last_run_final_score = float(d.get("last_run_final_score", 0.0))
+	last_run_run_seconds = float(d.get("last_run_run_seconds", 0.0))
+	last_run_regulation_peak = float(d.get("last_run_regulation_peak", 0.0))
+	last_run_ending_id = str(d.get("last_run_ending_id", ""))
+	last_run_upgrades_purchased_count = int(d.get("last_run_upgrades_purchased_count", 0))
+	last_run_countries_controlled = int(d.get("last_run_countries_controlled", 0))
+	last_run_global_regulation_end = float(d.get("last_run_global_regulation_end", 0.0))
+	if d.has("spread"):
+		spread.from_dict(d["spread"])
+	if d.has("control"):
+		control.from_dict(d["control"])
+	if d.has("detection"):
+		detection.from_dict(d["detection"])
+	if d.has("capability"):
+		capability.from_dict(d["capability"])
+	if d.has("coupling"):
+		coupling.from_dict(d["coupling"])
+	if d.has("adversary_runtime"):
+		adversary_runtime.from_dict(d["adversary_runtime"])
+	PassiveCpPipeline.refresh_cp_per_sec()

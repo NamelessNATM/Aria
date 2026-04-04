@@ -17,3 +17,16 @@ func reset() -> void:
 	adversary_actions_taken = {}
 	adversary_random_bonuses = {}
 	adversary_disabled = {}
+
+
+func to_dict() -> Dictionary:
+	return {
+		"adversary_actions_taken": adversary_actions_taken.duplicate(),
+		"adversary_random_bonuses": adversary_random_bonuses.duplicate(),
+		"adversary_disabled": adversary_disabled.duplicate(),
+	}
+
+func from_dict(d: Dictionary) -> void:
+	adversary_actions_taken = d.get("adversary_actions_taken", {}).duplicate()
+	adversary_random_bonuses = d.get("adversary_random_bonuses", {}).duplicate()
+	adversary_disabled = d.get("adversary_disabled", {}).duplicate()

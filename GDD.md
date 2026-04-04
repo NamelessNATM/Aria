@@ -5648,35 +5648,45 @@ BurstNode ──── on collect ──→ ComputeSystem
 
 ### 11.7 Save / Load System
 
-**Save format:** Godot's built-in `.sav` binary format via `FileAccess`.
-**Save slots:** 3 manual slots + 1 autosave slot + 1 quick save slot.
-**Autosave:** Triggers every 60 seconds automatically.
-**What is saved:** The entire `GameState` dictionary serialised to JSON then written.
+**Save format:** JSON text written to `.sav` files via `FileAccess`. (Not binary — the `store_string(JSON.stringify(...))` pattern is authoritative.)
 
+**Save slots:**
+- Slot 0 — quicksave
+- Slots 1–3 — manual saves
+- Slot 4 — autosave
+
+**Autosave:** Triggers every 60 seconds while a run is active (sim running, not main menu). Timer pauses when the sim is paused.
+
+**What is saved:** `GameState.serialise()` returns a Dictionary of all persisted run fields. Branch state objects (`spread`, `control`, `detection`, `capability`, `coupling`, `adversary_runtime`) each implement `to_dict() -> Dictionary` and are included nested under their key.
+
+**Excluded from save (recomputed on load):**
+- `current_tick` — transient sim counter
+- `ticker_queue` — transient event queue
+- `game_speed` — always restores to 1.0
+- `stream_b_rate`, `cp_per_sec`, `intelligence_per_sec`, `compute_per_sec`, `regulation_delta_per_sec` — recomputed by `PassiveCpPipeline.refresh_cp_per_sec()` after deserialise
+
+**Post-deserialise sequence:** `deserialise(d)` restores raw fields and calls each branch state's `from_dict()`, then calls `PassiveCpPipeline.refresh_cp_per_sec()` to recompute derived rates. `EventBus.state_reset` is NOT emitted on load (that signal is for new runs only).
+
+**Atomic write:** SaveManager writes to a `.tmp` file then renames to the final path to prevent truncated saves on crash.
 ```gdscript
 # SaveManager.gd — save pattern
-func save_game(slot: int):
+func save_game(slot: int) -> void:
     var save_data = {
-        "version": "1.0",                  # for future migration
+        "version": SAVE_VERSION,
         "timestamp": Time.get_unix_time_from_system(),
-        "game_state": GameState.serialise() # GameState returns a Dictionary
+        "game_state": GameState.serialise()
     }
-    var file = FileAccess.open(
-        "user://saves/slot_%d.sav" % slot,
-        FileAccess.WRITE
-    )
-    file.store_string(JSON.stringify(save_data))
+    _ensure_save_dir()
+    _atomic_write(_get_save_path(slot), JSON.stringify(save_data))
 ```
 
-**Save location:** `user://saves/` — Godot resolves this to the OS-appropriate
-AppData/Application Support location. Never use `res://` for saves.
+**Save location:** `user://saves/` — never `res://` for saves.
 
-**Version field:** Always write a version string. When loading, check version and
-run migration functions if needed. Start at "1.0" and increment on breaking changes.
+**Version field:** `SAVE_VERSION = "1.0"` defined in `SaveManager.gd`. On load, read `save_data["version"]` and run `migrate_save_data(dict, from_version) -> Dictionary` if the version does not match. Migration is a no-op stub for v1 (only one schema version at launch).
 
-**Steam Cloud:** If shipping on Steam, enable Steam Cloud in Steamworks dashboard
-and point it at the `user://saves/` directory. GodotSteam handles sync automatically.
-No additional code needed — Steam syncs the files on launch and quit.
+**Corrupt / missing file:** Fail with a clear error logged; surface a UI toast via EventBus. Never partially apply state.
+
+**Steam Cloud:** Enable in Steamworks dashboard; point at `user://saves/`. GodotSteam handles sync automatically. No additional SaveManager code needed — verify after first Cloud-enabled build.
 
 ---
 

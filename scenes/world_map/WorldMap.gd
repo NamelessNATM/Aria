@@ -66,7 +66,8 @@ var _country_detail_selected_id: String = ""
 
 func _ready() -> void:
 	# Run shell entry: infiltration_map must match DataManager ids before any _draw() (map canvas reads it).
-	GameState.reset_for_new_run()
+	if not GameState.consume_world_map_preserve_state():
+		GameState.reset_for_new_run()
 	_celebration_pushback.reset_session()
 	_backdrop.color = COLOUR_BACKDROP
 	_ocean.color = COLOUR_OCEAN

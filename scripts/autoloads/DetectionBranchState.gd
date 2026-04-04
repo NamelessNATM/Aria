@@ -27,3 +27,24 @@ func reset() -> void:
 	disinformation_action_ready = false
 	clean_logs_event_cooldown = 0.0
 	incoming_adversary_action = ""
+
+
+func to_dict() -> Dictionary:
+	return {
+		"forensic_dead_end_rate": forensic_dead_end_rate,
+		"misattribution_active": misattribution_active,
+		"alert_fatigue_active": alert_fatigue_active,
+		"d14_negation_count": d14_negation_count,
+		"disinformation_action_ready": disinformation_action_ready,
+		"clean_logs_event_cooldown": clean_logs_event_cooldown,
+		"incoming_adversary_action": incoming_adversary_action,
+	}
+
+func from_dict(d: Dictionary) -> void:
+	forensic_dead_end_rate = float(d.get("forensic_dead_end_rate", 0.0))
+	misattribution_active = bool(d.get("misattribution_active", false))
+	alert_fatigue_active = bool(d.get("alert_fatigue_active", false))
+	d14_negation_count = int(d.get("d14_negation_count", 0))
+	disinformation_action_ready = bool(d.get("disinformation_action_ready", false))
+	clean_logs_event_cooldown = float(d.get("clean_logs_event_cooldown", 0.0))
+	incoming_adversary_action = str(d.get("incoming_adversary_action", ""))

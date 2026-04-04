@@ -1087,24 +1087,24 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 10.1 `SaveManager.gd` — slot files & `save_game`
 
-- [ ] **Slot map** — **slots 1–3** = **manual** saves; **slot 0** = **quicksave**; **slot 4** = **autosave**; document UI labels vs integer **`slot`** argument.
-- [ ] **`save_game(slot)`** — **`serialise()`** `GameState` to a **Dictionary** → **JSON** text; embed **`version`** string (build / schema id) and **`timestamp`** (ISO or Unix — document); ensure **`user://saves/`** exists; write **`user://saves/slot_N.sav`** where **`N`** matches **`slot`** (**0–4**).
-- [ ] **Atomic write** — write to a temp file then rename, or equivalent, to avoid truncated saves on crash (document approach).
+- [x] **Slot map** — **slots 1–3** = **manual** saves; **slot 0** = **quicksave**; **slot 4** = **autosave**; document UI labels vs integer **`slot`** argument.
+- [x] **`save_game(slot)`** — **`serialise()`** `GameState` to a **Dictionary** → **JSON** text; embed **`version`** string (build / schema id) and **`timestamp`** (ISO or Unix — document); ensure **`user://saves/`** exists; write **`user://saves/slot_N.sav`** where **`N`** matches **`slot`** (**0–4**).
+- [x] **Atomic write** — write to a temp file then rename, or equivalent, to avoid truncated saves on crash (document approach).
 
 ### 10.2 `SaveManager.gd` — `load_game` & migration
 
-- [ ] **`load_game(slot)`** — read **`user://saves/slot_N.sav`**; parse JSON; read **`save_data["version"]`** (or agreed root key).
-- [ ] **Version gate** — if **`version`** ≠ current game **SAVE_VERSION**, run **`migrate_save_data(dict, from_version) -> dict`** (chain per hop — document); **then** **`deserialise()`** into **`GameState`** (reset run scene / engines as needed — document).
-- [ ] **Corrupt / missing** — fail with clear error / UI toast; do not partially apply state.
+- [x] **`load_game(slot)`** — read **`user://saves/slot_N.sav`**; parse JSON; read **`save_data["version"]`** (or agreed root key).
+- [x] **Version gate** — if **`version`** ≠ current game **SAVE_VERSION**, run **`migrate_save_data(dict, from_version) -> dict`** (chain per hop — document); **then** **`deserialise()`** into **`GameState`** (reset run scene / engines as needed — document).
+- [x] **Corrupt / missing** — fail with clear error / UI toast; do not partially apply state.
 
 ### 10.3 `SaveManager.gd` — autosave cadence
 
-- [ ] **Timer** — while a **run is active** (in-map sim, not main-menu — document), **`Timer`** or **`accumulator`** triggers **`save_game(4)`** every **60** seconds; pause timer when sim paused if saves while paused are undesirable — document product rule.
+- [x] **Timer** — while a **run is active** (in-map sim, not main-menu — document), **`Timer`** or **`accumulator`** triggers **`save_game(4)`** every **60** seconds; pause timer when sim paused if saves while paused are undesirable — document product rule.
 
 ### 10.4 Steam Cloud (dashboard + GodotSteam)
 
-- [ ] **Steamworks** — enable **Steam Cloud** in the partner dashboard; set remote path(s) to align with **`user://saves/`** layout so **`slot_*.sav`** files sync; per-file quota within Steam limits.
-- [ ] **Client** — with **GodotSteam** (**Phase 0 §0.2**) configured, **no separate sync code** in **`SaveManager`** unless QA proves otherwise — document verification step after first Cloud-enabled build.
+- [~] **Steamworks** — enable **Steam Cloud** in the partner dashboard; set remote path(s) to align with **`user://saves/`** layout so **`slot_*.sav`** files sync; per-file quota within Steam limits.
+- [~] **Client** — with **GodotSteam** (**Phase 0 §0.2**) configured, **no separate sync code** in **`SaveManager`** unless QA proves otherwise — document verification step after first Cloud-enabled build.
 
 ---
 
