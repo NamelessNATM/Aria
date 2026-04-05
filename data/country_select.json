@@ -4,7 +4,7 @@
 		"description": "Country select screen copy and audio."
 	},
 	"audio": {
-		"pointer_sfx": "res://assets/audio/sfx/freesound_community-playernocanselect-37979.wav",
+		"pointer_sfx": "res://assets/audio/sfx/tunetank.com_menu-interface-selection.wav",
 		"commence_sfx": "res://assets/audio/sfx/virtual_vibes-digital-glitch-noise-hd-379465.wav"
 	}
 }
