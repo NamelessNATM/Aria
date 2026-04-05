@@ -18,7 +18,7 @@
   "jitter_data_units": 40.0,
   "stack_offset_data_units": 80.0,
   "node_size_px": 56,
-  "appear_sfx_control": "res://assets/audio/sfx/burst_appear_control.wav",
+  "appear_sfx_control": "res://assets/audio/sfx/BLOOP_A01_L.wav",
   "appear_sfx_spread": "res://assets/audio/sfx/burst_appear_spread.wav",
   "appear_sfx_threat": "res://assets/audio/sfx/burst_appear_threat.wav"
 }
