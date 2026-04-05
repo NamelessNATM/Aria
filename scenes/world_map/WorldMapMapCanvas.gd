@@ -1,6 +1,6 @@
 extends Control
 class_name WorldMapMapCanvas
-## Single paint pass: hex → countries (§2.3) → dots → backbone → route pulses → celebration particles.
+## Single paint pass: countries (§2.3) → dots → backbone → route pulses → celebration particles.
 
 const _WorldMapMapCanvasCountries := preload("res://scenes/world_map/WorldMapMapCanvasCountries.gd")
 const _CountryMapVisualState := preload("res://scenes/world_map/CountryMapVisualState.gd")
@@ -16,9 +16,6 @@ const AMBIENT_PULSE_RADIUS := 3.0
 const COLOUR_DOT_LIT := Color(0.0, 1.0, 0.85, 0.72)
 const COLOUR_DOT_CONTROLLED := _CountryMapVisualState.COLOUR_DOT_CONTROLLED
 const COLOUR_DOT_PUSHBACK := Color(0.905882, 0.298039, 0.235294, 0.72)
-
-const HEX_CELL_RADIUS_DATA := 72.0
-const HEX_GRID_ALPHA := 0.1
 
 const BACKBONE_WIDTH := 1.25
 const BACKBONE_DASH := 10.0
@@ -53,7 +50,6 @@ func _on_isolation_or_state_reset_redraw() -> void:
 func _draw() -> void:
 	if size.x < 1.0 or size.y < 1.0:
 		return
-	_draw_hex_grid()
 	var selected_id: String = ""
 	var par: Node = get_parent()
 	if par != null and par.has_method(&"get_country_detail_selected_id"):
@@ -132,12 +128,6 @@ func _gui_input(event: InputEvent) -> void:
 		var picked := pick_country_at_local(mb.position)
 		wm.call(&"on_map_canvas_country_pick", picked)
 		get_viewport().set_input_as_handled()
-
-
-func _draw_hex_grid() -> void:
-	var grid_colour := Color(1.0, 1.0, 1.0, HEX_GRID_ALPHA)
-	var to_local := _data_point_to_local
-	WorldMapHexGrid.draw_hex_grid(self, VIEWBOX_SIZE, to_local, HEX_CELL_RADIUS_DATA, grid_colour)
 
 
 func _polygon_points_to_local(points: Array) -> PackedVector2Array:

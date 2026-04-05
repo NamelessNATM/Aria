@@ -1117,11 +1117,12 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 ### 11.2 Music assets
 
-- [ ] **Main menu theme** — `assets/audio/music/main_menu_theme.ogg`; looping; registered in `AudioManager` under key `"main_menu"`; plays on main menu scene load, stops on exit.
+- [x] **Main menu theme** — `assets/audio/music/main_menu_theme.ogg`; looping; registered in `AudioManager` under key `"main_menu"`; plays on main menu scene load, stops on exit.
 - [ ] **In-game music** — `[AUDIO-PENDING — source or commission looping in-game track; register under key "gameplay"]`.
 
 ### 11.3 SFX assets
 
+- [x] **Main menu nav focus SFX** — path from `data/main_menu.json` `audio.nav_focus_sfx`; `NavFocusSfxPlayer` on SFX bus in `main_menu.tscn`; plays on keyboard/mouse nav index change.
 - [ ] **Burst node appear SFX** — load and play per-type appear file (`burst_appear_control.wav` / `burst_appear_spread.wav` / `burst_appear_threat.wav`) on node `_ready()` in `BurstNodeManager` (§3.3).
 - [ ] **Regulation spike** — `assets/audio/sfx/regulation_spike.wav`; plays on Source 2 / Source 3 spike application; `[AUDIO-PENDING — source file]`.
 - [ ] **Event major** — `assets/audio/sfx/event_major.wav`; plays when MAJOR tier event popup opens; `[AUDIO-PENDING]`.

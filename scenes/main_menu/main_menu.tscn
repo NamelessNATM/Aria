@@ -69,6 +69,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2093915611]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="NavFocusSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2093915612]
+unique_name_in_owner = true
+bus = &"SFX"
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1963843874]
 environment = SubResource("Environment_main_menu_glow")
 

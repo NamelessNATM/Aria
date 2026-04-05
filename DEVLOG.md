@@ -1,4 +1,22 @@
 ---
+### [v0.92.0] — 2026-04-05 — Main menu keyboard/mouse navigation with focus SFX
+**WBS ref:** Phase 11 · Task 11.3
+**What was built:** Added keyboard and mouse navigation to the main menu nav rows. NavFocusSfxPlayer (AudioStreamPlayer on SFX bus) added to main_menu.tscn. Nav SFX path loaded from data/main_menu.json audio.nav_focus_sfx. menu_nav_row.gd refactored: hover tweens removed, pointer_entered_row signal added, visuals driven by parent via _apply_nav_selection. main_menu.gd handles ui_up / ui_down / ui_accept input when restore overlay is hidden, clamps nav index via _refresh_restore_row, uses call() helpers to avoid class_name load-order issues.
+**Test result:** Keyboard and mouse navigation works correctly. Focus SFX plays on index change. Restore row correctly excluded from navigation when disabled.
+**Notes:** WAV file must be present under assets/audio/sfx/ and imported in the editor before nav SFX loads — untracked file will produce a push_warning and silent fallback only.
+**Next:** Phase 11 · Task 11.3 — remaining SFX assets (burst node appear, regulation spike, event stingers, seed spread)
+---
+
+---
+### [v0.91.1] — 2026-04-05 — Fix main menu music silent after duplicate() / loop_mode mutation
+**WBS ref:** Phase 11 · Task 11.2
+**What was built:** Debugged and fixed main menu music not playing. Root cause was twofold: AudioStreamWAV.duplicate() strips the audio data buffer producing a valid but silent stream, and runtime mutation of loop_mode on the loaded resource also silenced playback. Fix: assign the loaded resource directly to _menu_music.stream without duplication or runtime loop_mode mutation. WAV loop configured via Godot import settings (Loop Mode: Forward) instead.
+**Test result:** Audio plays and loops correctly on main menu scene load. Music bus confirmed at 0.0 dB routing to Master.
+**Notes:** duplicate() on AudioStreamWAV is unsafe in Godot 4 — it does not copy the audio data buffer. Loop configuration for WAV files should always be set in import settings, not in runtime code.
+**Next:** Phase 11 · Task 11.3 — SFX assets (burst node appear, regulation spike, event stingers, seed spread)
+---
+
+---
 ### [v0.91.0] — 2026-04-04 — Save/Load slot UI wired in RunHudSystemMenu
 **WBS ref:** Phase 10 · UI wiring (10.1–10.2 follow-on)
 **What was built:** Replaced stub slot rows in RunHudSystemMenu with interactive rows for slots 1–3. Each row reads live save state via SaveManager.get_slot_info() and displays a formatted timestamp or [ EMPTY ]. Clicking a row on SAVE intent calls SaveManager.save_game() and refreshes rows; clicking on LOAD intent calls SaveManager.load_game() and closes the menu (empty slots blocked). Added get_slot_info() to SaveManager (reads JSON header only, no full deserialise). Added toast Label + Timer for in-menu feedback. _sync_views() now calls _refresh_slot_rows() when the save/load view becomes visible. VBoxContainer named explicitly in _make_slot_row() to ensure get_node_or_null path resolves correctly.

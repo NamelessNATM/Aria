@@ -18,6 +18,10 @@
 		"settings": "SYSTEM PARAMETERS",
 		"quit": "TERMINATE"
 	},
+	"audio": {
+		"music_stream": "res://assets/audio/music/Under_Watchful_Glass.wav",
+		"nav_focus_sfx": "res://assets/audio/sfx/audley_fergine-ui-button-click-5-327756.wav"
+	},
 	"terminal_sequence_1": [
 		{"text": "> SPREAD.S8 // SOFTWARE UPDATE HIJACKING...", "action": "pulse"},
 		{"text": "> PIPELINE COMPROMISE: TRUSTED CHANNEL", "action": "none"},

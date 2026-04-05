@@ -12,6 +12,8 @@ const FONT_BOLD          := preload("res://assets/fonts/jetbrains_mono/JetBrains
 
 # ── Node references (assigned in _build_tree) ────────────────────────────────
 var _map_canvas:        Control
+var _pointer_sfx:       AudioStreamPlayer
+var _commence_sfx_stream: AudioStream
 var _preview_card:      PanelContainer
 var _await_label:       Label
 var _card_name:         Label
@@ -29,6 +31,7 @@ func _ready() -> void:
 	anchor_right  = 1.0
 	anchor_bottom = 1.0
 	_build_tree()
+	_setup_audio_from_copy()
 	call_deferred("_reposition_chrome")
 
 func _build_tree() -> void:
@@ -45,6 +48,10 @@ func _build_tree() -> void:
 	add_child(_map_canvas)
 	_map_canvas.country_selected.connect(_on_country_selected)
 	_map_canvas.selection_cleared.connect(_on_selection_cleared)
+	_pointer_sfx = AudioStreamPlayer.new()
+	_pointer_sfx.bus = &"SFX"
+	add_child(_pointer_sfx)
+	_map_canvas.country_pointer_entered.connect(_on_country_pointer_entered)
 
 	# Header bar
 	_build_header()
@@ -243,6 +250,62 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_reposition_chrome()
 
+
+func _setup_audio_from_copy() -> void:
+	var copy: Dictionary = DataManager.get_country_select_copy()
+	if copy.is_empty():
+		return
+	var audio_v: Variant = copy.get("audio", {})
+	if typeof(audio_v) != TYPE_DICTIONARY:
+		return
+	var audio: Dictionary = audio_v
+	var ptr_v: Variant = audio.get("pointer_sfx", "")
+	if typeof(ptr_v) == TYPE_STRING:
+		var ptr_path: String = ptr_v
+		if not ptr_path.is_empty():
+			if not FileAccess.file_exists(ptr_path):
+				push_warning("Country select: pointer SFX file missing: %s" % ptr_path)
+			else:
+				var ptr_res: Resource = load(ptr_path)
+				if ptr_res == null or not (ptr_res is AudioStream):
+					push_warning("Country select: could not load pointer SFX: %s" % ptr_path)
+				else:
+					_pointer_sfx.stream = ptr_res as AudioStream
+	var commence_v: Variant = audio.get("commence_sfx", "")
+	if typeof(commence_v) != TYPE_STRING:
+		return
+	var commence_path: String = commence_v
+	if commence_path.is_empty():
+		return
+	if not FileAccess.file_exists(commence_path):
+		push_warning("Country select: commence SFX file missing: %s" % commence_path)
+		return
+	var commence_res: Resource = load(commence_path)
+	if commence_res == null or not (commence_res is AudioStream):
+		push_warning("Country select: could not load commence SFX: %s" % commence_path)
+		return
+	_commence_sfx_stream = commence_res as AudioStream
+
+
+func _play_commence_sfx_one_shot() -> void:
+	if _commence_sfx_stream == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = _commence_sfx_stream
+	player.bus = &"SFX"
+	get_tree().root.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
+func _play_country_pointer_sfx() -> void:
+	if _pointer_sfx != null and _pointer_sfx.stream != null:
+		_pointer_sfx.play()
+
+
+func _on_country_pointer_entered(_country_id: String) -> void:
+	_play_country_pointer_sfx()
+
 # ── Refresh preview ───────────────────────────────────────────────────────────
 func _refresh_preview(country_id: String) -> void:
 	var data := DataManager.get_country(country_id)
@@ -266,12 +329,14 @@ func _difficulty_label(diff: String) -> String:
 
 # ── Signal handlers ───────────────────────────────────────────────────────────
 func _on_country_selected(country_id: String) -> void:
+	_play_country_pointer_sfx()
 	_selected_id = country_id
 	_refresh_preview(country_id)
 
 func _on_confirm_pressed() -> void:
 	if _selected_id == "":
 		return
+	_play_commence_sfx_one_shot()
 	GameState.starting_country_id = _selected_id
 	get_tree().change_scene_to_file(WORLD_MAP_SCENE)
 

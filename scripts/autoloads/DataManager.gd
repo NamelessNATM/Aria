@@ -10,6 +10,7 @@ var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
 var _endings: Dictionary = {}
 var _main_menu_copy: Dictionary = {}
+var _country_select_copy: Dictionary = {}
 var _burst_nodes: Dictionary = {}
 var _hud_ticker_seed_headlines: PackedStringArray = PackedStringArray()
 var _hud_ticker_cascade_template: String = "%s severs international connections amid escalating AI threat"
@@ -63,6 +64,8 @@ func _load_all_files() -> void:
 	_assign_endings(endings_root)
 	var main_menu_root: Variant = _load_json_variant("res://data/main_menu.json")
 	_assign_main_menu(main_menu_root)
+	var country_select_root: Variant = _load_json_variant("res://data/country_select.json")
+	_assign_country_select(country_select_root)
 	var burst_root: Variant = _load_json_variant("res://data/burst_nodes.json")
 	assert(burst_root != null, "DataManager: failed to load burst_nodes.json")
 	_assign_burst_nodes(burst_root)
@@ -77,6 +80,14 @@ func _assign_main_menu(root: Variant) -> void:
 		_main_menu_copy = {}
 		return
 	_main_menu_copy = root
+
+
+func _assign_country_select(root: Variant) -> void:
+	if typeof(root) != TYPE_DICTIONARY:
+		push_warning("DataManager: country_select.json missing or invalid; country select copy empty")
+		_country_select_copy = {}
+		return
+	_country_select_copy = root
 
 
 func _assign_countries(root: Variant) -> void:
@@ -464,6 +475,10 @@ func get_all_endings() -> Dictionary:
 
 func get_main_menu_copy() -> Dictionary:
 	return _main_menu_copy.duplicate(true)
+
+
+func get_country_select_copy() -> Dictionary:
+	return _country_select_copy.duplicate(true)
 
 
 func _assign_burst_nodes(root: Variant) -> void:

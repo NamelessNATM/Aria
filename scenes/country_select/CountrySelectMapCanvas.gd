@@ -3,6 +3,7 @@ extends Control
 # ── Signals ──────────────────────────────────────────────────────────────────
 signal country_selected(country_id: String)
 signal selection_cleared
+signal country_pointer_entered(country_id: String)
 
 # ── Constants ────────────────────────────────────────────────────────────────
 const VIEWBOX_SIZE       := Vector2(2000.0, 857.0)
@@ -87,6 +88,8 @@ func _gui_input(event: InputEvent) -> void:
 		if hit != _hovered_id:
 			_hovered_id = hit
 			queue_redraw()
+			if hit != "":
+				country_pointer_entered.emit(hit)
 	elif event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var hit := _country_at(event.position)

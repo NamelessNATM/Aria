@@ -29,8 +29,21 @@ const _RESTORE_CYAN := Color(0.0, 1.0, 0.8)
 @onready var _row_restore: MarginContainer = %NavRowRestore
 @onready var _row_settings: MarginContainer = %NavRowSettings
 @onready var _row_quit: MarginContainer = %NavRowQuit
+@onready var _menu_music: AudioStreamPlayer = %MusicPlayer
+@onready var _nav_sfx: AudioStreamPlayer = %NavFocusSfxPlayer
+
+var _nav_rows: Array[MarginContainer] = []
+var _nav_index: int = 0
 
 var _background_terminals: Array[RichTextLabel] = []
+
+
+func _nav_row_is_interactive(row: MarginContainer) -> bool:
+	return bool(row.call(&"is_interactive"))
+
+
+func _nav_row_set_selected(row: MarginContainer, selected: bool) -> void:
+	row.call(&"set_nav_selected", selected)
 
 var _font_file_regular: FontFile = null
 var _font_file_bold: FontFile = null
@@ -60,6 +73,8 @@ func _ready() -> void:
 		push_warning("Main menu: DataManager returned empty copy")
 	else:
 		apply_main_menu_copy(copy)
+		_setup_menu_music_from_copy(copy)
+		_setup_nav_focus_sfx_from_copy(copy)
 	_refresh_restore_row()
 
 
@@ -129,6 +144,49 @@ func apply_main_menu_copy(copy: Dictionary) -> void:
 			_background_terminals[i].call("load_terminal_sequence", seq_v, 0.5 + (i * 1.8))
 
 
+func _setup_menu_music_from_copy(copy: Dictionary) -> void:
+	var audio_v: Variant = copy.get("audio", {})
+	if typeof(audio_v) != TYPE_DICTIONARY:
+		return
+	var audio: Dictionary = audio_v
+	var path_v: Variant = audio.get("music_stream", "")
+	if typeof(path_v) != TYPE_STRING:
+		return
+	var path: String = path_v
+	if path.is_empty():
+		return
+	if not FileAccess.file_exists(path):
+		push_warning("Main menu: music file missing: %s" % path)
+		return
+	var res: Resource = load(path)
+	if res == null or not (res is AudioStream):
+		push_warning("Main menu: could not load music stream: %s" % path)
+		return
+	_menu_music.stream = res as AudioStream
+	_menu_music.play()
+
+
+func _setup_nav_focus_sfx_from_copy(copy: Dictionary) -> void:
+	var audio_v: Variant = copy.get("audio", {})
+	if typeof(audio_v) != TYPE_DICTIONARY:
+		return
+	var audio: Dictionary = audio_v
+	var path_v: Variant = audio.get("nav_focus_sfx", "")
+	if typeof(path_v) != TYPE_STRING:
+		return
+	var path: String = path_v
+	if path.is_empty():
+		return
+	if not FileAccess.file_exists(path):
+		push_warning("Main menu: nav focus SFX file missing: %s" % path)
+		return
+	var res: Resource = load(path)
+	if res == null or not (res is AudioStream):
+		push_warning("Main menu: could not load nav focus SFX: %s" % path)
+		return
+	_nav_sfx.stream = res as AudioStream
+
+
 func _on_terminal_hack_event(effect: StringName) -> void:
 	match effect:
 		&"hack_pulse":
@@ -196,14 +254,69 @@ func _setup_title_styling() -> void:
 
 
 func _wire_nav_rows() -> void:
-	_row_new.row_activated.connect(_on_nav_row)
-	_row_restore.row_activated.connect(_on_nav_row)
-	_row_settings.row_activated.connect(_on_nav_row)
-	_row_quit.row_activated.connect(_on_nav_row)
+	_nav_rows = [_row_new, _row_restore, _row_settings, _row_quit]
+	var i: int = 0
+	for row: MarginContainer in _nav_rows:
+		row.row_activated.connect(_on_nav_row)
+		row.pointer_entered_row.connect(_on_nav_row_pointer_entered.bind(i))
+		i += 1
+
+
+func _first_interactive_nav_index() -> int:
+	var n: int = _nav_rows.size()
+	for j: int in n:
+		if _nav_row_is_interactive(_nav_rows[j]):
+			return j
+	return 0
+
+
+func _clamp_nav_index_to_interactive() -> void:
+	if _nav_rows.is_empty():
+		return
+	if _nav_index >= 0 and _nav_index < _nav_rows.size() and _nav_row_is_interactive(_nav_rows[_nav_index]):
+		return
+	_nav_index = _first_interactive_nav_index()
+
+
+func _set_nav_index(i: int, play_sfx: bool) -> void:
+	if i < 0 or i >= _nav_rows.size():
+		return
+	if not _nav_row_is_interactive(_nav_rows[i]):
+		return
+	if i == _nav_index:
+		return
+	_nav_index = i
+	_apply_nav_selection(play_sfx)
+
+
+func _apply_nav_selection(play_sfx: bool) -> void:
+	var n: int = _nav_rows.size()
+	for j: int in n:
+		_nav_row_set_selected(_nav_rows[j], j == _nav_index)
+	if play_sfx and _nav_sfx.stream != null:
+		_nav_sfx.play()
+
+
+func _nav_step(delta: int) -> void:
+	var n: int = _nav_rows.size()
+	if n == 0:
+		return
+	var idx: int = (_nav_index + delta + n) % n
+	for _t: int in n:
+		if _nav_row_is_interactive(_nav_rows[idx]):
+			_set_nav_index(idx, true)
+			return
+		idx = (idx + delta + n) % n
+
+
+func _on_nav_row_pointer_entered(index: int) -> void:
+	_set_nav_index(index, true)
 
 
 func _refresh_restore_row() -> void:
 	_row_restore.apply_restore_palette(_any_save_exists())
+	_clamp_nav_index_to_interactive()
+	_apply_nav_selection(false)
 
 
 func _any_save_exists() -> bool:
@@ -217,6 +330,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _restore_overlay_root != null and _restore_overlay_root.visible:
 		if event.is_action_pressed("ui_cancel"):
 			_hide_restore_overlay()
+			get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("ui_down"):
+		_nav_step(1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_up"):
+		_nav_step(-1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept"):
+		if _nav_rows.is_empty():
+			return
+		var row: MarginContainer = _nav_rows[_nav_index]
+		if _nav_row_is_interactive(row):
+			var act: Variant = row.get("row_action")
+			if typeof(act) == TYPE_STRING_NAME:
+				_on_nav_row(act as StringName)
 			get_viewport().set_input_as_handled()
 
 
