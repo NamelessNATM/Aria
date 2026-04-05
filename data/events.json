@@ -4,6 +4,9 @@
     "description": "ARIA story events — capability milestone narrative popups. Two outcome branches per event: detected (global_regulation >= 5) and undetected. No mechanical effects. Country name substitution [COUNTRY-SUBSTITUTION-PENDING].",
     "status": "active"
   },
+  "audio": {
+    "popup_acknowledge_sfx": "res://assets/audio/sfx/popup_acknowledge.wav"
+  },
   "events": [
     {
       "id": "EVT_FIRST_COUNTRY_SEEDED",

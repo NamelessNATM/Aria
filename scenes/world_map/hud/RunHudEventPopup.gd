@@ -27,6 +27,7 @@ var _body: Label
 var _aria_block: MarginContainer
 var _aria_label: Label
 var _ack_btn: Button
+var _ack_sfx_player: AudioStreamPlayer
 
 var _queue: Array[Dictionary] = []
 var _saved_game_speed: float = 1.0
@@ -43,6 +44,54 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	_build_ui()
+	_setup_ack_sfx_from_data()
+
+
+func _load_ack_sfx_audio_stream(path: String) -> AudioStream:
+	var res: Resource = load(path)
+	if res != null:
+		var as_stream: AudioStream = res as AudioStream
+		if as_stream != null:
+			return as_stream
+	# Missing/corrupt .godot .sample: bypass ResourceLoader — read raw WAV bytes and decode (load_from_file is unreliable for some res:// cases).
+	if not path.to_lower().ends_with(".wav"):
+		return null
+	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
+	if bytes.is_empty():
+		return null
+	var wav: AudioStreamWAV = AudioStreamWAV.load_from_buffer(bytes)
+	if wav == null:
+		return null
+	if is_zero_approx(wav.get_length()):
+		return null
+	return wav
+
+
+## Binds acknowledge SFX from DataManager. Safe to call multiple times; retries at play time if still unbound.
+func _bind_ack_sfx_stream_if_needed() -> bool:
+	if not is_instance_valid(_ack_sfx_player):
+		return false
+	if _ack_sfx_player.stream != null:
+		return true
+	var path: String = DataManager.get_event_popup_acknowledge_sfx_path()
+	if path.is_empty():
+		return false
+	var stream: AudioStream = _load_ack_sfx_audio_stream(path)
+	if stream == null:
+		push_warning("Event popup: could not load acknowledge SFX: %s" % path)
+		return false
+	_ack_sfx_player.stream = stream
+	return true
+
+
+func _setup_ack_sfx_from_data() -> void:
+	_bind_ack_sfx_stream_if_needed()
+
+
+func _play_ack_sfx() -> void:
+	_bind_ack_sfx_stream_if_needed()
+	if is_instance_valid(_ack_sfx_player) and _ack_sfx_player.stream != null:
+		_ack_sfx_player.play()
 
 
 func _build_ui() -> void:
@@ -172,6 +221,10 @@ func _build_ui() -> void:
 	_ack_btn.add_theme_font_size_override("font_size", 11)
 	_ack_btn.pressed.connect(_on_ack_pressed)
 	footer_row.add_child(_ack_btn)
+
+	_ack_sfx_player = AudioStreamPlayer.new()
+	_ack_sfx_player.bus = &"SFX"
+	add_child(_ack_sfx_player)
 
 
 ## Called from RunHud (single EventBus.event_activated subscription).
@@ -311,6 +364,7 @@ func acknowledge_top() -> void:
 func _on_ack_pressed() -> void:
 	if _queue.is_empty():
 		return
+	_play_ack_sfx()
 	var event_id: String = str(_queue[0].get("id", ""))
 	EventBus.event_popup_dismissed.emit(event_id)
 	_queue.remove_at(0)

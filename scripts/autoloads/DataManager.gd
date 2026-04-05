@@ -6,6 +6,7 @@ var _upgrades: Dictionary = {}
 var _upgrade_dependents: Dictionary = {}
 var _upgrade_ui: Dictionary = {}
 var _events_by_id: Dictionary = {}
+var _event_popup_ui_audio: Dictionary = {}
 var _aria_voice: Dictionary = {}
 var _country_nc: Dictionary = {}
 var _endings: Dictionary = {}
@@ -50,6 +51,7 @@ func _load_all_files() -> void:
 	var events_root: Variant = _load_json_variant("res://data/events.json")
 	assert(events_root != null)
 	_assign_events(events_root, "story_event")
+	_assign_event_popup_ui_audio(events_root)
 	var world_responses_root: Variant = _load_json_variant("res://data/world_responses.json")
 	assert(world_responses_root != null)
 	_assign_events(world_responses_root, "world_response")
@@ -298,6 +300,16 @@ func _assign_events(root: Variant, source_type: String) -> void:
 		_events_by_id[entry_id] = ed
 
 
+func _assign_event_popup_ui_audio(root: Variant) -> void:
+	_event_popup_ui_audio = {}
+	if typeof(root) != TYPE_DICTIONARY:
+		return
+	var audio_v: Variant = (root as Dictionary).get("audio", {})
+	if typeof(audio_v) != TYPE_DICTIONARY:
+		return
+	_event_popup_ui_audio = (audio_v as Dictionary).duplicate()
+
+
 func _assign_aria_voice(root: Variant) -> void:
 	if typeof(root) != TYPE_DICTIONARY:
 		return
@@ -390,6 +402,14 @@ func get_upgrade_ui(id: String) -> Dictionary:
 
 func get_event(id: String) -> Dictionary:
 	return _events_by_id.get(id, {})
+
+
+func get_event_popup_acknowledge_sfx_path() -> String:
+	var v: Variant = _event_popup_ui_audio.get("popup_acknowledge_sfx", "")
+	if typeof(v) != TYPE_STRING:
+		return ""
+	var path: String = str(v).strip_edges()
+	return path
 
 
 func get_country_nc(country_id: String) -> float:

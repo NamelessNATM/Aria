@@ -33,6 +33,18 @@ static func _build_registry() -> void:
 		"arg_count": 2,
 		"handler": Callable(DebugCommandRegistry, "_grow_controlled"),
 	}
+	_registry["grow_spread"] = {
+		"usage": "grow_spread <country_id> <target_pct>",
+		"description": "Animates spread_pct up to target_pct for a country. grow_spread usa 100 grows spread to 100%.",
+		"arg_count": 2,
+		"handler": Callable(DebugCommandRegistry, "_grow_spread"),
+	}
+	_registry["grow_spread_control"] = {
+		"usage": "grow_spread_control <target_pct>",
+		"description": "All countries: first animates spread_pct to target_pct, then controlled_pct to the same value.",
+		"arg_count": 1,
+		"handler": Callable(DebugCommandRegistry, "_grow_spread_control"),
+	}
 	_registry["fire_pushback"] = {
 		"usage": "fire_pushback <country_id> <0-100>",
 		"description": "Snaps controlled_pct for a country DOWN to the given value in GameState.infiltration_map — triggers pushback visual if value is lower than current.",
@@ -185,6 +197,94 @@ static func _grow_controlled(args: PackedStringArray) -> String:
 	)
 	t.start()
 	return "growing %s to %.1f%%" % [country_id, target]
+
+
+static func _grow_spread(args: PackedStringArray) -> String:
+	var country_id: String = args[0]
+	var target: float = clampf(float(args[1]), 0.0, 100.0)
+	if not GameState.infiltration_map.has(country_id):
+		GameState.infiltration_map[country_id] = {}
+	var current: float = float(GameState.infiltration_map[country_id].get("spread_pct", 0.0))
+	if current >= target:
+		return "grow_spread: %s already at or above %.1f%%" % [country_id, target]
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return "SceneTree unavailable"
+	var interval: float = 0.05
+	var step: float = (target - current) / 40.0
+	var timer_ref: Array = [null]
+	var t: Timer = Timer.new()
+	t.wait_time = interval
+	t.one_shot = false
+	t.autostart = false
+	tree.root.add_child(t)
+	timer_ref[0] = t
+	t.timeout.connect(func() -> void:
+		var s: Dictionary = GameState.infiltration_map.get(country_id, {})
+		var cur: float = float(s.get("spread_pct", 0.0))
+		var next_pct: float = minf(cur + step, target)
+		GameState.transfer_spread(country_id, next_pct - cur, GameState.TRANSFER_SOURCE_SPREAD_DEBUG)
+		if next_pct >= target:
+			var tm: Timer = timer_ref[0] as Timer
+			tm.stop()
+			tm.queue_free()
+	)
+	t.start()
+	return "growing %s spread to %.1f%%" % [country_id, target]
+
+
+static func _grow_spread_control(args: PackedStringArray) -> String:
+	var target: float = clampf(float(args[0]), 0.0, 100.0)
+	var country_ids: Array = GameState.infiltration_map.keys()
+	if country_ids.is_empty():
+		return "grow_spread_control: infiltration_map is empty"
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return "SceneTree unavailable"
+	var interval: float = 0.05
+	var timer_ref: Array = [null]
+	var phase_ref: Array = [0]
+	var t: Timer = Timer.new()
+	t.wait_time = interval
+	t.one_shot = false
+	t.autostart = false
+	tree.root.add_child(t)
+	timer_ref[0] = t
+	t.timeout.connect(func() -> void:
+		var phase: int = int(phase_ref[0])
+		if phase == 0:
+			var stepped_spread: bool = false
+			for cid: Variant in country_ids:
+				var id: String = String(cid)
+				var st: Dictionary = GameState.infiltration_map.get(id, {})
+				var cur_sp: float = float(st.get("spread_pct", 0.0))
+				if cur_sp >= target:
+					continue
+				var step_sp: float = (target - cur_sp) / 40.0
+				var next_sp: float = minf(cur_sp + step_sp, target)
+				GameState.transfer_spread(id, next_sp - cur_sp, GameState.TRANSFER_SOURCE_SPREAD_DEBUG)
+				stepped_spread = true
+			if not stepped_spread:
+				phase_ref[0] = 1
+		else:
+			var stepped_ctrl: bool = false
+			for cid2: Variant in country_ids:
+				var id2: String = String(cid2)
+				var st2: Dictionary = GameState.infiltration_map.get(id2, {})
+				var cur_c: float = float(st2.get("controlled_pct", 0.0))
+				if cur_c >= target:
+					continue
+				var step_c: float = (target - cur_c) / 40.0
+				var next_c: float = minf(cur_c + step_c, target)
+				GameState.transfer_controlled(id2, next_c - cur_c, GameState.TRANSFER_SOURCE_DEBUG)
+				stepped_ctrl = true
+			if not stepped_ctrl:
+				var tm: Timer = timer_ref[0] as Timer
+				tm.stop()
+				tm.queue_free()
+	)
+	t.start()
+	return "grow_spread_control: all countries → spread %.1f%% then controlled %.1f%%" % [target, target]
 
 
 static func _isolate(args: PackedStringArray) -> String:
