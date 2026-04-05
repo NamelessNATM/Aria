@@ -127,7 +127,7 @@ func _step_cp_boost_catchup() -> void:
 func _get_control_heartbeat_interval() -> float:
 	var base_i: float = float(_cfg.get("base_interval_sec", 12.0))
 	var gi: float = GameState.get_global_influence()
-	var interval: float = base_i / (1.0 + gi / 100.0)
+	var interval: float = (base_i / maxf(GameState.spread.actual_spread_rate, 0.01)) / (1.0 + gi / 100.0)
 	interval /= 1.0 + float(_cp_boost) * 0.2
 	return maxf(interval, 0.35)
 

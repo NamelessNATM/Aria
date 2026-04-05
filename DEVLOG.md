@@ -1,4 +1,49 @@
 ---
+### [v0.94.1] — 2026-04-05 — Control asymptote fix + spread rate rebalance
+**WBS ref:** Phase 3 · CMD-9 balance pass (partial — spread tree values + control formula)
+**What was built:** Two targeted fixes. (1) ControlEngine._controlled_pct_delta_for_country: removed the (spread_pct - controlled_pct) / 100 gap term — control now grows at a constant rate determined by capability investment and country stats, with transfer_controlled's existing clamp enforcing the spread_pct ceiling. Unused locals (entry, spread_pct, controlled_pct) also cleaned up. (2) data/upgrades.json: change_to_spread_rate scaled down 5x across all spread upgrade tiers — tier 1: 0.05→0.01, tier 2: 0.10→0.02, tier 3: 0.15→0.03. Full spread tree ceiling is now 0.24. GDD updated first for both changes (§2.2 control delta formula, §3.1 spread tier values).
+**Test result:** Headless boot exit code 0. Baseline warnings only. JSON validated with python3 -m json.tool.
+**Notes:** Control growth is now linear — no more grinding to zero near the spread_pct ceiling. Spread rebalance requires playtesting to confirm 4-upgrade global reach is no longer possible; further tuning may be needed on route timer threshold or connection frequencies if spread still cascades too fast.
+**Next:** Playtest all changes from this session together. Monitor spread cascade speed and control growth feel across a full run.
+---
+
+---
+### [v0.94.0] — 2026-04-05 — Stream B spread-cap shutoff
+**WBS ref:** Phase 1 · CP economy / PassiveCpPipeline
+**What was built:** _calculate_stream_b_rate() in PassiveCpPipeline.gd now tracks seeded_count and capped_count per loop iteration. When every seeded country has spread_pct >= 100, the function returns 0.0 instead of the accumulated total. Stream B resumes automatically if adversary pushback drops any seeded country below 100. GDD updated first (§1.2 Stream B — spread-cap shutoff rule added). No other functions modified.
+**Test result:** Headless boot exit code 0. Baseline warnings only. No new errors.
+**Notes:** This closes all five gameplay issues reported this session. Summary: (1) cross-border spread now gated by actual_spread_rate — full map reach requires spread investment; (2) threat nodes no longer spawn pre-detection — world_alerted gate added to AdversaryEngine.tick_actions; (3) pushback visual pre-detection fixed as downstream consequence of (2); (4) control spread rate raised 5x across all capability tiers — full tree now yields ~2% controlled/sec at IQ=3 DS=3; (5) CP no longer climbs indefinitely at 100% global spread — Stream B shuts off forcing capability pivot.
+**Next:** Playtest all five changes together. Spread tree change_to_spread_rate values may need a similar balance pass after cross-border behaviour is observed with actual_spread_rate gating active.
+---
+
+---
+### [v0.93.1] — 2026-04-05 — Control rate balance pass (5x tier multiplier)
+**WBS ref:** Phase 3 · CMD-9 balance pass (partial — capability tree values)
+**What was built:** Raised change_to_control_rate across all capability upgrade tiers by 5x: tier 1 0.05→0.25, tier 2 0.10→0.50, tier 3 0.15→0.75. Full tree ceiling rises from 2.1 to ~10.5. At IQ=3 DS=3 60fps this yields ~2% controlled per second at full investment — down from ~0.4% which was unplayably slow. GDD updated first (§3.1 tier deltas + §3.4 effect lines), then upgrades.json updated and validated.
+**Test result:** Headless boot exit code 0. Baseline warnings only. JSON validated with python3 -m json.tool.
+**Notes:** No PI analogue for these values — ARIA-original balance, explicitly approved before GDD/JSON were touched. Spread tree change_to_spread_rate values not yet reviewed — may need a similar pass once cross-border spread behaviour is playtested with the new actual_spread_rate gate in place.
+**Next:** Issue 5 — CP keeps climbing at 100% global spread. Requires GDD design decision: define the shutoff or cap condition for Stream B passive income when all seeded countries are at spread_pct 100.
+---
+
+---
+### [v0.93.0] — 2026-04-05 — Wire actual_spread_rate into route timers and control burst interval
+**WBS ref:** Phase 2 · InfiltrationEngine / Phase 1 · BurstNodeManager balance
+**What was built:** Three targeted changes to enforce spread upgrade investment as a prerequisite for cross-border reach and CP income rate. (1) InfiltrationEngine._tick_route_timers now multiplies accumulation by GameState.spread.actual_spread_rate — zero spread upgrades means zero cross-border seeding. (2) BurstNodeManager._get_control_heartbeat_interval now divides base_interval by maxf(actual_spread_rate, 0.01) — spread investment directly drives control burst node spawn frequency and therefore CP income. (3) GameState.BASE_RATE changed from 0.01 to 0.0 so spread_rate_ceiling and actual_spread_rate correctly start at zero with no upgrades purchased. GDD updated first: §2.3 route timer formula, §1.2 CONTROL burst interval formula, §2.2 BASE_RATE rule.
+**Test result:** Headless boot exit code 0. ObjectDB leak warning present (pre-existing baseline). No new errors introduced.
+**Notes:** actual_spread_rate drifts toward spread_rate_ceiling at DRIFT_SPEED 2.0 — with BASE_RATE now 0.0, the drift starts from 0 and only rises as the player purchases spread upgrades. The 0.01 floor in maxf(actual_spread_rate, 0.01) in the burst interval prevents division by zero while keeping spawn rate near-zero pre-upgrade.
+**Next:** Issue 4 — control spread too slow at full capability tree; read change_to_control_rate values in upgrades JSON. Issue 5 — CP keeps climbing at 100% global spread; requires GDD design decision before any code.
+---
+
+---
+### [v0.92.1] — 2026-04-05 — Gate adversary actions behind world_alerted
+**WBS ref:** Phase 6 · AdversaryEngine bug fix
+**What was built:** Added world_alerted guard at the top of AdversaryEngine.tick_actions — adversary actions no longer fire before the player has been detected. This fixes two symptoms: THREAT burst nodes spawning pre-detection (BurstNodeManager only gates on bubble count, not detection state), and the pushback visual triggering pre-detection (adversary spread-cut effects were reducing spread_pct below its own peak before world_alerted was set).
+**Test result:** Headless boot exit code 0. Pre-existing ObjectDB and resource-in-use errors confirmed as baseline — not introduced by this change.
+**Notes:** tick_ic is intentionally ungated — IC tracking continues regardless of detection state. The BurstNodeManager and WorldMapInfiltrationPoll required no changes; the upstream gate is sufficient.
+**Next:** Issue 1 — investigate whether cross-border spread is correctly consuming actual_spread_rate / respecting the spread_rate_ceiling from owned upgrades.
+---
+
+---
 ### [v0.92.0] — 2026-04-05 — Main menu keyboard/mouse navigation with focus SFX
 **WBS ref:** Phase 11 · Task 11.3
 **What was built:** Added keyboard and mouse navigation to the main menu nav rows. NavFocusSfxPlayer (AudioStreamPlayer on SFX bus) added to main_menu.tscn. Nav SFX path loaded from data/main_menu.json audio.nav_focus_sfx. menu_nav_row.gd refactored: hover tweens removed, pointer_entered_row signal added, visuals driven by parent via _apply_nav_selection. main_menu.gd handles ui_up / ui_down / ui_accept input when restore overlay is hidden, clamps nav index via _refresh_restore_row, uses call() helpers to avoid class_name load-order issues.

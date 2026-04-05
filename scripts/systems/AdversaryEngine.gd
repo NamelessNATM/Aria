@@ -33,6 +33,8 @@ func tick_ic(delta: float) -> void:
 	_decrement_crisis_turns()
 
 func tick_actions(delta: float) -> void:
+	if not GameState.world_alerted:
+		return
 	var frequency_multiplier := _get_frequency_multiplier()
 	for country_id in GameState.infiltration_map.keys():
 		if bool(GameState.adversary_runtime.adversary_disabled.get(country_id, false)):

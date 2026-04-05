@@ -126,7 +126,7 @@ func _tick_route_timers(scaled_delta: float) -> void:
 		var source_spread: float = float(source_state.get("spread_pct", 0.0))
 		var freq: float = DataManager.get_connection_frequency(source, dest)
 		var t: float = float(GameState.route_timer_map[key])
-		t += (source_spread / 100.0) * freq * _s6_mult() * _s3_mult() * _s7_mult() * scaled_delta
+		t += (source_spread / 100.0) * GameState.spread.actual_spread_rate * freq * _s6_mult() * _s3_mult() * _s7_mult() * scaled_delta
 		if t < 1.0:
 			GameState.route_timer_map[key] = t
 			continue

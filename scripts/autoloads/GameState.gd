@@ -11,7 +11,7 @@ const PassiveCpPipeline = preload("res://scripts/autoloads/PassiveCpPipeline.gd"
 
 # BASE_RATE — starting value for both spread_rate_ceiling and actual_spread_rate.
 # [BALANCE-TBD] — resolve during Phase 14 balance pass (GDD §2.2).
-const BASE_RATE: float = 0.01
+const BASE_RATE: float = 0.0
 # GDD §2.6 / §530 — default run entry until CountrySelect writes a chosen id.
 const DEFAULT_RUN_ENTRY_COUNTRY_ID: String = "usa"
 

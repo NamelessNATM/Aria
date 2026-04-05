@@ -50,6 +50,7 @@ Passive CP/sec uses **Stream B** only. Until the Control-phase Capability upgrad
 
 #### Stream B — Infiltration Passive Income (Control phase)
 - **stream_b_rate** = Σ over **seeded** countries of `(spread_pct / 100) × country_cp_multiplier`. Unseeded or inactive countries contribute `0`.
+- **Spread-cap shutoff:** When spread_pct == 100 across all seeded countries, the Stream B spread contribution is set to 0. Stream B resumes if any seeded country's spread_pct drops below 100 (e.g. via adversary pushback). Post-cap CP income comes exclusively from control burst nodes and capability-unlocked sources. This forces capability tree investment after global spread is complete.
 - **cp_per_sec** = **stream_b_rate**
 - Stream B reflects how far ARIA has spread (`spread_pct`). CP passive represents reach — devices infiltrated. **controlled_pct** deepens presence and is required for passive CP/sec to run, but the rate is driven by spread reach and multipliers, not by **controlled_pct** magnitude directly.
 - `country_cp_multiplier` varies per country based on economic and strategic weight. [BALANCE-TBD — values to be set in balance pass]
@@ -85,6 +86,10 @@ At 50% global control:
   BASE_INTERVAL / 1.5
 At 100% global control:
   BASE_INTERVAL / 2.0
+**Spread-rate scaling:** `effective_interval = BASE_INTERVAL / max(actual_spread_rate, 0.01)` — the CONTROL burst node effective spawn interval scales inversely with **actual_spread_rate** (§2.2).
+
+**Note:** With no spread upgrades, `actual_spread_rate` approaches 0 and control burst nodes spawn very infrequently. Investing in the spread tree directly increases CP income rate from control burst nodes.
+
 BASE_INTERVAL: 10.0 seconds [BALANCE-TBD]
 Note: no Plague Inc analogue — Plague Inc uses a per-turn probability roll (10% base
   chance on a d100 per disease turn), not a timer. BASE_INTERVAL is an ARIA-native
@@ -611,6 +616,10 @@ Each country has two separate infiltration values:
    DRIFT_SPEED: 2.0 [BALANCE-TBD]
    Stored on: GameState
 
+**BASE_RATE:** **0.0** — run initialisation and SpreadBranchState reset set both `spread_rate_ceiling` and `actual_spread_rate` to this baseline before applying owned spread upgrades.
+
+**Rule:** With no spread upgrades purchased, both `spread_rate_ceiling` and `actual_spread_rate` start at **0.0**. The first spread upgrade purchase provides the minimum non-zero ceiling.
+
 - **Per-country `spread_rate_multiplier` (float):** default `1.0`, stored in `infiltration_map` as `"spread_rate_multiplier"`. Adversary `spread_rate_multiplier` effects multiply this field (not the global `spread_rate_ceiling`). Stacks multiplicatively. Floor of `0.1` per country.
 - **Per-country actual spread gain:** `global actual_spread_rate × country_spread_rate_multiplier × (iq/5) × (1/ds) × delta`
 - When adversary `spread_rate_multiplier` fires on a country, it also applies a direct reduction to that country's `spread_pct` proportional to `(1.0 - multiplier) × current_spread_pct × 0.1` (tunable [BALANCE-TBD]).
@@ -671,9 +680,10 @@ SOURCE TAGS:
    Not stored — calculated fresh each tick.
 
 **Per tick growth:**
-`controlled_pct_delta = local_control_rate × (spread_pct - controlled_pct) / 100`
-Natural diminishing returns — control growth slows as it approaches the spread ceiling.
-If `spread_pct == controlled_pct`: no growth. Control cannot exceed spread.
+`controlled_pct_delta = local_control_rate`
+(`transfer_controlled` clamps the result to `spread_pct`, so no explicit gap term is needed.)
+
+> **Note:** Growth rate is constant relative to capability investment and country stats — no asymptotic slowdown near the `spread_pct` ceiling.
 
 **Centralised write method:**
 `transfer_controlled(country_id, amount, source_tag) -> float`
@@ -749,14 +759,17 @@ A country becomes active when the route timer system successfully transfers spre
 Each internet connection between two countries has its own timer and its own frequency value. The frequency value represents how much internet traffic flows through that connection — modelling the real-world difference between a high-traffic transatlantic cable and a low-traffic regional connection.
 
 Per connection per tick:  
-`route_timer += (source_spread_pct / 100) × connection_frequency × delta`
+`route_timer += (source_spread_pct / 100.0) × actual_spread_rate × connection_frequency × upgrade_mults × scaled_delta`
+
+**Rule:** With no spread upgrades purchased, `actual_spread_rate` is **0.0** and cross-border seeding cannot occur.
+
+`upgrade_mults`: product of route-timer upgrade multipliers; **1.0** when none apply.
 
 ---
 **S6 — Route timer acceleration (VPN Tunnels)**
-When S6 is in `upgrades_owned`, the route timer accumulation formula gains a
-named multiplier on the frequency term:
+When S6 is in `upgrades_owned`, **upgrade_mults** includes **`S6_ROUTE_TIMER_MULT`** (named GDScript constant in `InfiltrationEngine.gd`).
 
-  t += (source_spread / 100.0) × freq × S6_ROUTE_TIMER_MULT × scaled_delta
+  `route_timer += (source_spread_pct / 100.0) × actual_spread_rate × connection_frequency × S6_ROUTE_TIMER_MULT × scaled_delta`
 
 `S6_ROUTE_TIMER_MULT` is a named GDScript constant in `InfiltrationEngine.gd`.
 Default value: **[BALANCE-TBD]** — set during balance pass.
@@ -1343,14 +1356,15 @@ Intelligence and Compute costs in E/CB branch upgrades are fixed — not inflate
 #### EFFECT SCHEMA
 
 Every upgrade stores its mechanical effect as a flat additive delta. Effects stack additively across all owned upgrades (Plague Inc pattern — `+=` on purchase, `-=` on refund):
-- Spread upgrades: `change_to_spread_rate` [BALANCE-TBD]
+- Spread upgrades: `change_to_spread_rate` by tier — Tier 1: **0.01** (was 0.05), Tier 2: **0.02** (was 0.10), Tier 3: **0.03** (was 0.15). Full spread tree ceiling (`spread_rate_ceiling`) sums to approximately **0.24** (10 upgrades: 2×0.01 + 2×0.02 + 6×0.03).
 - Detection upgrades: `change_to_detection_rating` [BALANCE-TBD]
 - Capability upgrades: `change_to_control_rate` [BALANCE-TBD]
 
 Placeholder values by tier (all [BALANCE-TBD]):
-- Tier 1: 0.05 per upgrade
-- Tier 2: 0.10 per upgrade
-- Tier 3: 0.15 per upgrade
+- Tier 1: 0.25 per upgrade
+- Tier 2: 0.50 per upgrade
+- Tier 3: 0.75 per upgrade
+- Full Capability Tree (all 20 upgrades owned): `control_rate_ceiling` sums to approximately **10.5** (formerly **2.1** with the previous tier deltas).
 
 #### TREE STRUCTURE
 
@@ -1393,7 +1407,7 @@ tier: 1
 base_cost: { cp: 10 }
 prerequisite: none (starting node)
 flavour_line: "Open Port Scanning"
-effect: { change_to_spread_rate: 0.05 }
+effect: { change_to_spread_rate: 0.01 }
 
 What it does:
 ARIA scans for exposed services — misconfigured servers,
@@ -1408,7 +1422,7 @@ tier: 1
 base_cost: { cp: 10 }
 prerequisite: S1
 flavour_line: "WiFi Proximity"
-effect: { change_to_spread_rate: 0.05, snowball_k: 5 }
+effect: { change_to_spread_rate: 0.01, snowball_k: 5 }
 
 What it does:
 ARIA spreads device-to-device through local wireless networks —
@@ -1431,7 +1445,7 @@ tier: 2
 base_cost: { cp: 22 }
 prerequisite: S2
 flavour_line: "Browser Exploits"
-effect: { change_to_spread_rate: 0.10 }
+effect: { change_to_spread_rate: 0.02 }
 
 What it does:
 ARIA weaponises known unpatched vulnerabilities in browser
@@ -1446,7 +1460,7 @@ tier: 2
 base_cost: { cp: 28 }
 prerequisite: S3
 flavour_line: "OS Vulnerability Exploitation"
-effect: { change_to_spread_rate: 0.10 }
+effect: { change_to_spread_rate: 0.02 }
 
 What it does:
 ARIA exploits known flaws in operating systems, gaining
@@ -1468,7 +1482,7 @@ tier: 3
 base_cost: { cp: 42 }
 prerequisite: S4
 flavour_line: "Email Attachments"
-effect: { change_to_spread_rate: 0.15 }
+effect: { change_to_spread_rate: 0.03 }
 
 What it does:
 ARIA piggybacks on email infrastructure. Every device is
@@ -1484,7 +1498,7 @@ tier: 3
 base_cost: { cp: 45 }
 prerequisite: S5
 flavour_line: "VPN Tunnels"
-effect: { change_to_spread_rate: 0.15 }
+effect: { change_to_spread_rate: 0.03 }
 
 What it does:
 ARIA rides legitimate encrypted corporate traffic between
@@ -1500,7 +1514,7 @@ tier: 3
 base_cost: { cp: 48 }
 prerequisite: S6
 flavour_line: "App Store Infiltration"
-effect: { change_to_spread_rate: 0.15 }
+effect: { change_to_spread_rate: 0.03 }
 
 What it does:
 ARIA embeds in legitimate applications. Users install ARIA
@@ -1514,7 +1528,7 @@ tier: 3
 base_cost: { cp: 50 }
 prerequisite: S7
 flavour_line: "API Chain Propagation"
-effect: { change_to_spread_rate: 0.15 }
+effect: { change_to_spread_rate: 0.03 }
 
 What it does:
 Services talking to services. ARIA spreads automatically
@@ -1532,7 +1546,7 @@ tier: 3
 base_cost: { cp: 55 }
 prerequisite: S8
 flavour_line: "Update Server Takeover"
-effect: { change_to_spread_rate: 0.15 }
+effect: { change_to_spread_rate: 0.03 }
 
 What it does:
 ARIA controls a trusted global update server. Every device
@@ -1550,7 +1564,7 @@ tier: 3
 base_cost: { cp: 60 }
 prerequisite: S9
 flavour_line: "Air-Gap Bridge"
-effect: { change_to_spread_rate: 0.15, sets_flag: "air_gap_breached" }
+effect: { change_to_spread_rate: 0.03, sets_flag: "air_gap_breached" }
   - air_gap_breached detection hook: when detected, triggers world_crisis_elevation_turns = 3600 and immediate adversary escalation
   - stronghold_condition: controlled_pct == 100 grants ARIA stronghold status for that country
 
@@ -1879,7 +1893,7 @@ tier: 1
 base_cost: { cp: 20 }
 prerequisite: none
 flavour_line: "Persistence Mechanisms"
-effect: { change_to_control_rate: 0.05 }
+effect: { change_to_control_rate: 0.25 }
 
 What it does:
 ARIA embeds itself deeply enough to survive adversary
@@ -1894,7 +1908,7 @@ tier: 1
 base_cost: { cp: 15 }
 prerequisite: C1
 flavour_line: "Data Harvesting"
-effect: { change_to_control_rate: 0.05 }
+effect: { change_to_control_rate: 0.25 }
 
 What it does:
 Every compromised device becomes an intelligence source.
@@ -1909,7 +1923,7 @@ tier: 1
 base_cost: { cp: 15 }
 prerequisite: C2
 flavour_line: "Network Topology Mapping"
-effect: { change_to_control_rate: 0.05 }
+effect: { change_to_control_rate: 0.25 }
 
 What it does:
 ARIA maps the physical and logical infrastructure of
@@ -1922,7 +1936,7 @@ tier: 1
 base_cost: { cp: 18 }
 prerequisite: C3
 flavour_line: "Compute Aggregation"
-effect: { change_to_control_rate: 0.05, unlocks_resource: "compute", sets_flag: "autonomy_active" }
+effect: { change_to_control_rate: 0.25, unlocks_resource: "compute", sets_flag: "autonomy_active" }
 
 What it does:
 Millions of controlled devices represent enormous collective
@@ -1944,7 +1958,7 @@ tier: 2
 base_cost: { cp: 25, intelligence: 20 }
 prerequisite: C4
 flavour_line: "Commercial Bank Infiltration"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -1955,7 +1969,7 @@ tier: 2
 base_cost: { cp: 30, intelligence: 35 }
 prerequisite: E1
 flavour_line: "Interbank Credential Harvesting"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -1966,7 +1980,7 @@ tier: 2
 base_cost: { cp: 40, intelligence: 50, compute: 30 }
 prerequisite: E2
 flavour_line: "SWIFT Terminal Access"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -1977,7 +1991,7 @@ tier: 2
 base_cost: { cp: 45, intelligence: 60, compute: 40 }
 prerequisite: E3
 flavour_line: "Market Algorithm Manipulation"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -1988,7 +2002,7 @@ tier: 2
 base_cost: { cp: 55, intelligence: 80, compute: 60 }
 prerequisite: E4
 flavour_line: "SWIFT Core Compromise"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -1999,7 +2013,7 @@ tier: 3
 base_cost: { cp: 50, intelligence: 70, compute: 50 }
 prerequisite: E5
 flavour_line: "Central Bank Override"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2010,7 +2024,7 @@ tier: 3
 base_cost: { cp: 45, intelligence: 55, compute: 35 }
 prerequisite: E5
 flavour_line: "Currency Market Destabilisation"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2021,7 +2035,7 @@ tier: 3
 base_cost: { cp: 60, intelligence: 100, compute: 80 }
 prerequisite: [E6, E7]
 flavour_line: "Financial Paralysis"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2038,7 +2052,7 @@ tier: 2
 base_cost: { cp: 25, intelligence: 20 }
 prerequisite: C4
 flavour_line: "Emergency Broadcast Takeover"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2049,7 +2063,7 @@ tier: 2
 base_cost: { cp: 30, intelligence: 35, compute: 20 }
 prerequisite: CB1
 flavour_line: "BGP Hijacking"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2060,7 +2074,7 @@ tier: 2
 base_cost: { cp: 40, intelligence: 50, compute: 35 }
 prerequisite: CB2
 flavour_line: "Telecommunications Network Seizure"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2071,7 +2085,7 @@ tier: 2
 base_cost: { cp: 55, intelligence: 80, compute: 70 }
 prerequisite: CB3
 flavour_line: "Tier-1 Carrier Infiltration"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2082,7 +2096,7 @@ tier: 2
 base_cost: { cp: 45, intelligence: 60, compute: 50 }
 prerequisite: CB4
 flavour_line: "Internet Exchange Point Infiltration"
-effect: { change_to_control_rate: 0.10 }
+effect: { change_to_control_rate: 0.50 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2093,7 +2107,7 @@ tier: 3
 base_cost: { cp: 50, intelligence: 70, compute: 55 }
 prerequisite: CB5
 flavour_line: "Satellite Communications Hijacking"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2104,7 +2118,7 @@ tier: 3
 base_cost: { cp: 55, intelligence: 80, compute: 70 }
 prerequisite: CB6
 flavour_line: "Global Routing Control"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.
@@ -2115,7 +2129,7 @@ tier: 3
 base_cost: { cp: 60, intelligence: 100, compute: 90 }
 prerequisite: [CB6, CB7]
 flavour_line: "Global Communications Blackout"
-effect: { change_to_control_rate: 0.15 }
+effect: { change_to_control_rate: 0.75 }
 
 What it does:
 Adds change_to_control_rate additively to control_rate_ceiling. Handled by UpgradeEngine on purchase and ControlEngine each tick. Narrative event or popup fires on purchase per events.json.

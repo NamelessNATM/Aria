@@ -380,7 +380,7 @@ adversary_runtime.reset()
 
 ### 4.3 InfiltrationEngine.gd — route timer & seeding
 
-- [x] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100) × connection_frequency × delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
+- [x] **Timer accumulation** — each tick, for each connection (directed edge): `route_timer += (source_spread_pct / 100.0) × GameState.spread.actual_spread_rate × connection_frequency × upgrade_mults × scaled_delta`; when `route_timer >= 1.0`, treat as fire, then reset to 0.0.
 
 - [x] **Emit `route_timer_fired`** — on fire, emit `route_timer_fired(source_country_id, destination_country_id)` before roll so WorldMap can animate even on failed roll.
 
@@ -1187,7 +1187,7 @@ handled entirely by additive `change_to_spread_rate` accumulation in
 
 *Blocker for all `[COUNTRY-DESIGN-PENDING]` flags. Do not set DS/IQ/IC/frequency values before this pass. Do not start until Phase 4 (InfiltrationEngine) is implemented and testable so values can be validated against actual spread behaviour.*
 
-- [ ] **CMD-9 — DS/IQ/IC value assignment** — using GDP level and political system as offline design tools per GDD §2.9 methodology, assign `detection_sensitivity`, `infrastructure_quality`, and `institutional_coherence_base` for all 14 countries in `countries.json`; document reasoning per country; update GDD with final values; unlock all `[COUNTRY-DESIGN-PENDING]` flags.
+- [~] **CMD-9 — DS/IQ/IC value assignment** — **CMD-9 balance pass (partial):** v0.93.1 — capability-tree `change_to_control_rate` tier values ×5 in GDD §3 / `upgrades.json`; spread-tree `change_to_spread_rate` and detection-tree numerics still pending — do not mark this row `[x]` until those and the country pass below are done. **Country track (still open):** using GDP level and political system as offline design tools per GDD §2.9 methodology, assign `detection_sensitivity`, `infrastructure_quality`, and `institutional_coherence_base` for all 14 countries in `countries.json`; document reasoning per country; update GDD with final values; unlock all `[COUNTRY-DESIGN-PENDING]` flags.
 - [ ] **CMD-9b — connection frequency assignment** — assign `frequency` values for all connections in `countries.json` replacing placeholder `0.5`; values reflect real-world internet traffic volume per GDD §2.3 methodology; validate against spread behaviour in running build.
 - [ ] **CMD-9c — difficulty value tuning** — apply small DS multipliers per difficulty to `countries.json` `difficulty` field per GDD §4.3; validate adversary action eligibility against target feel on each difficulty tier.
 - [ ] **CMD-10 — balance validation** — confirm DS/IQ/IC axis values produce intended strategic tension matrix from GDD §2.9 (high IQ + high DS + high IC countries feel hardest; low across all three feel easiest; starting country selection feels meaningful).

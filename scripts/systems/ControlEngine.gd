@@ -46,11 +46,8 @@ func _compute_local_control_rate(country_id: String, scaled_delta: float) -> flo
 
 
 func _controlled_pct_delta_for_country(country_id: String, scaled_delta: float) -> float:
-	var entry: Dictionary = GameState.infiltration_map.get(country_id, {}) as Dictionary
-	var spread_pct: float = float(entry.get("spread_pct", 0.0))
-	var controlled_pct: float = float(entry.get("controlled_pct", 0.0))
 	var local_control_rate: float = _compute_local_control_rate(country_id, scaled_delta)
-	return local_control_rate * (spread_pct - controlled_pct) / 100.0
+	return local_control_rate
 
 
 func _apply_control_gains(scaled_delta: float) -> void:
